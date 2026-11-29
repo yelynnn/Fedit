@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import BoxButton from "@/components/common/BoxButton";
 import SearchBar from "@/components/common/SearchBar";
 import Modal from "react-modal";
 import { useEffect, useMemo, useState } from "react";
@@ -83,13 +84,13 @@ function OwnBrandSelectModal({
         {list.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
             <p className="typo-label-sm text-tx-alt">찾는 브랜드가 없어요.</p>
-            <button
+            <BoxButton
               type="button"
               onClick={onApply}
-              className="px-4 py-2 typo-title-sm border rounded-md border-line-divider text-tx-neutral hover:bg-surface-base"
+              kind="secondary" size="md"
             >
               자사 브랜드 분석 신청
-            </button>
+            </BoxButton>
           </div>
         ) : (
           // 브랜드가 많아도(Enterprise 는 전체 브랜드) 한눈에 보이게 글자 길이만큼의 작은 칩으로 줄줄이 놓는다
@@ -123,21 +124,21 @@ function OwnBrandSelectModal({
           목록에 우리 브랜드가 없나요?
         </button>
         <div className="flex gap-2">
-          <button
+          <BoxButton
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 typo-title-sm border rounded-md border-line-divider text-tx-neutral"
+            kind="secondary" size="xl"
           >
             취소
-          </button>
-          <button
+          </BoxButton>
+          <BoxButton
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="px-5 py-2.5 typo-title-sm text-white rounded-md bg-fill-primary disabled:opacity-40"
+            kind="primary" size="xl"
           >
             {saving ? "저장 중…" : "저장하기"}
-          </button>
+          </BoxButton>
         </div>
       </div>
     </Modal>
@@ -194,13 +195,13 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
           <Icon icon="ph:check-circle-fill" className="w-10 h-10 text-[#1A75FF]" />
           <p className="typo-title-md text-tx-strong">신청이 접수됐어요</p>
           <p className="typo-label-sm text-tx-alt">영업일 기준 1~2일 안에 반영해드릴게요.</p>
-          <button
+          <BoxButton
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 mt-2 typo-title-sm text-white rounded-md bg-fill-primary"
+            kind="primary" size="xl" className="mt-2"
           >
             확인
-          </button>
+          </BoxButton>
         </div>
       ) : (
         <>
@@ -214,21 +215,21 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
           />
           {state === "error" && <p className="mt-2 typo-label-sm text-[#E5484D]">{error}</p>}
           <div className="flex justify-end gap-2 mt-5">
-            <button
+            <BoxButton
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 typo-title-sm border rounded-md border-line-divider text-tx-neutral"
+              kind="secondary" size="xl"
             >
               취소
-            </button>
-            <button
+            </BoxButton>
+            <BoxButton
               type="button"
               disabled={!name.trim() || state === "sending"}
               onClick={submit}
-              className="px-5 py-2.5 typo-title-sm text-white rounded-md bg-fill-primary disabled:opacity-40"
+              kind="primary" size="xl"
             >
               {state === "sending" ? "신청 중…" : "신청하기"}
-            </button>
+            </BoxButton>
           </div>
         </>
       )}

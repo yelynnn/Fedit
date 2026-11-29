@@ -1,3 +1,7 @@
+import cancel20WhiteIcon from "@/assets/etc/cancel20WhiteIcon.svg";
+import store28Icon from "@/assets/etc/store28Icon.svg";
+import BoxButton from "@/components/common/BoxButton";
+import Toast from "@/components/common/Toast";
 import { Icon } from "@iconify/react";
 import SearchBar from "@/components/common/SearchBar";
 import Modal from "react-modal";
@@ -170,9 +174,19 @@ export default function InterestBrandModal({
   };
 
   // 스크롤 위치에 따라 현재 보이는 구간의 초성을 자동으로 활성화
+  // 피그마 스크롤바(9743-53866): 폭 12·흰 바탕·여백 2, 손잡이 폭 8·rgba(11,14,15,0.08)·둥글기 16
+  const [thumb, setThumb] = useState<{ top: number; height: number } | null>(null);
+  const updateThumb = (el: HTMLDivElement) => {
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    if (scrollHeight <= clientHeight + 1) return setThumb(null);
+    const track = clientHeight - 4;
+    const height = Math.max(32, (clientHeight / scrollHeight) * track);
+    setThumb({ height, top: (scrollTop / (scrollHeight - clientHeight)) * (track - height) });
+  };
   const handleScroll = useCallback(() => {
     const el = listRef.current;
     if (!el) return;
+    updateThumb(el);
     const containerTop = el.getBoundingClientRect().top;
     const anchors = Array.from(
       el.querySelectorAll<HTMLElement>("[data-anchor-letter]"),
@@ -203,10 +217,21 @@ export default function InterestBrandModal({
     if (brandList.includes(brand)) {
       if (isLockedBrand(brand)) return;
       removeBrand(brand);
-    } else if (!isFull) {
+    } else if (useFilterStore.getState().brandList.length < cap) {
+      // 연달아 빠르게 눌러도 상한을 넘지 않게, 렌더 전 값이 아니라 저장소의 현재 값으로 판단
       addBrand(brand);
+    } else {
+      // 피그마 9743-53867: 다 골랐는데 또 누르면 하단 토스트(체크 아이콘 없음) 3초
+      if (capToastTimer.current) clearTimeout(capToastTimer.current);
+      setCapToastKey((k) => k + 1);
+      capToastTimer.current = setTimeout(() => setCapToastKey(0), 3000);
     }
   };
+  const [capToastKey, setCapToastKey] = useState(0);
+  const capToastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (capToastTimer.current) clearTimeout(capToastTimer.current);
+  }, []);
 
   const [showStartConfirm, setShowStartConfirm] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -274,23 +299,15 @@ export default function InterestBrandModal({
         ariaHideApp={false}
         parentSelector={parentSelector}
         overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999]"
-        className="box-border flex h-[740px] w-[1060px] gap-6 rounded-2xl border border-[#E4E4E4] bg-white p-9 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
+        className="box-border flex h-[800px] max-h-[calc(100vh-48px)] w-[1120px] max-w-[calc(100vw-48px)] gap-9 rounded-2xl border border-[#E4E4E4] bg-white p-9 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
         shouldCloseOnOverlayClick
       >
-        {/* 좌: 헤더 + 선택 현황 + 액션 버튼 */}
-        <div className="flex h-full w-[460px] flex-shrink-0 flex-col gap-6">
+        {/* 피그마 9743-53869: 좌우 476씩 간격 36. 좌: 헤더 → 24 → 선택 현황 → 24 → 버튼 */}
+        <div className="flex h-full w-[476px] min-w-0 flex-shrink flex-col gap-6">
           <div className="flex flex-col items-start w-full gap-3">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#0B0E0F] px-3 py-1.5 typo-label-sm text-white">
-              {mode === "change" ? (
-                "분석 브랜드 변경"
-              ) : (
-                <>
-                  <span className="font-semibold">
-                    {isProPlan ? "PRO" : "BASIC"}
-                  </span>{" "}
-                  플랜 설정
-                </>
-              )}
+            {/* 피그마 9743-53873: #242628·둥글기 8·여백 8/4, Title(sb)/small 흰색, 플랜명과 '플랜 설정' 사이 공백 두 칸 */}
+            <span className="inline-flex items-center whitespace-pre rounded-md bg-[#242628] px-2 py-1 typo-title-sm text-white">
+              {mode === "change" ? "분석 브랜드 변경" : `${isProPlan ? "PRO" : "BASIC"}  플랜 설정`}
             </span>
             <h1 className="typo-headline text-[#0B0E0F]">
               관심 브랜드를 최대 {cap}개까지 선택해주세요
@@ -314,17 +331,26 @@ export default function InterestBrandModal({
             )}
           </div>
 
-          <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#E4E4E4] p-5">
+          {/* 피그마 9743-53670: #F9FAFB·1px #56585A·둥글기 12·여백 20, 개수 줄과 막대 간격 12, 막대와 칩 간격 32 */}
+          {/* 아무것도 안 골랐을 때(9743-53877): 테두리·바탕·개수 줄 없이 아이콘 44 + 안내 문구(간격 16)만 */}
+          <div
+            className={`flex flex-1 flex-col overflow-hidden rounded-lg p-5 ${
+              brandList.length > 0 ? "border border-[#56585A] bg-[#F9FAFB]" : ""
+            }`}
+          >
+            {brandList.length > 0 && (
+              <>
+            {/* 9743-53672: 개수 원 24·#242628 + '/ N 선택' Title(sb)/medium #A1A3A5(간격 4), 오른쪽 Body(md)/xsmall #3D3F41 */}
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#0B0E0F] typo-title-xs text-white">
+              <div className="flex items-center gap-1">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#242628] typo-title-md text-white">
                   {brandList.length}
                 </span>
-                <span className="typo-body-sm text-[#3D3F41]">
+                <span className="typo-title-md text-[#A1A3A5]">
                   / {cap} 선택
                 </span>
               </div>
-              <span className="typo-label-xs text-[#A1A3A5]">
+              <span className="typo-body-xs text-[#3D3F41]">
                 {isFull
                   ? "모두 선택했어요!"
                   : brandList.length > 0
@@ -333,26 +359,29 @@ export default function InterestBrandModal({
               </span>
             </div>
 
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E4E4E4]">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#E4E4E4]">
               <div
-                className="h-full rounded-full bg-[#0B0E0F] transition-all"
+                className="h-full rounded-full bg-[#242628] transition-all"
                 style={{
                   width: `${(brandList.length / cap) * 100}%`,
                 }}
               />
             </div>
 
+              </>
+            )}
+
             <div
               className={
                 brandList.length === 0
-                  ? "flex flex-1 flex-col items-center justify-center gap-3"
-                  : "flex-1 mt-5 overflow-y-auto"
+                  ? "flex flex-1 flex-col items-center justify-center gap-4"
+                  : "flex-1 mt-8 overflow-y-auto"
               }
             >
               {brandList.length === 0 ? (
                 <>
                   <img src={pointIcon} alt="" className="h-11 w-11" />
-                  <p className="text-center typo-title-sm text-tx-alt">
+                  <p className="text-center typo-title-sm text-[#6F7173]">
                     먼저, 우측패널에서
                     <br />
                     브랜드를 선택해주세요
@@ -370,15 +399,15 @@ export default function InterestBrandModal({
                         disabled={locked}
                         title={locked ? "이미 저장된 브랜드는 변경하기에서만 뺄 수 있어요" : undefined}
                         className={[
-                          "inline-flex h-10 items-center gap-2 rounded-lg px-4 py-2 typo-body-md",
+                          "inline-flex items-center gap-2 rounded-md px-4 py-2 typo-body-md",
                           locked
                             ? "cursor-default bg-[#3D3F41] text-white"
-                            : "bg-[#0B0E0F] text-white",
+                            : "bg-[#0B0E0F] text-white hover:bg-black",
                         ].join(" ")}
                       >
                         <span>{brand}</span>
                         {!locked && (
-                          <Icon icon="mdi:close" className="flex-shrink-0 w-4 h-4" />
+                          <img src={cancel20WhiteIcon} alt="" className="size-5 shrink-0" />
                         )}
                       </button>
                     );
@@ -429,7 +458,7 @@ export default function InterestBrandModal({
 
           <div
             ref={tabBarRef}
-            className="mt-4 flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#E4E4E4]"
+            className="mt-3 flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#E4E4E4]"
           >
             {categories.map((c) => {
               const active = c.label === activeTab;
@@ -451,15 +480,16 @@ export default function InterestBrandModal({
             })}
           </div>
 
-          <p className="mt-3 typo-label-sm text-[#A1A3A5]">
+          <p className="mt-3 typo-body-sm text-[#6F7173]">
             {visibleBrands.length}개
           </p>
 
-          <div className="relative flex-1 mt-2 overflow-hidden">
+          {/* 칩 목록(가로·세로 간격 12) → 12 → 자모 인덱스(24) → 2 → 스크롤바(12) */}
+          <div className="mt-3 flex min-h-0 flex-1 gap-3">
             <div
               ref={listRef}
               onScroll={handleScroll}
-              className="h-full overflow-y-auto pr-10 [&::-webkit-scrollbar-thumb]:bg-white"
+              className="h-full min-w-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {loading ? (
                 <div className="py-10 text-center typo-label-sm text-[#A1A3A5]">
@@ -474,7 +504,7 @@ export default function InterestBrandModal({
                   검색 결과가 없어요.
                 </div>
               ) : (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="flex flex-wrap content-start gap-3">
                   {visibleBrands.map((brand) => {
                     const selected = brandList.includes(brand);
                     const locked = selected && isLockedBrand(brand);
@@ -485,15 +515,16 @@ export default function InterestBrandModal({
                         type="button"
                         data-anchor-letter={letter ?? undefined}
                         onClick={() => toggleBrand(brand)}
-                        disabled={(!selected && isFull) || locked}
+                        disabled={locked}
+                        aria-disabled={!selected && isFull}
                         title={locked ? "이미 저장된 브랜드는 변경하기에서만 뺄 수 있어요" : undefined}
                         className={[
-                          "flex items-center justify-center gap-2 rounded-md px-4 py-2 typo-body-md transition-colors",
+                          "flex max-w-full items-center justify-center gap-2 rounded-md px-4 py-2 typo-body-md transition-colors",
                           selected
                             ? "bg-[#0B0E0F] text-white"
                             : "border border-line-alt bg-fill-bg-strong text-tx-neutral hover:border-[#0B0E0F]",
                           !selected && isFull
-                            ? "cursor-not-allowed opacity-40"
+                            ? "opacity-40"
                             : "",
                           locked ? "cursor-default" : "",
                         ].join(" ")}
@@ -509,8 +540,9 @@ export default function InterestBrandModal({
               )}
             </div>
 
-            {/* 자모 인덱스 — 스크롤바가 글자보다 오른쪽에 오도록 리스트 위에 오버레이로 배치 */}
-            <div className="absolute inset-y-0 flex flex-col items-center w-6 gap-1 py-1 pointer-events-none right-4">
+            {/* 자모 인덱스(9743-53836): 세로 가운데, 간격 2, 글자 칸 24·Title(sb)/xsmall #6F7173, 현재 글자는 원형 rgba(11,14,15,0.08) */}
+            <div className="flex h-full shrink-0 items-stretch gap-0.5">
+            <div className="flex w-6 flex-col items-center justify-center gap-0.5">
               {INDEX_LETTERS.map((letter) => {
                 const available = availableLetters.has(letter);
                 const active = activeLetter === letter;
@@ -521,12 +553,12 @@ export default function InterestBrandModal({
                     onClick={() => jumpToLetter(letter)}
                     disabled={!available}
                     className={[
-                      "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 typo-label-xs transition-colors",
+                      "flex size-6 items-center justify-center rounded-full p-1 typo-title-xs transition-colors",
                       active
-                        ? "bg-[var(--color-fill-normal-interaction-pressed)] font-semibold text-tx-strong"
+                        ? "bg-[rgba(11,14,15,0.08)] text-[#6F7173]"
                         : available
-                          ? "text-[#A1A3A5] hover:text-[#3D3F41]"
-                          : "text-[#E4E4E4]",
+                          ? "text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
+                          : "text-[#BABCBE]",
                     ].join(" ")}
                   >
                     {letter}
@@ -534,24 +566,43 @@ export default function InterestBrandModal({
                 );
               })}
             </div>
+            <div className="relative h-full w-3 bg-white p-0.5" aria-hidden>
+              {thumb && (
+                <div
+                  className="absolute left-0.5 w-2 rounded-xl bg-[rgba(11,14,15,0.08)]"
+                  style={{ top: 2 + thumb.top, height: thumb.height }}
+                />
+              )}
+            </div>
+            </div>
           </div>
         </div>
 
+        {capToastKey > 0 && (
+          <Toast
+            key={capToastKey}
+            showIcon={false}
+            position="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[10001]"
+          >
+            {isProPlan ? "프로는" : "베이직은"} {cap}개까지 선택할 수 있어요
+          </Toast>
+        )}
         {showStartConfirm && (
           <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
-            <div className="flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFBF3]">
-                <Icon
-                  icon="ph:storefront-bold"
-                  className="w-5 h-5 text-tx-strong"
-                />
-              </div>
-              <h2 className="text-center typo-title-lg text-tx-strong">
-                {mode === "change"
-                  ? `이 ${brandList.length}개 브랜드로 변경할까요?`
-                  : `이 ${brandList.length}개 브랜드로 분석을 시작할까요?`}
-              </h2>
-              <div className="w-full rounded-xl bg-fill-bg-strong p-4 typo-label-sm text-tx-neutral">
+            {/* 피그마 9743-56993: 흰 바탕·둥글기 16·여백 24·간격 24, 그림자 Shadow/Modal(0 8 32 16%)
+                아이콘 store 28 + #F4FFEE 상자(여백 8·둥글기 8), 제목 Title(sb)/xlarge #0B0E0F, 묶음 간격 12 */}
+            <div className="flex w-[420px] flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+              <div className="flex w-full flex-col items-center gap-3">
+                <span className="flex rounded-md bg-[#F4FFEE] p-2">
+                  <img src={store28Icon} alt="" className="size-7 shrink-0" />
+                </span>
+                <h2 className="text-center typo-title-xl text-[#0B0E0F]">
+                  {mode === "change"
+                    ? `이 ${brandList.length}개 브랜드로 변경할까요?`
+                    : `이 ${brandList.length}개 브랜드로 분석을 시작할까요?`}
+                </h2>
+              {/* 안내 상자: #F9FAFB·1px #F6F8FA·둥글기 12·여백 12/16, Body(md)/small #3D3F41, 날짜는 Title(sb)/small #0B0E0F */}
+              <div className="w-full rounded-lg border border-[#F6F8FA] bg-[#F9FAFB] px-3 py-4 typo-body-sm text-[#3D3F41]">
                 {isPureAddition && !reachedCap ? (
                   <>
                     기존에 고른 브랜드는 그대로 두고 브랜드만 추가돼요. 남은
@@ -559,39 +610,31 @@ export default function InterestBrandModal({
                   </>
                 ) : isPureAddition ? (
                   <>
-                    이제 최대 개수를 다 채웠어요. <b className="font-semibold">{nextCycleLabel}</b>
+                    이제 최대 개수를 다 채웠어요. <b className="typo-title-sm text-[#0B0E0F]">{nextCycleLabel}</b>
                     까지 이 구성으로 분석하고, 브랜드 교체는 다음 결제일부터
                     가능해요.
                   </>
                 ) : (
                   <>
-                    <b className="font-semibold">{nextCycleLabel}</b>까지 이
-                    구성으로 분석해요. 브랜드 교체는 다음 결제일부터, 추가
-                    선택은 언제든 가능해요.
+                    저장하면 <b className="typo-title-sm text-[#0B0E0F]">{nextCycleLabel}(다음 결제일)</b>까지 이
+                    구성으로 트렌드를 분석해요. 브랜드 교체는 {nextCycleLabel}부터, 추가 선택은 언제든 가능해요.
                   </>
                 )}
               </div>
+              </div>
               <div className="flex w-full gap-3">
-                <button
-                  type="button"
+                <BoxButton
+                  kind="secondary"
+                  size="xl"
+                  className="flex-1"
                   onClick={() => setShowStartConfirm(false)}
                   disabled={isSaving}
-                  className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
                 >
                   취소
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmStart}
-                  disabled={isSaving}
-                  className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {isSaving
-                    ? "저장 중..."
-                    : mode === "change"
-                      ? "변경하기"
-                      : "분석 시작하기"}
-                </button>
+                </BoxButton>
+                <BoxButton kind="primary" size="xl" className="flex-1" onClick={handleConfirmStart} disabled={isSaving}>
+                  {isSaving ? "저장 중..." : mode === "change" ? "변경하기" : "분석 시작하기"}
+                </BoxButton>
               </div>
             </div>
           </div>

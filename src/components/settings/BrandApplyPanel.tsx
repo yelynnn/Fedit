@@ -1,4 +1,6 @@
 import { Icon } from "@iconify/react";
+import settingStoreIcon from "@/assets/etc/settingStoreIcon.svg";
+import BoxButton from "@/components/common/BoxButton";
 import SearchBar from "@/components/common/SearchBar";
 import Toast from "@/components/common/Toast";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -156,7 +158,7 @@ export default function BrandApplyPanel() {
   };
 
   return (
-    <div className="max-w-[680px]">
+    <div className="mx-auto mt-3 w-full max-w-[668px]">
       <h1 className="typo-headline text-[#0B0E0F]">
         브랜드 분석 신청
       </h1>
@@ -225,20 +227,11 @@ export default function BrandApplyPanel() {
                   "{keyword.trim()}" 브랜드가 없어요.
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={handleApplyClick}
-                disabled={isApplying}
-                className="flex flex-shrink-0 items-center gap-1.5 rounded-md border border-line-divider bg-white px-3 py-2 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Icon
-                  icon="solar:shop-2-linear"
-                  className="w-4 h-4 text-tx-neutral"
-                />
-                <span className="typo-title-xs text-tx-neutral">
-                  {isApplying ? "신청 중..." : "신규 브랜드 신청하기"}
-                </span>
-              </button>
+              {/* Box Buttons · secondary · md — 그림자 없이 흰 바탕 + 1px #E4E4E4, 아이콘 20 + Body(md)/small */}
+              <BoxButton kind="secondary" size="md" onClick={handleApplyClick} disabled={isApplying}>
+                <img src={settingStoreIcon} alt="" className="size-5 shrink-0" />
+                {isApplying ? "신청 중..." : "신규 브랜드 신청하기"}
+              </BoxButton>
             </div>
           ) : (
             <div className="relative mt-2 h-[360px]">
@@ -306,22 +299,22 @@ export default function BrandApplyPanel() {
               취소할 수 없고, 신청일로부터 3일 내로 반영해드릴게요.
             </div>
             <div className="flex w-full gap-3">
-              <button
+              <BoxButton
                 type="button"
                 onClick={() => setShowApplyConfirm(false)}
                 disabled={isApplying}
-                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
+                kind="secondary" size="xl" className="flex-1"
               >
                 취소
-              </button>
-              <button
+              </BoxButton>
+              <BoxButton
                 type="button"
                 onClick={handleConfirmApply}
                 disabled={isApplying}
-                className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
+                kind="primary" size="xl" className="flex-1"
               >
                 {isApplying ? "신청 중..." : "신청하기"}
-              </button>
+              </BoxButton>
             </div>
           </div>
         </div>
@@ -339,13 +332,13 @@ export default function BrandApplyPanel() {
             <p className="text-center typo-title-md text-tx-strong">
               {applyErrorMessage}
             </p>
-            <button
+            <BoxButton
               type="button"
               onClick={() => setApplyErrorMessage(null)}
-              className="h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse"
+              kind="primary" size="xl" className="w-full"
             >
               확인
-            </button>
+            </BoxButton>
           </div>
         </div>
       )}

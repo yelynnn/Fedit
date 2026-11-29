@@ -43,7 +43,8 @@ const LoginPage = () => {
     try {
       await PostLogin(id.trim(), password);
       setSelectedTab("상품 분석");
-      navigate("/");
+      // 로그인 화면을 기록에서 바꿔치기 — 앱에서 뒤로 가기를 해도 로그인 화면으로 돌아오지 않게
+      navigate("/", { replace: true });
     } catch (error: any) {
       setErrorMessage(error.message);
     } finally {
