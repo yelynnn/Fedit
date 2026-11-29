@@ -29,7 +29,7 @@ export default function ProductBox({ product }: { product: ApiDetail }) {
           className="absolute inset-0 object-cover w-full h-full"
         />
         {/* {product.platform && (
-          <div className="relative z-10 flex items-center justify-center w-5 h-5 text-white bg-tx-neutral rounded text-xs font-medium">
+          <div className="relative z-10 flex items-center justify-center w-5 h-5 text-white bg-tx-neutral rounded typo-body-xs">
             {getPlatformLabel(product.platform)}
           </div>
         )} */}
@@ -38,11 +38,11 @@ export default function ProductBox({ product }: { product: ApiDetail }) {
       <div className="flex w-full flex-col items-start gap-3 self-stretch pt-2 pr-3 pb-4 pl-3">
         {/* 2. 브랜드 & 카테고리 칩 */}
         <div className="flex items-center justify-between gap-1 w-full">
-          <span className="type-title-xsmall flex-1 truncate text-tx-default">
+          <span className="typo-title-xs flex-1 truncate text-tx-default">
             {product.brand ?? ""}
           </span>
           {category && (
-            <div className="flex h-5 items-center justify-center whitespace-nowrap rounded bg-line-divider px-[6px] type-title-xsmall text-tx-alt">
+            <div className="flex h-5 items-center justify-center whitespace-nowrap rounded bg-line-divider px-[6px] typo-title-xs text-tx-alt">
               {category}
             </div>
           )}
@@ -51,13 +51,13 @@ export default function ProductBox({ product }: { product: ApiDetail }) {
         {/* 3. 상품명 — 한 줄, 넘치면 말줄임(2줄 자리를 잡아두면 한 줄짜리 상품명 아래가 비었다) */}
         <span
           title={product.product_name}
-          className="w-full self-stretch truncate type-body-small text-tx-strong"
+          className="w-full self-stretch truncate typo-body-sm text-tx-strong"
         >
           {product.product_name}
         </span>
 
         {/* 4. 가격 — 할인가가 없으면(할인 중이 아니면) 정가 */}
-        <span className="text-base font-semibold text-tx-default">
+        <span className="typo-title-md text-tx-default">
           {getDisplayPrices(product).price}
         </span>
 
@@ -68,7 +68,7 @@ export default function ProductBox({ product }: { product: ApiDetail }) {
         {(() => {
           const salesText = formatSalesCount(product.sales);
           const chip =
-            "flex min-w-0 items-center gap-1 whitespace-nowrap rounded bg-[var(--color-fill-normal-interaction-pressed)] px-1.5 py-1 type-title-xsmall text-tx-alt";
+            "flex min-w-0 items-center gap-1 whitespace-nowrap rounded bg-[var(--color-fill-normal-interaction-pressed)] px-1.5 py-1 typo-title-xs text-tx-alt";
           return (
             (product.views || salesText) && (
               <div className="flex w-full gap-1">

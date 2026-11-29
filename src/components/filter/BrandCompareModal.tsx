@@ -78,10 +78,10 @@ export default function BrandCompareModal({
         {/* 헤더 — 제목 20px 600 #0B0E0F, 설명 14px 500 #6F7173 (간격 4), 닫기 아이콘 버튼 lg(40) */}
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-1">
-            <h2 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.24px] text-[#0B0E0F]">
+            <h2 className="typo-title-xl text-[#0B0E0F]">
               브랜드 비교 선택
             </h2>
-            <p className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+            <p className="typo-body-sm text-[#6F7173]">
               최대 2개 브랜드를 비교분석할 수 있습니다.
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function BrandCompareModal({
         <div className="flex min-h-0 w-full flex-1 flex-col gap-4">
           {/* 개수 + 선택 슬롯 — 14px 500 #6F7173 / 슬롯 Chips: #242628·둥글기 4·좌우 8 위아래 4, 체크 14 + 14px 500 흰색 */}
           <div className="flex h-7 w-full items-center justify-between gap-2">
-            <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+            <span className="typo-body-sm text-[#6F7173]">
               {availableBrands.length}개 브랜드
             </span>
             <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function BrandCompareModal({
                     type="button"
                     onClick={() => toggleBrand(selected[i])}
                     aria-label={`${selected[i]} 선택 해제`}
-                    className="flex items-center justify-center gap-1 rounded-sm bg-[#242628] px-2 py-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-white whitespace-nowrap"
+                    className="flex items-center justify-center gap-1 rounded-sm bg-[#242628] px-2 py-1 typo-body-sm text-white whitespace-nowrap"
                   >
                     <img src={check14WhiteIcon} alt="" className="size-3.5 shrink-0" />
                     {selected[i]}
@@ -120,7 +120,7 @@ export default function BrandCompareModal({
                 ) : (
                   <span
                     key={i}
-                    className="flex items-center justify-center rounded-sm bg-[#F6F8FA] px-2 py-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-[#A1A3A5] whitespace-nowrap"
+                    className="flex items-center justify-center rounded-sm bg-[#F6F8FA] px-2 py-1 typo-body-sm text-[#A1A3A5] whitespace-nowrap"
                   >
                     브랜드 {i + 1}
                   </span>
@@ -132,13 +132,13 @@ export default function BrandCompareModal({
           {/* 브랜드 목록 — 4열(159px)·간격 12, Chips: #F9FAFB·1px #E4E4E4·둥글기 8·좌우 16 위아래 8, 16px 500 #3D3F41 */}
           <div className="min-h-0 w-full flex-1 overflow-y-auto">
             {brandList.length === 0 ? (
-              <div className="py-8 text-center text-sm font-medium text-[#6F7173]">
+              <div className="py-8 text-center typo-body-sm text-[#6F7173]">
                 선택된 브랜드가 없어요.
                 <br />
                 브랜드 필터에서 브랜드를 먼저 추가해주세요.
               </div>
             ) : visibleBrands.length === 0 ? (
-              <div className="py-8 text-center text-sm font-medium text-[#6F7173]">
+              <div className="py-8 text-center typo-body-sm text-[#6F7173]">
                 {keyword ? "검색 결과가 없어요." : "추가 가능한 브랜드가 없어요."}
               </div>
             ) : (
@@ -152,7 +152,7 @@ export default function BrandCompareModal({
                       type="button"
                       disabled={isDisabled}
                       onClick={() => toggleBrand(brand)}
-                      className={`flex min-w-0 items-center justify-center rounded-md border px-4 py-2 text-base leading-[1.5] tracking-[-0.08px] transition-colors ${
+                      className={`flex min-w-0 items-center justify-center rounded-md border px-4 py-2 typo-label-md transition-colors ${
                         isChecked
                           ? "border-[#242628] bg-white font-semibold text-[#242628]"
                           : isDisabled
@@ -176,7 +176,7 @@ export default function BrandCompareModal({
           type="button"
           onClick={handleSubmit}
           disabled={selected.length === 0}
-          className={`flex h-[46px] w-full items-center justify-center rounded-md px-3 py-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] transition-colors ${
+          className={`flex h-[46px] w-full items-center justify-center rounded-md px-3 py-2 typo-title-md transition-colors ${
             selected.length > 0
               ? "bg-[#242628] text-white hover:bg-[#3D3F41]"
               : "cursor-not-allowed bg-[#F6F8FA] text-[#A1A3A5]"
@@ -189,7 +189,7 @@ export default function BrandCompareModal({
         <button
           type="button"
           onClick={() => setSelected([])}
-          className="flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-[#56585A]"
+          className="flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 typo-title-md text-[#56585A]"
         >
           <img src={forwardMedia20Icon} alt="" className="size-5 shrink-0" />
           선택 초기화하기

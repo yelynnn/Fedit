@@ -21,8 +21,8 @@ export function CustomerDemoBanner({
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line-alt pb-3">
-      <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-tx-alt">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-base px-2 py-0.5 text-[12px] font-semibold text-tx-neutral">
+      <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 typo-label-sm text-tx-alt">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-base px-2 py-0.5 typo-title-xs text-tx-neutral">
           <LiveDot />
           실시간 업데이트
         </span>
@@ -32,7 +32,7 @@ export function CustomerDemoBanner({
       <button
         type="button"
         onClick={onUpgrade}
-        className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-tx-neutral underline-offset-2 hover:underline"
+        className="inline-flex shrink-0 items-center gap-1 typo-title-sm text-tx-neutral underline-offset-2 hover:underline"
       >
         우리 브랜드로 분석하기
         <ProBadge />
@@ -53,10 +53,10 @@ export function CustomerDemoCta({ baseName, onUpgrade }: { baseName: string; onU
     <div className="flex flex-col gap-5 rounded-xl border border-line-alt bg-white px-6 py-6">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <h3 className="text-[18px] font-semibold text-tx-strong">우리 브랜드 고객은 어떨까요?</h3>
+          <h3 className="typo-title-lg text-tx-strong">우리 브랜드 고객은 어떨까요?</h3>
           <ProBadge />
         </div>
-        <p className="text-[14px] break-keep text-tx-alt">
+        <p className="typo-label-sm break-keep text-tx-alt">
           방금 본 {baseName} 분석을 우리 브랜드와 경쟁 브랜드로 똑같이 볼 수 있어요.
         </p>
       </div>
@@ -64,18 +64,18 @@ export function CustomerDemoCta({ baseName, onUpgrade }: { baseName: string; onU
         {QUESTIONS.map((q) => (
           <li key={q.text} className="flex items-start gap-2.5 rounded-lg bg-surface-base px-4 py-3">
             <Icon icon={q.icon} className="mt-0.5 h-5 w-5 shrink-0 text-tx-neutral" aria-hidden />
-            <span className="text-[14px] leading-6 break-keep text-tx-neutral">{q.text}</span>
+            <span className="typo-label-sm break-keep text-tx-neutral">{q.text}</span>
           </li>
         ))}
       </ul>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[13px] break-keep text-tx-alt">
+        <span className="typo-label-sm break-keep text-tx-alt">
           Pro는 브랜드 30개까지 고를 수 있고, 아직 분석하지 않은 브랜드는 리뷰 분석을 신청할 수 있어요.
         </span>
         <button
           type="button"
           onClick={onUpgrade}
-          className="inline-flex items-center gap-1.5 rounded-md bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse"
+          className="inline-flex items-center gap-1.5 rounded-md bg-fill-primary px-4 py-2.5 typo-title-sm text-tx-inverse"
         >
           Pro로 시작하기
           <Icon icon="ph:arrow-right" className="h-4 w-4" aria-hidden />

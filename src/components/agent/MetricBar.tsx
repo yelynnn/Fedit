@@ -11,11 +11,11 @@ export default function MetricBar({
   const pct = Math.max(0, Math.min(100, value));
   return (
     <div className="flex items-center gap-1">
-      <span className="text-[9px] text-gray-500 w-[46px] flex-shrink-0">{label}</span>
+      <span className="typo-label-xs text-gray-500 w-[46px] flex-shrink-0">{label}</span>
       <div className="flex-1 h-[5px] rounded-full bg-gray-100 overflow-hidden">
         <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
       </div>
-      <span className="text-[9.5px] font-semibold w-[22px] text-right" style={{ color }}>
+      <span className="typo-title-xs w-[22px] text-right" style={{ color }}>
         {Math.round(value)}
       </span>
     </div>

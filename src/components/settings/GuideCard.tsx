@@ -26,10 +26,10 @@ export default function GuideCard({
         )}
       </div>
       <div className="flex flex-col items-start gap-1.5 self-stretch p-5 break-keep">
-        <p className="text-[14px] font-medium leading-[143%] tracking-[-0.07px] text-[#A1A3A5]">
+        <p className="typo-body-sm text-[#A1A3A5]">
           {desc}
         </p>
-        <p className="text-[16px] font-semibold leading-[150%] tracking-[-0.08px] text-[#3D3F41]">
+        <p className="typo-title-md text-[#3D3F41]">
           {title}
         </p>
       </div>

@@ -12,12 +12,12 @@ const COLS: { key: "fit" | "material" | "etc"; label: string }[] = [
 const KeyWordBox: React.FC<KeyWordProps> = (props) => {
   return (
     <div className="flex w-full flex-col border-b border-[#E4E4E4] bg-[#EAF2FE] py-1">
-      <div className="grid grid-cols-3 gap-4 px-5 py-1 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#1A75FF]">
+      <div className="grid grid-cols-3 gap-4 px-5 py-1 typo-title-sm text-[#1A75FF]">
         {COLS.map((c) => (
           <span key={c.key}>{c.label}</span>
         ))}
       </div>
-      <div className="grid grid-cols-3 gap-4 px-5 py-2 text-[12px] font-semibold leading-[1.33]">
+      <div className="grid grid-cols-3 gap-4 px-5 py-2 typo-title-xs">
         {COLS.map((c) => (
           <div key={c.key} className="flex min-w-0 flex-col items-start gap-3">
             {(props[c.key] ?? []).slice(0, 3).map((v, i) => (

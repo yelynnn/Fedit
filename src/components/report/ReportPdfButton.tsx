@@ -42,7 +42,7 @@ export default function ReportPdfButton({
         // Trial·Basic 은 흐린 절반까지 그대로 PDF 에 담긴다
         onClick={() => !example && save(report, false)}
         disabled={disabled}
-        className={`inline-flex items-center gap-1.5 rounded-lg text-[14px] ${example ? STYLES[variant].off : STYLES[variant].on} ${saving ? "opacity-60" : ""}`}
+        className={`inline-flex items-center gap-1.5 rounded-lg typo-label-sm ${example ? STYLES[variant].off : STYLES[variant].on} ${saving ? "opacity-60" : ""}`}
       >
         <Icon icon={saving ? "ph:spinner" : "ph:download-simple"} className={`h-4 w-4 ${saving ? "animate-spin" : ""}`} aria-hidden />
         {saving ? "PDF 만드는 중…" : label}
@@ -51,7 +51,7 @@ export default function ReportPdfButton({
         // 한 줄 말풍선 — 버튼 오른쪽 끝에 맞춰 창 밖으로 나가지 않게
         <div className="absolute right-0 top-full z-50 flex flex-col items-end pt-2">
           <div className="mr-6 h-0 w-0 border-x-[6px] border-b-[6px] border-x-transparent border-b-[rgba(0,0,0,0.75)]" />
-          <div className="whitespace-nowrap rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 text-[13px] font-medium text-white shadow-lg">
+          <div className="whitespace-nowrap rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 typo-body-sm text-white shadow-lg">
             {EXAMPLE_NOTICE}
           </div>
         </div>

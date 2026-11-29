@@ -5,9 +5,9 @@ import { fmtNum, fmtPct, isCrossPlatform, pct, platformLabel } from "./customerF
 function KpiCard({ label, value, sub }: { label: string; value: ReactNode; sub: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-line-alt bg-surface-card p-5">
-      <span className="text-[13px] font-medium text-tx-alt">{label}</span>
-      <span className="text-[24px] font-bold leading-[1.35] text-tx-strong">{value}</span>
-      <span className="text-[12px] leading-[1.5] text-tx-alt break-keep">{sub}</span>
+      <span className="typo-body-sm text-tx-alt">{label}</span>
+      <span className="typo-headline text-tx-strong">{value}</span>
+      <span className="typo-label-xs text-tx-alt break-keep">{sub}</span>
     </div>
   );
 }
@@ -64,8 +64,8 @@ export function RepurchaseCard({ summary }: { summary: CustomerSummary }) {
   return (
     <div className="flex flex-col gap-4 rounded-xl border border-line-alt bg-surface-card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-[16px] font-bold text-tx-strong">재구매</h3>
-        <p className="text-[13px] text-tx-assistive">리뷰를 남긴 구매만 보여서 실제보다 낮게 잡혀요.</p>
+        <h3 className="typo-title-md text-tx-strong">재구매</h3>
+        <p className="typo-label-sm text-tx-assistive">리뷰를 남긴 구매만 보여서 실제보다 낮게 잡혀요.</p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
@@ -78,10 +78,10 @@ export function RepurchaseCard({ summary }: { summary: CustomerSummary }) {
           { label: "다른 색상 추가 구매", value: `${fmtNum(summary.repColor)}명` },
         ].map((m) => (
           <div key={m.label} className="flex flex-col gap-1 rounded-lg bg-surface-base px-4 py-3">
-            <span className="text-[14px] font-medium text-tx-neutral">{m.label}</span>
+            <span className="typo-body-sm text-tx-neutral">{m.label}</span>
             <span className="flex items-baseline gap-1.5">
-              <b className="text-[24px] font-bold leading-tight text-tx-strong">{m.value}</b>
-              {m.extra && <span className="text-[15px] font-medium text-tx-alt">{m.extra}</span>}
+              <b className="typo-headline text-tx-strong">{m.value}</b>
+              {m.extra && <span className="typo-body-md text-tx-alt">{m.extra}</span>}
             </span>
           </div>
         ))}

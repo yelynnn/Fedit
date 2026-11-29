@@ -25,7 +25,7 @@ function FilterBar({ setIsBrandOpen }: FilterBarProps) {
 
   return (
     <aside className="relative flex flex-col h-screen px-1 pt-4 overflow-x-hidden overflow-y-auto bg-white hide-scrollbar w-43 border-[#40424B] border-r">
-      <header className="pl-2 mb-2 text-sm font-semibold leading-5">필터</header>
+      <header className="pl-2 mb-2 typo-title-sm">필터</header>
       <Icon
         icon="ri:reset-left-line"
         className="absolute text-gray-500 right-3"
@@ -35,7 +35,7 @@ function FilterBar({ setIsBrandOpen }: FilterBarProps) {
         <div className="relative mb-3">
           <Icon
             icon="ion:search-outline"
-            className="absolute text-base text-gray-400 -translate-y-1/2 left-3 top-1/2"
+            className="absolute typo-label-md text-gray-400 -translate-y-1/2 left-3 top-1/2"
           />
           <input
             type="text"
@@ -53,7 +53,7 @@ function FilterBar({ setIsBrandOpen }: FilterBarProps) {
                 setInputValue("");
               }
             }}
-            className="h-7 w-full pl-9 pr-3 rounded-lg bg-surface-base border border-[#F1F1F3] text-xs placeholder:text-gray-400 focus:outline-none"
+            className="h-7 w-full pl-9 pr-3 rounded-lg bg-surface-base border border-[#F1F1F3] typo-label-xs placeholder:text-gray-400 focus:outline-none"
           />
         </div>
         <div className="flex flex-col gap-[6px]">

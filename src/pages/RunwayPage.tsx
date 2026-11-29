@@ -110,7 +110,7 @@ function RunwayPage() {
       <div className="mb-2">
         <div className="flex items-center gap-3">
           {/* 피그마 5908-75194 텍스트 — 제목 Display 28px·600 #0B0E0F / 부제 16px·600 #3D3F41 */}
-          <h1 className="text-[28px] font-semibold leading-[1.36] tracking-[-0.616px] text-[#0B0E0F]">
+          <h1 className="typo-display text-[#0B0E0F]">
             Fashion Week Runway Analysis
           </h1>
           <QuestionTooltip
@@ -119,7 +119,7 @@ function RunwayPage() {
           />
         </div>
         <div className="flex items-center gap-3 mt-2">
-          <p className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
+          <p className="typo-title-md text-[#3D3F41]">
             주요 브랜드 런웨이 비교 분석 & 시즌 트렌드 인사이트
           </p>
           <div className="flex gap-2">
@@ -154,7 +154,7 @@ function RunwayPage() {
 
       {error && (
         <div className="flex items-center justify-center py-20">
-          <span className={`text-sm ${error.includes("준비 중") ? "text-tx-alt" : "text-red-400"}`}>{error}</span>
+          <span className={`typo-label-sm ${error.includes("준비 중") ? "text-tx-alt" : "text-red-400"}`}>{error}</span>
         </div>
       )}
 

@@ -157,10 +157,10 @@ export default function BrandApplyPanel() {
 
   return (
     <div className="max-w-[680px]">
-      <h1 className="text-2xl font-semibold text-[#0B0E0F]">
+      <h1 className="typo-headline text-[#0B0E0F]">
         브랜드 분석 신청
       </h1>
-      <p className="mt-1 mb-6 text-base font-medium text-[#6F7173]">
+      <p className="mt-1 mb-6 typo-body-md text-[#6F7173]">
         찾으시는 브랜드가 없다면 검색 후 신청해보세요.
       </p>
 
@@ -176,11 +176,11 @@ export default function BrandApplyPanel() {
       />
 
       {loading ? (
-        <div className="py-10 text-sm text-center text-icon-neutral">
+        <div className="py-10 typo-label-sm text-center text-icon-neutral">
           불러오는 중…
         </div>
       ) : err ? (
-        <div className="py-10 text-sm text-center text-red-500">{err}</div>
+        <div className="py-10 typo-label-sm text-center text-red-500">{err}</div>
       ) : (
         <>
           <div
@@ -199,7 +199,7 @@ export default function BrandApplyPanel() {
                     setKeyword("");
                   }}
                   className={[
-                    "-mb-px shrink-0 pb-2.5 text-[15px] font-semibold transition-colors",
+                    "-mb-px shrink-0 pb-2.5 typo-title-md transition-colors",
                     active
                       ? "border-b-2 border-tx-strong text-tx-strong"
                       : "border-b-2 border-transparent text-icon-neutral hover:text-tx-neutral",
@@ -211,17 +211,17 @@ export default function BrandApplyPanel() {
             })}
           </div>
 
-          <p className="mt-3 text-[13px] text-icon-alt">
+          <p className="mt-3 typo-label-sm text-icon-alt">
             {visibleBrands.length}개
           </p>
 
           {keyword.trim() !== "" && visibleBrands.length === 0 ? (
             <div className="flex items-center justify-between gap-4 p-4 mt-4 rounded-lg bg-fill-bg-strong">
               <div className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-icon-neutral">
+                <span className="typo-title-xs text-icon-neutral">
                   검색 결과
                 </span>
-                <span className="text-sm font-medium text-tx-neutral">
+                <span className="typo-body-sm text-tx-neutral">
                   "{keyword.trim()}" 브랜드가 없어요.
                 </span>
               </div>
@@ -235,7 +235,7 @@ export default function BrandApplyPanel() {
                   icon="solar:shop-2-linear"
                   className="w-4 h-4 text-tx-neutral"
                 />
-                <span className="text-xs font-semibold text-tx-neutral">
+                <span className="typo-title-xs text-tx-neutral">
                   {isApplying ? "신청 중..." : "신규 브랜드 신청하기"}
                 </span>
               </button>
@@ -252,7 +252,7 @@ export default function BrandApplyPanel() {
                     <div
                       key={brand}
                       data-anchor-letter={anchorKeys.get(brand)}
-                      className="inline-flex items-center justify-center max-w-full px-4 py-2 truncate border rounded-md border-line-alt bg-fill-bg-strong type-body-medium text-tx-neutral"
+                      className="inline-flex items-center justify-center max-w-full px-4 py-2 truncate border rounded-md border-line-alt bg-fill-bg-strong typo-body-md text-tx-neutral"
                     >
                       {brand}
                     </div>
@@ -271,7 +271,7 @@ export default function BrandApplyPanel() {
                       onClick={() => jumpToLetter(letter)}
                       disabled={!available}
                       className={[
-                        "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 text-xs transition-colors",
+                        "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 typo-label-xs transition-colors",
                         active
                           ? "bg-[var(--color-fill-normal-interaction-pressed)] font-semibold text-tx-strong"
                           : available
@@ -298,10 +298,10 @@ export default function BrandApplyPanel() {
                 className="w-5 h-5 text-tx-strong"
               />
             </div>
-            <h2 className="text-center text-[18px] font-semibold leading-[144%] tracking-[-0.09px] text-tx-strong">
+            <h2 className="text-center typo-title-lg text-tx-strong">
               "{keyword.trim()}" 브랜드를 입점 신청할까요?
             </h2>
-            <div className="w-full rounded-xl bg-fill-bg-strong p-4 text-[14px] leading-[150%] text-tx-neutral">
+            <div className="w-full rounded-xl bg-fill-bg-strong p-4 typo-label-sm text-tx-neutral">
               입력하신 브랜드명이 맞는지 다시 한번 확인해주세요. 신청 후에는
               취소할 수 없고, 신청일로부터 3일 내로 반영해드릴게요.
             </div>
@@ -310,7 +310,7 @@ export default function BrandApplyPanel() {
                 type="button"
                 onClick={() => setShowApplyConfirm(false)}
                 disabled={isApplying}
-                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] type-title-medium text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
+                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
               >
                 취소
               </button>
@@ -318,7 +318,7 @@ export default function BrandApplyPanel() {
                 type="button"
                 onClick={handleConfirmApply}
                 disabled={isApplying}
-                className="h-[46px] flex-1 rounded-md bg-fill-primary type-title-medium text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isApplying ? "신청 중..." : "신청하기"}
               </button>
@@ -336,13 +336,13 @@ export default function BrandApplyPanel() {
                 className="w-5 h-5 text-status-error"
               />
             </div>
-            <p className="text-center text-[16px] font-semibold leading-[150%] text-tx-strong">
+            <p className="text-center typo-title-md text-tx-strong">
               {applyErrorMessage}
             </p>
             <button
               type="button"
               onClick={() => setApplyErrorMessage(null)}
-              className="h-[46px] w-full rounded-md bg-fill-primary type-title-medium text-tx-inverse"
+              className="h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse"
             >
               확인
             </button>

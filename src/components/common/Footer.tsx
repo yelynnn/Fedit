@@ -9,11 +9,11 @@ function Footer() {
           <div className="col-span-1 lg:col-span-2">
             <img src={logo} alt="fedit icon" className="h-7" />
 
-            <p className="mt-3 text-sm text-tx-alt">
+            <p className="mt-3 typo-label-sm text-tx-alt">
               데이터를 분석하는 패션 트렌드의 새로운 기준
             </p>
 
-            <div className="flex flex-col gap-1 mt-5 text-xs leading-relaxed text-tx-assistive">
+            <div className="flex flex-col gap-1 mt-5 typo-label-xs text-tx-assistive">
               <p className="flex flex-wrap items-center gap-x-1.5">
                 <span>상호명: 미피(MIFY)</span>
                 <span className="text-line-divider">·</span>
@@ -31,10 +31,10 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="text-base font-semibold text-tx-neutral">
+            <h4 className="typo-title-md text-tx-neutral">
               Information
             </h4>
-            <ul className="mt-4 space-y-2 text-sm text-tx-alt">
+            <ul className="mt-4 space-y-2 typo-label-sm text-tx-alt">
               <li>
                 <a href="#" className="hover:text-tx-strong">
                   서비스 소개
@@ -49,10 +49,10 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="text-base font-semibold text-tx-neutral">
+            <h4 className="typo-title-md text-tx-neutral">
               Our Services
             </h4>
-            <ul className="mt-4 space-y-2 text-sm text-tx-alt">
+            <ul className="mt-4 space-y-2 typo-label-sm text-tx-alt">
               <li>
                 <a href="#" className="hover:text-tx-alt">
                   브랜드 리스트
@@ -63,10 +63,10 @@ function Footer() {
 
           <div className="col-span-1 md:col-span-2 md:grid md:grid-cols-2 md:gap-8">
             <div className="mt-8 md:mt-0">
-              <h4 className="text-base font-semibold text-tx-neutral">
+              <h4 className="typo-title-md text-tx-neutral">
                 Business
               </h4>
-              <ul className="mt-4 space-y-2 text-sm text-tx-alt">
+              <ul className="mt-4 space-y-2 typo-label-sm text-tx-alt">
                 <li>
                   <a
                     href="https://mify.im/fedit/contact-us"
@@ -90,10 +90,10 @@ function Footer() {
               </ul>
             </div>
             <div className="mt-8 md:mt-0">
-              <h4 className="text-base font-semibold text-tx-neutral">
+              <h4 className="typo-title-md text-tx-neutral">
                 Contact us
               </h4>
-              <ul className="mt-4 space-y-2 text-sm text-tx-alt">
+              <ul className="mt-4 space-y-2 typo-label-sm text-tx-alt">
                 <li>
                   <a
                     href="https://mify.im/fedit/contact-us"
@@ -121,7 +121,7 @@ function Footer() {
       </div>
 
       <div className="w-full bg-[#1F2123]">
-        <div className="flex flex-col items-center justify-between max-w-screen-xl gap-3 px-6 py-4 mx-auto text-xs text-white/80 md:flex-row">
+        <div className="flex flex-col items-center justify-between max-w-screen-xl gap-3 px-6 py-4 mx-auto typo-label-xs text-white/80 md:flex-row">
           <p>© 2026 FEDIT. All rights reserved.</p>
 
           <div className="flex items-center gap-4">

@@ -19,11 +19,11 @@ function FeatureContainer({ category, title, content }: ContainerProps) {
     >
       <CategoryBox category={category} />
       <p
-        className="text-2xl md:text-[32px] font-semibold mt-9 mb-19 md:mb-30 text-center"
+        className="typo-headline md:typo-display mt-9 mb-19 md:mb-30 text-center"
         dangerouslySetInnerHTML={{ __html: title }}
       />
       <p
-        className="break-keep md:text-xl font-semibold leading-6 md:leading-[30px] text-center"
+        className="break-keep md:typo-title-xl font-semibold leading-6 text-center"
         dangerouslySetInnerHTML={{ __html: content }}
       />
     </div>

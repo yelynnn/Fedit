@@ -92,7 +92,7 @@ export default function CompareBar() {
         // 피그마 9840-20841 — 둥글기 8px, 여백 8/4px, 꼬리 8×5px, 그림자 0 4px 8px 10%
         className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_4px_8px_rgba(0,0,0,0.1)]"
       >
-        <span className="line-clamp-5 w-max max-w-[300px] overflow-hidden rounded-md bg-black/75 px-2 py-1 text-center text-[12px] font-medium leading-[1.33] text-white">
+        <span className="line-clamp-5 w-max max-w-[300px] overflow-hidden rounded-md bg-black/75 px-2 py-1 text-center typo-body-xs text-white">
           2개부터 비교할 수 있어요
         </span>
         <span className="h-[5px] w-2 bg-black/75 [clip-path:polygon(0_0,100%_0,50%_100%)]" />
@@ -107,7 +107,7 @@ export default function CompareBar() {
       }}
       // 피그마 9840-20845 — 여백 12/8px, 둥글기 8px, 16px·500. 펼친 바는 너비 116px.
       // 비활성은 Fill/Interaction/Inactive #F6F8FA + #A1A3A5
-      className={`flex shrink-0 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-center text-[16px] font-medium leading-[1.5] tracking-[-0.08px] transition-colors ${
+      className={`flex shrink-0 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-center typo-body-md transition-colors ${
         size === "full" ? "w-[116px]" : ""
       } ${
         active
@@ -130,7 +130,7 @@ export default function CompareBar() {
           e.stopPropagation();
           clear();
         }}
-        className="flex h-7 shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-tx-default underline [text-decoration-skip-ink:none] [text-underline-position:from-font]"
+        className="flex h-7 shrink-0 items-center gap-1 rounded-full px-2 py-1 typo-body-sm text-tx-default underline [text-decoration-skip-ink:none] [text-underline-position:from-font]"
       >
         전체 삭제
       </button>
@@ -138,14 +138,14 @@ export default function CompareBar() {
 
   // 담은 개수 배지 — #242628, 둥글기 999px, 여백 8/3px, 14px·600 흰색 "2/4"
   const countBadge = (
-    <span className="flex min-w-5 shrink-0 items-center overflow-hidden rounded-full bg-[#242628] px-2 py-[3px] text-center text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white whitespace-nowrap">
+    <span className="flex min-w-5 shrink-0 items-center overflow-hidden rounded-full bg-[#242628] px-2 py-[3px] text-center typo-title-sm text-white whitespace-nowrap">
       {items.length}/{COMPARE_MAX}
     </span>
   );
 
   // Title(sb)/small — 14px·600·143%·-0.07px, #242628
   const title = (
-    <span className="text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#242628]">비교 담기</span>
+    <span className="typo-title-sm text-[#242628]">비교 담기</span>
   );
 
   return (
@@ -176,7 +176,7 @@ export default function CompareBar() {
             className="absolute bottom-4 left-4 z-20 flex w-[300px] cursor-pointer items-center justify-between overflow-hidden rounded-lg border border-line-alt bg-white p-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]"
           >
             <div className="flex items-center gap-1.5">
-              <span className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#242628] whitespace-nowrap">
+              <span className="typo-title-md text-[#242628] whitespace-nowrap">
                 비교 담기
               </span>
               {countBadge}
@@ -217,8 +217,8 @@ export default function CompareBar() {
                 />
                 {/* 브랜드 12px·500 #6F7173 / 상품명 12px·600 #3D3F41, 간격 1px */}
                 <div className="flex h-[34px] min-w-0 flex-1 flex-col items-start justify-center gap-px overflow-hidden whitespace-nowrap">
-                  <p className="text-[12px] font-medium leading-[1.33] text-tx-alt">{brand || "-"}</p>
-                  <p title={product_name} className="w-full truncate text-[12px] font-semibold leading-[1.33] text-tx-neutral">
+                  <p className="typo-body-xs text-tx-alt">{brand || "-"}</p>
+                  <p title={product_name} className="w-full truncate typo-title-xs text-tx-neutral">
                     {product_name}
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function CompareBar() {
                   showNotice("상품을 열고 '비교 추가'를 누르면 담겨요.");
                 }}
                 // 120×48, 패딩 4px 8px, 둥글기 8px, Title(sb)/xsmall, 배경 rgba(11,14,15,0.05), + 아이콘 18px
-                className="flex h-12 w-[120px] flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 text-[12px] font-semibold leading-[1.33] text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)]"
+                className="flex h-12 w-[120px] flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 typo-title-xs text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)]"
               >
                 <img src={add300Icon} alt="" className="size-[18px] shrink-0" />
                 담기

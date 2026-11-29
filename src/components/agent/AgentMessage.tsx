@@ -1,4 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
+import IconButton from '@/components/common/IconButton';
+import update20Icon from '@/assets/etc/update20Icon.svg';
+import copy20Icon from '@/assets/etc/copy20Icon.svg';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
@@ -254,11 +257,31 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
     return (
       // 피그마 chat/bubble — 오른쪽 정렬, 폭 최대 86%(패널 460 중 396), #F9FAFB 바탕·1px #E4E4E4·둥글기 20px,
       // 바깥 여백 4px + 안쪽 12px 16px, 16px·500 #3D3F41
-      <div className="self-end max-w-[86%]">
+      <div className="group/bubble self-end flex max-w-[86%] flex-col items-end gap-1">
         <div className="p-1 bg-[#F9FAFB] border border-[#E4E4E4] rounded-[20px]">
-          <div className="px-4 py-3 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
+          <div className="px-4 py-3 typo-body-md text-[#3D3F41] whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
             {message.content}
           </div>
+        </div>
+        {/* 말풍선 액션 — 피그마 10209-49059: 다시 질문 · 복사(Icon Button sm, 호버 툴팁). 말풍선에 올렸을 때만 보인다 */}
+        <div className="flex items-center gap-2 opacity-0 transition-opacity group-hover/bubble:opacity-100 focus-within:opacity-100">
+          {onSend && (
+            <IconButton
+              icon={update20Icon}
+              label="다시 질문"
+              tooltip="다시 질문"
+              size="sm"
+              disabled={sendDisabled}
+              onClick={() => onSend(message.content)}
+            />
+          )}
+          <IconButton
+            icon={copy20Icon}
+            label="복사"
+            tooltip="복사"
+            size="sm"
+            onClick={() => navigator.clipboard?.writeText(message.content).catch(() => {})}
+          />
         </div>
       </div>
     );
@@ -271,8 +294,8 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
     const notice = p?.v2?.answer?.summary || p?.message?.summary || message.content;
     return (
       <div className="flex flex-col gap-2">
-        <div className="bubble-bot text-sm text-gray-800 leading-relaxed" aria-live="polite">
-          <p className="text-[14px] text-gray-600 [word-break:keep-all]">{notice}</p>
+        <div className="bubble-bot typo-label-sm text-gray-800" aria-live="polite">
+          <p className="typo-label-sm text-gray-600 [word-break:keep-all]">{notice}</p>
         </div>
       </div>
     );
@@ -291,7 +314,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
     <div className="flex flex-col gap-2">
       {/* .chat-body(RAG 마크다운 규격)는 자유 텍스트 슬롯에만 건다.
           랭킹·비교표·캐러셀·출처 같은 구조화 컴포넌트에는 적용하지 않는다. */}
-      <div className="bubble-bot text-sm text-gray-800 leading-relaxed" aria-live="polite">
+      <div className="bubble-bot typo-label-sm text-gray-800" aria-live="polite">
         {!p && (
           <div className="chat-body">
             <Markdown text={message.content} />
@@ -334,7 +357,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
 
             {p.comparison && p.comparison.rows && p.comparison.rows.length > 0 && (
               <div className="mt-3 overflow-x-auto hide-scrollbar">
-                <table className="w-full text-xs border-collapse">
+                <table className="w-full typo-label-xs border-collapse">
                   <thead>
                     <tr className="border-b border-black/10">
                       <th className="text-left font-semibold text-gray-400 py-1.5 pr-2 whitespace-nowrap">
@@ -389,15 +412,15 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                       </div>
                       <div className="px-2.5 pt-1.5 pb-2">
                         {product.brand && (
-                          <p className="text-[10px] text-gray-400 truncate font-medium tracking-tight">
+                          <p className="typo-body-xs text-gray-400 truncate">
                             {product.brand}
                           </p>
                         )}
-                        <p className="text-[11.5px] text-gray-800 truncate font-semibold leading-tight">
+                        <p className="typo-title-xs text-gray-800 truncate">
                           {product.name}
                         </p>
                         {product.price && (
-                          <p className="text-[12px] text-gray-900 font-bold mt-0.5">{product.price}</p>
+                          <p className="typo-title-xs text-gray-900 mt-0.5">{product.price}</p>
                         )}
 
                         {/* 실지표 게이지 — 서버가 DB 실값으로만 주입 */}
@@ -413,7 +436,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                         )}
 
                         {(product.sales != null || product.searchCount != null) && (
-                          <p className="text-[10px] text-gray-500 mt-1">
+                          <p className="typo-label-xs text-gray-500 mt-1">
                             {[
                               product.sales != null ? `판매 ${compactNum(product.sales)}` : null,
                               product.searchCount != null ? `검색 ${compactNum(product.searchCount)}` : null,
@@ -424,7 +447,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                         )}
 
                         {(product.color || product.material) && (
-                          <p className="text-[10px] text-gray-400 truncate mt-0.5">
+                          <p className="typo-label-xs text-gray-400 truncate mt-0.5">
                             {[product.color, product.material].filter(Boolean).join(' · ')}
                           </p>
                         )}
@@ -442,7 +465,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
             )}
 
             {p.products && p.products.length > 0 && (
-              <p className="text-xs text-gray-400 mt-2 flex items-center gap-1">
+              <p className="typo-label-xs text-gray-400 mt-2 flex items-center gap-1">
                 <Icon icon="ph:sparkle-fill" width={11} />
                 {p.products.length}개의 아이템을 찾았어요.
               </p>
@@ -454,7 +477,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                 <button
                   type="button"
                   onClick={() => setSourcesOpen((v) => !v)}
-                  className="w-full flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-gray-700"
+                  className="w-full flex items-center gap-1 typo-title-xs text-gray-500 hover:text-gray-700"
                 >
                   <Icon icon="mdi:fire" width={13} className="text-orange-400" />
                   실데이터 출처 {p.sources.length}
@@ -467,8 +490,8 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                 {sourcesOpen && (
                   <ul className="flex flex-col gap-1.5 mt-1.5">
                     {p.sources.map((s, i) => (
-                      <li key={i} className="text-xs text-gray-600 flex items-start gap-1.5">
-                        <span className="flex-shrink-0 text-[9px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 mt-px">
+                      <li key={i} className="typo-label-xs text-gray-600 flex items-start gap-1.5">
+                        <span className="flex-shrink-0 typo-label-xs px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 mt-px">
                           {s.platform}
                         </span>
                         <span>
@@ -484,7 +507,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
 
             {p.accounts && p.accounts.length > 0 && (
               <div className="mt-3 border-t border-black/5 pt-2.5">
-                <p className="text-xs font-semibold text-gray-500 mb-1.5 flex items-center gap-1">
+                <p className="typo-title-xs text-gray-500 mb-1.5 flex items-center gap-1">
                   <Icon icon="mdi:instagram" width={13} className="text-pink-400" />
                   주목할 국내 인스타 계정
                 </p>
@@ -492,7 +515,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                   {p.accounts.map((a, i) => (
                     <span
                       key={i}
-                      className="text-xs bg-white/80 border border-white/60 rounded-full px-2 py-1 text-gray-600"
+                      className="typo-label-xs bg-white/80 border border-white/60 rounded-full px-2 py-1 text-gray-600"
                     >
                       <span className="font-medium text-gray-800">{a.name}</span>
                       {a.handle && <span className="text-gray-400"> {a.handle}</span>}

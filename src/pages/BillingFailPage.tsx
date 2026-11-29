@@ -17,13 +17,13 @@ function BillingFailPage() {
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-screen gap-4 bg-white">
-      <Icon icon="ph:x-circle" className="text-4xl text-status-error" />
-      <p className="max-w-md text-base font-medium text-center text-tx-default">
+      <Icon icon="ph:x-circle" className="typo-display text-status-error" />
+      <p className="max-w-md typo-body-md text-center text-tx-default">
         {message}
       </p>
       <button
         onClick={() => navigate("/", { replace: true })}
-        className="px-5 py-2 mt-2 text-sm font-semibold text-white transition-colors bg-fill-primary rounded-xl hover:bg-fill-primary-hover"
+        className="px-5 py-2 mt-2 typo-title-sm text-white transition-colors bg-fill-primary rounded-xl hover:bg-fill-primary-hover"
       >
         구독 관리로 돌아가기
       </button>

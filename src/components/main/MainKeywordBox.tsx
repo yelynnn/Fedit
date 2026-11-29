@@ -6,11 +6,11 @@ function MainKeywordBox({ title, keywords }: KeywordBox) {
     <section
       className={`flex flex-col ${title === "키워드 순위" ? "w-40" : "w-50"}`}
     >
-      <header className="text-sm font-semibold">{title}</header>
+      <header className="typo-title-sm">{title}</header>
       <div className="w-full h-[1px] bg-[#A6A4B2] mt-1 my-2"></div>
       <div className="flex flex-col gap-2">
         {keywords.map((item) => (
-          <div key={item.idx} className="flex items-center gap-1 text-xs ">
+          <div key={item.idx} className="flex items-center gap-1 typo-label-xs ">
             <span className="text-[#7094F4] font-semibold ">{item.idx}위</span>
             <span className="ml-1 font-medium">{item.keyword}</span>
             {item.status !== 0 && (

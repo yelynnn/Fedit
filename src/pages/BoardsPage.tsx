@@ -129,8 +129,8 @@ export default function BoardsPage() {
               <Icon icon="lucide:arrow-left" className="w-5 h-5 text-tx-default" />
             </button>
             <div>
-              <h1 className="text-2xl font-semibold text-tx-strong">{selectedBoard.name}</h1>
-              <p className="text-sm text-tx-assistive">상품 {boardItems.length}개</p>
+              <h1 className="typo-headline text-tx-strong">{selectedBoard.name}</h1>
+              <p className="typo-label-sm text-tx-assistive">상품 {boardItems.length}개</p>
             </div>
           </div>
 
@@ -139,7 +139,7 @@ export default function BoardsPage() {
           ) : boardItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
               <Icon icon="ph:bookmark" className="w-12 h-12 mb-3" />
-              <p className="text-base font-medium">저장된 상품이 없습니다</p>
+              <p className="typo-body-md">저장된 상품이 없습니다</p>
             </div>
           ) : (
             <div className="grid grid-cols-4 gap-4">
@@ -178,13 +178,13 @@ export default function BoardsPage() {
         </div>
       ) : (
         <div>
-          <h1 className="text-2xl font-semibold text-tx-strong mb-6">내 보드</h1>
+          <h1 className="typo-headline text-tx-strong mb-6">내 보드</h1>
 
           {boards.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
               <Icon icon="ph:folder" className="w-12 h-12 mb-3" />
-              <p className="text-base font-medium">저장된 보드가 없습니다</p>
-              <p className="text-sm mt-1">상품을 저장하면 보드가 생성됩니다</p>
+              <p className="typo-body-md">저장된 보드가 없습니다</p>
+              <p className="typo-label-sm mt-1">상품을 저장하면 보드가 생성됩니다</p>
             </div>
           ) : (
             <div className="grid grid-cols-3 gap-6">
@@ -209,7 +209,7 @@ export default function BoardsPage() {
                   </div>
                   <div className="mt-3">
                     <p className="font-semibold text-tx-strong">{board.name}</p>
-                    <p className="text-sm text-tx-assistive">상품 {board.itemCount}개</p>
+                    <p className="typo-label-sm text-tx-assistive">상품 {board.itemCount}개</p>
                   </div>
                 </div>
               ))}
@@ -223,15 +223,15 @@ export default function BoardsPage() {
           <div className="absolute inset-0 bg-black/30" onClick={() => setEditBoard(null)} />
           <div className="relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-tx-default">보드 수정</h2>
+              <h2 className="typo-title-xl text-tx-default">보드 수정</h2>
               <button onClick={() => setEditBoard(null)}>
                 <Icon icon="material-symbols:close" className="w-6 h-6 text-tx-assistive hover:text-black transition-colors" />
               </button>
             </div>
             <div className="border border-line-divider rounded-xl px-4 py-3 mb-4">
-              <div className="text-xs text-tx-assistive mb-1">보드 이름</div>
+              <div className="typo-label-xs text-tx-assistive mb-1">보드 이름</div>
               <input
-                className="w-full text-sm font-semibold text-tx-default outline-none"
+                className="w-full typo-title-sm text-tx-default outline-none"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleEditSave()}
@@ -241,7 +241,7 @@ export default function BoardsPage() {
             <button
               onClick={handleEditSave}
               disabled={!editName.trim()}
-              className={`w-full py-3 rounded-md font-semibold text-base transition-colors mb-3 ${
+              className={`w-full py-3 rounded-md typo-title-md transition-colors mb-3 ${
                 editName.trim() ? "bg-fill-primary text-white hover:bg-black cursor-pointer" : "bg-surface-base text-tx-assistive cursor-not-allowed"
               }`}
             >
@@ -249,7 +249,7 @@ export default function BoardsPage() {
             </button>
             <button
               onClick={handleDeleteBoard}
-              className="w-full py-3 rounded-md font-semibold text-base text-status-error border border-[#FEE4E2] hover:bg-rising-bg transition-colors"
+              className="w-full py-3 rounded-md typo-title-md text-status-error border border-[#FEE4E2] hover:bg-rising-bg transition-colors"
             >
               보드 삭제
             </button>

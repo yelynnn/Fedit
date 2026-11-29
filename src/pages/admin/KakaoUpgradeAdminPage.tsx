@@ -75,13 +75,13 @@ export default function KakaoUpgradeAdminPage() {
   return (
     <div className="min-h-screen px-8 py-10 mx-auto max-w-[960px]">
       <div className="flex items-center justify-between mb-1">
-        <h1 className="text-2xl font-semibold text-tx-strong">
+        <h1 className="typo-headline text-tx-strong">
           카카오페이 입금 승인
         </h1>
         <button
           onClick={loadRequests}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border rounded-md border-line-divider text-tx-neutral hover:bg-surface-base disabled:opacity-50"
+          className="flex items-center gap-1.5 px-3 py-2 typo-title-sm border rounded-md border-line-divider text-tx-neutral hover:bg-surface-base disabled:opacity-50"
         >
           <Icon
             icon="ph:arrow-clockwise"
@@ -90,7 +90,7 @@ export default function KakaoUpgradeAdminPage() {
           새로고침
         </button>
       </div>
-      <p className="mb-6 text-sm text-tx-alt">
+      <p className="mb-6 typo-label-sm text-tx-alt">
         카카오페이 앱에서 실제 입금 내역을 입금자명·금액과 대조한 뒤 승인해주세요.
       </p>
 
@@ -101,19 +101,19 @@ export default function KakaoUpgradeAdminPage() {
       ) : error ? (
         <div className="flex flex-col items-center justify-center gap-2 py-24 text-center">
           <Icon icon="ph:warning-circle" className="w-8 h-8 text-status-error" />
-          <p className="text-sm font-medium text-status-error">{error}</p>
-          <p className="text-xs text-tx-assistive">
+          <p className="typo-body-sm text-status-error">{error}</p>
+          <p className="typo-label-xs text-tx-assistive">
             ADMIN_EMAILS에 등록된 계정으로 로그인했는지 확인해주세요.
           </p>
         </div>
       ) : requests.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
           <Icon icon="ph:tray" className="w-12 h-12 mb-3" />
-          <p className="text-base font-medium">대기 중인 요청이 없어요</p>
+          <p className="typo-body-md">대기 중인 요청이 없어요</p>
         </div>
       ) : (
         <div className="overflow-hidden border rounded-xl border-line-divider">
-          <table className="w-full text-sm text-left">
+          <table className="w-full typo-label-sm text-left">
             <thead className="bg-surface-base text-tx-assistive">
               <tr>
                 <th className="px-4 py-3 font-semibold">고객 이메일</th>
@@ -149,14 +149,14 @@ export default function KakaoUpgradeAdminPage() {
                         <button
                           onClick={() => handleReject(req)}
                           disabled={processingId !== null}
-                          className="px-3 py-1.5 text-xs font-semibold border rounded-lg border-[#FEE4E2] text-status-error hover:bg-rising-bg disabled:opacity-50"
+                          className="px-3 py-1.5 typo-title-xs border rounded-lg border-[#FEE4E2] text-status-error hover:bg-rising-bg disabled:opacity-50"
                         >
                           거절
                         </button>
                         <button
                           onClick={() => handleApprove(req)}
                           disabled={processingId !== null}
-                          className="flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white rounded-lg bg-fill-primary hover:bg-black disabled:opacity-50"
+                          className="flex items-center gap-1 px-3 py-1.5 typo-title-xs text-white rounded-lg bg-fill-primary hover:bg-black disabled:opacity-50"
                         >
                           {isProcessing && (
                             <Icon

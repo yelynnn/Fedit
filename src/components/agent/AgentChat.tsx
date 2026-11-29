@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { useChatAutoScroll } from '@/lib/useChatAutoScroll';
 import LoadingMotion from "@/components/common/LoadingMotion";
 import AgentThread from './AgentThread';
 import { useAgentConversation } from './useAgentConversation';
@@ -9,7 +10,7 @@ import star2Icon from '@/assets/etc/star2Icon.svg';
 import openInFullIcon from '@/assets/etc/openInFullIcon.svg';
 import cancel24Icon from '@/assets/etc/cancel24Icon.svg';
 import sendFilledIcon from '@/assets/etc/sendFilledIcon.svg';
-import arrowDown24Icon from '@/assets/etc/arrowDown24Icon.svg';
+import ScrollDownFab from './ScrollDownFab';
 import stopIcon from '@/assets/etc/stopIcon.svg';
 import IconButton from '@/components/common/IconButton';
 
@@ -72,9 +73,11 @@ export default function AgentChat({ conversationId, onClose }: Props) {
     setScrolledFromTop(el.scrollTop > 0);
     setScrolledUp(el.scrollHeight - el.scrollTop - el.clientHeight > 24);
   };
+  useChatAutoScroll(conversationId, conv?.messages?.length ?? 0, isLoading, scrollToBottom);
+  // 답변이 아래로 길어지면 스크롤하지 않아도 '맨 아래로' FAB를 띄운다
   useEffect(() => {
-    scrollToBottom();
-  }, [conv?.messages, isLoading, scrollToBottom]);
+    requestAnimationFrame(onScroll);
+  });
 
   useEffect(() => {
     if (editingTitle) titleInputRef.current?.focus();
@@ -127,7 +130,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                   setEditingTitle(false);
                 }
               }}
-              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]"
+              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none typo-title-lg text-[#242628]"
             />
           ) : (
             <button
@@ -138,7 +141,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                 setEditingTitle(true);
               }}
               title={isEmpty ? undefined : '더블클릭으로 제목 수정'}
-              className="min-w-0 text-left truncate text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]"
+              className="min-w-0 text-left truncate typo-title-lg text-[#242628]"
             >
               {currentTitle}
             </button>
@@ -174,11 +177,11 @@ export default function AgentChat({ conversationId, onClose }: Props) {
           {/* Case · new chat — 가운데 3D 로고 · 18px·600 제목 · 14px·500 안내(간격 12px) */}
           {isEmpty && (
             <div className="flex flex-col items-center justify-center flex-1 gap-3 text-center">
-              <AgentHeroLogo />
-              <p className="text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]">
+              <AgentHeroLogo still />
+              <p className="typo-title-lg text-[#242628]">
                 무엇을 도와드릴까요?
               </p>
-              <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+              <p className="typo-body-sm text-[#6F7173]">
                 상품·브랜드·트렌드를 물어보세요.
                 <br />
                 수집된 데이터를 근거로 답변합니다.
@@ -202,16 +205,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
           <div className="absolute inset-x-0 top-0 h-10 pointer-events-none bg-gradient-to-b from-white to-transparent" />
         )}
         {/* '맨 아래로' FAB — 하단 가운데, 아래 여백 8px. 40px 흰 원·1px #E4E4E4·그림자 0 2 8 rgba(0,0,0,0.08) */}
-        {scrolledUp && (
-          <button
-            type="button"
-            onClick={() => scrollToBottom()}
-            aria-label="맨 아래로"
-            className="absolute flex items-center justify-center p-2 -translate-x-1/2 bg-white border border-[#E4E4E4] rounded-full left-1/2 bottom-2 size-10 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
-          >
-            <img src={arrowDown24Icon} alt="" className="size-6" />
-          </button>
-        )}
+        {scrolledUp && <ScrollDownFab generating={isLoading} onClick={() => scrollToBottom()} />}
       </div>
 
       {/* chat input · small — 제안 칩(간격 8px) + 입력(간격 4px) */}
@@ -225,7 +219,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                 type="button"
                 onClick={() => handleSend(s)}
                 disabled={isBusy || !isEnterprise}
-                className="flex items-center justify-center h-[30px] shrink-0 px-[10px] py-1 bg-white border border-[#E4E4E4] rounded-full text-[12px] font-medium leading-[1.33] text-[#3D3F41] whitespace-nowrap hover:bg-[#F9FAFB] disabled:opacity-50"
+                className="flex items-center justify-center h-[30px] shrink-0 px-[10px] py-1 bg-white border border-[#E4E4E4] rounded-full typo-body-xs text-[#3D3F41] whitespace-nowrap hover:bg-[#F9FAFB] disabled:opacity-50"
               >
                 {s}
               </button>
@@ -255,7 +249,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
               placeholder={
                 isEnterprise || !planLoaded ? '어떤 것을 도와드릴까요?' : 'Enterprise 요금제에서만 이용할 수 있어요'
               }
-              className="flex-1 min-w-0 bg-transparent outline-none caret-[#56585A] text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] placeholder:text-[#A1A3A5] disabled:cursor-not-allowed"
+              className="flex-1 min-w-0 bg-transparent outline-none caret-[#56585A] typo-body-md text-[#3D3F41] placeholder:text-[#A1A3A5] disabled:cursor-not-allowed"
             />
           </div>
           {/* 생성 중 — 정지 버튼(rgba(0,0,0,0.5) 동그라미 + 28px 정지 아이콘), 누르면 답변 기다리기를 멈춘다 */}

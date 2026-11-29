@@ -22,8 +22,8 @@ function Attr({ title, value }: { title: string; value?: string | null }) {
   if (!value || !value.trim()) return null;
   return (
     <div>
-      <div className="mb-1 text-xs font-semibold text-tx-assistive">{title}</div>
-      <div className="text-sm font-medium text-tx-default">{value}</div>
+      <div className="mb-1 typo-title-xs text-tx-assistive">{title}</div>
+      <div className="typo-body-sm text-tx-default">{value}</div>
     </div>
   );
 }
@@ -89,8 +89,8 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
     return (
       <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
         <Icon icon="ph:warning-circle" className="w-10 h-10 mb-3" />
-        <p className="text-base font-medium">상품 정보를 불러오지 못했습니다</p>
-        <button onClick={onClose} className="mt-4 text-sm underline">
+        <p className="typo-body-md">상품 정보를 불러오지 못했습니다</p>
+        <button onClick={onClose} className="mt-4 typo-label-sm underline">
           닫기
         </button>
       </div>
@@ -136,22 +136,22 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-2">
             {item.brand && (
-              <span className="text-sm font-semibold text-tx-neutral">{item.brand}</span>
+              <span className="typo-title-sm text-tx-neutral">{item.brand}</span>
             )}
-            <span className="px-2 py-0.5 rounded bg-line-divider text-[11px] font-semibold text-tx-alt">
+            <span className="px-2 py-0.5 rounded bg-line-divider typo-title-xs text-tx-alt">
               크롬 확장으로 저장
             </span>
           </div>
 
-          <h1 className="mb-4 text-2xl font-semibold leading-tight break-all text-tx-strong">
+          <h1 className="mb-4 typo-headline break-all text-tx-strong">
             {item.productName || "상품명 없음"}
           </h1>
 
           <div className="flex items-center gap-3 mb-6">
             {regular && (
-              <span className="text-sm font-semibold line-through text-tx-assistive">{regular}</span>
+              <span className="typo-title-sm line-through text-tx-assistive">{regular}</span>
             )}
-            <span className="text-base font-semibold text-tx-default">{salePrice || "-"}</span>
+            <span className="typo-title-md text-tx-default">{salePrice || "-"}</span>
             {item.productUrl && (
               <>
                 <div className="w-[1px] h-4 bg-line-alt" />
@@ -159,7 +159,7 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
                   href={item.productUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs font-semibold text-tx-neutral hover:text-tx-default"
+                  className="flex items-center gap-1 typo-title-xs text-tx-neutral hover:text-tx-default"
                 >
                   {item.platform || "원본"}에서 보기
                   <Icon icon="lucide:external-link" className="w-3.5 h-3.5" />
@@ -169,11 +169,11 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
           </div>
 
           {item.status === "failed" ? (
-            <div className="px-4 py-3 text-sm rounded-xl bg-rising-bg text-status-error">
+            <div className="px-4 py-3 typo-label-sm rounded-xl bg-rising-bg text-status-error">
               {item.error || "분석에 실패했습니다."} 크롬 확장에서 다시 분석할 수 있어요.
             </div>
           ) : pending && !a ? (
-            <div className="flex items-center gap-2 px-4 py-3 text-sm rounded-xl bg-surface-base text-tx-neutral">
+            <div className="flex items-center gap-2 px-4 py-3 typo-label-sm rounded-xl bg-surface-base text-tx-neutral">
               <Icon icon="lucide:loader-2" className="w-4 h-4 animate-spin" />
               AI가 분석하고 있어요. 잠시 후 자동으로 표시됩니다.
             </div>
@@ -197,11 +197,11 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
 
       {a?.aiDescription && (
         <div className="p-5 mt-6 rounded-xl bg-surface-base">
-          <div className="flex items-center gap-1 mb-2 text-sm font-semibold text-tx-default">
+          <div className="flex items-center gap-1 mb-2 typo-title-sm text-tx-default">
             <Icon icon="ph:sparkle" className="w-4 h-4" />
             AI 분석
           </div>
-          <p className="text-sm leading-relaxed whitespace-pre-line text-tx-neutral">
+          <p className="typo-label-sm whitespace-pre-line text-tx-neutral">
             {a.aiDescription}
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
       {similar.length > 0 && (
         <>
           <div className="h-[1px] w-full bg-line-alt my-6" />
-          <h2 className="mb-4 text-lg font-semibold text-tx-strong">FEDIT DB 속 비슷한 상품</h2>
+          <h2 className="mb-4 typo-title-lg text-tx-strong">FEDIT DB 속 비슷한 상품</h2>
           <div className="grid grid-cols-4 gap-4">
             {similar.map((s) => (
               <button
@@ -229,9 +229,9 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
                     <div className="w-full h-full bg-line-divider" />
                   )}
                 </div>
-                {s.brand && <div className="text-xs font-semibold text-tx-neutral">{s.brand}</div>}
+                {s.brand && <div className="typo-title-xs text-tx-neutral">{s.brand}</div>}
                 {s.product_name && (
-                  <div className="text-xs truncate text-tx-default">{s.product_name}</div>
+                  <div className="typo-label-xs truncate text-tx-default">{s.product_name}</div>
                 )}
               </button>
             ))}

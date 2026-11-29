@@ -26,7 +26,7 @@ function useCurrentReport() {
 }
 
 const PreparingBadge = () => (
-  <span className="inline-flex items-center gap-1 rounded-full bg-[#E4EDFC] px-2 py-0.5 text-[12px] font-semibold text-[#3566C4]">
+  <span className="inline-flex items-center gap-1 rounded-full bg-[#E4EDFC] px-2 py-0.5 typo-title-xs text-[#3566C4]">
     <Icon icon="ph:hourglass-medium" className="h-3.5 w-3.5" aria-hidden />
     준비 중
   </span>
@@ -50,11 +50,11 @@ export default function CustomerReportModal({ isOpen, onClose }: { isOpen: boole
     >
       <div className="flex items-start justify-between gap-4 border-b border-line-alt px-6 py-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h2 className="flex flex-wrap items-center gap-2 type-title-xlarge text-tx-strong">
+          <h2 className="flex flex-wrap items-center gap-2 typo-title-xl text-tx-strong">
             {example ? "예시 리포트" : "브랜드 맞춤 리포트"}
             {preparing && <PreparingBadge />}
           </h2>
-          <p className="text-[13px] leading-[1.6] break-keep text-tx-alt">
+          <p className="typo-label-sm break-keep text-tx-alt">
             {example && (
               <b className="font-semibold text-tx-neutral">
                 {preparing ? "고객님 리포트는 준비 중이라 예시 리포트를 보여 드려요. " : "예시 리포트예요. "}
@@ -62,7 +62,7 @@ export default function CustomerReportModal({ isOpen, onClose }: { isOpen: boole
             )}
             {REPORT_TIER_LINES[tier]}
           </p>
-          {example && <p className="text-[12px] text-tx-assistive">{REPORT_PLAN_NOTE}</p>}
+          {example && <p className="typo-label-xs text-tx-assistive">{REPORT_PLAN_NOTE}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <ReportPdfButton report={report} example={example} variant="primary" label="PDF 다운로드" />
@@ -105,15 +105,15 @@ export function CustomerReportStrip({ onOpen }: { onOpen: () => void }) {
           <Icon icon="ph:file-text" className="h-5 w-5 text-[#3566C4]" aria-hidden />
         </span>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <p className="flex flex-wrap items-center gap-2 text-[15px] font-semibold text-tx-strong">
+          <p className="flex flex-wrap items-center gap-2 typo-title-md text-tx-strong">
             브랜드 맞춤 리포트
             {preparing ? (
               <PreparingBadge />
             ) : !example ? (
-              <span className="text-[13px] font-normal text-tx-alt">{report.publishedAt} 발행</span>
+              <span className="typo-label-sm text-tx-alt">{report.publishedAt} 발행</span>
             ) : null}
           </p>
-          <p className="text-[13px] leading-[1.6] break-keep text-tx-alt">{REPORT_TIER_SHORT[tier]}</p>
+          <p className="typo-label-sm break-keep text-tx-alt">{REPORT_TIER_SHORT[tier]}</p>
         </div>
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-center">
@@ -122,8 +122,8 @@ export function CustomerReportStrip({ onOpen }: { onOpen: () => void }) {
           onClick={onOpen}
           className={
             example && cta
-              ? "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-alt bg-white px-4 py-2.5 text-[14px] font-semibold text-tx-neutral hover:bg-surface-base"
-              : "inline-flex items-center justify-center gap-1.5 rounded-lg bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+              ? "inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-alt bg-white px-4 py-2.5 typo-title-sm text-tx-neutral hover:bg-surface-base"
+              : "inline-flex items-center justify-center gap-1.5 rounded-lg bg-fill-primary px-4 py-2.5 typo-title-sm text-tx-inverse hover:opacity-90"
           }
         >
           <Icon icon="ph:eye" className="h-4 w-4" aria-hidden />
@@ -133,7 +133,7 @@ export function CustomerReportStrip({ onOpen }: { onOpen: () => void }) {
           <button
             type="button"
             onClick={cta.onClick}
-            className="inline-flex items-center justify-center rounded-md bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-md bg-fill-primary px-4 py-2.5 typo-title-sm text-tx-inverse hover:opacity-90"
           >
             {cta.label}
           </button>

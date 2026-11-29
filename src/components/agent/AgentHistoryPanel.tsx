@@ -99,7 +99,7 @@ export default function AgentHistoryPanel() {
       <div className="flex flex-col flex-shrink-0 gap-2 px-2">
         {/* 제목 + 새 대화(+) — 높이 36px, 왼쪽 2px, 간격 4px */}
         <div className="flex items-center h-9 gap-1 pl-[2px]">
-          <span className="flex-1 min-w-0 truncate text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#242628]">
+          <span className="flex-1 min-w-0 truncate typo-title-md text-[#242628]">
             FEDI Agent
           </span>
           {/* Icon Button · tertiary · circle · sm */}
@@ -113,18 +113,18 @@ export default function AgentHistoryPanel() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
             placeholder="검색어를 입력하세요."
-            className="flex-1 min-w-0 bg-transparent outline-none text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#242628] placeholder:text-[#A1A3A5]"
+            className="flex-1 min-w-0 bg-transparent outline-none typo-body-sm text-[#242628] placeholder:text-[#A1A3A5]"
           />
           <span className="flex items-center shrink-0 gap-[2px] px-1 py-[2px] rounded-sm bg-[rgba(11,14,15,0.08)]">
             <img src={commandIcon} alt="" className="size-[14px]" />
-            <span className="text-[12px] font-medium leading-[1.33] text-[#6F7173]">K</span>
+            <span className="typo-body-xs text-[#6F7173]">K</span>
           </span>
         </label>
       </div>
 
       <div className="flex-1 min-h-0 px-2 pt-3 overflow-y-auto hide-scrollbar">
         {groups.length === 0 ? (
-          <p className="px-[10px] py-8 text-center text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+          <p className="px-[10px] py-8 text-center typo-body-xs text-[#A1A3A5]">
             {listLoading ? "불러오는 중…" : q ? "검색 결과가 없어요" : "아직 대화가 없어요"}
           </p>
         ) : (
@@ -132,7 +132,7 @@ export default function AgentHistoryPanel() {
           <div className="flex flex-col gap-6">
           {groups.map((group) => (
             <div key={group.label} className="flex flex-col gap-[6px]">
-              <p className="px-[10px] text-[12px] font-medium leading-[1.33] text-[#6F7173]">{group.label}</p>
+              <p className="px-[10px] typo-body-xs text-[#6F7173]">{group.label}</p>
               <div className="flex flex-col">
               {group.items.map((c) => {
                 const active = c.id === activeConversationId;
@@ -166,17 +166,17 @@ export default function AgentHistoryPanel() {
                             if (e.key === "Escape") setEditingId(null);
                           }}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full min-w-0 bg-transparent border-b border-[#A1A3A5] text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#242628] outline-none"
+                          className="w-full min-w-0 bg-transparent border-b border-[#A1A3A5] typo-body-sm text-[#242628] outline-none"
                         />
                       ) : (
                         <p
                           title={c.title}
-                          className="truncate text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#242628]"
+                          className="truncate typo-body-sm text-[#242628]"
                         >
                           {c.title}
                         </p>
                       )}
-                      <p className="flex items-center gap-1 text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+                      <p className="flex items-center gap-1 typo-body-xs text-[#A1A3A5]">
                         {formatConversationTime(c.updatedAt)}
                         {c.id === pendingConversationId && (
                           <Icon icon="mdi:loading" className="w-3 h-3 animate-spin" />
@@ -220,7 +220,7 @@ export default function AgentHistoryPanel() {
         const target = conversations.find((x) => x.id === menu.id);
         if (!target) return null;
         const ROW =
-          "flex w-full h-9 items-center gap-2 p-2 rounded-md text-left text-[14px] font-medium leading-[1.43] tracking-[-0.07px] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] disabled:opacity-40 disabled:pointer-events-none";
+          "flex w-full h-9 items-center gap-2 p-2 rounded-md text-left typo-body-sm transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] disabled:opacity-40 disabled:pointer-events-none";
         return (
           <div
             ref={menuRef}

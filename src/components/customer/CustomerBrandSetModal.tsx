@@ -78,7 +78,7 @@ function useRequestedBrands(isOpen: boolean) {
 
 const MODAL_OVERLAY = "fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4";
 const PRIMARY_BUTTON =
-  "h-[46px] w-full rounded-md bg-fill-primary type-title-medium text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
+  "h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 
 export default function CustomerBrandSetModal({ isOpen, onClose, value, onConfirm }: Props) {
   const subscription = useSubscriptionStore((s) => s.subscription);
@@ -137,8 +137,8 @@ export default function CustomerBrandSetModal({ isOpen, onClose, value, onConfir
 // 브랜드 필터 창(BrandFilterModal)의 칩과 같은 모양
 const chipClass = (on: boolean) =>
   on
-    ? "inline-flex items-center justify-center gap-2 rounded-md bg-fill-primary-hover px-4 py-2 type-body-medium text-tx-inverse"
-    : "inline-flex items-center justify-center gap-2 rounded-md border border-line-alt bg-fill-bg-strong px-4 py-2 type-body-medium text-tx-neutral hover:bg-fill-hover active:bg-fill-hover";
+    ? "inline-flex items-center justify-center gap-2 rounded-md bg-fill-primary-hover px-4 py-2 typo-body-md text-tx-inverse"
+    : "inline-flex items-center justify-center gap-2 rounded-md border border-line-alt bg-fill-bg-strong px-4 py-2 typo-body-md text-tx-neutral hover:bg-fill-hover active:bg-fill-hover";
 
 // Basic·Pro 용 작은 창 — 브랜드 필터 창과 같은 머리말·안내 줄·"N / 5개"·칩·확인 버튼, 검색·탭·인덱스만 뺐다.
 // 고를 수 있는 브랜드가 5개 이하일 때만 "전체 선택"을 둔다
@@ -180,13 +180,13 @@ function PicksModal({
       shouldCloseOnOverlayClick
     >
       <div className="flex items-center justify-between">
-        <h2 className="type-title-xlarge text-tx-strong">분석할 브랜드</h2>
+        <h2 className="typo-title-xl text-tx-strong">분석할 브랜드</h2>
         <button type="button" onClick={onClose} aria-label="닫기" className="p-1 rounded hover:bg-gray-100">
           <Icon icon="ph:x" className="w-5 h-5 text-icon-neutral" />
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px] leading-[1.6] text-tx-alt">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 typo-label-sm text-tx-alt">
         <p>{PICKS_NOTICE}</p>
         <button
           type="button"
@@ -197,7 +197,7 @@ function PicksModal({
         </button>
       </div>
 
-      <div className="flex items-center justify-between text-sm">
+      <div className="flex items-center justify-between typo-label-sm">
         <div className="font-semibold text-icon-neutral">
           {selected.length} / {CUSTOMER_BRAND_MAX}개
           <span className="ml-2 font-normal text-tx-alt">{CAP_HINT}</span>
@@ -218,7 +218,7 @@ function PicksModal({
 
       <div className="flex-1 min-h-[80px] overflow-y-auto">
         {allowed.length === 0 ? (
-          <p className="py-8 text-center text-[14px] text-tx-alt">
+          <p className="py-8 text-center typo-label-sm text-tx-alt">
             {hasPicks ? "관심 브랜드 중 아직 리뷰를 분석할 수 있는 브랜드가 없어요." : "아직 고른 관심 브랜드가 없어요."}
           </p>
         ) : (
@@ -244,7 +244,7 @@ function PicksModal({
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg bg-fill-bg-strong px-3 py-2.5 text-[13px] text-tx-alt">
+      <div className="flex items-center justify-between gap-3 rounded-lg bg-fill-bg-strong px-3 py-2.5 typo-label-sm text-tx-alt">
         <span>관심 브랜드를 더 고르면 여기서도 추가할 수 있어요.</span>
         <button
           type="button"
@@ -264,8 +264,8 @@ function PicksModal({
         disabled={selected.length === 0}
         className={
           selected.length === 0
-            ? "h-[46px] w-full rounded-md border border-line-alt bg-white type-title-medium text-[#A1A3A5] cursor-not-allowed"
-            : "h-[46px] w-full rounded-md bg-fill-primary type-title-medium text-tx-inverse hover:opacity-90"
+            ? "h-[46px] w-full rounded-md border border-line-alt bg-white typo-title-md text-[#A1A3A5] cursor-not-allowed"
+            : "h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90"
         }
       >
         {selected.length}개의 브랜드 확인
@@ -293,7 +293,7 @@ function FreeModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
       <span className="flex items-center justify-center p-2 rounded-md bg-brand-subtle">
         <Icon icon="ph:lock-simple-fill" className="w-7 h-7 text-tx-default" />
       </span>
-      <p className="text-center type-body-small text-tx-neutral">
+      <p className="text-center typo-body-sm text-tx-neutral">
         멤버십을 시작하면 이용할 수 있는 기능이에요.
       </p>
       <button

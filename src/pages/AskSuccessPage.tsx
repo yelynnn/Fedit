@@ -22,10 +22,10 @@ function AskSuccessPage() {
           className="hidden object-fill md:block"
         />
         <div className="absolute top-0 md:top-10 lg:top-19">
-          <p className="mb-7 text-center text-white font-semibold leading-[65px] text-2xl sm:text-4xl md:text-[50px]">
+          <p className="mb-7 text-center text-white typo-headline sm:typo-display md:typo-display">
             문의가 정상적으로 접수되었습니다.
           </p>
-          <p className="text-xl font-semibold leading-9 text-center text-white sm:text-2xl">
+          <p className="typo-title-xl text-center text-white sm:typo-headline">
             FEDIT에 관심 가져주셔서 감사합니다. <br /> 빠른 시일 내에
             연락드리겠습니다.
           </p>

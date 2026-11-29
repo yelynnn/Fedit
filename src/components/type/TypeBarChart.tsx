@@ -65,9 +65,9 @@ function CustomTooltip({
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-        <span className="truncate text-[12px] font-medium leading-[1.33] text-white">{category}</span>
+        <span className="truncate typo-body-xs text-white">{category}</span>
       </div>
-      <div className="shrink-0 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">{count}</div>
+      <div className="shrink-0 typo-title-sm text-white">{count}</div>
     </div>
   );
 }

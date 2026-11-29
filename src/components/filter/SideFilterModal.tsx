@@ -22,7 +22,7 @@ export default function SideFilterModal({ onClose, initialTab }: Props) {
       <div className="flex flex-col flex-1 min-h-0 gap-4">
       {/* 제목 줄 — 좌우 20px, 20px·600·140%·-0.24px #0B0E0F. 닫기 40px(호버 0.05·누름 0.08, 둥글기 8px) */}
       <div className="flex items-center justify-between px-5">
-        <h2 className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-[#0B0E0F]">필터</h2>
+        <h2 className="typo-title-xl text-[#0B0E0F]">필터</h2>
         <button
           onClick={onClose}
           aria-label="닫기"
@@ -49,13 +49,13 @@ export default function SideFilterModal({ onClose, initialTab }: Props) {
       <div className="flex flex-col items-center w-full gap-1 px-5 pt-2 bg-white">
         <button
           onClick={onClose}
-          className="flex items-center justify-center w-full gap-1 px-3 py-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-white rounded-md h-[46px] bg-fill-primary"
+          className="flex items-center justify-center w-full gap-1 px-3 py-2 typo-title-md text-white rounded-md h-[46px] bg-fill-primary"
         >
           {/* 피그마 9534-79339 버튼 문구 */}
           확인
         </button>
         <button
-          className="flex items-center justify-center w-full gap-1 px-3 py-2 h-[46px] text-base font-semibold leading-[1.5] tracking-[-0.08px] text-[#56585A]"
+          className="flex items-center justify-center w-full gap-1 px-3 py-2 h-[46px] typo-title-md text-[#56585A]"
           onClick={() => resetFilter()}
         >
           <img src={forwardMedia20Icon} alt="" className="size-5 shrink-0" />

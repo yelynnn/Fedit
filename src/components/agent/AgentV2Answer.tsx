@@ -1,4 +1,9 @@
 import { Fragment, useRef, useState } from 'react';
+import IconButton from "@/components/common/IconButton";
+import Tag, { type TagColor } from "@/components/common/Tag";
+import copy20Icon from "@/assets/etc/copy20Icon.svg";
+import update20Icon from "@/assets/etc/update20Icon.svg";
+import arrowRight24GrayIcon from "@/assets/etc/arrowRight24GrayIcon.svg";
 import type { ReactNode } from 'react';
 import { useProductStore } from '@/stores/ProductStore';
 import type { AiV2, V2AttrAxes, V2Card, V2Data, V2ListRow, V2Option } from '@/types/chat';
@@ -36,7 +41,7 @@ function richText(src: string | null | undefined): ReactNode[] {
     }
     const text = decodeEntities(part.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, ''));
     if (!text) return;
-    nodes.push(bold ? <b key={i} className="font-bold">{text}</b> : <Fragment key={i}>{text}</Fragment>);
+    nodes.push(bold ? <strong key={i} className="font-semibold text-[var(--color-text-normal-strong)]">{text}</strong> : <Fragment key={i}>{text}</Fragment>);
   });
   return nodes;
 }
@@ -46,26 +51,9 @@ const isHttpUrl = (u?: string) => !!u && /^https?:\/\//i.test(u.trim());
 
 // ── 아이콘(원본 ICON) ─────────────────────────────────────────────────
 
-const IconChev = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M6 9l6 6 6-6" />
-  </svg>
-);
 export const IconCheck = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3FA36B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="flex-none mt-[3px]">
     <path d="M5 12l5 5L20 7" />
-  </svg>
-);
-const IconCopy = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="9" y="9" width="12" height="12" rx="2" />
-    <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-  </svg>
-);
-const IconRegen = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M21 12a9 9 0 1 1-2.6-6.4" />
-    <path d="M21 3v6h-6" />
   </svg>
 );
 const IconSpark = () => (
@@ -81,26 +69,26 @@ export const Spin = () => (
 
 // ── 공통 조각 ─────────────────────────────────────────────────────────
 
-// .lbl — '없음·불가'는 빨강, '실시간'은 초록, '기준·추정' 등은 주황
+// .lbl — 태그 컴포넌트(772:6955): '없음·불가'는 rising(빨강), '실시간'은 blue, '기준·추정' 등은 orange, 나머지 grey
 function Lbl({ l }: { l: string }) {
-  const tone = /없음|미지원|불가|실패/.test(l)
-    ? 'bg-[#FDE8E8] text-[#C0392B]'
+  const color: TagColor = /없음|미지원|불가|실패/.test(l)
+    ? 'rising'
     : /실시간/.test(l)
-      ? 'bg-[#E9F7EF] text-[#1E7A4A]'
+      ? 'blue'
       : /추정|가설|대체|되묻기|빈 결과|스냅샷|시계열|기준|집계/.test(l)
-        ? 'bg-[#FFF4E0] text-[#B7791F]'
-        : 'bg-[#F1F1F1] text-[#666]';
-  return <span className={`text-[10px] font-bold px-[7px] py-px rounded-full ${tone}`}>{l}</span>;
+        ? 'orange'
+        : 'grey';
+  return <Tag color={color}>{l}</Tag>;
 }
 
 // .lg
-function Legend({ items }: { items?: [string, string][] }) {
+function Legend({ items, dot = 'square' }: { items?: [string, string][]; dot?: 'square' | 'circle' }) {
   if (!items || items.length === 0) return null;
   return (
-    <div className="flex gap-2 text-[10.5px] text-[#8A8A8A]">
+    <div className="flex items-center gap-3 typo-body-xs text-[#6F7173]">
       {items.map(([c, t]) => (
-        <span key={t} className="flex items-center gap-[3px] whitespace-nowrap">
-          <i className="inline-block w-2 h-2 rounded-full" style={{ background: c }} />
+        <span key={t} className="flex items-center gap-1.5 whitespace-nowrap">
+          <i className={`inline-block size-3 shrink-0 ${dot === 'circle' ? 'rounded-full' : 'rounded-[2px]'}`} style={{ background: c }} />
           {t}
         </span>
       ))}
@@ -111,14 +99,15 @@ function Legend({ items }: { items?: [string, string][] }) {
 // .card + .ch
 function Card({ title, right, children }: { title?: ReactNode; right?: ReactNode; children: ReactNode }) {
   return (
-    <div className="bg-[#F5F5F5] rounded-[14px] p-3">
+    // Chart 카드 — 피그마 9666-79985: 흰 바탕·1px #E4E4E4·둥글기 12·안쪽 16, 머리와 내용 간격 14
+    <div className="flex flex-col gap-3.5 rounded-lg border border-[#E4E4E4] bg-white p-4">
       {(title || right) && (
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <div className="text-[12px] font-bold">{title}</div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="typo-title-sm text-[#0B0E0F]">{title}</div>
           {right}
         </div>
       )}
-      {children}
+      <div>{children}</div>
     </div>
   );
 }
@@ -127,7 +116,7 @@ function Card({ title, right, children }: { title?: ReactNode; right?: ReactNode
 function Tx({ text, bullets, after, className = '' }: { text?: string; bullets?: string[]; after?: string; className?: string }) {
   if (!text && !(bullets && bullets.length) && !after) return null;
   return (
-    <div className={`text-[13px] leading-[1.65] [word-break:keep-all] ${className}`}>
+    <div className={`typo-body-md text-[#242628] [word-break:keep-all] ${className}`}>
       {richText(text)}
       {bullets && bullets.length > 0 && (
         <ul className="mt-1.5 ml-4 p-0 list-disc">
@@ -146,29 +135,51 @@ function Tx({ text, bullets, after, className = '' }: { text?: string; bullets?:
 // .note
 function Note({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-center gap-[5px] text-[11px] text-[#8A8A8A]">
+    <div className="flex items-center gap-1.5 typo-body-md text-[#6F7173]">
       <IconSpark />
       <span>{children}</span>
     </div>
   );
 }
 
-// .opts / .opt
+// .opts / .opt — Box Buttons · tertiary · sm(높이 28, 좌우 8·상하 4, 둥글기 8, 바탕 rgba(11,14,15,0.05), Title(sb)/xsmall #3D3F41)
 function Options({ options, onSend, disabled }: { options?: V2Option[]; onSend?: (t: string) => void; disabled?: boolean }) {
   if (!options || options.length === 0) return null;
   return (
-    <div className="flex gap-1.5 flex-wrap mt-1.5">
+    <div className="flex flex-wrap gap-2">
       {options.map((o) => (
         <button
           key={`${o.label}-${o.send}`}
           type="button"
           onClick={() => onSend?.(o.send || o.label)}
           disabled={disabled || !onSend}
-          className="text-[12px] px-3 py-2 border border-[#E6E6E6] rounded-full bg-white hover:bg-[#F5F5F5] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex h-7 items-center rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 typo-title-xs text-[#3D3F41] transition-colors hover:bg-[rgba(11,14,15,0.08)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {o.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+// Empty result — 피그마 10003-22985: #F9FAFB 바탕·1px #E4E4E4·둥글기 12·여백 16·간격 8,
+// 제목 Title(sb)/small #0B0E0F, 안내 Body(md)/small #6F7173, 아래 Box Buttons(대안 질문)
+function EmptyResult({
+  message,
+  options,
+  onSend,
+  disabled,
+}: {
+  message?: string | null;
+  options?: V2Option[];
+  onSend?: (t: string) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="flex w-full flex-col items-start gap-2 rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] p-4">
+      <p className="typo-title-sm text-[#0B0E0F]">조건에 맞는 데이터가 없어요</p>
+      {message && <p className="whitespace-pre-line typo-body-sm text-[#6F7173] [word-break:keep-all]">{richText(message)}</p>}
+      <Options options={options} onSend={onSend} disabled={disabled} />
     </div>
   );
 }
@@ -202,7 +213,7 @@ function ImageCarousel({ cards }: { cards: V2Card[] }) {
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
   };
   const navCls =
-    'absolute top-[34px] z-[1] w-[26px] h-[26px] rounded-full border border-[#E6E6E6] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] grid place-items-center text-[14px] leading-none';
+    'absolute top-[34px] z-[1] w-[26px] h-[26px] rounded-full border border-[#E6E6E6] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] grid place-items-center typo-label-sm';
   return (
     <div className="relative">
       <button type="button" aria-label="이전" onClick={() => scroll(-1)} className={`${navCls} -left-1.5`}>
@@ -214,11 +225,11 @@ function ImageCarousel({ cards }: { cards: V2Card[] }) {
             <>
               <Thumb src={c.img} className="w-24 h-[120px] rounded-[9px]" />
               {(c.cap ?? c.nm) && (
-                <figcaption className="text-[9.5px] text-[#8A8A8A] mt-[3px] leading-[1.3] whitespace-nowrap overflow-hidden text-ellipsis">
+                <figcaption className="typo-label-xs text-[#6F7173] mt-[3px] whitespace-nowrap overflow-hidden text-ellipsis">
                   {c.cap ?? c.nm}
                 </figcaption>
               )}
-              {c.sub && <div className="text-[9.5px] text-[#E5484D] font-bold">{c.sub}</div>}
+              {c.sub && <div className="typo-title-xs text-[#FF4242]">{c.sub}</div>}
             </>
           );
           return (
@@ -249,37 +260,37 @@ const AXCOL: Record<string, string> = {
   sleeve_len: '#0EA5A4',
   neckline: '#A78BFA',
   pattern: '#F59E0B',
-  detail: '#E5484D',
-  material_vlm: '#8A8A8A',
+  detail: '#FF4242',
+  material_vlm: '#6F7173',
   l2: '#111',
 };
 
 function Axes({ bd, compact }: { bd?: V2AttrAxes | null; compact?: boolean }) {
   if (!bd || !bd.axes || bd.axes.length === 0) return null;
   const n = bd.n != null ? bd.n.toLocaleString('ko-KR') : '';
+  // 속성 비율 표 — 구분선은 축(핏·넥라인·패턴) 묶음 사이에만 1px #F6F8FA(행마다 긋지 않는다, 디자이너 요청).
+  // 글자는 토큰만(최소 12px): 항목 Body(md)/small, 수치 Title(sb)/small, 보조 Body(md)/xsmall
   return (
-    <div className={compact ? 'bg-white rounded-[10px] px-2.5 py-2 mt-2' : 'mt-2'}>
+    <div className={compact ? 'mt-3 flex flex-col gap-4' : 'flex flex-col gap-4'}>
       {compact && (
-        <div className="text-[11px] font-bold mb-0.5">
-          잘나가는 속성{' '}
-          <small className="font-medium text-[#999]">
-            · 잘 팔리는 상위 {bd.top_n}개 중 비율 (괄호: 전체 {n}개 중 비율)
-          </small>
+        <div className="flex flex-col gap-0.5">
+          <span className="typo-title-sm text-[#0B0E0F]">잘나가는 속성</span>
+          <span className="typo-body-xs text-[#6F7173]">
+            잘 팔리는 상위 {bd.top_n}개 중 비율 (괄호: 전체 {n}개 중 비율)
+          </span>
         </div>
       )}
       {bd.axes.map((a, ai) => (
-        <div key={`${a.axis}-${ai}`} className="mt-2">
-          <div className="text-[11px] font-bold text-[#444] mt-1.5 mb-[3px] flex justify-between">
-            {a.label ?? a.axis}
-            <small className="font-medium text-[#8A8A8A]">잘 팔리는 쪽 비율 · 전체 대비</small>
+        <div key={`${a.axis}-${ai}`} className={ai > 0 ? 'border-t border-[#F6F8FA] pt-4' : ''}>
+          <div className="flex items-center justify-between gap-3 pb-1">
+            <span className="typo-title-sm text-[#0B0E0F]">{a.label ?? a.axis}</span>
+            <span className="typo-body-xs text-[#6F7173]">잘 팔리는 쪽 비율 · 전체 대비</span>
           </div>
           {a.rows.slice(0, compact ? 4 : 6).map((r) => {
-            const liftCls =
-              r.lift != null && r.lift >= 1.3
-                ? 'text-[#2F9E63]'
-                : r.lift && r.lift <= 0.7
-                  ? 'text-[#E5484D]'
-                  : 'text-[#8A8A8A]';
+            // 상승 ≥1.3 Trend/Rising #FF4242 ▲ · 하락 ≤0.7 Trend/Falling #0066FF ▼ · 그 사이는 보합(부호 없음)
+            const up = r.lift != null && r.lift >= 1.3;
+            const down = r.lift != null && r.lift > 0 && r.lift <= 0.7;
+            const liftCls = up ? 'text-[#FF4242]' : down ? 'text-[#0066FF]' : 'text-[#6F7173]';
             return (
               <div
                 key={r.v}
@@ -288,25 +299,26 @@ function Axes({ bd, compact }: { bd?: V2AttrAxes | null; compact?: boolean }) {
                     ? `대부분 상품에 붙는 태그(전체 ${r.share_all}%) — 변별력 낮음`
                     : `전체 ${r.share_all}% → 인기군 ${r.share_top}%`
                 }
-                className={`grid grid-cols-[82px_minmax(0,1fr)_74px_46px] gap-[7px] items-center py-[3px] text-[11.5px] ${
-                  r.common ? 'opacity-55' : ''
+                className={`grid grid-cols-[minmax(72px,120px)_minmax(0,1fr)_96px_56px] items-center gap-3 py-1.5 ${
+                  r.common ? 'opacity-50' : ''
                 }`}
               >
-                <div className="whitespace-nowrap overflow-hidden text-ellipsis">
-                  {r.v}
-                  {r.common && <small className="text-[9px] text-[#8A8A8A] font-medium"> 흔함</small>}
+                <div className="flex min-w-0 items-center gap-1">
+                  <span className="truncate typo-body-sm text-[#0B0E0F]">{r.v}</span>
+                  {r.common && <Tag size="xs">흔함</Tag>}
                 </div>
-                <div className="h-1.5 rounded-full bg-[#E4E4E4] overflow-hidden">
+                <div className="h-2 overflow-hidden rounded-full bg-[#F6F8FA]">
                   <i
                     className="block h-full rounded-full"
                     style={{ width: `${Math.min(100, r.share_top)}%`, background: AXCOL[a.axis ?? ''] ?? '#888' }}
                   />
                 </div>
-                <div className="font-bold text-right" title={`전체 ${r.share_all}%`}>
-                  {r.share_top}%<small className="font-medium text-[#999]"> ({r.share_all}%)</small>
+                <div className="whitespace-nowrap text-right" title={`전체 ${r.share_all}%`}>
+                  <span className="typo-title-sm text-[#0B0E0F]">{r.share_top}%</span>
+                  <span className="typo-body-xs text-[#A1A3A5]"> ({r.share_all}%)</span>
                 </div>
-                <div className={`text-[10px] font-bold text-right ${liftCls}`}>
-                  {r.lift ? `${r.lift >= 1 ? '↑' : '↓'}${r.lift}배` : '-'}
+                <div className={`whitespace-nowrap text-right typo-title-xs ${liftCls}`}>
+                  {r.lift ? `${up ? '▲ ' : down ? '▼ ' : ''}${r.lift}배` : '-'}
                 </div>
               </div>
             );
@@ -320,16 +332,23 @@ function Axes({ bd, compact }: { bd?: V2AttrAxes | null; compact?: boolean }) {
 // ── rowHtml() — list 상품 행 ──────────────────────────────────────────
 
 function Row({ r }: { r: V2ListRow }) {
+  // rank row — 피그마 9999-25241: 좌우 16·상하 8, 간격 12 / 이미지 48(둥글기 2, 순위 태그 19) /
+  // 이름 16·500 #0B0E0F + 보조 12·500 #6F7173 / 지표 3칸 오른쪽 정렬 14(첫 칸 600 상승색)
   const setModalProductId = useProductStore((s) => s.setModalProductId);
   const nameCls = 'text-inherit no-underline hover:underline';
+  const m1Down = /^[-−]/.test(String(r.m1 ?? '').trim());
   return (
-    <div className="grid grid-cols-[20px_40px_minmax(0,1fr)_auto_auto_auto] gap-2 items-center px-1 py-2 border-b border-[#EAEAEA] last:border-b-0">
-      <div className="w-5 h-5 rounded-[5px] bg-[#111] text-white text-[11px] font-bold grid place-items-center">
-        {r.rank}
+    <div className="flex items-center gap-3 px-4 py-2">
+      <div className="relative size-12 shrink-0 overflow-hidden rounded-[2px] border border-[#F6F8FA]">
+        <Thumb src={r.img} className="size-full" />
+        {r.rank != null && (
+          <span className="absolute -left-px -top-px grid size-[19px] place-items-center bg-[#242628] typo-label-xs text-white">
+            {r.rank}
+          </span>
+        )}
       </div>
-      <Thumb src={r.img} className="w-10 h-10 rounded-[7px]" />
-      <div className="min-w-0">
-        <div className="text-[12.5px] font-semibold leading-[1.3] overflow-hidden text-ellipsis whitespace-nowrap">
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 font-medium">
+        <div className="truncate typo-body-md text-[#0B0E0F]">
           {/* itemcode가 있으면 우리 상품 상세(모달), 없으면 원문 새 탭 */}
           {r.itemcode ? (
             <button
@@ -347,20 +366,22 @@ function Row({ r }: { r: V2ListRow }) {
             r.nm
           )}
         </div>
-        <div className="text-[10.5px] text-[#8A8A8A] mt-0.5 whitespace-nowrap overflow-hidden text-ellipsis">{r.sb}</div>
+        {r.sb && <div className="truncate typo-body-xs text-[#6F7173]">{r.sb}</div>}
         {r.tags && r.tags.length > 0 && (
-          <div className="flex gap-[3px] flex-wrap mt-[3px]">
+          <div className="mt-0.5 flex flex-wrap gap-1">
             {r.tags.map((t) => (
-              <span key={t} className="text-[9.5px] px-[5px] rounded-[5px] bg-white border border-[#E4E4E4] text-[#555]">
+              <Tag key={t} size="xs">
                 {t}
-              </span>
+              </Tag>
             ))}
           </div>
         )}
       </div>
-      <div className="text-[12px] font-bold text-[#E5484D] whitespace-nowrap">{r.m1}</div>
-      <div className="text-[12px] whitespace-nowrap">{r.m2}</div>
-      <div className="text-[11px] text-[#8A8A8A] whitespace-nowrap">{r.m3}</div>
+      <div className="flex shrink-0 items-center gap-2 text-right typo-label-sm">
+        <div className={`min-w-16 whitespace-nowrap font-semibold ${m1Down ? 'text-[#3D3F41]' : 'text-[#FF4242]'}`}>{r.m1}</div>
+        <div className="min-w-20 whitespace-nowrap font-medium text-[#3D3F41]">{r.m2}</div>
+        <div className="min-w-16 whitespace-nowrap font-medium text-[#3D3F41]">{r.m3}</div>
+      </div>
     </div>
   );
 }
@@ -374,31 +395,46 @@ interface BodyProps {
 }
 
 function ListBody({ data }: BodyProps) {
+  // Chart · Ranking list — 피그마 9999-25241: 흰 바탕·1px #E4E4E4·둥글기 12, 최대 480(넘치면 스크롤)
+  // 머리: 배경 #F9FAFB, 좌우 16·상하 12, 제목 14·600 #6F7173 — 순위표는 범례(랭킹·좋아요 점)를 두지 않는다(디자이너 요청)
+  const extra = (data.tiles && data.tiles.length > 0) || (data.breakdown?.axes?.length ?? 0) > 0;
   return (
-    <Card title={data.title} right={<Legend items={data.legend} />}>
-      <div>
+    <div className="flex max-h-[480px] w-full flex-col overflow-hidden rounded-lg border border-[#E4E4E4] bg-white">
+      {data.title && (
+        <div className="flex shrink-0 items-center justify-between gap-3 bg-[#F9FAFB] px-4 py-3">
+          <div className="min-w-0 truncate typo-title-sm text-[#6F7173]">
+            {data.title}
+          </div>
+        </div>
+      )}
+      <div className="min-h-0 flex-1 overflow-y-auto">
         {(data.rows ?? []).map((r, i) => (
           <Row key={`${r.itemcode ?? r.url ?? r.nm}-${i}`} r={r} />
         ))}
+        {extra && (
+          <div className="px-4 pb-4 pt-2">
+            {data.tiles && data.tiles.length > 0 && (
+              <div className="grid grid-cols-3 gap-2">
+                {data.tiles.map((t) => (
+                  <div key={t.k} className="rounded-md bg-[#F9FAFB] px-3 py-2">
+                    <div className="typo-body-xs text-[#6F7173]">{t.k}</div>
+                    <div className="mt-0.5 typo-title-sm text-[#0B0E0F]">{t.v}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <Axes bd={data.breakdown} compact />
+          </div>
+        )}
       </div>
-      {data.tiles && data.tiles.length > 0 && (
-        <div className="grid grid-cols-3 gap-1.5 mt-2">
-          {data.tiles.map((t) => (
-            <div key={t.k} className="bg-white rounded-[9px] px-[9px] py-[7px]">
-              <div className="text-[9.5px] text-[#8A8A8A]">{t.k}</div>
-              <div className="text-[11.5px] font-bold mt-px">{t.v}</div>
-            </div>
-          ))}
-        </div>
-      )}
-      <Axes bd={data.breakdown} compact />
-    </Card>
+    </div>
   );
 }
 
 function GraphBody({ data }: BodyProps) {
-  const colA = data.legend?.[0]?.[0] ?? '#6366F1';
-  const colB = data.legend?.[1]?.[0] ?? '#A78BFA';
+  // 피그마 Data/Blue/Default · Data/Violet/Default 기본값
+  const colA = data.legend?.[0]?.[0] ?? '#1A75FF';
+  const colB = data.legend?.[1]?.[0] ?? '#9E86FC';
   return (
     <>
       <Card title={data.title} right={<Legend items={data.legend} />}>
@@ -406,18 +442,22 @@ function GraphBody({ data }: BodyProps) {
           <div
             key={`${r.l}-${i}`}
             title={`${r.pa ?? ''} vs ${r.pb ?? ''}`}
-            className="grid grid-cols-[96px_minmax(0,1fr)_52px] gap-2 items-center py-1.5 px-0.5"
+            className={`flex items-center gap-3 ${i > 0 ? 'mt-3.5' : ''}`}
           >
-            <div className="text-[12px] whitespace-nowrap overflow-hidden text-ellipsis">{r.l}</div>
-            <div className="flex flex-col gap-[3px]">
-              <div className="h-1.5 rounded-full bg-[#E4E4E4] overflow-hidden">
+            <div className="w-[140px] max-w-[30%] shrink-0 truncate typo-body-sm text-[#0B0E0F]">{r.l}</div>
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <div className="h-2.5 overflow-hidden rounded-full bg-[#F6F8FA]">
                 <i className="block h-full rounded-full" style={{ width: `${r.a ?? 0}%`, background: colA }} />
               </div>
-              <div className="h-1.5 rounded-full bg-[#E4E4E4] overflow-hidden">
+              <div className="h-2.5 overflow-hidden rounded-full bg-[#F6F8FA]">
                 <i className="block h-full rounded-full" style={{ width: `${r.b ?? 0}%`, background: colB }} />
               </div>
             </div>
-            <div className={`text-[12px] font-bold text-right ${r.hot ? 'text-[#E5484D]' : ''}`}>{r.v}</div>
+            {/* 상승은 색만이 아니라 ▲ 부호도 함께(RAG 규격 접근성) */}
+            <div className={`w-16 shrink-0 text-right typo-title-sm ${r.hot ? 'text-[#FF4242]' : 'text-[#6F7173]'}`}>
+              {r.hot && <span aria-label="상승">▲ </span>}
+              {r.v}
+            </div>
           </div>
         ))}
         {data.priority && data.priority.length > 0 && (
@@ -425,17 +465,17 @@ function GraphBody({ data }: BodyProps) {
             {data.priority.map((p) => (
               <div
                 key={p.n}
-                className={`bg-white rounded-[9px] px-[9px] py-[7px] text-[11px] ${p.n === 1 ? 'border-[1.5px] border-[#111]' : ''}`}
+                className={`bg-white rounded-[9px] px-[9px] py-[7px] typo-label-xs ${p.n === 1 ? 'border-[1.5px] border-[#111]' : ''}`}
               >
-                <span className="text-[#999]">{p.n}순위</span>
-                <b className="block text-[12px]">{p.t}</b>
+                <span className="text-[#A1A3A5]">{p.n}순위</span>
+                <b className="block typo-label-xs">{p.t}</b>
                 {p.sub}
               </div>
             ))}
           </div>
         )}
       </Card>
-      {data.foot && <Tx text={data.foot} className="!text-[12.5px]" />}
+      {data.foot && <Tx text={data.foot} />}
     </>
   );
 }
@@ -444,13 +484,13 @@ function AttrsBody({ data }: BodyProps) {
   const n = data.n != null ? data.n.toLocaleString('ko-KR') : '';
   return (
     <Card
-      title={`${data.cond ?? ''} · 속성별 인기 순위`}
-      right={
-        <div className="flex gap-2 text-[10.5px] text-[#8A8A8A]">
-          <span>
+      title={
+        <span className="flex flex-col gap-0.5">
+          <span>{`${data.cond ?? ''} · 속성별 인기 순위`}</span>
+          <span className="typo-body-xs text-[#6F7173]">
             잘 팔리는 상위 {data.top_n}개 중 비율 (괄호: {data.cond} 전체 {n}개 중)
           </span>
-        </div>
+        </span>
       }
     >
       <Axes bd={data} />
@@ -505,51 +545,45 @@ function PlanBody({ data }: BodyProps) {
         </Note>
       )}
       {(data.items ?? []).map((it, i) => (
-        <div key={`${it.type}-${i}`} className="bg-[#F5F5F5] rounded-[14px] p-3 flex flex-col gap-[7px]">
+        <div key={`${it.type}-${i}`} className="flex flex-col gap-2 rounded-lg border border-[#E4E4E4] bg-white p-4">
           <div className="flex items-baseline gap-2 flex-wrap">
-            <b className="text-[13.5px]">
+            <b className="typo-title-md text-[#0B0E0F]">
               {i + 1}. {it.type}
             </b>
             {it.move && (
-              <span
-                className={`text-[10px] font-bold px-[7px] py-px rounded-full ${
-                  it.move === '강화' ? 'bg-[#E9F7EF] text-[#1E7A4A]' : 'bg-[#EEF0FF] text-[#4F46E5]'
-                }`}
-              >
+              <Tag color={it.move === '강화' ? 'blue' : 'violet'}>
                 자사 {it.move}
                 {it.ours ? ` (${it.ours}%)` : ''}
-              </span>
+              </Tag>
             )}
             {it.level && (
-              <span className="text-[10px] font-bold px-[7px] py-px rounded-full bg-[#FFF4E0] text-[#B7791F]">
-                {it.level === '뚜렷' ? '잘 팔리는 쪽에 뚜렷' : '참고'}
-              </span>
+              <Tag color="orange">{it.level === '뚜렷' ? '잘 팔리는 쪽에 뚜렷' : '참고'}</Tag>
             )}
-            <span className="text-[11px] text-[#666]">
+            <span className="typo-label-xs text-[#6F7173]">
               잘 팔리는 상품의 {it.share_top}% · 전체 {it.share_all}% ({it.lift}배)
             </span>
           </div>
           {it.attrs && it.attrs.length > 0 && (
             <div className="flex gap-[5px] flex-wrap">
               {it.attrs.map((a) => (
-                <span key={`${a.axis}-${a.value}`} className="text-[11px] bg-white border border-[#E4E4E4] rounded-[7px] px-[7px] py-0.5">
-                  {a.axis} <b className="font-bold">{a.value}</b> {a.share_top}%
+                <Tag key={`${a.axis}-${a.value}`} color="grey" size="lg">
+                  {a.axis} <b className="font-semibold">{a.value}</b> {a.share_top}%
                   {a.standout && (
                     <>
                       {' · '}
-                      <small className="text-[#2F9E63] font-bold">
+                      <small className="typo-title-sm text-[#FF4242]">
                         {a.standout.v} {a.standout.lift}배{a.standout.level === '참고' ? '(참고)' : ''}
                       </small>
                     </>
                   )}
-                </span>
+                </Tag>
               ))}
             </div>
           )}
           {it.price && (
-            <div className="text-[12px]">
+            <div className="typo-label-xs">
               인기 가격대{' '}
-              <b className="font-bold">
+              <b className="font-semibold">
                 {fmtWon(it.price.lo)} ~ {fmtWon(it.price.hi)}
               </b>{' '}
               (중앙 {fmtWon(it.price.med)})
@@ -581,6 +615,32 @@ function Body({ format, ...props }: BodyProps & { format?: string }) {
   }
 }
 
+function AnswerActions({
+  rootRef,
+  onRegen,
+  regenDisabled,
+}: {
+  rootRef: React.RefObject<HTMLDivElement | null>;
+  onRegen?: () => void;
+  regenDisabled?: boolean;
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      <IconButton
+        icon={copy20Icon}
+        label="복사"
+        tooltip="복사"
+        size="sm"
+        onClick={() => {
+          const text = rootRef.current?.innerText;
+          if (text) navigator.clipboard?.writeText(text).catch(() => {});
+        }}
+      />
+      {onRegen && <IconButton icon={update20Icon} label="다시 생성" tooltip="다시 생성" size="sm" disabled={regenDisabled} onClick={onRegen} />}
+    </div>
+  );
+}
+
 // ── 답변 전체(.bot) ───────────────────────────────────────────────────
 
 interface Props {
@@ -596,20 +656,39 @@ export default function AgentV2Answer({ v2, onSend, sendDisabled, question }: Pr
   const [stepsOpen, setStepsOpen] = useState(false); // 진행 단계는 기본 접힘
   const a = v2.answer;
   const steps = v2.steps ?? [];
+  // FEDIT 데이터를 쓰지 않은 답변(일반 지식·안내 문구)은 근거 줄과 태그('일반 지식 · FEDIT 데이터 아님' 등)를 보이지 않는다
+  const noDataAnswer =
+    !v2.data?.rows?.length &&
+    (v2.intent === 'knowledge' ||
+      (v2.labels ?? []).some((l) => /FEDIT 데이터 아님/.test(l)) ||
+      /FEDIT 데이터 아님|조회 기능 범위 밖/.test(Array.isArray(v2.evidence) ? v2.evidence.join(' ') : (v2.evidence ?? '')));
+  // 일반 지식 답변처럼 본문(data.text)이 결론과 같은 글이면 두 번 보이지 않게 본문 쪽을 뺀다
+  const norm = (t?: string | null) => (t ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+  const leadText = norm(a?.summary ?? v2.headline);
+  const bodyData =
+    v2.data && leadText && norm(v2.data.text) === leadText ? { ...v2.data, text: undefined } : v2.data;
+  // 빈 결과(수집 범위 밖·조건에 맞는 데이터 없음) — 결론 대신 Empty result 카드로 안내
+  const isEmpty =
+    (v2.labels ?? []).some((l) => /빈 결과/.test(l)) || (a?.answer_type === 'unsupported' && !v2.data?.rows?.length);
 
   return (
-    <div ref={rootRef} className="flex flex-col gap-2.5 text-[#111] leading-[normal]">
+    // 답변 블록 — 피그마 9666-80065: 폭 채우기, 최대 800, 항목 간격 8
+    <div ref={rootRef} className="flex w-full max-w-[800px] flex-col gap-2 text-[var(--color-text-normal-strong)]">
       {/* .steps — "N개의 단계" 접기 + 체크 목록 */}
       {steps.length > 0 && (
-        <div className="text-[12px] text-[#666]">
-          <button type="button" onClick={() => setStepsOpen((v) => !v)} className="flex items-center gap-[5px] py-0.5">
-            <span className="text-[10px] font-bold px-[7px] py-px rounded-full bg-[#F1F1F1] text-[#666]">
-              {steps.length}개의 단계
-            </span>
-            <IconChev />
+        // Reasoning steps — 피그마 9666-79985: 'N개의 단계' 14px 500 #A1A3A5 + 화살표 24(펼치면 아래), 간격 4
+        <div>
+          <button
+            type="button"
+            onClick={() => setStepsOpen((v) => !v)}
+            aria-expanded={stepsOpen}
+            className="flex items-center gap-1 typo-body-sm text-[#A1A3A5] hover:text-[#6F7173]"
+          >
+            {steps.length}개의 단계
+            <img src={arrowRight24GrayIcon} alt="" className={`size-6 shrink-0 transition-transform ${stepsOpen ? 'rotate-90' : ''}`} />
           </button>
           {stepsOpen && (
-            <ol className="mt-1.5 flex flex-col gap-1 text-[11.5px] text-[#8A8A8A]">
+            <ol className="mt-2 flex flex-col gap-1.5 typo-body-xs text-[#6F7173]">
               {steps.map((s, i) => (
                 <li key={i} className="flex gap-1.5 items-start">
                   <IconCheck />
@@ -621,103 +700,103 @@ export default function AgentV2Answer({ v2, onSend, sendDisabled, question }: Pr
         </div>
       )}
 
-      {/* ansHtml() — 답변이 없으면 headline(.hl) */}
-      {a?.summary ? (
-        <div className="bg-white rounded-[14px] px-3.5 py-3 flex flex-col gap-1.5">
-          {/* 답변 텍스트 — 스트로크 없음(표는 그대로) */}
-          <div className="text-[14px] font-bold leading-[1.5] [word-break:keep-all]">{richText(a.summary)}</div>
-          {a.points && a.points.length > 0 && (
-            <ul className="m-0 pl-[18px] list-disc text-[13px] leading-[1.6] [word-break:keep-all]">
-              {a.points.map((p, i) => (
-                <li key={i}>{richText(p)}</li>
-              ))}
-            </ul>
-          )}
-          {a.action && (
-            <div className="text-[12.5px] bg-[#EEF0FF] rounded-[9px] px-2.5 py-[7px] [word-break:keep-all]">
-              💡 {richText(a.action)}
-            </div>
-          )}
-          {a.unknown && <div className="text-[11.5px] text-[#C0392B] [word-break:keep-all]">{richText(a.unknown)}</div>}
-          {a.caveat && <div className="text-[11.5px] text-[#B7791F] [word-break:keep-all]">※ {richText(a.caveat)}</div>}
+      {/* 자유 텍스트 슬롯 — 컨플루언스 'FEDI_RAG_마크다운' 규격(.chat-body / .bubble-bot)
+          결론(Title sb/medium 16·600 Strong) · 본문 리스트(Body md/medium 16·500 Neutral) ·
+          보완 제안(본문) · 모름/주의(blockquote.warning: 14·500, System/Warning 좌측 바, Surface/Basement) */}
+      {isEmpty ? (
+        <EmptyResult
+          message={[a?.summary ?? v2.headline, a?.unknown].filter(Boolean).join('\n')}
+          options={v2.data?.options}
+          onSend={onSend}
+          disabled={sendDisabled}
+        />
+      ) : a?.summary ? (
+        <div className="bubble-bot">
+          <div className="chat-body">
+            <p className="conclusion">{richText(a.summary)}</p>
+            {a.points && a.points.length > 0 && (
+              <ul>
+                {a.points.map((p, i) => (
+                  <li key={i}>{richText(p)}</li>
+                ))}
+              </ul>
+            )}
+            {a.action && (
+              <p>
+                <strong>제안</strong> {richText(a.action)}
+              </p>
+            )}
+            {a.unknown && <blockquote className="warning">{richText(a.unknown)}</blockquote>}
+            {/* 일반 지식·용어 설명 — 데이터와 구분되는 보조 설명(인용 스타일) */}
+            {v2.knowledge?.text && v2.intent !== 'knowledge' && (
+              <blockquote>
+                <strong>{v2.knowledge.label}</strong> {richText(v2.knowledge.text)}
+              </blockquote>
+            )}
+          </div>
         </div>
       ) : (
-        v2.headline && <div className="text-[13.5px] font-bold leading-[1.5] [word-break:keep-all]">{richText(v2.headline)}</div>
+        v2.headline && (
+          <div className="chat-body">
+            <p className="conclusion">{richText(v2.headline)}</p>
+          </div>
+        )
       )}
 
-      {/* .kn — 일반 지식/용어 설명(데이터와 구분) */}
-      {a?.summary && v2.knowledge?.text && v2.intent !== 'knowledge' && (
-        <div className="bg-[#FFFBEA] rounded-xl px-3 py-2.5 text-[12.5px] leading-[1.6] [word-break:keep-all]">
-          <b className="block text-[10.5px] text-[#B7791F]">{v2.knowledge.label}</b>
-          {richText(v2.knowledge.text)}
+      {/* 기준 줄 — 기준 시점(※ …) 한 줄과 '최근 수집 기준' 같은 태그를 가로로 나란히(넘치면 줄바꿈).
+          글자는 Body(md)/xsmall #6F7173 — 본문보다 작은 보조 정보 */}
+      {!isEmpty && ((!noDataAnswer && (v2.labels?.length ?? 0) > 0) || a?.caveat) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {a?.caveat && (
+            <span className="typo-body-xs text-[#6F7173] [word-break:keep-all]">※ {richText(a.caveat)}</span>
+          )}
+          {!noDataAnswer &&
+            (v2.labels ?? []).map((l) => (
+              <Lbl key={l} l={l} />
+            ))}
         </div>
       )}
 
-      {v2.labels && v2.labels.length > 0 && (
-        <div className="flex gap-[5px] flex-wrap">
-          {v2.labels.map((l) => (
-            <Lbl key={l} l={l} />
-          ))}
-        </div>
+      {bodyData && !(isEmpty && !bodyData.rows?.length) && (
+        <Body format={v2.format} data={bodyData} onSend={onSend} sendDisabled={sendDisabled} />
       )}
-
-      {v2.data && <Body format={v2.format} data={v2.data} onSend={onSend} sendDisabled={sendDisabled} />}
 
       {/* res.extra — 추가 조건 결과 */}
       {(v2.extra ?? []).map((x, i) => (
         <Fragment key={i}>
           <div className="border-t border-dashed border-[#DDD] my-1" />
-          <div className="text-[12.5px] font-bold leading-[1.5]">
+          <div className="typo-title-md text-[#0B0E0F]">
             {x.cond_label ?? ''} · {(x.headline ?? '').replace(/<[^>]+>/g, '')}
           </div>
           {x.data && <Body format={x.format} data={x.data} onSend={onSend} sendDisabled={sendDisabled} />}
         </Fragment>
       ))}
 
-      {v2.evidence && (
-        <div className="text-[11px] text-[#8A8A8A] leading-[1.5] border-t border-[#F0F0F0] pt-2 [word-break:keep-all]">
-          <b className="text-[#999] mr-1">근거</b>
-          {Array.isArray(v2.evidence) ? v2.evidence.join(' · ') : v2.evidence}
+      {/* 근거 줄 — 본문 아래 hr 다음 blockquote(Body md/xsmall 12·500, Text/Normal/Alternative, Line/Normal/Neutral 좌측 바) */}
+      {v2.evidence && !noDataAnswer && (
+        <div className="chat-body">
+          <hr />
+          <blockquote>
+            <strong>근거</strong> {Array.isArray(v2.evidence) ? v2.evidence.join(' · ') : v2.evidence}
+          </blockquote>
         </div>
       )}
 
-      <div className="flex gap-2">
-        <button
-          type="button"
-          aria-label="복사"
-          onClick={() => {
-            const text = rootRef.current?.innerText;
-            if (text) navigator.clipboard?.writeText(text).catch(() => {});
-          }}
-          className="p-[5px] text-[#9A9A9A] grid place-items-center rounded-md hover:bg-[#F3F3F3] hover:text-[#333]"
-        >
-          <IconCopy />
-        </button>
-        {question && onSend && (
-          <button
-            type="button"
-            aria-label="다시"
-            disabled={sendDisabled}
-            onClick={() => onSend(question)}
-            className="p-[5px] text-[#9A9A9A] grid place-items-center rounded-md hover:bg-[#F3F3F3] hover:text-[#333] disabled:opacity-50"
-          >
-            <IconRegen />
-          </button>
-        )}
-      </div>
+      {/* Answer actions — 피그마 9666-79985: Icon Button 28(원, 아이콘 20 #6F7173) 간격 8 — 복사 · 다시 생성(좋아요·아쉬워요 반응은 쓰지 않는다) */}
+      <AnswerActions rootRef={rootRef} onRegen={question && onSend ? () => onSend(question) : undefined} regenDisabled={sendDisabled} />
 
       {/* .rel — 연관 질문 한 줄 */}
       {v2.related?.q && (
-        <div className="bg-[#F5F5F5] rounded-xl px-3 py-2.5 text-[12px] mt-1">
+        <div className="mt-1 rounded-lg bg-[#F9FAFB] px-4 py-3 typo-body-md text-[#242628]">
           <button
             type="button"
             disabled={sendDisabled || !onSend}
             onClick={() => onSend?.(v2.related!.q)}
-            className="text-[#666] text-left hover:underline disabled:no-underline"
+            className="text-left text-[#6F7173] hover:underline disabled:no-underline"
           >
             “{v2.related.q}”
           </button>
-          {v2.related.a && <div className="font-semibold mt-[3px]">{v2.related.a}</div>}
+          {v2.related.a && <div className="mt-1 font-semibold text-[#0B0E0F]">{v2.related.a}</div>}
         </div>
       )}
     </div>

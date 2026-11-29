@@ -8,7 +8,7 @@ export default function DateNavNotice({ children }: { children: ReactNode }) {
       {/* border 트릭으로 만든 순수 삼각형 — 사각형을 돌린 게 아니라서 아래쪽과
           겹칠 일이 없다 */}
       <div className="h-0 w-0 border-x-[6px] border-b-[6px] border-x-transparent border-b-[rgba(0,0,0,0.75)]" />
-      <div className="w-56 break-keep rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 text-center text-sm font-medium leading-snug text-white shadow-lg">
+      <div className="w-56 break-keep rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 text-center typo-body-sm text-white shadow-lg">
         {children}
       </div>
     </div>

@@ -15,7 +15,7 @@ type FieldErrors = {
 
 function inputClass(hasError: boolean) {
   return [
-    "flex h-[46px] min-h-[46px] max-h-[180px] items-center gap-3 self-stretch rounded-md border bg-fill-bg px-3 outline-none type-body-medium text-tx-strong placeholder:text-tx-assistive placeholder:truncate",
+    "flex h-[46px] min-h-[46px] max-h-[180px] items-center gap-3 self-stretch rounded-md border bg-fill-bg px-3 outline-none typo-body-md text-tx-strong placeholder:text-tx-assistive placeholder:truncate",
     hasError ? "border-status-error" : "border-line-alt",
   ].join(" ");
 }
@@ -37,7 +37,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col w-full gap-1.5">
-      <label className="type-title-small text-tx-alt">{label}</label>
+      <label className="typo-title-sm text-tx-alt">{label}</label>
       <input
         type="password"
         placeholder={placeholder}
@@ -47,7 +47,7 @@ function Field({
         disabled={disabled}
       />
       {error && (
-        <p className="flex items-center gap-1 type-label-xsmall text-status-error">
+        <p className="flex items-center gap-1 typo-label-xs text-status-error">
           <Icon icon="material-symbols:error-rounded" className="w-3.5 h-3.5" />
           {error}
         </p>
@@ -135,12 +135,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: Props) {
           <Icon icon="material-symbols:close" className="w-5 h-5" />
         </button>
 
-        <Icon icon="ph:key" className="mt-10 text-3xl text-tx-strong" />
+        <Icon icon="ph:key" className="mt-10 typo-display text-tx-strong" />
 
-        <h2 className="type-title-large text-tx-strong text-center">
+        <h2 className="typo-title-lg text-tx-strong text-center">
           비밀번호 변경
         </h2>
-        <p className="type-body-small text-tx-alt text-center -mt-2">
+        <p className="typo-body-sm text-tx-alt text-center -mt-2">
           새로 사용할 비밀번호를 입력하세요.
           <br />
           영문·숫자·특수문자를 포함해 8자 이상을 권장합니다.
@@ -186,7 +186,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: Props) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex h-[46px] items-center justify-center gap-1 self-stretch rounded-md bg-fill-primary px-3 py-2 type-title-medium text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-[46px] items-center justify-center gap-1 self-stretch rounded-md bg-fill-primary px-3 py-2 typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? "변경 중..." : "비밀번호 설정"}
           </button>

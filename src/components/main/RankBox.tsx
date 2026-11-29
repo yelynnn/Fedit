@@ -247,7 +247,7 @@ export default function RankBox() {
         <button
           type="button"
           onClick={() => setIsMonthModalOpen(true)}
-          className="flex items-center gap-2 rounded-md p-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-neutral hover:opacity-80 transition-opacity"
+          className="flex items-center gap-2 rounded-md p-2 typo-title-md text-tx-neutral hover:opacity-80 transition-opacity"
         >
           {isCurrentMonth
             ? `오늘(${dayjs().format("YYYY.MM.DD")})`
@@ -277,7 +277,7 @@ export default function RankBox() {
             type="button"
             onClick={goToCurrentMonth}
             disabled={isCurrentMonth}
-            className={`flex h-[34px] items-center justify-center gap-2 rounded-full border border-line-alt bg-white px-3 py-2 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral transition-colors ${
+            className={`flex h-[34px] items-center justify-center gap-2 rounded-full border border-line-alt bg-white px-3 py-2 typo-body-sm text-tx-neutral transition-colors ${
               isCurrentMonth ? "cursor-default" : "hover:bg-fill-bg-strong"
             }`}
           >
@@ -313,7 +313,7 @@ export default function RankBox() {
               )}
               <button
                 onClick={() => setSelectedPlatform(platform)}
-                className={`flex h-[38px] justify-center items-center gap-2 px-3 py-2 rounded-md text-[16px] font-medium leading-[150%] tracking-[-0.08px] transition-colors ${
+                className={`flex h-[38px] justify-center items-center gap-2 px-3 py-2 rounded-md typo-body-md transition-colors ${
                   selectedPlatform === platform
                     ? "bg-fill-primary text-white"
                     : "bg-white text-tx-neutral border border-line-alt hover:bg-gray-50"
@@ -330,7 +330,7 @@ export default function RankBox() {
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`flex justify-center items-center gap-0.5 px-5 py-1 rounded-full text-sm font-medium transition-colors ${
+              className={`flex justify-center items-center gap-0.5 px-5 py-1 rounded-full typo-body-sm transition-colors ${
                 selectedCategory === category
                   ? "bg-white text-black font-semibold border border-gray-200"
                   : "text-gray-500 hover:text-gray-800"
@@ -345,7 +345,7 @@ export default function RankBox() {
       {/* 표 — 피그마 9855-23006: 1px #E4E4E4·둥글기 16·넘침 자르기 / 왼쪽 목록 폭 340·오른쪽 선 / 머리 '트렌드 항목' 좌우 16 위아래 8·아래 선 */}
       <div className="flex bg-white border border-[#E4E4E4] rounded-xl overflow-hidden h-[620px]">
         <div className="flex flex-col flex-shrink-0 border-r border-[#E4E4E4] w-[340px]">
-          <div className="flex items-center justify-center px-4 py-2 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-center text-[#6F7173] border-b border-[#E4E4E4] h-9">
+          <div className="flex items-center justify-center px-4 py-2 typo-title-sm text-center text-[#6F7173] border-b border-[#E4E4E4] h-9">
             트렌드 항목
           </div>
           <div className="relative flex-1 overflow-hidden">
@@ -355,7 +355,7 @@ export default function RankBox() {
               className={`h-full hide-scrollbar ${isLocked ? "overflow-hidden" : "overflow-y-auto"}`}
             >
               {testRankingList.length === 0 && !isCurrentMonth && (
-                <li className="flex h-full items-center justify-center px-6 text-center text-sm leading-[1.6] text-tx-alt">
+                <li className="flex h-full items-center justify-center px-6 text-center typo-label-sm text-tx-alt">
                   {currentDate.format("YYYY년 M월")}에는 랭킹 데이터가 없어요.
                 </li>
               )}
@@ -385,17 +385,17 @@ export default function RankBox() {
                         alt={item.product_name}
                         className="size-full object-cover"
                       />
-                      <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-[#242628] text-[12px] font-medium leading-[1.33] text-white">
+                      <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-[#242628] typo-body-xs text-white">
                         {item.position}
                       </div>
                     </div>
 
                     {/* 브랜드 12px 500 #6F7173 / 상품명 14px 600 #3D3F41 — 둘 다 한 줄 말줄임, 간격 4 */}
                     <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-                      <span className="w-full truncate text-[12px] font-medium leading-[1.33] text-[#6F7173]">
+                      <span className="w-full truncate typo-body-xs text-[#6F7173]">
                         {item.brand}
                       </span>
-                      <span className="w-full truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
+                      <span className="w-full truncate typo-title-sm text-[#3D3F41]">
                         {item.product_name}
                       </span>
                     </div>

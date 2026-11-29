@@ -38,7 +38,7 @@ function MainItemTrendBox() {
 
   return (
     <section className="border border-gray-200 w-335 rounded-xl">
-      <div className="flex text-sm font-semibold items-center justify-center gap-5 p-4 bg-line-divider text-tx-alt h-[38px] rounded-t-xl">
+      <div className="flex typo-title-sm items-center justify-center gap-5 p-4 bg-line-divider text-tx-alt h-[38px] rounded-t-xl">
         <span className="flex-shrink-0 w-20 text-center">순위</span>
         <span className="flex-shrink-0 text-center w-41">트렌드 항목</span>
         <span className="flex-1 text-center">검색량 & 검색 추이</span>
@@ -58,7 +58,7 @@ function MainItemTrendBox() {
           >
             <div className="w-20">
               <div
-                className={`flex items-center justify-center px-2 py-1 rounded-xl w-fit text-sm font-semibold ml-5
+                className={`flex items-center justify-center px-2 py-1 rounded-xl w-fit typo-title-sm ml-5
     ${
       rank >= 1 && rank <= 3
         ? "bg-falling-bg text-data-blue"
@@ -74,7 +74,7 @@ function MainItemTrendBox() {
                 alt="keyword_image_url"
                 className="object-cover w-16 h-16 rounded-lg"
               />
-              <span className="text-sm font-medium">{item.keyword}</span>
+              <span className="typo-body-sm">{item.keyword}</span>
             </div>
 
             <div className="flex items-center justify-center flex-1 gap-1">
@@ -82,10 +82,10 @@ function MainItemTrendBox() {
                 <SingleChart charList={item.search_trend} />
               </div>
               <div className="flex flex-col items-center gap-1">
-                <span className="font-normal text-[#6B7280] text-sm">
+                <span className="text-[#6B7280] typo-label-sm">
                   월간 검색
                 </span>
-                <span className="font-semibold text-tx-neutral text-base">
+                <span className="text-tx-neutral typo-title-md">
                   {formatK(item.search_volume)}
                 </span>
               </div>

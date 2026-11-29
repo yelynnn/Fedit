@@ -139,7 +139,7 @@ function AnalysisSeasonSelect({
     // 제목 줄 오른쪽에 붙인다 — 바깥 박스 없이 회색으로 채운 선택 칸 두 개
     <div className="flex gap-2 shrink-0">
       <Select value={value.year || undefined} onValueChange={(v) => change({ ...value, year: v })}>
-        <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none text-sm font-semibold text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
+        <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none typo-title-sm text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
           <span className="flex-1 text-left">
             <SelectValue placeholder="연도" />
           </span>
@@ -155,7 +155,7 @@ function AnalysisSeasonSelect({
       </Select>
 
       <Select value={value.season || undefined} onValueChange={(v) => change({ ...value, season: v })}>
-        <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none text-sm font-semibold text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
+        <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none typo-title-sm text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
           <span className="flex-1 text-left">
             <SelectValue placeholder="시즌" />
           </span>

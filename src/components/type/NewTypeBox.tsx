@@ -32,22 +32,22 @@ function NewTypeBox({ block }: Props) {
       <div className="flex w-full flex-col gap-3">
         {/* 브랜드 16px 600 #0B0E0F | 16px 세로선 | 합계 16px 600 #0B0E0F + '전체 합계' 12px 600 #242628 */}
         <div className="flex w-full items-center gap-3">
-          <p className="min-w-0 truncate text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#0B0E0F]">
+          <p className="min-w-0 truncate typo-title-md text-[#0B0E0F]">
             {block.brand}
           </p>
           <span className="h-4 w-px shrink-0 bg-[#E4E4E4]" />
           <div className="flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold">
-            <span className="text-[16px] leading-[1.5] tracking-[-0.08px] text-[#0B0E0F]">
+            <span className="typo-title-md text-[#0B0E0F]">
               {block.total?.toLocaleString?.() ?? block.total}
             </span>
-            <span className="text-[12px] leading-[1.33] text-[#242628]">전체 합계</span>
+            <span className="typo-title-xs text-[#242628]">전체 합계</span>
           </div>
         </div>
         <TypeBarChart data={block.rows} />
       </div>
       {/* 표 — 바깥 테두리·둥글기 없음. 머리: #F9FAFB·위아래 1px #E4E4E4·좌우 20 위아래 8, 12px 600 #3D3F41 */}
       <section className="w-full overflow-hidden bg-white">
-        <div className="flex items-center justify-between border-y border-[#E4E4E4] bg-[#F9FAFB] px-5 py-2 text-[12px] font-semibold leading-[1.33] text-[#3D3F41]">
+        <div className="flex items-center justify-between border-y border-[#E4E4E4] bg-[#F9FAFB] px-5 py-2 typo-title-xs text-[#3D3F41]">
           <span className="flex-1">카테고리</span>
           <span className="flex-1">합계(SKU)</span>
           <span className="w-[56px] shrink-0 text-left">비중</span>
@@ -79,7 +79,7 @@ function NewTypeBox({ block }: Props) {
                         }
                       : undefined
                   }
-                  className={`flex items-center justify-between border-b border-[#E4E4E4] bg-white px-5 py-3 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] ${
+                  className={`flex items-center justify-between border-b border-[#E4E4E4] bg-white px-5 py-3 typo-title-sm ${
                     expandable ? "cursor-pointer" : ""
                   }`}
                 >

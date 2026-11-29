@@ -63,10 +63,10 @@ const CompanySignupPage = () => {
       <main className="flex flex-1 justify-center px-5 pt-[92px] pb-[60px]">
         <section className="w-full max-w-[426px]">
           <div className="mb-[28px]">
-            <h1 className="mb-[10px] text-[24px] font-semibold tracking-[-0.04em] text-tx-default">
+            <h1 className="mb-[10px] typo-headline text-tx-default">
               FEDIT 기업회원 인증
             </h1>
-            <p className="text-[15px] leading-[1.6] tracking-[-0.03em] text-tx-alt">
+            <p className="typo-label-md text-tx-alt">
               회원 인증이 필요해요.
               <br />
               인증번호를 받을 이메일 주소를 입력해주세요.
@@ -77,7 +77,7 @@ const CompanySignupPage = () => {
             <div className="mb-[30px]">
               <label
                 htmlFor="company-email"
-                className="mb-[8px] block text-[14px] font-semibold tracking-[-0.03em] text-tx-default"
+                className="mb-[8px] block typo-title-sm text-tx-default"
               >
                 <span className="mr-[2px] text-rising">*</span>
                 기업 이메일을 입력해주세요.
@@ -90,7 +90,7 @@ const CompanySignupPage = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 onBlur={() => setIsTouched(true)}
                 placeholder="이메일 입력"
-                className={`h-[42px] w-full rounded-[6px] border px-[12px] text-[14px] tracking-[-0.03em] outline-none transition placeholder:text-icon-alt ${
+                className={`h-[42px] w-full rounded-[6px] border px-[12px] typo-label-sm outline-none transition placeholder:text-icon-alt ${
                   hasEmailError
                     ? "border-rising focus:border-rising"
                     : "border-line-alt focus:border-fill-primary"
@@ -98,8 +98,8 @@ const CompanySignupPage = () => {
               />
 
               {hasEmailError && (
-                <p className="mt-[7px] flex items-center gap-[5px] text-[12px] font-medium tracking-[-0.03em] text-rising">
-                  <span className="flex h-[14px] w-[14px] items-center justify-center rounded-full bg-rising text-[10px] font-semibold text-white">
+                <p className="mt-[7px] flex items-center gap-[5px] typo-body-xs text-rising">
+                  <span className="flex h-[14px] w-[14px] items-center justify-center rounded-full bg-rising typo-title-xs text-white">
                     !
                   </span>
                   올바른 이메일 주소를 입력해주세요.
@@ -107,7 +107,7 @@ const CompanySignupPage = () => {
               )}
 
               {isTouched && hasEmail && isEmailValid && (
-                <p className="mt-[7px] text-[12px] font-medium tracking-[-0.03em] text-tx-default">
+                <p className="mt-[7px] typo-body-xs text-tx-default">
                   사용 가능합니다.
                 </p>
               )}
@@ -123,7 +123,7 @@ const CompanySignupPage = () => {
                   },
                 })
               }
-              className="mb-[30px] flex h-[42px] w-full items-center justify-between rounded-[6px] border border-line-alt bg-fill-bg-strong px-[14px] text-[13px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-surface-base"
+              className="mb-[30px] flex h-[42px] w-full items-center justify-between rounded-[6px] border border-line-alt bg-fill-bg-strong px-[14px] typo-title-sm text-tx-default transition hover:bg-surface-base"
             >
               <span className="flex items-center gap-[10px]">
                 <CheckCircle
@@ -146,7 +146,7 @@ const CompanySignupPage = () => {
             </button>
 
             {errorMessage && (
-              <p className="mb-[12px] text-[13px] font-medium tracking-[-0.03em] text-rising">
+              <p className="mb-[12px] typo-body-sm text-rising">
                 {errorMessage}
               </p>
             )}
@@ -154,7 +154,7 @@ const CompanySignupPage = () => {
             <button
               type="submit"
               disabled={!canSubmit || isLoading}
-              className={`h-[42px] w-full rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
+              className={`h-[42px] w-full rounded-md typo-title-sm transition ${
                 canSubmit && !isLoading
                   ? "bg-fill-primary text-white hover:bg-[#111111]"
                   : "cursor-not-allowed bg-surface-base text-icon-alt"
@@ -164,7 +164,7 @@ const CompanySignupPage = () => {
             </button>
           </form>
 
-          <nav className="mt-[30px] flex items-center justify-center text-[13px] font-medium tracking-[-0.03em] text-tx-default">
+          <nav className="mt-[30px] flex items-center justify-center typo-body-sm text-tx-default">
             <button
               type="button"
               onClick={() => navigate("/signup/personal")}

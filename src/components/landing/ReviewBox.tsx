@@ -12,11 +12,11 @@ function ReviewBox({ title, content }: SubContainerProps) {
         "
     >
       <div className="relative inline-block mb-5">
-        <p className="text-[22px] mb-3">{title}</p>
+        <p className="typo-title-xl mb-3">{title}</p>
         <span className="absolute left-0 bottom-0 w-full h-[2px] bg-gradient-to-r from-white/80 to-transparent rounded-full" />
       </div>
       <p
-        className="text-xl font-semibold leading-[30px] "
+        className="typo-title-xl "
         dangerouslySetInnerHTML={{ __html: content }}
       />
     </div>

@@ -17,12 +17,12 @@ function BrandMenu({ onClose }: BrandMenuProps) {
         onClick={onClose}
       />
 
-      <div className="mb-2 text-base font-semibold">브랜드</div>
+      <div className="mb-2 typo-title-md">브랜드</div>
 
       <div className="relative mt-3 mb-6 border-b border-black">
         <Icon
           icon="ion:search-outline"
-          className="absolute left-0 text-base text-gray-400 -translate-y-1/2 top-1/2"
+          className="absolute left-0 typo-label-md text-gray-400 -translate-y-1/2 top-1/2"
         />
         <input
           type="text"
@@ -40,11 +40,11 @@ function BrandMenu({ onClose }: BrandMenuProps) {
               setInputValue("");
             }
           }}
-          className="w-full pl-6 text-sm bg-transparent h-7 placeholder:text-gray-400 focus:outline-none"
+          className="w-full pl-6 typo-label-sm bg-transparent h-7 placeholder:text-gray-400 focus:outline-none"
         />
       </div>
 
-      <section className="flex flex-col gap-3 mb-4 ml-1 text-sm">
+      <section className="flex flex-col gap-3 mb-4 ml-1 typo-label-sm">
         <span className="text-[#1C1C1C66]">모든 브랜드</span>
         <BrandOptions />
       </section>

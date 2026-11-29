@@ -15,7 +15,7 @@ import {
 
 // 연도·시즌 선택칸 — 높이 34px, 흰 배경, 여백 12/8px, 14px·600 #3D3F41, 화살표 24px(기본 화살표는 숨김)
 const SELECT_TRIGGER =
-  "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none px-3 py-2 text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
+  "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none px-3 py-2 typo-title-sm text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
 
 // 연도 필터에 보여 줄 가장 이른 연도
 const MIN_FILTER_YEAR = 2020;
@@ -141,7 +141,7 @@ function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void 
           resetFilter();
           resetSeason();
         }}
-        className="flex shrink-0 items-center justify-center gap-[6px] w-full h-[34px] px-2 py-1 bg-white rounded-md border border-line-alt text-tx-neutral text-sm font-medium leading-[1.43] tracking-[-0.07px] hover:bg-gray-50 active:scale-95 transition-all"
+        className="flex shrink-0 items-center justify-center gap-[6px] w-full h-[34px] px-2 py-1 bg-white rounded-md border border-line-alt text-tx-neutral typo-body-sm hover:bg-gray-50 active:scale-95 transition-all"
       >
         <img src={resetIcon} alt="" className="size-5 shrink-0" />
         <span>초기화</span>

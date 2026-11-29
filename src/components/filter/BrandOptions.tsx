@@ -36,11 +36,11 @@ function BrandOptions() {
                 openCategories.includes(category) ? "rotate-90" : ""
               }`}
             />
-            <span className="text-sm text-tx-strong">{category} 브랜드</span>
+            <span className="typo-label-sm text-tx-strong">{category} 브랜드</span>
           </div>
 
           {openCategories.includes(category) && (
-            <ul className="ml-6 mt-2 flex flex-col gap-2 text-sm text-tx-neutral">
+            <ul className="ml-6 mt-2 flex flex-col gap-2 typo-label-sm text-tx-neutral">
               {brandData[category].map((brand) => {
                 const isAllowed = allowedBrands.includes(brand);
                 const isChecked = filterList.includes(brand);

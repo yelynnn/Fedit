@@ -11,12 +11,12 @@ function MainTypeBox() {
             className="w-6 h-6 text-data-blue"
           />
         </div>
-        <span className="text-base font-semibold text-tx-neutral">
+        <span className="typo-title-md text-tx-neutral">
           급상승 유형
         </span>
       </div>
 
-      <p className="text-base font-semibold text-icon-neutral min-w-0">
+      <p className="typo-title-md text-icon-neutral min-w-0">
         최근 1년간 변동 추이를 보여주는 그래프입니다.
       </p>
 

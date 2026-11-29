@@ -11,7 +11,7 @@ import profileLogoutIcon from "@/assets/etc/profileLogoutIcon.svg";
 
 // 프로필 메뉴 줄(피그마 Dropdown menu) — 호버 rgba(11,14,15,0.05), 누름 0.08
 const PROFILE_ROW =
-  "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#242628] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+  "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left typo-body-sm text-[#242628] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
 import { useFeatureReleased } from "@/lib/features";
 import { useUserStore } from "@/stores/UserStore";
 import { resetUser } from "@/lib/analytics";
@@ -213,7 +213,7 @@ export default function Sidebar() {
 
               <span
                 className={`whitespace-nowrap transition-opacity duration-150
-          ${isCollapsed ? "type-body-xsmall text-tx-neutral mt-1" : "type-body-small text-tx-default"}
+          ${isCollapsed ? "typo-body-xs text-tx-neutral mt-1" : "typo-body-sm text-tx-default"}
           ${active ? "text-tx-strong" : ""}
         `}
               >
@@ -232,14 +232,14 @@ export default function Sidebar() {
           <div className="flex items-center rounded-lg bg-[#F9FAFB] overflow-hidden">
             <button
               onClick={() => openSettingsModal("사용가이드")}
-              className="flex-1 py-3 text-center text-[12px] font-semibold leading-[133%] text-[#6F7173] hover:text-tx-default transition-colors"
+              className="flex-1 py-3 text-center typo-title-xs text-[#6F7173] hover:text-tx-default transition-colors"
             >
               가이드
             </button>
             <div className="flex-shrink-0 w-px h-4 bg-line-divider" />
             <button
               onClick={() => openSettingsModal("FAQ")}
-              className="flex-1 py-3 text-center text-[12px] font-semibold leading-[133%] text-[#6F7173] hover:text-tx-default transition-colors"
+              className="flex-1 py-3 text-center typo-title-xs text-[#6F7173] hover:text-tx-default transition-colors"
             >
               의견보내기
             </button>
@@ -265,10 +265,10 @@ export default function Sidebar() {
             />
             {!isCollapsed && (
               <div className="flex-1 min-w-0 text-left">
-                <p className="truncate type-body-small text-tx-neutral">
+                <p className="truncate typo-body-sm text-tx-neutral">
                   {userName}
                 </p>
-                <p className="truncate type-body-xsmall text-tx-assistive">
+                <p className="truncate typo-body-xs text-tx-assistive">
                   {userEmail}
                 </p>
               </div>
@@ -284,14 +284,14 @@ export default function Sidebar() {
           >
             {/* 유저 정보 — 여백 8px, 간격 8px. 30px 동그라미(#FF7B2E, 첫 글자 14px·500 흰색) */}
             <div className="flex items-center w-full gap-2 p-2 rounded-md">
-              <span className="flex items-center justify-center rounded-full size-[30px] shrink-0 bg-[#FF7B2E] text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-white">
+              <span className="flex items-center justify-center rounded-full size-[30px] shrink-0 bg-[#FF7B2E] typo-body-sm text-white">
                 {(userName || userEmail || "U").trim().slice(0, 1).toUpperCase()}
               </span>
               <div className="flex flex-col flex-1 min-w-0 gap-[2px]">
-                <p className="truncate text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
+                <p className="truncate typo-body-sm text-[#3D3F41]">
                   {userName}
                 </p>
-                <p className="truncate text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+                <p className="truncate typo-body-xs text-[#A1A3A5]">
                   {userEmail}
                 </p>
               </div>

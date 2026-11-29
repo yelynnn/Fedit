@@ -109,7 +109,7 @@ function BasisBadge({ basis }: { basis: string }) {
   if (!cfg) return null;
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-sm px-2 py-1 text-xs font-semibold leading-[1.33] ${cfg.className}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-1 rounded-sm px-2 py-1 typo-title-xs ${cfg.className}`}
     >
       {cfg.label}
     </span>
@@ -133,7 +133,7 @@ function HeadlineChange({
   // 화살표 아이콘 대신 부호로 증감을 표현한다 — 상승 +35%, 하락 -35%.
   const sign = dir === "up" ? "+" : dir === "down" ? "-" : "";
   return (
-    <p className="flex items-center gap-0.5 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt">
+    <p className="flex items-center gap-0.5 typo-body-sm text-tx-alt">
       {showPrefix && "이전 대비 "}
       <span className={style.text}>
         {sign}
@@ -153,7 +153,7 @@ function ScoreChangeChip({ value }: { value: number | null }) {
   const sign = dir === "up" ? "+" : dir === "down" ? "-" : "";
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt ${style.subtleBg}`}
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 typo-body-sm text-tx-alt ${style.subtleBg}`}
     >
       <span
         className={`flex h-[7px] w-[7px] shrink-0 items-center justify-center rounded-full ${style.chipBg}`}
@@ -189,8 +189,8 @@ function RankLabelRow({
   const hasValue = prev != null && current != null;
   const style = direction ? DIRECTION_STYLE[direction] : null;
   return (
-    <div className="flex items-center justify-between w-full text-sm">
-      <span className="text-xs font-semibold leading-[1.33] text-tx-assistive">
+    <div className="flex items-center justify-between w-full typo-label-sm">
+      <span className="typo-title-xs text-tx-assistive">
         {label}
       </span>
       {hasValue && (
@@ -231,7 +231,7 @@ function PercentileSlider({ pct }: { pct: number | null }) {
           style={{ left: `${barPosition}%` }}
         />
       </div>
-      <div className="mt-[9px] flex w-full justify-between text-xs font-medium leading-[1.33] text-tx-assistive">
+      <div className="mt-[9px] flex w-full justify-between typo-body-xs text-tx-assistive">
         <span>하위</span>
         <span>상위</span>
       </div>
@@ -258,22 +258,22 @@ function ChipStat({
   const badgeSign = badgeDir === "up" ? "+" : badgeDir === "down" ? "-" : "";
   return (
     <div className="flex flex-col gap-2 shrink-0">
-      <span className="text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-alt">
+      <span className="typo-title-sm text-tx-alt">
         {label}
       </span>
       <span className="flex items-baseline gap-2">
         <span
           className={
             empty
-              ? "whitespace-nowrap text-xs font-medium leading-[1.33] text-tx-assistive"
-              : `whitespace-nowrap text-base font-semibold leading-[1.5] tracking-[-0.08px] ${valueColorClass}`
+              ? "whitespace-nowrap typo-body-xs text-tx-assistive"
+              : `whitespace-nowrap typo-title-md ${valueColorClass}`
           }
         >
           {value}
         </span>
         {badgeValue != null && badgeValue !== 0 && (
           <span
-            className={`whitespace-nowrap text-sm font-medium leading-[1.43] tracking-[-0.07px] ${DIRECTION_STYLE[badgeDir!].text}`}
+            className={`whitespace-nowrap typo-body-sm ${DIRECTION_STYLE[badgeDir!].text}`}
           >
             {badgeSign}
             {fmtNum(Math.abs(badgeValue), 1)}
@@ -313,7 +313,7 @@ function TodayVsYesterdayBars({
     <div className="flex items-end gap-5 shrink-0">
       <div className="flex flex-col items-center gap-1.5">
         <div className="flex flex-col items-center justify-end w-12 h-16 gap-1.5">
-          <span className="text-xs font-medium leading-[1.33] text-tx-neutral">
+          <span className="typo-body-xs text-tx-neutral">
             {fmtNum(prev)}
           </span>
           <div
@@ -321,13 +321,13 @@ function TodayVsYesterdayBars({
             style={{ height: barHeight(prev) }}
           />
         </div>
-        <span className="text-xs font-medium text-center text-tx-neutral">
+        <span className="typo-body-xs text-center text-tx-neutral">
           {pastDayLabel(gapDays)}
         </span>
       </div>
       <div className="flex flex-col items-center gap-1.5">
         <div className="flex flex-col items-center justify-end w-12 h-16 gap-1.5">
-          <span className="text-xs font-medium leading-[1.33] text-tx-neutral">
+          <span className="typo-body-xs text-tx-neutral">
             {fmtNum(current)}
           </span>
           <div
@@ -335,7 +335,7 @@ function TodayVsYesterdayBars({
             style={{ height: barHeight(current) }}
           />
         </div>
-        <span className="text-xs font-medium text-center text-tx-neutral">
+        <span className="typo-body-xs text-center text-tx-neutral">
           오늘
         </span>
       </div>
@@ -370,7 +370,7 @@ function MiniTrendLine({
 
   return (
     <div className="flex w-[140px] max-w-full min-w-0 shrink flex-col items-start gap-1">
-      <span className="text-xs text-tx-alt">
+      <span className="typo-label-xs text-tx-alt">
         {gapDays == null ? "추이" : `최근 ${gapDays}일 추이`}
       </span>
       <div className="w-full h-12">
@@ -410,7 +410,7 @@ function MiniTrendLine({
           </AreaChart>
         </ResponsiveContainer>
       </div>
-      <div className="flex justify-between w-full text-xs text-tx-alt">
+      <div className="flex justify-between w-full typo-label-xs text-tx-alt">
         <span>{pastDayLabel(gapDays)}</span>
         <span>오늘</span>
       </div>
@@ -429,13 +429,13 @@ function SingleTodayBar({
   return (
     <div className="flex items-end gap-5 shrink-0">
       <div className="flex flex-col items-center gap-1.5">
-        <span className="text-xs font-medium leading-[1.33] text-tx-neutral">
+        <span className="typo-body-xs text-tx-neutral">
           {fmtNum(value)}
         </span>
         <div className="flex items-end w-12 h-16">
           <div className="w-full h-full rounded-t bg-fill-primary" />
         </div>
-        <span className="text-xs text-tx-alt">{label}</span>
+        <span className="typo-label-xs text-tx-alt">{label}</span>
       </div>
     </div>
   );
@@ -461,7 +461,7 @@ function CategoryCompareBars({
   const bar = (value: number, label: string, fillClass: string) => (
     <div className="flex flex-col items-center gap-1.5">
       <div className="flex flex-col items-center justify-end w-12 h-16 gap-1">
-        <span className="text-xs font-medium leading-[1.33] text-tx-neutral">
+        <span className="typo-body-xs text-tx-neutral">
           {fmtNum(value)}
         </span>
         <div
@@ -472,7 +472,7 @@ function CategoryCompareBars({
           }}
         />
       </div>
-      <span className="text-xs text-tx-alt">{label}</span>
+      <span className="typo-label-xs text-tx-alt">{label}</span>
     </div>
   );
   return (
@@ -488,7 +488,7 @@ function InterestPositionBar({ pct }: { pct: number | null }) {
   if (pct == null) return null;
   return (
     <div className="flex min-w-0 max-w-[176px] flex-1 flex-col gap-1.5 pb-[17px]">
-      <span className="text-xs font-semibold leading-[1.33] text-tx-assistive">
+      <span className="typo-title-xs text-tx-assistive">
         관심도 위치
       </span>
       <PercentileSlider pct={pct} />
@@ -535,7 +535,7 @@ function ItemInterestMarket({ data }: { data: ItemInterestMarketData }) {
       </div>
       {category_momentum != null && (
         <p
-          className={`flex items-center gap-0.5 text-sm font-medium leading-[1.43] tracking-[-0.07px] ${DIRECTION_STYLE[category_momentum].text}`}
+          className={`flex items-center gap-0.5 typo-body-sm ${DIRECTION_STYLE[category_momentum].text}`}
         >
           카테고리 이번주 {fmtNum(Math.abs(category_momentum_pct ?? 0), 1)}%
           <Icon
@@ -696,7 +696,7 @@ function buildInsight(
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="grid h-[224px] w-full place-items-center rounded-lg border border-line-alt text-sm text-tx-alt">
+    <div className="grid h-[224px] w-full place-items-center rounded-lg border border-line-alt typo-label-sm text-tx-alt">
       {text}
     </div>
   );
@@ -732,11 +732,11 @@ function IndexPreparingState() {
   return (
     <>
       <div className="flex flex-wrap items-center w-full gap-3">
-        <span className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-tx-strong">
+        <span className="typo-title-xl text-tx-strong">
           지수 준비 중이에요
         </span>
         <div className="flex-1 border-t border-dashed min-w-6 border-line-alt" />
-        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-falling-bg px-3 py-1.5 text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-strong">
+        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-falling-bg px-3 py-1.5 typo-title-sm text-tx-strong">
           <span className="flex items-center justify-center w-2 h-2 rounded-full shrink-0 bg-falling">
             <span className="w-1 h-1 bg-white rounded-full" />
           </span>
@@ -764,7 +764,7 @@ function IndexPreparingState() {
             )}
             <div className="flex flex-col gap-0.5">
               <span
-                className={`text-sm font-semibold leading-[1.43] tracking-[-0.07px] ${
+                className={`typo-title-sm ${
                   step.status === "pending"
                     ? "text-tx-assistive"
                     : "text-tx-strong"
@@ -773,7 +773,7 @@ function IndexPreparingState() {
                 {step.title}
               </span>
               {step.subtitle && (
-                <span className="text-xs font-medium leading-[1.33] text-tx-alt">
+                <span className="typo-body-xs text-tx-alt">
                   {step.subtitle}
                 </span>
               )}
@@ -798,7 +798,7 @@ function PurchaseMarketFallback({
 }) {
   return (
     <>
-      <p className="mt-2 w-full text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt">
+      <p className="mt-2 w-full typo-body-sm text-tx-alt">
         해당 상품의 판매 데이터가 모이기 전까지,
         <br />
         속한 카테고리의 시장 흐름을 보여드려요.
@@ -906,7 +906,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
         {/* 통합 지수 */}
         <div className={`${TOP_BOX_CLASS} ${INTEGRATED_BG_CLASS}`}>
           <div className="flex items-center w-full gap-1">
-            <span className="text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-neutral">
+            <span className="typo-title-md text-tx-neutral">
               통합 지수
             </span>
             <Icon icon="ph:info" className="w-4 h-4 text-icon-alt" />
@@ -917,7 +917,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
           ) : (
             <>
               <div className="flex items-center w-full gap-5">
-                <span className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-tx-strong shrink-0">
+                <span className="typo-title-xl text-tx-strong shrink-0">
                   {fmtNum(integrated_index.score, 1)}점
                 </span>
                 {/* 회색줄은 고정 폭이 아니라 남는 공간을 채운다 — 사이드바가
@@ -932,7 +932,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
                     // 밴드 칩("평균 대비 급락" 등)을 대신 보여준다 — 회색줄은
                     // 그대로 두고 칩 안 내용만 바뀐다.
                     <span
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt ${overallStyle.subtleBg}`}
+                      className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 typo-body-sm text-tx-alt ${overallStyle.subtleBg}`}
                     >
                       <span
                         className={`flex h-[7px] w-[7px] shrink-0 items-center justify-center rounded-full ${overallStyle.chipBg}`}
@@ -953,14 +953,14 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
               </div>
 
               {purchase_power_index.reorder != null && (
-                <p className="w-full text-xs font-semibold leading-[1.33] text-tx-assistive">
+                <p className="w-full typo-title-xs text-tx-assistive">
                   재입고 {fmtNum(purchase_power_index.reorder)}회
                 </p>
               )}
 
               {(showSimilarBasisInsight || apiInsight || computedInsight) && (
                 <div className="flex items-center w-full px-3 py-3 my-2 border rounded-md min-h-10 border-line-alt bg-fill-bg">
-                  <p className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+                  <p className="typo-body-sm text-tx-neutral">
                     {showSimilarBasisInsight ? (
                       <>
                         직접 판매 데이터가 없어 유사상품{" "}
@@ -1042,7 +1042,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
                     return (
                       <span
                         key={band}
-                        className={`flex-1 text-center text-xs leading-[1.33] ${isActive ? "font-semibold" : "font-medium"} ${textClass}`}
+                        className={`flex-1 text-center typo-label-xs ${isActive ? "font-semibold" : "font-medium"} ${textClass}`}
                       >
                         {band}
                       </span>
@@ -1059,18 +1059,18 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
           basis="none"이라 그때만 빈 상태로 바뀐다. */}
         <div className={`${TOP_BOX_CLASS} ${PANEL_BG_CLASS}`}>
           <div className="flex items-center w-full gap-2">
-            <span className="text-base font-semibold text-tx-neutral">
+            <span className="typo-title-md text-tx-neutral">
               브랜드 인지도
             </span>
             <BasisBadge basis={brand_index.basis} />
           </div>
           <div className="flex flex-wrap items-baseline w-full gap-2">
-            <p className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-tx-strong">
+            <p className="typo-title-xl text-tx-strong">
               {brand_index.awareness_label ?? "-"}
             </p>
             {/* 스토어 찜 수가 없을 때만 브랜드 검색 데이터 기준임을 안내한다 */}
             {brand_index.store_likes == null && (
-              <p className="text-xs font-semibold leading-[1.33] text-falling">
+              <p className="typo-title-xs text-falling">
                 브랜드 검색 데이터 기준
               </p>
             )}
@@ -1100,7 +1100,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
 
         <div className={`${BOTTOM_BOX_CLASS} ${PANEL_BG_CLASS} @container`}>
           <div className="flex items-center w-full gap-2">
-            <span className="text-base font-semibold text-tx-neutral">
+            <span className="typo-title-md text-tx-neutral">
               아이템 관심도
             </span>
             <BasisBadge basis={itemInterestBasis} />
@@ -1109,12 +1109,12 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
           <div className="flex w-full flex-col gap-1.5">
             {hasInterestLabel ? (
               <div className="flex flex-wrap items-baseline w-full gap-2">
-                <p className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-tx-strong">
+                <p className="typo-title-xl text-tx-strong">
                   {product_index.interest_label}
                 </p>
                 {itemInterestBasis === "similar" ? (
                   data.similar_estimate?.similar_count != null && (
-                    <p className="text-xs font-semibold leading-[1.33] text-falling">
+                    <p className="typo-title-xs text-falling">
                       유사상품 {fmtNum(data.similar_estimate.similar_count)}개
                       평균 분포 기준
                     </p>
@@ -1124,7 +1124,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
                 )}
               </div>
             ) : (
-              <p className="mt-2 w-full text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt">
+              <p className="mt-2 w-full typo-body-sm text-tx-alt">
                 아직 해당 상품의 반응 데이터가 모이기 전이라, <br />
                 유사 스타일의 시장 흐름을 먼저 보여드려요.{" "}
               </p>
@@ -1184,10 +1184,10 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
               기존처럼 칩으로). */}
             {product_index.like_count === 0 && data.item_interest_market ? (
               <div className="flex flex-col w-full gap-1">
-                <span className="text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-strong">
+                <span className="typo-title-sm text-tx-strong">
                   종합 인사이트
                 </span>
-                <p className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+                <p className="typo-body-sm text-tx-neutral">
                   {data.item_interest_market.insight}
                 </p>
               </div>
@@ -1214,7 +1214,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
         {/* 구매 화력도 */}
         <div className={`${BOTTOM_BOX_CLASS} ${PANEL_BG_CLASS}`}>
           <div className="flex items-center w-full gap-1.5">
-            <span className="text-base font-semibold text-tx-neutral">
+            <span className="typo-title-md text-tx-neutral">
               구매 화력도
             </span>
 
@@ -1226,7 +1226,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
           ) : (
             <>
               <div className="flex flex-wrap items-baseline w-full gap-2">
-                <p className="text-xl font-semibold leading-[1.4] tracking-[-0.24px] text-tx-strong">
+                <p className="typo-title-xl text-tx-strong">
                   {purchase_power_index.purchase_label ?? "-"}
                 </p>
                 <HeadlineChange

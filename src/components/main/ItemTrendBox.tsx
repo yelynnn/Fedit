@@ -27,11 +27,11 @@ function formatK(n: number) {
 function ItemTrendBox() {
   return (
     <div>
-      <header className="pl-4 my-6 text-xl font-semibold leading-7">
+      <header className="pl-4 my-6 typo-title-xl">
         아이템 트렌드
       </header>
       <section className="border border-gray-200 rounded-xl w-270">
-        <div className="flex text-sm font-medium items-center justify-center gap-5 p-4 bg-fill-bg-strong text-[#374151] h-13 rounded-t-xl">
+        <div className="flex typo-body-sm items-center justify-center gap-5 p-4 bg-fill-bg-strong text-[#374151] h-13 rounded-t-xl">
           <span className="flex-shrink-0 text-center w-60">트렌드 이미지</span>
           <span className="flex-1 text-center">검색 추이</span>
           <span className="flex-1 text-center">검색량</span>
@@ -49,7 +49,7 @@ function ItemTrendBox() {
                 alt="keyword_image_url"
                 className="object-cover w-20 h-20 rounded-lg"
               />
-              <span className="mt-2 text-sm font-medium">{item.keyword}</span>
+              <span className="mt-2 typo-body-sm">{item.keyword}</span>
             </div>
             <div className="justify-center flex-1">
               <SingleChart charList={item.search_trend} />
@@ -58,7 +58,7 @@ function ItemTrendBox() {
               <span className="font-semibold">
                 {formatK(item.search_volume)}
               </span>
-              <span className="font-normal text-[#6B7280] text-xs">
+              <span className="text-[#6B7280] typo-label-xs">
                 월간 검색
               </span>
             </div>

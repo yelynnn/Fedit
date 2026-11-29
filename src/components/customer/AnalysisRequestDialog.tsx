@@ -24,9 +24,9 @@ const nameKey = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 
 const MODAL_OVERLAY = "fixed inset-0 bg-black/50 flex items-center justify-center z-[10000] p-4";
 const PRIMARY_BUTTON =
-  "h-[46px] flex-1 rounded-md bg-fill-primary type-title-medium text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
+  "h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 const SECONDARY_BUTTON =
-  "h-[46px] flex-1 rounded-md border border-line-alt bg-white type-title-medium text-tx-neutral hover:bg-surface-base";
+  "h-[46px] flex-1 rounded-md border border-line-alt bg-white typo-title-md text-tx-neutral hover:bg-surface-base";
 
 export function AnalysisRequestDialog({ brand, onClose, onRequested }: Props) {
   const parentSelector = useCallback(() => document.getElementById("modal-root") ?? document.body, []);
@@ -95,8 +95,8 @@ export function AnalysisRequestDialog({ brand, onClose, onRequested }: Props) {
             <span className="flex items-center justify-center p-2 rounded-md bg-brand-subtle">
               <Icon icon="ph:check-bold" className="w-6 h-6 text-tx-default" aria-hidden />
             </span>
-            <p className="text-[16px] font-semibold text-tx-strong">신청했어요.</p>
-            <p className="text-[14px] leading-[1.6] text-tx-alt">준비되면 분석할 브랜드에 나타나요.</p>
+            <p className="typo-title-md text-tx-strong">신청했어요.</p>
+            <p className="typo-label-sm text-tx-alt">준비되면 분석할 브랜드에 나타나요.</p>
           </div>
           <button type="button" onClick={onClose} className={PRIMARY_BUTTON}>
             확인
@@ -105,10 +105,10 @@ export function AnalysisRequestDialog({ brand, onClose, onRequested }: Props) {
       ) : (
         <>
           <div className="flex flex-col gap-2">
-            <h2 className="text-[16px] font-semibold leading-[1.5] text-tx-strong break-keep">
+            <h2 className="typo-title-md text-tx-strong break-keep">
               {typing ? "리뷰 분석 신청" : `${brand} 리뷰 분석을 신청할까요?`}
             </h2>
-            <p className="text-[14px] leading-[1.6] text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               {typing && "분석하고 싶은 브랜드를 적어 주세요. "}
               신청하면 1~2일 내로 리뷰를 수집해 고객 분석에 추가해 드려요.
             </p>
@@ -122,19 +122,19 @@ export function AnalysisRequestDialog({ brand, onClose, onRequested }: Props) {
                 }}
                 placeholder="브랜드 이름"
                 autoFocus
-                className="mt-1 h-[42px] w-full rounded-md border border-line-alt px-3 text-[14px] text-tx-default outline-none focus:border-line-neutral"
+                className="mt-1 h-[42px] w-full rounded-md border border-line-alt px-3 typo-label-sm text-tx-default outline-none focus:border-line-neutral"
               />
             )}
             {existing && (
-              <p className="text-[13px] text-tx-alt">
+              <p className="typo-label-sm text-tx-alt">
                 이미 있는 브랜드예요. '+ 브랜드'에서 <b className="font-semibold text-tx-neutral">{existing}</b>
                 {objectParticle(existing)} 골라 분석할 수 있어요.
               </p>
             )}
             {alreadyRequested && (
-              <p className="text-[13px] text-tx-alt">이미 신청한 브랜드예요. 준비되면 분석할 브랜드에 나타나요.</p>
+              <p className="typo-label-sm text-tx-alt">이미 신청한 브랜드예요. 준비되면 분석할 브랜드에 나타나요.</p>
             )}
-            {error && <p className="text-[13px] text-[var(--palette-red-50)]">{error}</p>}
+            {error && <p className="typo-label-sm text-[var(--palette-red-50)]">{error}</p>}
           </div>
           <div className="flex gap-2">
             <button type="button" onClick={onClose} className={SECONDARY_BUTTON}>

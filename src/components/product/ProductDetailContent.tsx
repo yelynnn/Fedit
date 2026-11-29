@@ -534,7 +534,7 @@ export default function ProductDetailContent({
             icon="ph:lock-simple-bold"
             className="w-8 h-8 text-icon-alt"
           />
-          <p className="text-sm text-tx-alt">{detailError}</p>
+          <p className="typo-label-sm text-tx-alt">{detailError}</p>
         </div>
       ) : (
         detailData && (
@@ -579,7 +579,7 @@ export default function ProductDetailContent({
                       rel="noopener noreferrer"
                       // 피그마 9999-36112 — 높이 34px, 여백 2px 8px, 가운데 정렬, 간격 4px, 둥글기 8px,
                       // Overlay/Dim 배경, 14px·500 흰색 + 18px 아이콘
-                      className="flex h-[34px] shrink-0 items-center justify-center gap-1 px-2 py-[2px] rounded-md bg-black/50 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-white whitespace-nowrap"
+                      className="flex h-[34px] shrink-0 items-center justify-center gap-1 px-2 py-[2px] rounded-md bg-black/50 typo-body-sm text-white whitespace-nowrap"
                     >
                       상세페이지
                       <img src={openInNewWhiteIcon} alt="" className="size-[18px] shrink-0" />
@@ -589,7 +589,7 @@ export default function ProductDetailContent({
 
                 {/* {detailData.platform && (
                   <div className="absolute bottom-4 left-4">
-                    <div className="flex items-center justify-center w-5 h-5 text-xs font-medium text-white rounded bg-tx-neutral">
+                    <div className="flex items-center justify-center w-5 h-5 typo-body-xs text-white rounded bg-tx-neutral">
                       {getPlatformLabel(detailData.platform)}
                     </div>
                   </div>
@@ -600,10 +600,10 @@ export default function ProductDetailContent({
                 <div className="flex items-start justify-between ">
                   {/* 피그마 9999-36121 — 브랜드(14px·500 #242628) 아래 카테고리 경로(14px·500 #3D3F41, 사이 20px 사선 아이콘), 간격 4px */}
                   <div className="flex flex-col items-start gap-1 mb-4">
-                    <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-default whitespace-nowrap">
+                    <span className="typo-body-sm text-tx-default whitespace-nowrap">
                       {detailData.brand || "-"}
                     </span>
-                    <div className="flex items-center text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral whitespace-nowrap">
+                    <div className="flex items-center typo-body-sm text-tx-neutral whitespace-nowrap">
                       {mainCategory && <span>{mainCategory}</span>}
                       {mainCategory && subCategory && (
                         <img src={slashIcon} alt="" className="size-5 shrink-0" />
@@ -618,7 +618,7 @@ export default function ProductDetailContent({
                           className="flex items-center gap-1 cursor-pointer group"
                           onClick={() => setBoardDropdownOpen((prev) => !prev)}
                         >
-                          <span className="text-sm font-semibold transition-colors text-tx-neutral group-hover:text-tx-default">
+                          <span className="typo-title-sm transition-colors text-tx-neutral group-hover:text-tx-default">
                             {selectedBoard?.name ?? "폴더명"}
                           </span>
                           <Icon
@@ -631,7 +631,7 @@ export default function ProductDetailContent({
                           <div className="absolute right-0 z-50 w-48 mt-2 overflow-hidden bg-white border shadow-lg top-full rounded-xl border-line-divider">
                             <div className="overflow-y-auto max-h-48">
                               {boards.length === 0 ? (
-                                <div className="px-4 py-3 text-sm text-tx-assistive">
+                                <div className="px-4 py-3 typo-label-sm text-tx-assistive">
                                   보드가 없습니다
                                 </div>
                               ) : (
@@ -639,7 +639,7 @@ export default function ProductDetailContent({
                                   <button
                                     key={b.boardId}
                                     onClick={() => handleSelectBoard(b.boardId)}
-                                    className={`w-full text-left px-4 py-3 text-sm hover:bg-surface-base transition-colors ${
+                                    className={`w-full text-left px-4 py-3 typo-label-sm hover:bg-surface-base transition-colors ${
                                       selectedBoard?.boardId === b.boardId
                                         ? "font-semibold text-tx-default"
                                         : "text-tx-neutral"
@@ -656,7 +656,7 @@ export default function ProductDetailContent({
                                   setBoardDropdownOpen(false);
                                   setCreateBoardOpen(true);
                                 }}
-                                className="flex items-center w-full gap-2 px-4 py-3 text-sm text-left transition-colors text-tx-neutral hover:bg-surface-base"
+                                className="flex items-center w-full gap-2 px-4 py-3 typo-label-sm text-left transition-colors text-tx-neutral hover:bg-surface-base"
                               >
                                 <Icon icon="ph:plus" className="w-4 h-4" />
                                 보드 만들기
@@ -668,7 +668,7 @@ export default function ProductDetailContent({
 
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-1 px-3 py-2 text-base font-semibold text-white rounded-md bg-fill-primary"
+                        className="flex items-center gap-1 px-3 py-2 typo-title-md text-white rounded-md bg-fill-primary"
                       >
                         {isSaved ? "저장됨" : "저장하기"}
                       </button>
@@ -679,7 +679,7 @@ export default function ProductDetailContent({
                 {/* 상품명 — Headline, Text/Normal/Strong, 2줄 넘으면 말줄임 */}
                 <h1
                   title={detailData.product_name}
-                  className="mb-5 self-stretch line-clamp-2 overflow-hidden text-ellipsis break-all type-headline text-tx-strong"
+                  className="mb-5 self-stretch line-clamp-2 overflow-hidden text-ellipsis break-all typo-headline text-tx-strong"
                 >
                   {detailData.product_name}
                 </h1>
@@ -688,11 +688,11 @@ export default function ProductDetailContent({
                   <div className="flex items-center gap-2">
                     {/* 할인가가 없으면 정가를 판매가로, 취소선은 할인 중일 때만 */}
                     {displayPrices.originalPrice && (
-                      <span className="text-sm font-semibold line-through text-tx-assistive">
+                      <span className="typo-title-sm line-through text-tx-assistive">
                         {displayPrices.originalPrice}
                       </span>
                     )}
-                    <span className="text-base font-semibold text-tx-default">
+                    <span className="typo-title-md text-tx-default">
                       {displayPrices.price || "-"}
                     </span>
                   </div>
@@ -700,10 +700,10 @@ export default function ProductDetailContent({
                   <div className="w-[1px] h-4 bg-line-alt" />
 
                   <div className="flex items-center gap-2">
-                    <span className="bg-line-divider px-2 py-1 rounded text-xs font-semibold text-tx-alt">
+                    <span className="bg-line-divider px-2 py-1 rounded typo-title-xs text-tx-alt">
                       성별
                     </span>
-                    <span className="text-xs font-medium text-tx-default">
+                    <span className="typo-body-xs text-tx-default">
                       {detailData.gender || "-"}
                     </span>
                   </div>
@@ -711,10 +711,10 @@ export default function ProductDetailContent({
                   <div className="w-[1px] h-4 bg-line-alt" />
 
                   <div className="flex items-center gap-2">
-                    <span className="bg-line-divider px-2 py-1 rounded text-xs font-semibold text-tx-alt">
+                    <span className="bg-line-divider px-2 py-1 rounded typo-title-xs text-tx-alt">
                       신상 업데이트
                     </span>
-                    <span className="text-xs font-medium text-tx-default">
+                    <span className="typo-body-xs text-tx-default">
                       {releaseText}
                     </span>
                   </div>
@@ -722,13 +722,13 @@ export default function ProductDetailContent({
 
                 <div className="flex gap-2 mt-2 mb-6">
                   {detailData.views && (
-                    <div className="px-3 py-1.5 bg-falling-bg text-[#3E7EFF] text-xs font-semibold rounded-lg">
+                    <div className="px-3 py-1.5 bg-falling-bg text-[#3E7EFF] typo-title-xs rounded-lg">
                       누적조회수{" "}
                       {Number(detailData.views).toLocaleString("ko-KR")}
                     </div>
                   )}
                   {formatSalesCount(detailData.sales) && (
-                    <div className="px-3 py-1.5 bg-data-orange-light text-status-warning text-xs font-semibold rounded-lg">
+                    <div className="px-3 py-1.5 bg-data-orange-light text-status-warning typo-title-xs rounded-lg">
                       누적판매 {formatSalesCount(detailData.sales)}
                     </div>
                   )}
@@ -914,7 +914,7 @@ export default function ProductDetailContent({
           />
           <div className="relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-tx-default">
+              <h2 className="typo-title-xl text-tx-default">
                 보드 만들기
               </h2>
               <button onClick={closeCreateBoard}>
@@ -925,9 +925,9 @@ export default function ProductDetailContent({
               </button>
             </div>
             <div className="px-4 py-3 mb-2 border border-line-divider rounded-xl">
-              <div className="mb-1 text-xs text-tx-assistive">보드 이름</div>
+              <div className="mb-1 typo-label-xs text-tx-assistive">보드 이름</div>
               <input
-                className="w-full text-sm font-semibold text-tx-default outline-none placeholder:font-normal placeholder:text-[#C4C6C8]"
+                className="w-full typo-title-sm text-tx-default outline-none placeholder:font-normal placeholder:text-[#C4C6C8]"
                 placeholder="보드 이름을 입력하세요"
                 value={newBoardName}
                 onChange={(e) => setNewBoardName(e.target.value)}
@@ -935,13 +935,13 @@ export default function ProductDetailContent({
                 autoFocus
               />
             </div>
-            <p className="mb-4 text-xs text-status-error min-h-4">
+            <p className="mb-4 typo-label-xs text-status-error min-h-4">
               {createBoardError}
             </p>
             <button
               onClick={handleCreateBoard}
               disabled={!newBoardName.trim() || isCreatingBoard}
-              className={`w-full py-3 rounded-md font-semibold text-base transition-colors ${
+              className={`w-full py-3 rounded-md typo-title-md transition-colors ${
                 newBoardName.trim() && !isCreatingBoard
                   ? "bg-fill-primary text-white hover:bg-black cursor-pointer"
                   : "bg-surface-base text-tx-assistive cursor-not-allowed"
