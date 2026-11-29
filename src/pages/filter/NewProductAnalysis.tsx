@@ -19,7 +19,11 @@ import {
   isBasicPlan,
   getEffectivePlan,
   isLockedPlan,
+  toBillingPlan,
+  isNewTrial,
 } from "@/stores/SubscriptionStore";
+import { getBrandCap } from "@/lib/brandCap";
+import BoxButton from "@/components/common/BoxButton";
 import { useUIStore } from "@/stores/UIStore";
 import errorIcon from "@/assets/etc/error.svg";
 import SubscriptionLockOverlay from "@/components/common/SubscriptionLockOverlay";
@@ -104,6 +108,7 @@ function NewProductAnalysis() {
   // plan 값은 "basic"으로 와서, plan만 보면 관심 브랜드 설정이 없는 계정에
   // 이 배너가 떠서 "브랜드 선택하기"가 빈 설정 화면으로 갔다.
   const effectivePlan = getEffectivePlan(subscription);
+  const brandCap = getBrandCap(toBillingPlan(effectivePlan), isNewTrial(subscription));
   const showBrandNotice =
     (isDevBannerForce ||
       isBasicPlan(effectivePlan === "none" || effectivePlan === "expired" ? undefined : effectivePlan) ||
@@ -299,24 +304,21 @@ function NewProductAnalysis() {
         ].join(" ")}
       >
         {showBrandNotice && !isDetailOpen && (
+          // 피그마 9743-49318: #EAF2FE·둥글기 12·여백 8·간격 8, 글자 묶음 좌우 4(아이콘 20 + Title(sb)/small #3D3F41), 버튼 Box Buttons primary md
           <div
             data-tour="brand-banner"
-            className="mt-6 flex h-[50px] w-[calc(100%-20px)] flex-shrink-0 items-center justify-between gap-2 rounded-lg bg-data-blue-light px-2 py-2"
+            className="mt-6 flex w-[calc(100%-20px)] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#EAF2FE] p-2"
           >
-            <div className="flex items-center flex-1 min-w-0 gap-2">
-              <img src={errorIcon} alt="" className="flex-shrink-0 w-5 h-5" />
-              <span className="truncate typo-title-sm text-tx-neutral">
-                아직 관심 브랜드를 고르지 않았어요. 관심 브랜드를 고르면 해당
-                브랜드 상품 목록을 확인할 수 있어요.
+            <div className="flex min-w-0 flex-1 items-center gap-2 px-1">
+              <img src={errorIcon} alt="" className="size-5 shrink-0" />
+              <span className="min-w-0 flex-1 truncate typo-title-sm text-[#3D3F41]">
+                아직 브랜드를 고르지 않았어요. 지금은 무신사 기본 데이터를 보고 있어요. 관심 브랜드 {brandCap}개를 고르면
+                분석이 더 정확해져요.
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => openSettingsModal("관심브랜드")}
-              className="flex h-[34px] flex-shrink-0 items-center justify-center gap-1.5 rounded-md bg-fill-primary px-2 py-1 typo-body-sm text-tx-inverse"
-            >
+            <BoxButton kind="primary" size="md" className="shrink-0" onClick={() => openSettingsModal("관심브랜드")}>
               브랜드 선택하기
-            </button>
+            </BoxButton>
           </div>
         )}
         <section

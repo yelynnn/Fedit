@@ -1,50 +1,91 @@
 import { useEffect } from "react";
 import { useProductStore } from "@/stores/ProductStore";
+import { useFilterStore } from "@/stores/FilterStore";
+import { useCompareStore } from "@/stores/CompareStore";
 
-// 상품 상세를 열면 브라우저 기록에 한 칸을 쌓아 둔다.
-// → 트랙패드·마우스 '뒤로 가기'(옆으로 밀기)를 하면 앱을 벗어나 로그인 화면으로 나가지 않고
-//   상세만 닫혀 상품 분석 목록으로 돌아온다. 주소는 바꾸지 않는다(같은 URL, state 표시만).
-const MARK = "fediProductDetail";
+// 앱 안 이동을 브라우저 기록에 쌓는다 — 트랙패드·마우스 '뒤로 가기'(옆으로 밀기)가
+// 로그인 화면으로 나가지 않고 바로 전 화면으로 돌아오게.
+// 주소(URL)는 바꾸지 않고, 기록 한 칸마다 그때의 화면 상태(탭·상품 상세·상품 비교)를 state로 붙여 둔다.
+//  - 탭 이동 / 상세 열기 / 비교 화면 열기 → 한 칸 쌓기
+//  - 상세·비교를 닫기 버튼으로 닫았고 바로 앞 칸이 지금 상태와 같으면 → 한 칸 되돌리기(뒤로 가기를 눌렀을 때와 같게)
+//  - 뒤로/앞으로 가기 → 그 칸의 상태로 화면을 되돌린다
+const KEY = "fediApp";
 
-const hasMark = () => {
+type Snap = { tab: string; detail: string | null; compare: boolean };
+type Entry = Snap & { prev?: Snap };
+
+const read = (): Snap => ({
+  tab: useFilterStore.getState().selectedTab,
+  detail: useProductStore.getState().selectedProductId ?? null,
+  compare: useCompareStore.getState().pageOpen,
+});
+const same = (a?: Snap | null, b?: Snap | null) =>
+  !!a && !!b && a.tab === b.tab && a.detail === b.detail && a.compare === b.compare;
+const base = () => ({ ...((window.history.state as Record<string, unknown> | null) ?? {}) });
+const current = (): Entry | null => {
   const s = window.history.state as Record<string, unknown> | null;
-  return !!s && s[MARK] === true;
+  return (s?.[KEY] as Entry | undefined) ?? null;
 };
 
 export function useProductDetailHistory() {
   useEffect(() => {
-    // 뒤로 가기로 표시가 없는 칸에 오면 상세를 닫는다
+    // 처음 들어온 칸에 지금 상태를 기록해 둔다(이 칸이 앱의 첫 화면)
+    if (!current()) window.history.replaceState({ ...base(), [KEY]: { ...read() } }, "", window.location.href);
+
+    let applying = false;
+    let scheduled = false;
+
+    const sync = () => {
+      scheduled = false;
+      if (applying) return;
+      const now = read();
+      const cur = current();
+      if (same(cur, now)) return;
+      // 닫기 버튼으로 상세·비교를 닫아 바로 앞 칸과 같아졌으면 한 칸 되돌린다
+      if (cur?.prev && same(cur.prev, now)) {
+        applying = true; // 되돌아간 칸의 상태는 지금과 같으니 다시 적용하지 않는다
+        window.history.back();
+        return;
+      }
+      const entry: Entry = { ...now, prev: cur ? { tab: cur.tab, detail: cur.detail, compare: cur.compare } : undefined };
+      window.history.pushState({ ...base(), [KEY]: entry }, "", window.location.href);
+    };
+    // 탭 이동과 상세 닫기가 한 번에 일어나도 한 칸만 쌓이게 묶어서 처리한다
+    const schedule = () => {
+      if (scheduled) return;
+      scheduled = true;
+      queueMicrotask(sync);
+    };
+
     const onPop = () => {
-      const { selectedProductId, setSelectedProductId } = useProductStore.getState();
-      if (selectedProductId && !hasMark()) setSelectedProductId(null);
+      const e = current();
+      if (!e) {
+        applying = false;
+        return;
+      }
+      applying = true;
+      const now = read();
+      if (now.tab !== e.tab) useFilterStore.getState().setSelectedTab(e.tab);
+      if (now.compare !== e.compare) {
+        if (e.compare) useCompareStore.getState().openPage();
+        else useCompareStore.getState().closePage();
+      }
+      if (now.detail !== e.detail) useProductStore.getState().setSelectedProductId(e.detail);
+      // 스토어 변경 알림이 끝난 뒤 다시 기록을 받는다
+      queueMicrotask(() => {
+        applying = false;
+      });
     };
     window.addEventListener("popstate", onPop);
 
-    let prev = useProductStore.getState().selectedProductId;
-    // 새로고침 직후 상세가 열린 채로 복원된 경우에도 한 칸을 쌓아 둔다
-    if (prev && !hasMark()) {
-      const base = (window.history.state as Record<string, unknown> | null) ?? {};
-      window.history.pushState({ ...base, [MARK]: true }, "", window.location.href);
-    }
-    const unsub = useProductStore.subscribe((state) => {
-      const next = state.selectedProductId;
-      if (next === prev) return;
-      const opened = !prev && !!next;
-      const closed = !!prev && !next;
-      prev = next;
-      if (opened && !hasMark()) {
-        // 라우터가 쓰는 기존 state(key·idx)는 그대로 두고 표시만 더한다
-        const base = (window.history.state as Record<string, unknown> | null) ?? {};
-        window.history.pushState({ ...base, [MARK]: true }, "", window.location.href);
-      } else if (closed && hasMark()) {
-        // 닫기 버튼·경로 클릭 등으로 닫았으면 쌓아 둔 칸을 되돌린다
-        window.history.back();
-      }
-    });
-
+    const unsubs = [
+      useFilterStore.subscribe((s, p) => s.selectedTab !== p.selectedTab && schedule()),
+      useProductStore.subscribe((s, p) => s.selectedProductId !== p.selectedProductId && schedule()),
+      useCompareStore.subscribe((s, p) => s.pageOpen !== p.pageOpen && schedule()),
+    ];
     return () => {
       window.removeEventListener("popstate", onPop);
-      unsub();
+      unsubs.forEach((u) => u());
     };
   }, []);
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import key400Icon from "@/assets/etc/key400Icon.svg";
 import { Icon } from "@iconify/react";
 import { PatchChangePassword } from "@/apis/AuthAPI";
 
@@ -135,7 +136,8 @@ export default function ChangePasswordModal({ isOpen, onClose }: Props) {
           <Icon icon="material-symbols:close" className="w-5 h-5" />
         </button>
 
-        <Icon icon="ph:key" className="mt-10 typo-display text-tx-strong" />
+        {/* 피그마 icon/key_400(9743-49970) 24px #3D3F41 */}
+        <img src={key400Icon} alt="" className="mt-10 size-6 shrink-0" />
 
         <h2 className="typo-title-lg text-tx-strong text-center">
           비밀번호 변경
