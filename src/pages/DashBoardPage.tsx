@@ -144,14 +144,14 @@ function DashBoardPage() {
   );
   const canGoPrev = !prevMonth.isBefore(dataStartMonth, "month");
 
-  // "이번달" 버튼 — 어느 달을 보고 있든 오늘 날짜(이번 달)로 바로 복귀한다.
+  // "이번 달" 버튼 — 어느 달을 보고 있든 오늘 날짜(이번 달)로 바로 복귀한다.
   const goToCurrentMonth = () => {
     setSelectedMonth("");
     setCurrentDate(dayjs());
   };
 
   const goToMonth = (value: string) => {
-    // 이번 달을 고르면 "이번달" 버튼과 똑같이 오늘 날짜로 돌아간다
+    // 이번 달을 고르면 "이번 달" 버튼과 똑같이 오늘 날짜로 돌아간다
     // (그 달 1일로 두면 날짜가 01로 보이고, 고른 달이 저장돼 다음 달에도 남았다).
     if (dayjs(`${value}-01`).isSame(dayjs(), "month")) {
       goToCurrentMonth();
@@ -331,7 +331,7 @@ function DashBoardPage() {
                 isCurrentMonth ? "cursor-default" : "hover:bg-fill-bg-strong"
               }`}
             >
-              이번달
+              이번 달
             </button>
 
             <div className="relative">
