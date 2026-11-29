@@ -1,9 +1,9 @@
 import { useState, useMemo, useCallback } from "react";
+import SearchBar from "@/components/common/SearchBar";
 import Modal from "react-modal";
 import { useFilterStore } from "@/stores/FilterStore";
 import IconButton from "@/components/common/IconButton";
 import cancel28Icon from "@/assets/etc/cancel28Icon.svg";
-import search24Icon from "@/assets/etc/search24Icon.svg";
 import check14WhiteIcon from "@/assets/etc/check14WhiteIcon.svg";
 import forwardMedia20Icon from "@/assets/etc/forwardMedia20Icon.svg";
 
@@ -96,15 +96,7 @@ export default function BrandCompareModal({
         </div>
 
         {/* 검색 Bars lg — 높이 48·안쪽 12·둥글기 8·1px #E4E4E4, 16px 500, 안내 문구 #A1A3A5, 오른쪽 검색 아이콘 24 */}
-        <label className="flex h-12 w-full shrink-0 items-center justify-between gap-2 rounded-md border border-[#E4E4E4] bg-white p-3">
-          <input
-            value={keyword}
-            onChange={(e) => setKeyword(e.target.value)}
-            placeholder="브랜드를 입력하세요."
-            className="min-w-0 flex-1 bg-transparent text-base font-medium leading-[1.5] tracking-[-0.08px] text-[#242628] caret-[#56585A] outline-none placeholder:text-[#A1A3A5]"
-          />
-          <img src={search24Icon} alt="" className="size-6 shrink-0" />
-        </label>
+        <SearchBar height={48} value={keyword} onValueChange={setKeyword} placeholder="브랜드를 입력하세요." />
 
         <div className="flex min-h-0 w-full flex-1 flex-col gap-4">
           {/* 개수 + 선택 슬롯 — 14px 500 #6F7173 / 슬롯 Chips: #242628·둥글기 4·좌우 8 위아래 4, 체크 14 + 14px 500 흰색 */}

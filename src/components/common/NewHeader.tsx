@@ -1,4 +1,6 @@
 import { Icon } from "@iconify/react";
+// 비교 추가 아이콘 — 피그마 add_300(20px, #3D3F41)
+import add300Icon20 from "@/assets/etc/add300Icon20.svg";
 import { useEffect, useState } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
 import { useUIStore } from "@/stores/UIStore";
@@ -18,7 +20,6 @@ import gridIcon from "@/assets/etc/gridIcon.svg";
 import storeFilledIcon from "@/assets/etc/storeFilledIcon.svg";
 import arrowBackIcon from "@/assets/etc/arrowBackIcon.svg";
 import bookmarkIcon from "@/assets/etc/bookmarkIcon.svg";
-import addIcon from "@/assets/etc/addIcon.svg";
 import linkIcon from "@/assets/etc/linkIcon.svg";
 import sep16Icon from "@/assets/etc/sep16Icon.svg";
 import moreHorizIcon from "@/assets/etc/moreHorizIcon.svg";
@@ -345,7 +346,7 @@ export default function NewHeader() {
               {isInCompare ? (
                 <Icon icon="ph:check-bold" className={HEADER_ICON_ACTIVE} />
               ) : (
-                <img src={addIcon} alt="" className={`size-5 shrink-0 ${COMPACT_ICON}`} />
+                <img src={add300Icon20} alt="" className={`size-5 shrink-0 ${COMPACT_ICON}`} />
               )}
               <span className={COMPACT_LABEL}>{isInCompare ? "비교 추가됨" : "비교 추가"}</span>
             </button>

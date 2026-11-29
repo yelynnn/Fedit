@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import SearchBar from "@/components/common/SearchBar";
 import Modal from "react-modal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
@@ -415,23 +416,16 @@ export default function InterestBrandModal({
 
         {/* 우: 브랜드 탐색 */}
         <div className="flex flex-col flex-1 h-full overflow-hidden">
-          <div className="flex items-center gap-2 rounded-xl border border-[#E4E4E4] px-4 py-3">
-            <input
-              value={keyword}
-              onChange={(e) => {
-                setKeyword(e.target.value);
-                // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
-                const tab = findTabForKeyword(categories, sourceBrands, e.target.value);
-                if (tab) setActiveTab(tab);
-              }}
-              placeholder="브랜드를 검색하세요."
-              className="flex-1 text-sm outline-none placeholder:text-[#A1A3A5]"
-            />
-            <Icon
-              icon="mingcute:search-line"
-              className="h-5 w-5 flex-shrink-0 text-[#A1A3A5]"
-            />
-          </div>
+          <SearchBar
+            value={keyword}
+            onValueChange={(v) => {
+              setKeyword(v);
+              // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
+              const tab = findTabForKeyword(categories, sourceBrands, v);
+              if (tab) setActiveTab(tab);
+            }}
+            placeholder="브랜드를 검색하세요."
+          />
 
           <div
             ref={tabBarRef}

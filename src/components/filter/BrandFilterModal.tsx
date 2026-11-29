@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import SearchBar from "@/components/common/SearchBar";
 import forwardMedia20Icon from "@/assets/etc/forwardMedia20Icon.svg";
 import Toast from "@/components/common/Toast";
 import Modal from "react-modal";
@@ -13,7 +14,11 @@ import { GetBrandList, PostBrandApply } from "@/apis/AnalysisAPI";
 import { findTabForKeyword, useScrollActiveTabIntoView } from "@/lib/brandTabSearch";
 import { getBrandCap } from "@/lib/brandCap";
 import { INDEX_LETTERS, getIndexKey } from "@/lib/hangulIndex";
-import cancelIcon from "@/assets/etc/cancel.svg";
+import IconButton from "@/components/common/IconButton";
+import cancel28Icon from "@/assets/etc/cancel28Icon.svg";
+import arrowDown24Icon from "@/assets/etc/arrowDown24Icon.svg";
+import checkboxBlankIcon from "@/assets/etc/checkboxBlankIcon.svg";
+import checkboxCheckedIcon from "@/assets/etc/checkboxCheckedIcon.svg";
 
 type ApiCategory = { label: string; brands: string[] };
 type TabKey = "selected" | string;
@@ -427,13 +432,15 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
             : `관심 브랜드(최대 ${brandCap}개)만 이용할 수 있어요`)
           : undefined
       }
-      className={
+      // Chips(피그마 9534-76171) — 좌우 16 위아래 8·둥글기 8·16px 500, 글자는 자르지 않는다(줄바꿈·말줄임 없음)
+      // 기본 #F9FAFB + 1px #E4E4E4 #3D3F41 / 호버 rgba(11,14,15,0.05) / 누름 0.08 / 선택 #0B0E0F·흰 글자(투명 테두리로 크기 유지)
+      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-4 py-2 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] transition-colors ${
         checked
-          ? "inline-flex items-center justify-center gap-2 rounded-md bg-fill-primary-hover px-4 py-2 type-body-medium text-tx-inverse"
+          ? "border-transparent bg-[#0B0E0F] text-white"
           : disabled
-            ? "inline-flex items-center justify-center gap-2 rounded-md border border-line-alt bg-fill-bg-strong px-4 py-2 type-body-medium text-tx-neutral opacity-40 cursor-not-allowed"
-            : "inline-flex items-center justify-center gap-2 rounded-md border border-line-alt bg-fill-bg-strong px-4 py-2 type-body-medium text-tx-neutral hover:bg-fill-hover active:bg-fill-hover"
-      }
+            ? "cursor-not-allowed border-[#E4E4E4] bg-[#F9FAFB] text-[#3D3F41] opacity-40"
+            : "border-[#E4E4E4] bg-[#F9FAFB] text-[#3D3F41] hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"
+      }`}
     >
       {brand}
     </button>
@@ -450,29 +457,23 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       shouldCloseOnOverlayClick
     >
       <div className="flex items-center justify-between">
-        <h2 className="type-title-xlarge text-tx-strong">{selection?.title ?? "브랜드 필터"}</h2>
-        <button onClick={onClose} className="p-1 rounded hover:bg-gray-100">
-          <img src={cancelIcon} alt="" />
-        </button>
+        <h2 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.24px] text-[#0B0E0F]">{selection?.title ?? "브랜드 필터"}</h2>
+        {/* Icon Button lg 40(아이콘 28) — 호버 rgba(11,14,15,0.05) */}
+        <IconButton icon={cancel28Icon} label="닫기" shape="box" size="lg" onClick={onClose} className="shrink-0" />
       </div>
 
-      <div className="flex items-center justify-between h-12 gap-2 px-3 bg-white border rounded-md border-line-alt">
-        <input
-          value={keyword}
-          onChange={(e) => {
-            setKeyword(e.target.value);
-            // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
-            const tab = findTabForKeyword(categories, sourceBrands, e.target.value);
-            if (tab) setActiveTab(tab);
-          }}
-          placeholder="브랜드를 입력하세요."
-          className="flex-1 text-sm bg-transparent outline-none placeholder:text-icon-alt"
-        />
-        <Icon
-          icon="mingcute:search-line"
-          className="flex-shrink-0 w-4 h-4 text-icon-neutral"
-        />
-      </div>
+      {/* Bars lg — 높이 48·안쪽 12·1px #E4E4E4·둥글기 8, 16px 500(안내 #A1A3A5), 검색 아이콘 24 */}
+      <SearchBar
+        height={48}
+        value={keyword}
+        onValueChange={(v) => {
+          setKeyword(v);
+          // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
+          const tab = findTabForKeyword(categories, sourceBrands, v);
+          if (tab) setActiveTab(tab);
+        }}
+        placeholder="브랜드를 입력하세요."
+      />
 
       {keyword.trim() !== "" && visibleBrands.length === 0 && selection?.missing && (
         <MissingBrandRow
@@ -523,7 +524,8 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
         >
           <div
             ref={scrollRef}
-            className="flex items-center gap-6 overflow-x-auto text-base font-semibold border-b whitespace-nowrap border-line-divider scroll-smooth"
+            // Tab — 간격 24, 항목 아래 8·16px 600(기본 #6F7173 / 선택 #0B0E0F + 아래 2px #3D3F41), 아래 구분선 없음
+            className="flex items-center gap-6 overflow-x-auto whitespace-nowrap scroll-smooth"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             onScroll={updateScrollButtons}
           >
@@ -535,10 +537,10 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                   data-tab={key}
                   onClick={() => setActiveTab(key)}
                   className={[
-                    "pb-1 -mb-px shrink-0",
+                    "shrink-0 border-b-2 pb-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] transition-colors",
                     active
-                      ? "text-tx-default border-b-3 border-fill-primary"
-                      : "text-icon-neutral border-b-1 border-transparent hover:text-tx-neutral",
+                      ? "border-[#3D3F41] text-[#0B0E0F]"
+                      : "border-transparent text-[#6F7173] hover:text-[#3D3F41]",
                   ].join(" ")}
                 >
                   {label}
@@ -547,32 +549,34 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
             })}
           </div>
 
+          {/* 탭 넘김 — Icon Button 40(흰 바탕·1px #E4E4E4·둥글기 8·그림자 0 2 8 rgba(0,0,0,0.08), arrow 28)
+              + 탭 쪽으로 흰색 → 투명 그라데이션 120px */}
           {isHovering && hoverSide === "left" && showLeft && (
-            <button
-              onClick={scrollLeftFn}
-              className="absolute left-0 top-[calc(50%-2px)] -translate-y-1/2
-          px-2 py-2 rounded-lg bg-white shadow-[0_4px_8px_rgba(0,0,0,0.10)]
-          border border-line-alt z-10"
-            >
-              <Icon
-                icon="grommet-icons:form-previous"
-                className="w-5 h-5 text-tx-neutral"
-              />
-            </button>
+            <>
+              <div className="pointer-events-none absolute left-0 top-0 z-[5] h-8 w-[120px] bg-gradient-to-r from-white to-white/0" />
+              <button
+                type="button"
+                onClick={scrollLeftFn}
+                aria-label="이전 탭"
+                className="absolute left-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-[#E4E4E4] bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
+              >
+                <img src={arrowDown24Icon} alt="" className="size-7 rotate-90" />
+              </button>
+            </>
           )}
 
           {isHovering && hoverSide === "right" && showRight && (
-            <button
-              onClick={scrollRightFn}
-              className="absolute right-0 top-[calc(50%-2px)] -translate-y-1/2
-          px-2 py-2 rounded-lg bg-white shadow-[0_4px_8px_rgba(0,0,0,0.10)]
-          border border-line-alt z-10"
-            >
-              <Icon
-                icon="grommet-icons:form-next"
-                className="w-5 h-5 text-tx-neutral"
-              />
-            </button>
+            <>
+              <div className="pointer-events-none absolute right-0 top-0 z-[5] h-8 w-[120px] bg-gradient-to-l from-white to-white/0" />
+              <button
+                type="button"
+                onClick={scrollRightFn}
+                aria-label="다음 탭"
+                className="absolute right-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-[#E4E4E4] bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
+              >
+                <img src={arrowDown24Icon} alt="" className="size-7 -rotate-90" />
+              </button>
+            </>
           )}
         </div>
       </div>
@@ -621,24 +625,25 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
         )
       )}
 
-      <div className="flex items-center justify-between text-sm">
-        <div className="font-semibold text-icon-neutral">
+      {/* 개수 줄 — 14px 500 #6F7173, 간격 12 / 전체 선택: 체크박스 24 + 14px 500 #6F7173(간격 8) */}
+      <div className="flex items-center justify-between gap-3 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+        <div className="min-w-0 flex-1">
           {maxPick ? `${totalSelectedCount} / ${maxPick}개` : `${totalSelectedCount}개`}
           {maxPick && (
-            <span className="ml-2 font-normal text-tx-alt">한 번에 최대 {maxPick}개까지 고를 수 있어요</span>
+            <span className="ml-2">한 번에 최대 {maxPick}개까지 고를 수 있어요</span>
           )}
         </div>
         {!maxPick && (
-        <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            className="w-4 h-4 accent-tx-neutral"
-            checked={allVisibleChecked}
-            onChange={toggleAllVisible}
-            disabled={selectableVisibleBrands.length === 0}
-          />
-          <span className="text-icon-neutral">브랜드 전체 선택하기</span>
-        </label>
+        <button
+          type="button"
+          onClick={toggleAllVisible}
+          disabled={selectableVisibleBrands.length === 0}
+          aria-pressed={allVisibleChecked}
+          className="inline-flex shrink-0 cursor-pointer select-none items-center gap-2 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <img src={allVisibleChecked ? checkboxCheckedIcon : checkboxBlankIcon} alt="" className="size-6 shrink-0" />
+          <span className="whitespace-nowrap">브랜드 전체 선택하기</span>
+        </button>
         )}
       </div>
 
@@ -654,9 +659,10 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
             <div
               ref={brandListScrollRef}
               onScroll={handleBrandListScroll}
-              className="h-full pr-8 overflow-y-auto"
+              // 목록 오른쪽에 자모 인덱스(24) + 간격 2 + 스크롤바(12) 자리 — 목록과 인덱스 사이 12
+              className="h-full overflow-y-auto pr-[50px] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-3 [&::-webkit-scrollbar-thumb]:rounded-xl [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-white [&::-webkit-scrollbar-thumb]:bg-[rgba(11,14,15,0.08)]"
             >
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap content-start gap-3">
                 {activeTab === "selected" &&
                   platformList.map((code) => (
                     <button
@@ -665,7 +671,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                       onClick={() =>
                         setPlatformList(platformList.filter((p) => p !== code))
                       }
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-fill-primary-hover type-body-medium text-tx-inverse"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent bg-[#0B0E0F] px-4 py-2 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-white"
                     >
                       {PLATFORM_CODE_TO_LABEL[code] ?? code} 전체
                     </button>
@@ -693,18 +699,20 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                     />
                   );
                 })}
+                {/* 빈 상태 — 피그마 9534-76157: 위 150 띄우고 가운데, 20px 600 #6F7173 */}
                 {visibleBrands.length === 0 && platformList.length === 0 && (
-                  <div className="w-full py-8 text-sm text-center text-icon-neutral">
+                  <div className="flex w-full justify-center pt-[150px] text-center text-[20px] font-semibold leading-[1.4] tracking-[-0.24px] text-[#6F7173]">
                     {activeTab === "selected"
-                      ? "선택된 브랜드가 없어요."
-                      : "검색 결과가 없어요."}
+                      ? "선택된 브랜드가 없어요"
+                      : "검색 결과가 없어요"}
                   </div>
                 )}
               </div>
             </div>
 
             {/* 자모 인덱스 — 스크롤바가 글자보다 오른쪽에 오도록 리스트 위에 오버레이로 배치 */}
-            <div className="absolute inset-y-0 flex flex-col items-center w-6 gap-1 py-1 pointer-events-none right-2">
+            {/* 자모 인덱스 — 폭 24·간격 2, 12px 600 #6F7173(위아래 4), 지금 위치는 24 원 rgba(11,14,15,0.08) */}
+            <div className="pointer-events-none absolute inset-y-0 right-[14px] flex w-6 flex-col items-center justify-center gap-0.5">
               {INDEX_LETTERS.map((letter) => {
                 const available = availableLetters.has(letter);
                 const active = activeLetter === letter;
@@ -715,12 +723,12 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                     onClick={() => jumpToLetter(letter)}
                     disabled={!available}
                     className={[
-                      "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 text-xs transition-colors",
+                      "pointer-events-auto flex size-6 items-center justify-center rounded-full p-1 text-[12px] font-semibold leading-[1.33] transition-colors",
                       active
-                        ? "bg-[var(--color-fill-normal-interaction-pressed)] font-semibold text-tx-strong"
+                        ? "bg-[rgba(11,14,15,0.08)] text-[#6F7173]"
                         : available
-                          ? "text-icon-alt hover:text-tx-neutral"
-                          : "text-line-alt",
+                          ? "text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
+                          : "text-[#BABCBE]",
                     ].join(" ")}
                   >
                     {letter}

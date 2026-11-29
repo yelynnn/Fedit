@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import SearchBar from "@/components/common/SearchBar";
 import Modal from "react-modal";
 import { useEffect, useMemo, useState } from "react";
 import { GetBrandList } from "@/apis/AnalysisAPI";
@@ -76,15 +77,7 @@ function OwnBrandSelectModal({
       </div>
 
       {/* 검색창·칩은 관심 브랜드 모달(InterestBrandModal)과 같은 모양 */}
-      <div className="flex items-center gap-2 mt-5 h-10 rounded-lg border border-[#E4E4E4] px-3">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="브랜드를 검색하세요."
-          className="flex-1 text-sm outline-none placeholder:text-[#A1A3A5]"
-        />
-        <Icon icon="mingcute:search-line" className="h-4 w-4 flex-shrink-0 text-[#A1A3A5]" />
-      </div>
+      <SearchBar className="mt-5" value={query} onValueChange={setQuery} placeholder="브랜드를 검색하세요." />
 
       <div className="max-h-[320px] mt-3 overflow-y-auto">
         {list.length === 0 ? (

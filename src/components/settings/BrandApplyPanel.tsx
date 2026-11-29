@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import SearchBar from "@/components/common/SearchBar";
 import Toast from "@/components/common/Toast";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GetBrandList, PostBrandApply } from "@/apis/AnalysisAPI";
@@ -163,23 +164,16 @@ export default function BrandApplyPanel() {
         찾으시는 브랜드가 없다면 검색 후 신청해보세요.
       </p>
 
-      <div className="flex items-center gap-2 px-4 py-3 border rounded-xl border-line-alt">
-        <input
-          value={keyword}
-          onChange={(e) => {
-            setKeyword(e.target.value);
-            // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
-            const tab = findTabForKeyword(categories, sourceBrands, e.target.value);
-            if (tab) setActiveTab(tab);
-          }}
-          placeholder="브랜드를 검색하세요."
-          className="flex-1 text-sm outline-none placeholder:text-icon-alt"
-        />
-        <Icon
-          icon="mingcute:search-line"
-          className="flex-shrink-0 w-4 h-4 text-icon-alt"
-        />
-      </div>
+      <SearchBar
+        value={keyword}
+        onValueChange={(v) => {
+          setKeyword(v);
+          // 지금 탭에 없으면 그 브랜드가 있는 탭으로 옮긴다
+          const tab = findTabForKeyword(categories, sourceBrands, v);
+          if (tab) setActiveTab(tab);
+        }}
+        placeholder="브랜드를 검색하세요."
+      />
 
       {loading ? (
         <div className="py-10 text-sm text-center text-icon-neutral">
