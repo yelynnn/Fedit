@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import RunwayContainer from "@/components/runway/RunwayContainer";
 import RunwayBox from "@/components/runway/RunwayBox";
@@ -7,31 +7,29 @@ import { Icon } from "@iconify/react";
 import { GetFashionShow } from "@/apis/RunwayAPI";
 import { PostJudge } from "@/apis/AnalysisAPI";
 import QuestionTooltip from "@/components/common/QuestionTooltip";
+import { RUNWAY_SEASONS, useRunwaySeasonStore } from "@/lib/runwaySeasons";
 
 
 
-// 최신 시즌이 위로. 시즌을 고르지 않고 들어오면 데이터가 있는 가장 최신 시즌을 보여준다
-// (2027SS 처럼 목록에 먼저 올려 둔 시즌은 데이터가 들어오면 자동으로 기본이 된다).
-const SEASONS = [
-  { label: "2027 Spring/Summer", value: "2027SS" },
-  { label: "2026 Fall/Winter", value: "2026FW" },
-  { label: "2026 Spring/Summer", value: "2026SS" },
-  { label: "2025 Spring/Summer", value: "2025SS" },
-];
+// 시즌 목록·선택은 헤더(NewHeader)의 "시즌 선택"으로 옮겼다 — 여기서는 URL ?season= 과 기본 시즌만 정한다
+const SEASONS = RUNWAY_SEASONS;
 
 function RunwayPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const requestedSeason = searchParams.get("season");
   // 시즌을 고르지 않았을 때 보여줄 시즌 — 최신 시즌에 데이터가 없으면(404) 다음 시즌으로 내려간다
   const [fallbackIndex, setFallbackIndex] = useState(0);
   const seasonValue = requestedSeason ?? SEASONS[Math.min(fallbackIndex, SEASONS.length - 1)].value;
-  const selectedSeason = SEASONS.find((s) => s.value === seasonValue) ?? SEASONS[0];
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  // 헤더의 시즌 선택이 지금 보이는 시즌을 표시하도록 알려 준다
+  const setCurrentSeason = useRunwaySeasonStore((s) => s.setCurrent);
+  useEffect(() => {
+    setCurrentSeason(seasonValue);
+    return () => setCurrentSeason(null);
+  }, [seasonValue, setCurrentSeason]);
   const [overall, setOverall] = useState<any>(null);
   const [brands, setBrands] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const storageKey = `runway-feedback-${seasonValue}`;
   const [feedback, setFeedback] = useState<"none" | "like" | "dislike">(() => {
@@ -69,15 +67,6 @@ function RunwayPage() {
     PostJudge({ itemcode: seasonValue, column: "runway", judge: -1, feedback: selectedFeedback }).catch(() => {});
   };
 
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -116,10 +105,11 @@ function RunwayPage() {
   }, [seasonValue]);
 
   return (
-    <div className="relative px-16 mx-auto">
+    <div className="relative">
       <div className="mb-2">
         <div className="flex items-center gap-3">
-          <h1 className="text-[28px] font-semibold text-[#111] tracking-tight">
+          {/* 피그마 5908-75194 텍스트 — 제목 Display 28px·600 #0B0E0F / 부제 16px·600 #3D3F41 */}
+          <h1 className="text-[28px] font-semibold leading-[1.36] tracking-[-0.616px] text-[#0B0E0F]">
             Fashion Week Runway Analysis
           </h1>
           <QuestionTooltip
@@ -128,7 +118,7 @@ function RunwayPage() {
           />
         </div>
         <div className="flex items-center gap-3 mt-2">
-          <p className="text-tx-alt text-base font-semibold">
+          <p className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
             주요 브랜드 런웨이 비교 분석 & 시즌 트렌드 인사이트
           </p>
           <div className="flex gap-2">
@@ -154,45 +144,6 @@ function RunwayPage() {
         onSubmit={handleModalSubmit}
         fixed
       />
-
-      <div className="relative mt-5" ref={dropdownRef}>
-        <div
-          className="w-full bg-fill-primary rounded-lg px-6 py-3 flex items-center justify-between cursor-pointer hover:bg-[#1a1a1a] transition-colors"
-          onClick={() => setDropdownOpen((prev) => !prev)}
-        >
-          <div className="flex items-center gap-9">
-            <span className="text-white text-[14px] font-medium">Season Select</span>
-            <span className="text-base font-semibold text-white">
-              {selectedSeason.label}
-            </span>
-          </div>
-          <Icon
-            icon="ph:caret-down-bold"
-            className={`w-5 h-5 text-white transition-transform duration-200 ${dropdownOpen ? "rotate-180" : ""}`}
-          />
-        </div>
-
-        {dropdownOpen && (
-          <div className="absolute z-20 top-full mt-1 w-full bg-white border border-line-alt rounded-lg shadow-lg overflow-hidden">
-            {SEASONS.map((season) => (
-              <button
-                key={season.value}
-                className={`w-full text-left px-6 py-3 text-sm hover:bg-surface-base transition-colors ${
-                  selectedSeason.value === season.value
-                    ? "font-semibold text-black"
-                    : "font-medium text-tx-alt"
-                }`}
-                onClick={() => {
-                  setSearchParams({ season: season.value });
-                  setDropdownOpen(false);
-                }}
-              >
-                {season.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
 
       <div className="w-full h-[1px] bg-line-alt my-6" />
 

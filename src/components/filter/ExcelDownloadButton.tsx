@@ -1,5 +1,4 @@
 import { useUIStore } from "@/stores/UIStore";
-import { Icon } from "@iconify/react/dist/iconify.js";
 import { useEffect, useRef, useState } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
 import { trackExcelDownload } from "@/lib/analytics";
@@ -16,6 +15,9 @@ import {
   type ExcelDownloadUsage,
 } from "@/apis/AnalysisAPI";
 import DateNavNotice from "@/components/main/DateNavNotice";
+import downloadIcon from "@/assets/etc/downloadIcon.svg";
+import spinnerIcon from "@/assets/etc/spinnerIcon.svg";
+import stopIcon from "@/assets/etc/stopIcon.svg";
 import { formatPrice } from "@/lib/price";
 import type { ApiDetail } from "@/types/Product";
 import { formatSalesCount } from "@/lib/utils";
@@ -547,26 +549,40 @@ function ExcelDownloadButton() {
         onClick={isDownloading ? handleCancelDownload : handleDownloadClick}
         disabled={!isDownloading && isDownloadDisabled}
         // 헤더 버튼 공통 규격(NewHeader의 HEADER_BUTTON과 동일)
+        // 다운로드 중 — 피그마 헤더 정의서(9999-37523): #242628 배경, 20px 스피너 + "다운로드 중"(14px·500 흰색)
+        // + 흰 25% 배경 칸(여백 2px, 둥글기 8px) 안 20px 빨간 정지 아이콘
         className={[
-          "flex h-[34px] shrink-0 select-none items-center justify-center gap-[6px] rounded-lg border border-[#E4E4E4] bg-white px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41] transition-colors",
+          "flex h-[34px] shrink-0 select-none items-center justify-center gap-[6px] overflow-hidden rounded-md px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] transition-colors",
+          isDownloading
+            ? "border border-fill-primary bg-fill-primary text-white cursor-pointer"
+            : "border border-[#E4E4E4] bg-white text-[#3D3F41]",
           !isDownloading && isDownloadDisabled
             ? "cursor-not-allowed opacity-40"
-            : "cursor-pointer hover:bg-surface-base",
+            : !isDownloading
+              ? "cursor-pointer hover:bg-surface-base"
+              : "",
         ].join(" ")}
       >
-        <Icon
-          icon={isDownloading ? "ph:stop-circle-fill" : "ph:file-arrow-down"}
-          className="h-[16.25px] w-[13.75px] shrink-0 text-[#3D3F41]"
-        />
-        {isDownloading
-          ? `다운로드 중 ${downloadProgress?.done ?? 0}/${downloadProgress?.total ?? 0} · 중단`
-          : "Excel"}
+        {isDownloading ? (
+          <>
+            <img src={spinnerIcon} alt="" className="size-5 shrink-0 animate-spin" />
+            다운로드 중
+            <span className="flex items-center justify-center p-[2px] rounded-md shrink-0 bg-white/25">
+              <img src={stopIcon} alt="" className="size-5 shrink-0" />
+            </span>
+          </>
+        ) : (
+          <>
+            <img src={downloadIcon} alt="" className="size-5 shrink-0" />
+            Excel
+          </>
+        )}
       </button>
 
       {(isDownloadHovered || showMultiTargetNotice) && (
         <DateNavNotice>
           {isDownloading
-            ? "누르면 다운로드를 중단해요. 이미 받은 파일의 횟수는 그대로 유지돼요."
+            ? `${downloadProgress?.done ?? 0}/${downloadProgress?.total ?? 0} 받는 중 · 누르면 다운로드를 중단해요. 이미 받은 파일의 횟수는 그대로 유지돼요.`
             : hoverNotice}
         </DateNavNotice>
       )}

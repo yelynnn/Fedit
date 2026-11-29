@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useMemo, Fragment } from "react";
-import { Icon } from "@iconify/react";
 import TrendIndexBoxMock from "../product/TrendIndexBoxMock";
 import AIAnalysisBox from "../product/AIAnalysisBox";
 import RankSimilarBox from "./RankSimilarBox";
@@ -51,6 +50,7 @@ import {
   isLockedPlan,
 } from "@/stores/SubscriptionStore";
 import SubscriptionLockOverlay from "@/components/common/SubscriptionLockOverlay";
+import dropdownArrow from "@/assets/etc/dropdownArrow.svg";
 import { trackProductsLoaded } from "@/lib/analytics";
 
 const PLATFORMS = ["무신사", "29CM", "W컨셉", "플랫폼 통합"];
@@ -246,12 +246,12 @@ export default function RankBox() {
         <button
           type="button"
           onClick={() => setIsMonthModalOpen(true)}
-          className="flex items-center gap-1.5 text-base font-semibold text-tx-alt hover:opacity-80 transition-opacity"
+          className="flex items-center gap-2 rounded-md p-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-neutral hover:opacity-80 transition-opacity"
         >
           {isCurrentMonth
             ? `오늘(${dayjs().format("YYYY.MM.DD")})`
             : currentDate.format("YYYY년 M월")}
-          <Icon icon="ph:caret-down" className="w-5 h-5 text-tx-alt" />
+          <img src={dropdownArrow} alt="" className="size-[18px] shrink-0" />
         </button>
 
         <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export default function RankBox() {
         </div>
       </div>
 
-      <div className="flex bg-white border border-gray-200 rounded-[24px] overflow-hidden h-[620px] shadow-sm">
+      <div className="flex bg-white border border-gray-200 rounded-[24px] overflow-hidden h-[620px]">
         <div className="flex flex-col flex-shrink-0 border-r border-gray-200 w-85">
           <div className="flex items-center justify-center text-sm font-semibold text-center text-[#6F7173] border-b border-gray-200 h-9">
             트렌드 항목

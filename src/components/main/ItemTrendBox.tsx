@@ -74,7 +74,7 @@ function ItemTrendBox() {
                   <img
                     src={MAG_LOGO[m.title] || allure}
                     alt={m.title}
-                    className="block rounded-full object-cover w-8 h-8 shadow-[0_4px_4px_rgba(0,0,0,0.15)]"
+                    className="block rounded-full object-cover w-8 h-8"
                   />
                 </a>
               ))}
@@ -85,7 +85,7 @@ function ItemTrendBox() {
                   <img
                     src={r.item_image_url || allure}
                     alt={`related-${idx}`}
-                    className={`w-8 h-8 rounded-full shadow-[0_4px_4px_rgba(0,0,0,0.15)] ${
+                    className={`w-8 h-8 rounded-full ${
                       idx > 0 ? "-ml-2" : ""
                     }`}
                   />

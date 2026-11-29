@@ -168,7 +168,7 @@ const PersonalSignupPage = () => {
             <button
               type="button"
               onClick={handlePrev}
-              className="h-[42px] rounded-[7px] border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[42px] rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전
             </button>
@@ -177,7 +177,7 @@ const PersonalSignupPage = () => {
               type="button"
               disabled={!isFormValid}
               onClick={handleNext}
-              className={`h-[42px] rounded-[7px] text-[14px] font-semibold tracking-[-0.03em] transition ${
+              className={`h-[42px] rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
                 isFormValid
                   ? "bg-fill-primary text-white hover:bg-[#111111]"
                   : "cursor-not-allowed bg-surface-base text-icon-alt"

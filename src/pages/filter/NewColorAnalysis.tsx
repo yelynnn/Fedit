@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 
 import ColorTreeMap from "@/components/color/ColorTreeMap";
 import ColorBar from "@/components/color/ColorBar";
-import { Icon } from "@iconify/react";
-import SubTitleBox from "@/components/main/SubTitleBox";
 import QuestionTooltip from "@/components/common/QuestionTooltip";
 import BrandCompareModal from "@/components/filter/BrandCompareModal";
 import TrendColorBox, {
@@ -14,6 +12,10 @@ import { GetColorGraph, GetTrendColor } from "@/apis/ColorAPI";
 import AnalysisDemoBanner from "@/components/common/AnalysisDemoBanner";
 import { ANALYSIS_DEMO_BRANDS } from "@/lib/analysisDemo";
 import type { BrandColorData, TrendColorItem } from "@/apis/ColorAPI";
+import { useOwnBrandStore } from "@/stores/OwnBrandStore";
+import blockIcon from "@/assets/etc/blockIcon.svg";
+import listIcon from "@/assets/etc/listIcon.svg";
+import add24Icon from "@/assets/etc/add24Icon.svg";
 import AnalysisSeasonSelect, {
   useStoredPeriod,
   readStored,
@@ -101,6 +103,10 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
     TreeMapEntry[]
   >([]);
   const [trendColors, setTrendColors] = useState<TrendColorData[]>([]);
+  // 기본 화면 = 전체 브랜드 색상 + 내 브랜드(설정에서 고른 자사 브랜드). 예시 화면에는 없다
+  const { ownBrand, loaded: ownBrandLoaded, load: loadOwnBrand } = useOwnBrandStore();
+  const [ownEntry, setOwnEntry] = useState<TreeMapEntry | null>(null);
+  const [isAddHovered, setIsAddHovered] = useState(false);
   // 마지막으로 그래프를 불러온 브랜드 필터 — 연도·시즌만 바뀐 재조회인지 구분한다
   const lastBrandsKey = useRef<string | null>(null);
 
@@ -185,6 +191,46 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
     load();
   }, [brandList, isFilterHydrated, demo, periodParams]);
 
+  useEffect(() => {
+    if (!demo && !ownBrandLoaded) loadOwnBrand();
+  }, [demo, ownBrandLoaded, loadOwnBrand]);
+
+  // 내 브랜드 색상 — 관심 브랜드 조회 결과에 있으면 그대로, 없으면 따로 불러온다
+  useEffect(() => {
+    if (demo || !ownBrand) {
+      setOwnEntry(null);
+      return;
+    }
+    const found = allBrandData.find((b) => b.brand === ownBrand);
+    if (found) {
+      setOwnEntry(found);
+      return;
+    }
+    let cancelled = false;
+    GetColorGraph([ownBrand], periodParams)
+      .then((res) => {
+        if (cancelled) return;
+        const entry = Array.isArray(res?.brands)
+          ? res.brands.map(toTreeMapEntry).find((b) => b.brand === ownBrand)
+          : undefined;
+        setOwnEntry(entry ?? { brand: ownBrand, data: [] });
+      })
+      .catch(() => {
+        if (!cancelled) setOwnEntry({ brand: ownBrand, data: [] });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [demo, ownBrand, allBrandData, periodParams]);
+
+  // 화면에 그릴 카드 — 전체, 내 브랜드, 그다음 추가한 경쟁사(내 브랜드와 겹치면 뺀다)
+  const shownBlocks: { entry: TreeMapEntry; isOwn: boolean }[] = displayTreeMapBrands
+    .filter((b) => !(ownEntry && b.brand === ownEntry.brand))
+    .map((entry) => ({ entry, isOwn: false }));
+  if (ownEntry) shownBlocks.splice(Math.min(1, shownBlocks.length), 0, { entry: ownEntry, isOwn: true });
+  const blockTitle = (brand: string, isOwn: boolean) =>
+    isOwn ? "내 브랜드" : brand === "전체" ? "전체 브랜드 색상" : brand;
+
   const handleCompareSubmit = (brands: string[]) => {
     brands.forEach((brandName) => {
       if (displayTreeMapBrands.length >= 3) return;
@@ -205,7 +251,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
   };
 
   return (
-    <div className="px-14">
+    <div>
       {demo && (
         <div className="mt-2">
           <AnalysisDemoBanner brandNames={ANALYSIS_DEMO_BRANDS} />
@@ -220,10 +266,11 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         </div>
         <Icon icon="ph:caret-down-bold" className="w-4 h-4 text-icon-neutral" />
       </div> */}
-      <div className="flex items-start justify-between mt-8 mb-5">
+      <div className="flex items-end justify-between gap-2 mt-8 mb-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-3">
-            <header className="text-xl font-semibold tracking-tight text-tx-neutral">
+          <div className="flex items-center gap-2">
+            {/* Headline — 24px·600·133%·-0.48px, #0B0E0F */}
+            <header className="text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
               색상 비중 비교
             </header>
             <QuestionTooltip
@@ -231,7 +278,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
               infoText="최대 2개 브랜드를 선택해 각 브랜드에서 가장 많이 출시한 상위 5개 색상의 비중과 관련 상품을 비교해 볼 수 있어요."
             />
           </div>
-          <p className="pl-1 text-base font-medium leading-6 text-icon-neutral">
+          <p className="text-base font-medium leading-[1.5] tracking-[-0.08px] text-tx-alt">
             세부 톤까지 확장된 색상 흐름을 브랜드 단위로 확인해보세요.
           </p>
         </div>
@@ -241,18 +288,20 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
           <AnalysisSeasonSelect value={period} onChange={setPeriod} />
         )}
         {/* 뷰 전환 버튼 그룹 */}
-        <div className="flex items-center p-1 border bg-surface-base rounded-xl border-surface-base shrink-0">
+        <div className="flex items-start gap-1 border rounded-md bg-fill-bg-strong border-[#F6F8FA] shrink-0">
           <button
             onClick={() => setViewMode("grid")}
-            className={`p-2 rounded-lg transition-all ${viewMode === "grid" ? "bg-white text-tx-neutral border border-line-alt shadow-sm" : "text-icon-alt"}`}
+            aria-label="블록형으로 보기"
+            className={`flex size-[34px] items-center justify-center rounded-md border p-1 transition-all ${viewMode === "grid" ? "bg-white border-line-alt" : "border-transparent"}`}
           >
-            <Icon icon="ph:grid-nine" className="w-5 h-5" />
+            <img src={blockIcon} alt="" className="size-[22px] shrink-0" />
           </button>
           <button
             onClick={() => setViewMode("list")}
-            className={`p-2 rounded-lg transition-all ${viewMode === "list" ? "bg-white text-tx-neutral border border-line-alt shadow-sm" : "text-icon-alt"}`}
+            aria-label="리스트형으로 보기"
+            className={`flex size-[34px] items-center justify-center rounded-md border p-1 transition-all ${viewMode === "list" ? "bg-white border-line-alt" : "border-transparent"}`}
           >
-            <Icon icon="fa7-solid:list-ul" className="w-5 h-5" />
+            <img src={listIcon} alt="" className="size-6 shrink-0" />
           </button>
         </div>
         </div>
@@ -266,27 +315,28 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         </div>
       ) : (
         <div className="flex items-start w-full gap-5 transition-all duration-500">
-          {displayTreeMapBrands.map((block) => (
-            <div key={block.brand} className="flex-1 min-w-0">
+          {shownBlocks.map(({ entry: block, isOwn }) => (
+            <div key={`${isOwn ? "own" : "cmp"}-${block.brand}`} className="flex-1 min-w-0">
               {viewMode === "grid" ? (
                 <ColorTreeMap
-                  title={block.brand}
+                  title={blockTitle(block.brand, isOwn)}
+                  subtitle={isOwn ? block.brand : undefined}
                   data={block.data}
                   onClose={
-                    block.brand !== "전체"
+                    block.brand !== "전체" && !isOwn
                       ? () => handleRemoveTreeMap(block.brand)
                       : undefined
                   }
                 />
               ) : (
                 <ColorBar
-                  title={block.brand}
+                  title={isOwn ? `내 브랜드 · ${block.brand}` : block.brand}
                   // "전체" 블록은 브랜드명이 없으니, 사용자가 선택한 모든
                   // 브랜드(brandList)를 brand=A&brand=B... 로 반복 전송한다.
                   brand={block.brand === "전체" ? brandList : block.brand}
                   data={block.data}
                   onClose={
-                    block.brand !== "전체"
+                    block.brand !== "전체" && !isOwn
                       ? () => handleRemoveTreeMap(block.brand)
                       : undefined
                   }
@@ -296,44 +346,47 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
             </div>
           ))}
 
-          {/* 브랜드 추가하기 버튼 */}
+          {/* 브랜드 추가 버튼 — 너비 40px, #F9FAFB, 테두리 #E4E4E4, 둥글기 8px. 호버 시 툴팁 */}
           {!demo && displayTreeMapBrands.length < 3 && (
-            <button
-              onClick={() => setCompareModalOpen(true)}
-              className={`
-              flex flex-col items-center justify-center h-91
-              bg-surface-base border-2 border-dashed border-line-divider rounded-xl
-              hover:bg-surface-base transition-all group shrink-0
-              ${displayTreeMapBrands.length === 1 ? "w-70" : "w-30"}
-            `}
-            >
-              <div className="flex flex-col items-center justify-center gap-3">
-                <span className="text-sm font-semibold text-tx-neutral group-hover:text-tx-alt whitespace-nowrap">
-                  브랜드 추가하기
-                </span>
-
-                <div className="w-6 h-6 flex items-center justify-center rounded-full border-1 border-[#6F7173] text-tx-alt group-hover:border-[#495057] group-hover:text-tx-alt">
-                  <Icon
-                    icon="lucide:plus"
-                    width="16"
-                    height="16"
-                    className="stroke-[3]"
-                  />
+            <div className="relative shrink-0">
+              <button
+                onClick={() => setCompareModalOpen(true)}
+                onMouseEnter={() => setIsAddHovered(true)}
+                onMouseLeave={() => setIsAddHovered(false)}
+                aria-label="비교 분석 대상 브랜드 추가하기"
+                className="flex h-[366px] w-10 flex-col items-center justify-center rounded-md border border-line-alt bg-fill-bg-strong transition-colors hover:bg-surface-base"
+              >
+                <img src={add24Icon} alt="" className="size-6 shrink-0" />
+              </button>
+              {isAddHovered && (
+                <div className="pointer-events-none absolute bottom-[calc(50%+20px)] left-1/2 z-50 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
+                  <div className="rounded-md bg-black/75 px-2 py-1 text-center text-xs font-medium leading-[1.33] text-white whitespace-nowrap">
+                    비교 분석 대상
+                    <br />
+                    브랜드 추가하기
+                  </div>
+                  <div className="h-[5px] w-2 bg-black/75 [clip-path:polygon(0_0,100%_0,50%_100%)]" />
                 </div>
-              </div>
-            </button>
+              )}
+            </div>
           )}
         </div>
       )}
-      <SubTitleBox
-        title="신규 주목 색상"
-        label="트렌드 색상"
-        infoText="선택한 경쟁사 브랜드의 최근 3개월 출시 증가율과 동시 채택 여부를 분석해 새롭게 주목받는 색상을 보여드려요. 분석 대상이 없으면 전체 브랜드를 기준으로 제공해요."
-      />
-      <p className="mt-1 mb-4 text-base font-medium leading-6 text-icon-neutral">
-        모든 경쟁사가 소량으로 동시 출시 중인 유행 색상입니다.
-      </p>
-      <div className="grid items-start grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-col gap-2 mt-14 mb-4">
+        <div className="flex items-center gap-2">
+          <header className="text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
+            신규 주목 색상
+          </header>
+          <QuestionTooltip
+            label="트렌드 색상"
+            infoText="선택한 경쟁사 브랜드의 최근 3개월 출시 증가율과 동시 채택 여부를 분석해 새롭게 주목받는 색상을 보여드려요. 분석 대상이 없으면 전체 브랜드를 기준으로 제공해요."
+          />
+        </div>
+        <p className="text-base font-medium leading-[1.5] tracking-[-0.08px] text-tx-alt">
+          모든 경쟁사가 소량으로 동시 출시 중인 유행 색상입니다.
+        </p>
+      </div>
+      <div className="grid items-start grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {(demo && trendColors.length === 0 ? DEMO_TREND_COLORS : trendColors).map((item) => (
           <TrendColorBox
             key={item.rank}
@@ -346,7 +399,10 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         isOpen={isCompareModalOpen}
         onClose={() => setCompareModalOpen(false)}
         onSubmit={handleCompareSubmit}
-        alreadyAdded={displayTreeMapBrands.map((b) => b.brand)}
+        alreadyAdded={[
+          ...displayTreeMapBrands.map((b) => b.brand),
+          ...(ownEntry ? [ownEntry.brand] : []),
+        ]}
       />
     </div>
   );

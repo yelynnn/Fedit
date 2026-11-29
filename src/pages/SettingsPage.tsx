@@ -36,6 +36,13 @@ import {
   useSimulatedSubscription,
   isLegacyBasicTrial, isNewTrial } from "@/stores/SubscriptionStore";
 import cancelIcon from "@/assets/planCard/cancel.svg";
+import settingAccountIcon from "@/assets/etc/settingAccountIcon.svg";
+import settingAlarmIcon from "@/assets/etc/settingAlarmIcon.svg";
+import settingChatDoubleIcon from "@/assets/etc/settingChatDoubleIcon.svg";
+import settingBookIcon from "@/assets/etc/settingBookIcon.svg";
+import settingStoreIcon from "@/assets/etc/settingStoreIcon.svg";
+import settingCreditCardIcon from "@/assets/etc/settingCreditCardIcon.svg";
+import settingHelpIcon from "@/assets/etc/settingHelpIcon.svg";
 import InterestBrandModal from "@/components/billing/InterestBrandModal";
 import {
   REQUIRED_COUNT,
@@ -232,8 +239,8 @@ const NAV_GROUPS: {
   {
     title: "설정",
     items: [
-      { id: "내정보", label: "내 정보", icon: "ph:user-circle" },
-      { id: "알림", label: "알림", icon: "ph:bell" },
+      { id: "내정보", label: "내 정보", icon: settingAccountIcon },
+      { id: "알림", label: "알림", icon: settingAlarmIcon },
     ],
   },
   {
@@ -242,27 +249,28 @@ const NAV_GROUPS: {
       {
         id: "FEDI대화",
         label: "FEDI 채팅 목록",
-        icon: "mynaui:chat-messages",
+        icon: settingChatDoubleIcon,
       },
-      { id: "사용가이드", label: "AI 사용 가이드", icon: "ph:device-tablet" },
+      { id: "사용가이드", label: "AI 사용 가이드", icon: settingBookIcon },
+    ],
+  },
+  // 피그마 9743-55538 순서 — 설정 · 에이전트 · 사용 권한 및 청구 · 고객 지원
+  {
+    title: "사용 권한 및 청구",
+    items: [
+      { id: "관심브랜드", label: "관심 브랜드 설정", icon: settingStoreIcon },
+      { id: "구독", label: "구독 관리", icon: settingCreditCardIcon },
     ],
   },
   {
     title: "고객 지원",
     items: [
-      { id: "FAQ", label: "FAQ / 1:1 문의", icon: "ph:question" },
+      { id: "FAQ", label: "FAQ / 1:1 문의", icon: settingHelpIcon },
       {
         id: "브랜드입점신청",
         label: "브랜드 분석 신청",
-        icon: "ph:storefront",
+        icon: settingStoreIcon,
       },
-    ],
-  },
-  {
-    title: "사용 권한 및 청구",
-    items: [
-      { id: "관심브랜드", label: "관심 브랜드 설정", icon: "ph:storefront" },
-      { id: "구독", label: "구독 관리", icon: "ph:credit-card" },
     ],
   },
 ];
@@ -749,8 +757,9 @@ export default function SettingsPage() {
           {/* Nav groups */}
           <div className="flex-1 flex flex-col w-full gap-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {NAV_GROUPS.map((group) => (
-              <div key={group.title} className="flex flex-col gap-0.5">
-                <p className="px-2 mb-1 text-xs font-semibold tracking-wider uppercase text-tx-assistive">
+              // 피그마 설정 메뉴(9743-55538): 그룹 제목 12px·500 #6F7173(좌우 8px), 제목·메뉴 간격 4px
+              <div key={group.title} className="flex flex-col gap-1">
+                <p className="px-2 text-[12px] font-medium leading-[1.33] text-tx-alt">
                   {group.title}
                 </p>
                 {group.items
@@ -766,17 +775,26 @@ export default function SettingsPage() {
                     <button
                       key={item.id}
                       onClick={() => setActive(item.id)}
-                      className={`w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+                      // 메뉴 줄 — 높이 36px, 여백 8px, 아이콘·글씨 간격 12px, 둥글기 8px, 14px·500
+                      // 선택: 배경 rgba(11,14,15,0.08), 글씨 #242628·아이콘 #3D3F41 / 기본: 글씨 #3D3F41·아이콘 #6F7173
+                      className={`group w-full flex h-9 items-center gap-3 overflow-hidden text-left p-2 rounded-md text-[14px] font-medium leading-[1.43] tracking-[-0.07px] transition-colors ${
                         active === item.id
-                          ? "bg-[rgba(11,14,15,0.08)] text-tx-strong"
-                          : "text-tx-alt hover:bg-[rgba(11,14,15,0.08)]"
+                          ? "bg-[rgba(11,14,15,0.08)] text-[#242628]"
+                          : "text-[#3D3F41] hover:bg-[rgba(11,14,15,0.05)]"
                       }`}
                     >
-                      <Icon
-                        icon={item.icon}
-                        className="flex-shrink-0 w-4 h-4"
+                      {/* 24px 아이콘 — 그림 모양만 쓰고 색은 상태에 따라 칠한다 */}
+                      <span
+                        aria-hidden
+                        className={`size-6 shrink-0 ${active === item.id ? "bg-[#3D3F41]" : "bg-[#6F7173]"}`}
+                        style={{
+                          maskImage: `url("${item.icon}")`,
+                          WebkitMaskImage: `url("${item.icon}")`,
+                          maskSize: "100% 100%",
+                          WebkitMaskSize: "100% 100%",
+                        }}
                       />
-                      {item.label}
+                      <span className="flex-1 min-w-0 truncate">{item.label}</span>
                     </button>
                   ))}
               </div>
@@ -787,7 +805,7 @@ export default function SettingsPage() {
               이제 Enterprise 전용이라 Basic·Pro 둘 다에게 노출한다. */}
           {currentPlan !== "enterprise" && (
             <div className="w-full shrink-0">
-              <div className="flex flex-col items-start self-stretch gap-3 p-3 rounded-xl border border-[#E4E4E4] bg-white shadow-[0_2px_6px_0_rgba(0,0,0,0.06)]">
+              <div className="flex flex-col items-start self-stretch gap-3 p-3 rounded-xl border border-[#E4E4E4] bg-white">
                 <p className="text-sm font-semibold text-tx-strong">
                   FEDIT Enterprise
                 </p>
@@ -855,7 +873,7 @@ export default function SettingsPage() {
                   </div>
                   <button
                     onClick={() => setShowPasswordModal(true)}
-                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-lg border border-[#E4E4E4] bg-white text-sm font-semibold text-tx-neutral hover:bg-surface-base transition-colors whitespace-nowrap"
+                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-md border border-[#E4E4E4] bg-white text-sm font-semibold text-tx-neutral hover:bg-surface-base transition-colors whitespace-nowrap"
                   >
                     변경하기
                   </button>
@@ -877,7 +895,7 @@ export default function SettingsPage() {
                   </div>
                   <button
                     onClick={handleLogout}
-                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-lg border border-[#E4E4E4] bg-white text-sm font-semibold text-tx-neutral hover:bg-surface-base transition-colors whitespace-nowrap"
+                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-md border border-[#E4E4E4] bg-white text-sm font-semibold text-tx-neutral hover:bg-surface-base transition-colors whitespace-nowrap"
                   >
                     로그아웃
                   </button>
@@ -898,7 +916,7 @@ export default function SettingsPage() {
                       setWithdrawReason(null);
                       setWithdrawStep("stats");
                     }}
-                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-lg bg-[#FEE4E2] text-status-error text-sm font-semibold hover:bg-red-100 transition-colors whitespace-nowrap"
+                    className="flex h-[34px] px-2 py-1 justify-center items-center gap-1.5 rounded-md bg-[#FEE4E2] text-status-error text-sm font-semibold hover:bg-red-100 transition-colors whitespace-nowrap"
                   >
                     회원 탈퇴
                   </button>
@@ -1223,7 +1241,7 @@ export default function SettingsPage() {
                     <button
                       onClick={handleSendInquiry}
                       disabled={isSendingInquiry || !inquiryContent.trim()}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-[#111827] text-white rounded-xl text-sm font-semibold hover:bg-black transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-[#111827] text-white rounded-md text-sm font-semibold hover:bg-black transition-colors whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {isSendingInquiry ? "전송 중..." : "문의 보내기"}
                     </button>
@@ -1238,7 +1256,8 @@ export default function SettingsPage() {
             {/* ── 관심 브랜드 설정 ── */}
             {active === "관심브랜드" &&
               (currentPlan === "basic" || currentPlan === "pro") && (
-                <div className="max-w-[680px]">
+                // 피그마(9743-55809): 관심 브랜드 설정 내용은 오른쪽 영역 가운데 — 폭 668px, 좌우 64px·위 48px 여백
+                <div className="max-w-[668px] mx-auto mt-3">
                   <h1 className="text-2xl font-semibold text-[#0B0E0F]">
                     관심 브랜드 설정
                   </h1>
@@ -1354,7 +1373,7 @@ export default function SettingsPage() {
 
             {/* Enterprise·관리자(요금제와 무관): 관심 브랜드 제한이 없어 자사 브랜드만 전체 브랜드에서 고른다 */}
             {active === "관심브랜드" && (currentPlan === "enterprise" || isAdmin) && currentPlan !== "basic" && currentPlan !== "pro" && (
-              <div className="max-w-[680px]">
+              <div className="max-w-[668px] mx-auto mt-3">
                 <h1 className="text-2xl font-semibold text-[#0B0E0F]">
                   관심 브랜드 설정
                 </h1>
@@ -1657,7 +1676,7 @@ export default function SettingsPage() {
                                 setPendingPlan(plan.key);
                               }
                             }}
-                            className={`flex h-[34px] px-2 py-1 justify-center items-center w-full rounded-lg text-sm font-semibold transition-colors ${
+                            className={`flex h-[34px] px-2 py-1 justify-center items-center w-full rounded-md text-sm font-semibold transition-colors ${
                               isCurrent || isFreeDisabled
                                 ? "border border-[#E4E4E4] bg-[#E4E4E4] text-[#A1A3A5] cursor-default"
                                 : "border border-line-divider bg-white text-[#3D3F41] hover:bg-surface-base cursor-pointer disabled:opacity-60 disabled:cursor-default"
@@ -2073,7 +2092,7 @@ export default function SettingsPage() {
               <button
                 onClick={handleCancelSubscription}
                 disabled={isCanceling}
-                className="flex-1 py-3 text-sm font-semibold text-white transition-colors bg-status-error rounded-xl hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex-1 py-3 text-sm font-semibold text-white transition-colors bg-status-error rounded-md hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isCanceling ? "해지 처리 중..." : "해지하기"}
               </button>
@@ -2144,7 +2163,7 @@ export default function SettingsPage() {
             <div className="flex gap-3">
               <button
                 onClick={closePendingPlanModal}
-                className="flex-1 py-3 text-sm font-semibold transition-colors border border-line-divider rounded-xl text-tx-neutral hover:bg-surface-base"
+                className="flex-1 py-3 text-sm font-semibold transition-colors border border-line-divider rounded-md text-tx-neutral hover:bg-surface-base"
               >
                 취소
               </button>

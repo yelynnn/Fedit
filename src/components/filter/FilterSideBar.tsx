@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
-import { Icon } from "@iconify/react";
+import arrowDown24Icon from "@/assets/etc/arrowDown24Icon.svg";
+import resetIcon from "@/assets/etc/resetIcon.svg";
 import NewFilterOption from "./NewFilterOption";
 import useFilteredData from "@/lib/filteredData";
 import { GetSeasonList } from "@/apis/AnalysisAPI";
@@ -11,6 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+// 연도·시즌 선택칸 — 높이 34px, 흰 배경, 여백 12/8px, 14px·600 #3D3F41, 화살표 24px(기본 화살표는 숨김)
+const SELECT_TRIGGER =
+  "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none px-3 py-2 text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
 
 // 연도 필터에 보여 줄 가장 이른 연도
 const MIN_FILTER_YEAR = 2020;
@@ -52,15 +57,18 @@ function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void 
   return (
     <aside
       data-tour="filter-panel"
-      className="flex flex-col gap-3 w-53 h-fit p-2 bg-surface-base rounded-xl "
+      // 패널 — 너비 210px, #F9FAFB, 테두리 #E4E4E4, 둥글기 12px, 여백 8px, 간격 12px
+      className="flex flex-col gap-3 w-[210px] h-fit max-h-full min-h-0 p-2 bg-fill-bg-strong border border-line-alt rounded-lg"
     >
-      <div className="flex w-full gap-2">
+      {/* 연도·시즌 — 높이 34px 흰 칸 두 개, 간격 4px, 위쪽 모서리만 둥글게 */}
+      <div className="flex w-full gap-1 overflow-hidden rounded-t-lg shrink-0">
         <Select
           value={selectedYear}
           onValueChange={(v) => setSelectedYear(v === "all" ? "" : v)}
         >
-          <SelectTrigger className="flex-1 h-10 bg-white rounded-tl-lg border-none text-sm font-semibold text-tx-neutral shadow-none focus:ring-0 [&>span]:font-medium">
+          <SelectTrigger className={SELECT_TRIGGER}>
             <SelectValue placeholder="년도" />
+            <img src={arrowDown24Icon} alt="" className="size-6 shrink-0" />
           </SelectTrigger>
           <SelectContent className="rounded-xl border-line-divider">
             <SelectItem value="all">전체</SelectItem>
@@ -76,8 +84,9 @@ function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void 
           value={selectedSeason}
           onValueChange={(v) => setSelectedSeason(v === "all" ? "" : v)}
         >
-          <SelectTrigger className="flex-1 h-10 bg-white rounded-tr-lg border-none text-sm font-medium text-tx-neutral shadow-none focus:ring-0 [&>span]:font-medium">
+          <SelectTrigger className={SELECT_TRIGGER}>
             <SelectValue placeholder="시즌" />
+            <img src={arrowDown24Icon} alt="" className="size-6 shrink-0" />
           </SelectTrigger>
           <SelectContent className="rounded-xl border-line-divider">
             <SelectItem value="all">전체</SelectItem>
@@ -87,7 +96,8 @@ function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void 
         </Select>
       </div>
 
-      <div className="flex flex-col gap-3">
+      {/* 필터 항목 — 선택이 많아 길어지면 이 영역만 스크롤하고, 연도·시즌과 초기화 버튼은 늘 보인다 */}
+      <div className="flex flex-col flex-1 min-h-0 gap-4 overflow-y-auto [scrollbar-width:thin]">
         <NewFilterOption
           filterName="성별"
           filterList={data.selectedGenders}
@@ -131,9 +141,9 @@ function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void 
           resetFilter();
           resetSeason();
         }}
-        className="flex items-center justify-center gap-2 w-full h-8 bg-white rounded-lg border border-line-divider text-tx-neutral text-sm font-medium shadow-sm hover:bg-gray-50 active:scale-95 transition-all"
+        className="flex shrink-0 items-center justify-center gap-[6px] w-full h-[34px] px-2 py-1 bg-white rounded-md border border-line-alt text-tx-neutral text-sm font-medium leading-[1.43] tracking-[-0.07px] hover:bg-gray-50 active:scale-95 transition-all"
       >
-        <Icon icon="nrk:rotate" className="w-4 h-4 text-tx-neutral" />
+        <img src={resetIcon} alt="" className="size-5 shrink-0" />
         <span>초기화</span>
       </button>
     </aside>

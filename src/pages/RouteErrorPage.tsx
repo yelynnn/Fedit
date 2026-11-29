@@ -28,14 +28,14 @@ export default function RouteErrorPage() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="flex items-center justify-center w-full h-12 rounded-lg bg-fill-primary type-title-small text-tx-inverse hover:bg-fill-primary-hover"
+            className="flex items-center justify-center w-full h-12 rounded-md bg-fill-primary type-title-small text-tx-inverse hover:bg-fill-primary-hover"
           >
             새로고침
           </button>
           <button
             type="button"
             onClick={() => window.location.assign("/")}
-            className="flex items-center justify-center w-full h-12 bg-white border rounded-lg border-line-alt type-title-small text-tx-neutral hover:bg-surface-base"
+            className="flex items-center justify-center w-full h-12 bg-white border rounded-md border-line-alt type-title-small text-tx-neutral hover:bg-surface-base"
           >
             처음 화면으로
           </button>

@@ -696,7 +696,7 @@ function buildInsight(
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div className="grid h-[224px] w-full place-items-center rounded-[20px] border border-line-alt text-sm text-tx-alt">
+    <div className="grid h-[224px] w-full place-items-center rounded-lg border border-line-alt text-sm text-tx-alt">
       {text}
     </div>
   );
@@ -901,7 +901,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
         : "보합세";
 
   return (
-    <div className="w-full overflow-hidden rounded-[20px] border border-line-alt">
+    <div className="w-full overflow-hidden rounded-lg border border-line-alt">
       <div className="grid grid-cols-2 divide-x divide-y divide-line-alt">
         {/* 통합 지수 */}
         <div className={`${TOP_BOX_CLASS} ${INTEGRATED_BG_CLASS}`}>

@@ -35,7 +35,7 @@ function SessionExpiredModal() {
 
         <button
           onClick={handleConfirm}
-          className="w-full h-12 rounded-xl bg-fill-primary text-white text-base font-semibold"
+          className="w-full h-12 rounded-md bg-fill-primary text-white text-base font-semibold"
         >
           로그인하기
         </button>

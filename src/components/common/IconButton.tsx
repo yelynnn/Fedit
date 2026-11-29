@@ -1,0 +1,79 @@
+import type { ButtonHTMLAttributes } from "react";
+
+// 피그마 Icon Button 컴포넌트(type × shape × size × state) — 코드에서는 type 을 variant 로 받는다
+// - tertiary: 바탕 없음 → 호버 rgba(11,14,15,0.05) → 누름 0.08, 아이콘 #6F7173(사용 불가 #BABCBE)
+// - secondary: 흰 바탕 + 1px #E4E4E4 → 호버 0.05 → 누름 0.08, 사용 불가 바탕 #E4E4E4
+// - size: sm 28px(아이콘 20) · md 34px(아이콘 24) · lg 40px(아이콘 28)
+// - shape: circle(sm은 동그라미, md·lg 는 둥글기 8px) · box(둥글기 8px)
+// 아이콘은 그림 모양만 쓰고 색은 상태에 따라 칠한다(마스크).
+
+type Size = "sm" | "md" | "lg";
+
+const SIZE: Record<Size, { box: string; icon: string }> = {
+  sm: { box: "size-7 p-1", icon: "size-5" },
+  md: { box: "size-[34px] p-1", icon: "size-6" },
+  lg: { box: "size-10 p-2", icon: "size-7" },
+};
+
+interface Props extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
+  icon: string;
+  label: string;
+  variant?: "tertiary" | "secondary";
+  shape?: "circle" | "box";
+  size?: Size;
+  // 메뉴가 열려 있는 등 눌린 상태를 유지할 때
+  pressed?: boolean;
+  // 아이콘 색을 정의서와 다르게 써야 할 때만(기본 #6F7173)
+  iconColor?: string;
+}
+
+export default function IconButton({
+  icon,
+  label,
+  variant = "tertiary",
+  shape = "circle",
+  size = "md",
+  pressed = false,
+  iconColor,
+  disabled,
+  className = "",
+  ...rest
+}: Props) {
+  // 아이콘: secondary · box · md 는 22px, secondary 의 md·lg 는 #3D3F41(누름 #242628), 나머지는 #6F7173
+  const iconSize = variant === "secondary" && shape === "box" && size === "md" ? "size-[22px]" : SIZE[size].icon;
+  const color =
+    iconColor ??
+    (variant === "secondary" && size !== "sm" ? (pressed ? "bg-[#242628]" : "bg-[#3D3F41]") : "bg-[#6F7173]");
+  const radius = shape === "circle" && (size === "sm" || variant === "secondary") ? "rounded-full" : "rounded-md";
+  const surface =
+    variant === "secondary"
+      ? disabled
+        ? "bg-[#E4E4E4] border border-[#F6F8FA]"
+        : `border border-[#E4E4E4] ${pressed ? "bg-[rgba(11,14,15,0.08)]" : "bg-white hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"}`
+      : disabled
+        ? ""
+        : pressed
+          ? "bg-[rgba(11,14,15,0.08)]"
+          : "hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      className={`flex items-center justify-center shrink-0 overflow-hidden transition-colors disabled:cursor-default ${SIZE[size].box} ${radius} ${surface} ${className}`}
+      {...rest}
+    >
+      <span
+        aria-hidden
+        className={`shrink-0 ${iconSize} ${disabled ? "bg-[#BABCBE]" : color}`}
+        style={{
+          maskImage: `url("${icon}")`,
+          WebkitMaskImage: `url("${icon}")`,
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
+        }}
+      />
+    </button>
+  );
+}

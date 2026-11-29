@@ -93,7 +93,7 @@ function OwnBrandSelectModal({
             <button
               type="button"
               onClick={onApply}
-              className="px-4 py-2 text-sm font-semibold border rounded-lg border-line-divider text-tx-neutral hover:bg-surface-base"
+              className="px-4 py-2 text-sm font-semibold border rounded-md border-line-divider text-tx-neutral hover:bg-surface-base"
             >
               자사 브랜드 분석 신청
             </button>
@@ -133,7 +133,7 @@ function OwnBrandSelectModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 text-sm font-semibold border rounded-lg border-line-divider text-tx-neutral"
+            className="px-5 py-2.5 text-sm font-semibold border rounded-md border-line-divider text-tx-neutral"
           >
             취소
           </button>
@@ -141,7 +141,7 @@ function OwnBrandSelectModal({
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="px-5 py-2.5 text-sm font-semibold text-white rounded-lg bg-fill-primary disabled:opacity-40"
+            className="px-5 py-2.5 text-sm font-semibold text-white rounded-md bg-fill-primary disabled:opacity-40"
           >
             {saving ? "저장 중…" : "저장하기"}
           </button>
@@ -204,7 +204,7 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 mt-2 text-sm font-semibold text-white rounded-lg bg-fill-primary"
+            className="px-5 py-2.5 mt-2 text-sm font-semibold text-white rounded-md bg-fill-primary"
           >
             확인
           </button>
@@ -224,7 +224,7 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 text-sm font-semibold border rounded-lg border-line-divider text-tx-neutral"
+              className="px-5 py-2.5 text-sm font-semibold border rounded-md border-line-divider text-tx-neutral"
             >
               취소
             </button>
@@ -232,7 +232,7 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
               type="button"
               disabled={!name.trim() || state === "sending"}
               onClick={submit}
-              className="px-5 py-2.5 text-sm font-semibold text-white rounded-lg bg-fill-primary disabled:opacity-40"
+              className="px-5 py-2.5 text-sm font-semibold text-white rounded-md bg-fill-primary disabled:opacity-40"
             >
               {state === "sending" ? "신청 중…" : "신청하기"}
             </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Message } from '@/types/chat';
 import { isDraftId, useChatStore } from '@/stores/ChatStore';
 import { PostChat, parseAssistantContent } from '@/apis/ChatAPI';
@@ -54,6 +54,7 @@ export function useAgentConversation(conversationId: string) {
   const isBusy = pendingConversationId !== null || isLoadingHistory;
 
   const [loadingStep, setLoadingStep] = useState(0);
+  const abortRef = useRef<AbortController | null>(null);
   const [suggestions, setSuggestions] = useState<string[]>(
     () => lastChips(conv?.messages ?? []) ?? DEFAULT_SUGGESTIONS,
   );
@@ -71,14 +72,17 @@ export function useAgentConversation(conversationId: string) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conv?.loaded]);
 
-  const send = async (text: string) => {
+  // base: 다시 시도처럼 앞 메시지 일부를 걷어내고 보낼 때 쓰는 기준 목록
+  const send = async (text: string, base: Message[] = messages) => {
     if (!isEnterprise) return;
     const query = text.trim();
     if (!query || isBusy) return;
 
-    const nextMessages: Message[] = [...messages, { id: `${Date.now()}-user`, role: 'user', content: query }];
+    const nextMessages: Message[] = [...base, { id: `${Date.now()}-user`, role: 'user', content: query }];
     saveMessages(conversationId, nextMessages);
     setPending(conversationId);
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       // FEDI 에이전트 채팅 전송 — feature_viewed(조회)와 분리된 별도 이벤트.
@@ -87,7 +91,11 @@ export function useAgentConversation(conversationId: string) {
       trackFediChatSent();
       // 서버 대화에 이어서 보내야 후속 질문("그럼 블랙은?")이 앞 질문을 이해한다.
       // 초안(새 대화)이면 conversationId 없이 보내고 응답의 id를 받아 둔다.
-      const data = await PostChat(query, isDraftId(conversationId) ? undefined : conversationId);
+      const data = await PostChat(
+        query,
+        isDraftId(conversationId) ? undefined : conversationId,
+        controller.signal,
+      );
 
       const raw = data.answer || '';
       const parsed = data.parsed || parseAssistantContent(raw);
@@ -101,6 +109,8 @@ export function useAgentConversation(conversationId: string) {
       const chips: string[] | undefined = parsed?.v2?.chips?.length ? parsed.v2.chips : parsed?.chips;
       if (chips && chips.length > 0) setSuggestions(chips);
     } catch {
+      // 사용자가 정지를 눌렀으면 오류로 보지 않는다(질문은 그대로 남긴다)
+      if (controller.signal.aborted) return;
       saveMessages(conversationId, [
         ...nextMessages,
         {
@@ -110,11 +120,25 @@ export function useAgentConversation(conversationId: string) {
         },
       ]);
     } finally {
+      if (abortRef.current === controller) abortRef.current = null;
       setPending(null);
     }
   };
 
+  // 답변 생성 중 정지
+  const stop = () => abortRef.current?.abort();
+
+  // 오류 답변 "다시 시도" — 오류 블록과 그 질문을 걷어내고 같은 질문을 다시 보낸다
+  const retry = () => {
+    const last = messages[messages.length - 1];
+    const question = messages[messages.length - 2];
+    if (!last?.id.endsWith('-error') || question?.role !== 'user') return;
+    send(question.content, messages.slice(0, -2));
+  };
+
   return {
+    stop,
+    retry,
     conv,
     messages,
     isEnterprise,

@@ -143,7 +143,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={!isFormFilled || isLoading}
-              className={`mt-[2px] h-[42px] rounded-[6px] text-[14px] font-semibold transition ${
+              className={`mt-[2px] h-[42px] rounded-md text-[14px] font-semibold transition ${
                 isFormFilled && !isLoading
                   ? "bg-[#111111] text-white hover:bg-black"
                   : "cursor-not-allowed bg-surface-base text-tx-assistive"

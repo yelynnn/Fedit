@@ -81,7 +81,7 @@ export default function KakaoUpgradeAdminPage() {
         <button
           onClick={loadRequests}
           disabled={loading}
-          className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border rounded-lg border-line-divider text-tx-neutral hover:bg-surface-base disabled:opacity-50"
+          className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold border rounded-md border-line-divider text-tx-neutral hover:bg-surface-base disabled:opacity-50"
         >
           <Icon
             icon="ph:arrow-clockwise"

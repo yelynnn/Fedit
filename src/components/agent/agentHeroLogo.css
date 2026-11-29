@@ -1,0 +1,69 @@
+/* FEDI Agent 3D 로고 모션 — 피그마 9666-81964(Gray 3D artwork) 키프레임 그대로
+   화면에 나타날 때 2초 동안 한 번만 재생(반복 없음). 각 조각이 바깥에서 기울어진 채 흐리게(0.6) 들어와 제자리에 맞춰진다.
+   구간: 0 → t1 ease-in-out, t1 → t2 cubic-bezier(0.7,0,0.9,0.2), t2 → 끝 정지
+   투명도: 0 → t2 ease-out 으로 0.6 → 1 */
+
+.agent-logo-piece {
+  position: absolute;
+  display: block;
+  max-width: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+/* 위 조각 — t1 12.5%, t2 24.5% */
+.agent-logo-upper {
+  animation:
+    agent-logo-upper-move 2s linear 1 both,
+    agent-logo-upper-fade 2s linear 1 both;
+}
+@keyframes agent-logo-upper-move {
+  0% { transform: translate(-30px, -15px) rotate(10deg); animation-timing-function: ease-in-out; }
+  12.5% { transform: translate(-22.8px, -11.4px) rotate(8deg); animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.2); }
+  24.5%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes agent-logo-upper-fade {
+  0% { opacity: 0.6; animation-timing-function: ease-out; }
+  24.5%, 100% { opacity: 1; }
+}
+
+/* 동그란 조각 — t1 22%, t2 34% */
+.agent-logo-round {
+  animation:
+    agent-logo-round-move 2s linear 1 both,
+    agent-logo-round-fade 2s linear 1 both;
+}
+@keyframes agent-logo-round-move {
+  0% { transform: translate(33px, -9px) rotate(-20deg); animation-timing-function: ease-in-out; }
+  22% { transform: translate(25.08px, -6.84px) rotate(-16deg); animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.2); }
+  34%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes agent-logo-round-fade {
+  0% { opacity: 0.6; animation-timing-function: ease-out; }
+  34%, 100% { opacity: 1; }
+}
+
+/* 아래 조각 — t1 31.5%, t2 43.5% */
+.agent-logo-lower {
+  animation:
+    agent-logo-lower-move 2s linear 1 both,
+    agent-logo-lower-fade 2s linear 1 both;
+}
+@keyframes agent-logo-lower-move {
+  0% { transform: translate(-15px, 27px) rotate(-8deg); animation-timing-function: ease-in-out; }
+  31.5% { transform: translate(-11.4px, 20.52px) rotate(-6deg); animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.2); }
+  43.5%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes agent-logo-lower-fade {
+  0% { opacity: 0.6; animation-timing-function: ease-out; }
+  43.5%, 100% { opacity: 1; }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에겐 완성된 로고만 보여준다 */
+@media (prefers-reduced-motion: reduce) {
+  .agent-logo-upper,
+  .agent-logo-round,
+  .agent-logo-lower {
+    animation: none;
+  }
+}

@@ -376,7 +376,7 @@ const PrivacyPolicyPage = () => {
             <button
               type="button"
               onClick={handleBack}
-              className="h-[46px] flex-1 rounded-[7px] border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전으로
             </button>

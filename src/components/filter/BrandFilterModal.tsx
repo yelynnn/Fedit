@@ -493,7 +493,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
             type="button"
             onClick={handleApplyBrandClick}
             disabled={isApplyingBrand}
-            className="self-end flex-shrink-0 flex items-center gap-1.5 px-2 py-1 bg-white border border-line-divider rounded-lg shadow-sm hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="self-end flex-shrink-0 flex items-center gap-1.5 px-2 py-1 bg-white border border-line-divider rounded-md shadow-sm hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Icon
               icon="solar:shop-2-linear"

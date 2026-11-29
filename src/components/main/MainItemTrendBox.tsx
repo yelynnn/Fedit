@@ -103,7 +103,7 @@ function MainItemTrendBox() {
                     <img
                       src={r.item_image_url || allure}
                       alt={`related-${rIdx}`}
-                      className={`w-16 h-16 rounded-lg shadow-[0_4px_4px_rgba(0,0,0,0.15)] 
+                      className={`w-16 h-16 rounded-lg 
                       `}
                     />
                   </a>
@@ -135,7 +135,7 @@ function MainItemTrendBox() {
                         <img
                           src={logo}
                           alt={m.title}
-                          className="block rounded-full object-cover w-11 h-11 shadow-[0_4px_4px_rgba(0,0,0,0.15)]"
+                          className="block rounded-full object-cover w-11 h-11"
                         />
                       </a>
                     );

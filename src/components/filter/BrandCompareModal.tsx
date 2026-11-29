@@ -182,7 +182,7 @@ export default function BrandCompareModal({
         <button
           onClick={handleSubmit}
           disabled={selected.length === 0}
-          className={`w-full h-10 rounded-lg text-sm font-semibold transition-colors ${
+          className={`w-full h-10 rounded-md text-sm font-semibold transition-colors ${
             selected.length > 0
               ? "bg-fill-primary text-white"
               : "bg-surface-base text-icon-alt cursor-not-allowed"
@@ -194,7 +194,7 @@ export default function BrandCompareModal({
         </button>
         <button
           onClick={() => setSelected([])}
-          className="mt-1 w-full h-10 rounded-lg text-icon-neutral text-sm flex items-center justify-center gap-2 hover:bg-gray-50"
+          className="mt-1 w-full h-10 rounded-md text-icon-neutral text-sm flex items-center justify-center gap-2 hover:bg-gray-50"
         >
           <Icon icon="ph:arrow-counter-clockwise" />
           선택 초기화하기

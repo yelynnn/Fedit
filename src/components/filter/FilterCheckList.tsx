@@ -1,4 +1,7 @@
-import { Icon } from "@iconify/react";
+import checkboxBlankIcon from "@/assets/etc/checkboxBlankIcon.svg";
+import checkboxCheckedIcon from "@/assets/etc/checkboxCheckedIcon.svg";
+import check16WhiteIcon from "@/assets/etc/check16WhiteIcon.svg";
+import check16DarkIcon from "@/assets/etc/check16DarkIcon.svg";
 import { useState, useEffect } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
 import { GenderCategories, ColorCategories } from "@/data/FilterCategories";
@@ -9,6 +12,45 @@ import {
   GetSeasonFeelList,
 } from "@/apis/AnalysisAPI";
 import TypeFilterPanel from "./TypeFilterPanel";
+
+// 밝은 색 위에는 진한 체크, 어두운 색 위에는 흰 체크
+const isLightColor = (hex: string) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return true;
+  const n = parseInt(m[1], 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.7;
+};
+
+// Check Menu(md) — 체크박스 24px + 16px·500 글자, 간격 8px. 선택 시 글자 #0B0E0F, 아니면 #3D3F41
+function CheckMenu({
+  label,
+  checked,
+  onToggle,
+}: {
+  label: string;
+  checked: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className="flex items-center gap-2 text-left cursor-pointer"
+    >
+      <img
+        src={checked ? checkboxCheckedIcon : checkboxBlankIcon}
+        alt=""
+        className="size-6 shrink-0"
+      />
+      <span
+        className={`text-base font-medium leading-[1.5] tracking-[-0.08px] ${checked ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
+      >
+        {label}
+      </span>
+    </button>
+  );
+}
 
 type Props = {
   title: "성별" | "유형" | "색상" | "디테일" | "패턴" | "무드" | "계절감";
@@ -33,29 +75,24 @@ export default function FilterCheckList({ title }: Props) {
     else addFilter(value);
   };
 
-  const gridCls =
-    "grid grid-cols-2 gap-x-14 gap-y-4 text-sm text-tx-neutral ml-2";
+  // 두 열 배치 — 피그마처럼 왼쪽 열을 위에서부터 먼저 채운다(왼쪽 열 234px, 세로 간격 16px)
+  const gridCls = "grid grid-flow-col grid-cols-[234px_1fr] gap-y-4";
+  const rowsFor = (n: number) => ({
+    gridTemplateRows: `repeat(${Math.max(1, Math.ceil(n / 2))}, auto)`,
+  });
 
   if (title === "성별") {
     return (
-      <ul className={gridCls}>
-        {GenderCategories.map((g) => {
-          const checked = filterList.includes(g);
-          return (
-            <li key={g} className="flex items-center gap-2">
-              <input
-                id={`gender-${g}`}
-                type="checkbox"
-                className="h-3 w-3 accent-data-violet"
-                checked={checked}
-                onChange={() => toggle(g)}
-              />
-              <label htmlFor={`gender-${g}`} className="cursor-pointer">
-                {g}
-              </label>
-            </li>
-          );
-        })}
+      <ul className={gridCls} style={rowsFor(GenderCategories.length)}>
+        {GenderCategories.map((g) => (
+          <li key={g}>
+            <CheckMenu
+              label={g}
+              checked={filterList.includes(g)}
+              onToggle={() => toggle(g)}
+            />
+          </li>
+        ))}
       </ul>
     );
   }
@@ -66,31 +103,19 @@ export default function FilterCheckList({ title }: Props) {
 
   if (title === "색상") {
     return (
-      <ul className={gridCls}>
+      <ul className={gridCls} style={rowsFor(ColorCategories.length)}>
         {ColorCategories.map((c) => {
           const checked = filterList.includes(c.label);
           return (
             <li key={c.label}>
-              <label className="sr-only" htmlFor={`color-${c.label}`}>
-                {c.label}
-              </label>
-              <input
-                id={`color-${c.label}`}
-                type="checkbox"
-                className="hidden"
-                checked={checked}
-                onChange={() => toggle(c.label)}
-              />
-
+              {/* Check Menu(색상) — 24px 원, 테두리 #E4E4E4, 선택 시 가운데 16px 체크 */}
               <button
                 type="button"
                 onClick={() => toggle(c.label)}
-                className="flex items-center gap-3 cursor-pointer"
+                className="flex items-center gap-2 text-left cursor-pointer"
               >
                 <span
-                  className={[
-                    "relative inline-flex w-6 h-6 rounded-full border border-gray-200",
-                  ].join(" ")}
+                  className="relative shrink-0 overflow-hidden border rounded-full size-6 border-line-alt"
                   style={
                     c.value === "rainbow"
                       ? { background: "linear-gradient(180deg, #FF0000, #FF7F00, #FFFF00, #00CC44, #2563EB, #8B00FF)" }
@@ -98,23 +123,15 @@ export default function FilterCheckList({ title }: Props) {
                   }
                 >
                   {checked && (
-                    <Icon
-                      icon="mdi:check"
-                      className="absolute inset-0 w-4 h-4 m-auto"
-                      style={{
-                        color:
-                          c.value === "#FFFFFF" || c.value === "#FFF017"
-                            ? "#3D3F41"
-                            : "#FFFFFF",
-                      }}
+                    <img
+                      src={c.value !== "rainbow" && isLightColor(c.value) ? check16DarkIcon : check16WhiteIcon}
+                      alt=""
+                      className="absolute left-[3px] top-[3px] size-4"
                     />
                   )}
                 </span>
-
                 <span
-                  className={
-                    checked ? "font-semibold text-tx-neutral" : "text-icon-neutral"
-                  }
+                  className={`text-base font-medium leading-[1.5] tracking-[-0.08px] ${checked ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
                 >
                   {c.label}
                 </span>
@@ -136,32 +153,16 @@ export default function FilterCheckList({ title }: Props) {
           ? seasonFeelList
           : patternList;
   return (
-    <ul className={gridCls}>
-      {apiData.map((v) => {
-        const checked = filterList.includes(v);
-        return (
-          <li key={v}>
-            <button
-              type="button"
-              onClick={() => toggle(v)}
-              className="flex items-center gap-3 cursor-pointer"
-            >
-              <span
-                className={`w-5 h-5 flex items-center justify-center border rounded transition-colors ${
-                  checked
-                    ? "bg-tx-neutral border-tx-neutral"
-                    : "border-line-neutral"
-                }`}
-              >
-                {checked && (
-                  <Icon icon="lucide:check" className="w-3.5 h-3.5 text-white" />
-                )}
-              </span>
-              <span className="text-sm text-tx-default">{v}</span>
-            </button>
-          </li>
-        );
-      })}
+    <ul className={gridCls} style={rowsFor(apiData.length)}>
+      {apiData.map((v) => (
+        <li key={v}>
+          <CheckMenu
+            label={v}
+            checked={filterList.includes(v)}
+            onToggle={() => toggle(v)}
+          />
+        </li>
+      ))}
     </ul>
   );
 }

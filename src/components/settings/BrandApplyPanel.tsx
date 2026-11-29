@@ -234,7 +234,7 @@ export default function BrandApplyPanel() {
                 type="button"
                 onClick={handleApplyClick}
                 disabled={isApplying}
-                className="flex flex-shrink-0 items-center gap-1.5 rounded-lg border border-line-divider bg-white px-3 py-2 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-md border border-line-divider bg-white px-3 py-2 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Icon
                   icon="solar:shop-2-linear"

@@ -287,7 +287,7 @@ function CustomerAnalysisPage() {
     !brandsLoading && !brandsError && (demo ? demoOpened : brands.length > 0 && !guideOpen);
 
   return (
-    <div className="flex flex-col w-full min-w-0 gap-6 px-4 sm:px-8 lg:px-14">
+    <div className="flex flex-col w-full min-w-0 gap-6">
       <CustomerAnalysisHeader
         period={period}
         onPeriodChange={setPeriod}
