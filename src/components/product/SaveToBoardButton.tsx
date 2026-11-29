@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Toast from "@/components/common/Toast";
 import { Icon } from "@iconify/react";
 import {
   DeleteBoardItem,
@@ -41,7 +42,6 @@ export default function SaveToBoardButton({
   itemcode,
   brand,
   category,
-  imageUrl,
   className,
   iconClassName,
   activeClassName,
@@ -56,6 +56,7 @@ export default function SaveToBoardButton({
   // 기존 '보드 만들기' 모달
   const [createOpen, setCreateOpen] = useState(false);
   const [removedToast, setRemovedToast] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const [newName, setNewName] = useState("");
   const [createError, setCreateError] = useState<string | null>(null);
   const [isCreating, setIsCreating] = useState(false);
@@ -205,7 +206,12 @@ export default function SaveToBoardButton({
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          // 아래 공간이 모자라면(드롭다운 최대 280 + 여유) 버튼 위로 연다 — 화면 아래쪽 버튼에서 잘리지 않게
+          const r = e.currentTarget.getBoundingClientRect();
+          setOpenUp(window.innerHeight - r.bottom < 300 && r.top > window.innerHeight - r.bottom);
+          setOpen((v) => !v);
+        }}
         aria-label={isSaved ? "내 보드에 저장됨" : "내 보드에 저장"}
         title={isSaved ? "내 보드에 저장됨" : "내 보드에 저장"}
         className={isSaved && activeClassName ? activeClassName : className}
@@ -223,7 +229,7 @@ export default function SaveToBoardButton({
       {open && (
         // 드롭다운 — 버튼 아래, 너비 240px·최대 높이 280px, 흰 배경, 테두리 #E4E4E4, 둥글기 12px,
         // 여백 8px, 줄 간격 2px, 그림자 0 8px 24px 12%
-        <div className="absolute right-0 z-50 mt-1 flex max-h-[280px] w-[240px] flex-col gap-[2px] overflow-hidden rounded-lg border border-line-alt bg-white p-2 shadow-[0_8px_24px_0_rgba(0,0,0,0.12)] top-full">
+        <div className={`absolute right-0 z-50 flex max-h-[280px] w-[240px] flex-col gap-[2px] overflow-hidden rounded-lg border border-line-alt bg-white p-2 shadow-[0_8px_24px_0_rgba(0,0,0,0.12)] ${openUp ? "bottom-full mb-1" : "top-full mt-1"}`}>
           {/* 머리 — 14px·500 #6F7173, 여백 8/6px */}
           <div className="flex shrink-0 px-2 py-1.5">
             <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt whitespace-nowrap">
@@ -296,33 +302,14 @@ export default function SaveToBoardButton({
       {toast && (
         // 저장 토스트 — Overlay/Dim-Strong rgba(0,0,0,0.75), 둥글기 12px, 여백 8px, 간격 16px.
         // 상품 이미지(둥글기 8px) + 보드명(16px·600) / "에 저장됨"(16px·500) + 저장 취소(흰 25% 배경, #CCFCA9)
-        <div className="fixed bottom-6 left-1/2 z-[300] flex -translate-x-1/2 items-center justify-center gap-4 overflow-hidden rounded-lg bg-black/75 p-2">
-          <div className="flex items-center self-stretch gap-3">
-            {imageUrl && (
-              <img src={imageUrl} className="object-cover h-full rounded-md aspect-square shrink-0" alt="" />
-            )}
-            <div className="flex flex-col items-start justify-center gap-1 text-base leading-[1.5] tracking-[-0.08px] text-white whitespace-nowrap">
-              <span className="font-semibold">{toast.boardName}</span>
-              <span className="font-medium">에 저장됨</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={undoSave}
-            className="flex items-center justify-center p-2 rounded-md shrink-0 bg-white/25 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-[#CCFCA9] whitespace-nowrap"
-          >
-            저장 취소
-          </button>
-        </div>
+        <Toast buttonText="저장 취소" onButtonClick={undoSave}>
+          {toast.boardName}에 저장됨
+        </Toast>
       )}
 
       {removedToast && (
         // 삭제 토스트 — 같은 배경, 16px·600 흰색, 여백 8px(글자 칸 좌우 8px 추가)
-        <div className="fixed bottom-6 left-1/2 z-[300] flex -translate-x-1/2 items-center justify-center gap-3 overflow-hidden rounded-lg bg-black/75 p-2">
-          <span className="px-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-white whitespace-nowrap">
-            보드에서 삭제되었습니다.
-          </span>
-        </div>
+        <Toast>보드에서 삭제되었습니다.</Toast>
       )}
 
       {createOpen && (

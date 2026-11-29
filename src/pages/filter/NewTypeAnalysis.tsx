@@ -1,4 +1,5 @@
 import NewTypeBox from "@/components/type/NewTypeBox";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { MockNewTypeData } from "@/data/mock/MockNewTypeData";
 import { useEffect, useState } from "react";
 import { GetCategoryGraph } from "@/apis/AnalysisAPI";
@@ -101,7 +102,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
         }}
       >
         {loading && (
-          <div className="px-1 text-sm text-gray-500">불러오는 중…</div>
+          <LoadingMotion className="col-span-full py-20" />
         )}
         {!loading && blocks.length === 0 && (
           <div className="px-1 text-sm text-gray-500">

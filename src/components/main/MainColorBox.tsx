@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { GetTrendColor } from "@/apis/DashBoardAPI";
 import type { ProductColorData } from "@/types/Main";
@@ -26,9 +27,7 @@ function MainColorBox() {
   if (!colorData) {
     return (
       <section className="box-border px-6 py-5 w-109 h-114 rounded-xl border border-line-divider flex items-center justify-center bg-white">
-        <span className="text-sm text-gray-500">
-          컬러 데이터를 불러오는 중...
-        </span>
+        <LoadingMotion label="컬러 데이터를 불러오는 중..." />
       </section>
     );
   }

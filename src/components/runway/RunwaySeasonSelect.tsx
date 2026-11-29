@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { showToast } from "@/stores/ToastStore";
 import { useSearchParams } from "react-router-dom";
 import { RUNWAY_SEASONS, useRunwaySeasonStore } from "@/lib/runwaySeasons";
 import arrowDropdown20Icon from "@/assets/etc/arrowDropdown20Icon.svg";
@@ -65,10 +66,12 @@ export default function RunwaySeasonSelect() {
                 role="option"
                 aria-selected={active}
                 onClick={() => {
+                  setOpen(false);
+                  if (active) return;
                   const next = new URLSearchParams(searchParams);
                   next.set("season", season.value);
                   setSearchParams(next);
-                  setOpen(false);
+                  showToast(`${season.label} 시즌으로 바꿨어요`);
                 }}
                 className={`flex items-center w-full h-9 p-2 text-left rounded-md text-[14px] leading-[1.43] tracking-[-0.07px] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] ${
                   active ? "font-semibold text-[#242628]" : "font-medium text-[#6F7173]"

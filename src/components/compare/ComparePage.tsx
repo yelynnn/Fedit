@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import type { ReactNode } from "react";
-import { Icon } from "@iconify/react";
 import { useCompareStore } from "@/stores/CompareStore";
 import { useProductStore } from "@/stores/ProductStore";
 import { useUIStore } from "@/stores/UIStore";
@@ -170,10 +170,7 @@ export default function ComparePage() {
         {/* 제목·뒤로가기·비교 초기화는 상단 헤더(NewHeader)에 있다 */}
         <div className="relative">
           {!data && loading && (
-            <div className="flex items-center justify-center gap-2 py-24 text-[14px] text-[#8A8C8E]">
-              <Icon icon="mdi:loading" className="w-5 h-5 animate-spin" />
-              비교 정보를 불러오는 중…
-            </div>
+            <LoadingMotion label="비교 정보를 불러오는 중…" className="py-24" />
           )}
 
           {!data && error && !loading && (

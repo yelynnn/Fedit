@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import ProductDetailContent from "@/components/product/ProductDetailContent";
+import IconButton from "@/components/common/IconButton";
+import cancel24Icon from "@/assets/etc/cancel24Icon.svg";
 
 interface RelatedItem {
   itemcode: string;
@@ -85,27 +88,31 @@ export default function RelatedItemModal({
         onClick={onClose}
       />
 
-      {/* 모달 본체 */}
-      <div className="relative w-full max-w-[480px] bg-white rounded-2xl p-8 shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-line-divider">
-        {/* 헤더 */}
-        <div className="flex items-start justify-between mb-2">
-          <h2 className="text-xl font-semibold text-tx-default">
-            해당 컬러 기반 아이템 확인하기
-          </h2>
-          <button
-            onClick={onClose}
-            className="text-tx-assistive hover:text-black transition-colors"
-          >
-            <Icon icon="material-symbols:close" className="w-6 h-6" />
-          </button>
+      {/* 모달 본체 — 피그마 5902-55747: 410×450, 흰 바탕·1px #E4E4E4·둥글기 16·안쪽 20, Shadow/Modal 0 8 32 rgba(0,0,0,0.16) */}
+      <div className="relative flex h-[450px] w-[410px] max-w-full flex-col gap-4 overflow-hidden rounded-xl border border-[#E4E4E4] bg-white p-5 shadow-[0_8px_32px_rgba(0,0,0,0.16)]">
+        {/* 헤더 — 제목 16px 600 #0B0E0F + 닫기 아이콘 버튼(34), 아래 설명 14px 500 #242628 (간격 4) */}
+        <div className="flex w-full shrink-0 flex-col gap-1">
+          <div className="flex w-full items-center justify-between gap-2">
+            <h2 className="min-w-0 truncate text-base font-semibold leading-[1.5] tracking-[-0.08px] text-[#0B0E0F]">
+              해당 컬러 기반 아이템 확인하기
+            </h2>
+            <IconButton
+              icon={cancel24Icon}
+              label="닫기"
+              shape="box"
+              size="md"
+              onClick={onClose}
+              className="shrink-0"
+            />
+          </div>
+          <p className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-[#242628]">
+            색상 데이터를 기반으로 연관 상품을 제공합니다.
+          </p>
         </div>
-        <p className="text-sm text-tx-alt mb-8">
-          색상 데이터를 기반으로 연관 상품을 제공합니다.
-        </p>
 
-        {/* 상품 이미지 리스트 */}
+        {/* 상품 이미지 — 110×116 Image Button, 3열·가로세로 간격 20, 넘치면 세로 스크롤 */}
         <div
-          className="relative"
+          className="relative min-h-0 flex-1"
           onMouseEnter={() => {
             setHovering(true);
             updateScrollButtons();
@@ -119,29 +126,27 @@ export default function RelatedItemModal({
           <div
             ref={scrollRef}
             onScroll={updateScrollButtons}
-            className="grid content-start grid-cols-3 gap-3 overflow-y-auto min-h-[450px] max-h-[550px] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="grid h-full content-start grid-cols-3 gap-5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {isLoading ? (
-              <div className="col-span-3 flex h-[450px] flex-col items-center justify-center text-gray-400">
-                <Icon icon="ph:spinner" className="mb-2 text-4xl animate-spin" />
-                <p className="text-sm">상품을 불러오는 중입니다...</p>
-              </div>
+              <LoadingMotion label="상품을 불러오는 중입니다..." className="col-span-3 h-full min-h-[300px]" />
             ) : items.length === 0 ? (
-              <div className="col-span-3 flex h-[450px] flex-col items-center justify-center text-gray-400">
+              <div className="col-span-3 flex h-full min-h-[300px] flex-col items-center justify-center text-[#BABCBE]">
                 <Icon icon="ph:info-light" className="mb-2 text-4xl" />
-                <p className="text-sm">연관 상품이 존재하지 않습니다.</p>
+                <p className="text-sm font-medium">연관 상품이 존재하지 않습니다.</p>
               </div>
             ) : (
               items.map((item, idx) => (
                 <button
                   key={`${item.itemcode}-${idx}`}
+                  type="button"
                   onClick={() => setSelectedItemcode(item.itemcode)}
-                  className="relative aspect-square w-full overflow-hidden rounded-xl bg-fill-bg-strong hover:opacity-80 transition-opacity border border-surface-base"
+                  className="relative h-[116px] w-full overflow-hidden rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] transition-opacity hover:opacity-80"
                 >
                   <img
                     src={item.thumbnail}
                     alt="related item"
-                    className="object-cover w-full h-full"
+                    className="size-full object-cover"
                   />
                 </button>
               ))

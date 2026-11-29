@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import { useProductStore } from "@/stores/ProductStore";
 import ProductDetailModal from "@/components/product/ProductDetailModal";
@@ -134,9 +135,7 @@ export default function BoardsPage() {
           </div>
 
           {itemsLoading ? (
-            <div className="flex items-center justify-center py-24 text-tx-assistive">
-              불러오는 중...
-            </div>
+            <LoadingMotion className="py-24" />
           ) : boardItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
               <Icon icon="ph:bookmark" className="w-12 h-12 mb-3" />

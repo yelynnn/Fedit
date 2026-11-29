@@ -241,8 +241,9 @@ export default function RankBox() {
   };
 
   return (
-    <div className="relative w-full min-h-screen mx-auto overflow-hidden">
-      <div className="flex items-center justify-between mb-4">
+    <div className="relative w-full mx-auto overflow-hidden">
+      {/* 피그마 9855-22986 — 날짜 줄 → 필터 줄 12px → 표 12px */}
+      <div className="flex items-center justify-between mb-3">
         <button
           type="button"
           onClick={() => setIsMonthModalOpen(true)}
@@ -303,7 +304,7 @@ export default function RankBox() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           {PLATFORMS.map((platform) => (
             <Fragment key={platform}>
@@ -341,9 +342,10 @@ export default function RankBox() {
         </div>
       </div>
 
-      <div className="flex bg-white border border-gray-200 rounded-[24px] overflow-hidden h-[620px]">
-        <div className="flex flex-col flex-shrink-0 border-r border-gray-200 w-85">
-          <div className="flex items-center justify-center text-sm font-semibold text-center text-[#6F7173] border-b border-gray-200 h-9">
+      {/* 표 — 피그마 9855-23006: 1px #E4E4E4·둥글기 16·넘침 자르기 / 왼쪽 목록 폭 340·오른쪽 선 / 머리 '트렌드 항목' 좌우 16 위아래 8·아래 선 */}
+      <div className="flex bg-white border border-[#E4E4E4] rounded-xl overflow-hidden h-[620px]">
+        <div className="flex flex-col flex-shrink-0 border-r border-[#E4E4E4] w-[340px]">
+          <div className="flex items-center justify-center px-4 py-2 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-center text-[#6F7173] border-b border-[#E4E4E4] h-9">
             트렌드 항목
           </div>
           <div className="relative flex-1 overflow-hidden">
@@ -366,10 +368,9 @@ export default function RankBox() {
                     onClick={() =>
                       !isHidden && setActiveTempItemId(item.temp_item_id)
                     }
-                    className={`flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors ${
-                      isActive
-                        ? "border-b border-[#E4E4E4] bg-[#F4FFEE]"
-                        : "border-b border-gray-100 hover:bg-gray-50"
+                    // Trend ranking/Item — 피그마 9855-23016: 안쪽 12·간격 12·아래 1px #E4E4E4
+                    className={`flex items-center gap-3 p-3 border-b border-[#E4E4E4] cursor-pointer transition-colors ${
+                      isActive ? "bg-[#F4FFEE]" : "hover:bg-[rgba(11,14,15,0.05)]"
                     } ${isHidden ? "pointer-events-none select-none" : ""}`}
                     style={
                       isHidden
@@ -377,22 +378,24 @@ export default function RankBox() {
                         : undefined
                     }
                   >
-                    <div className="relative flex-shrink-0 w-18 h-18">
+                    {/* Image Box 62 — 1px #F6F8FA·둥글기 2, 왼쪽 위 순위 칸 19×19 #242628(모서리 없음)·12px 500 흰색 */}
+                    <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[2px] border border-[#F6F8FA]">
                       <img
                         src={item.thumbnail}
                         alt={item.product_name}
-                        className="object-cover w-full h-full border border-gray-200 rounded-sm"
+                        className="size-full object-cover"
                       />
-                      <div className="absolute top-0 left-0 flex items-center justify-center w-[19px] h-[19px] bg-[#242628] rounded text-[12px] font-medium leading-[133%] text-white">
+                      <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-[#242628] text-[12px] font-medium leading-[1.33] text-white">
                         {item.position}
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-0.5 overflow-hidden">
-                      <span className="overflow-hidden text-[12px] font-medium leading-[133%] text-[#6F7173] text-ellipsis truncate">
+                    {/* 브랜드 12px 500 #6F7173 / 상품명 14px 600 #3D3F41 — 둘 다 한 줄 말줄임, 간격 4 */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
+                      <span className="w-full truncate text-[12px] font-medium leading-[1.33] text-[#6F7173]">
                         {item.brand}
                       </span>
-                      <span className="overflow-hidden text-[14px] font-semibold leading-[143%] tracking-[-0.07px] text-[#3D3F41] text-ellipsis line-clamp-2">
+                      <span className="w-full truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
                         {item.product_name}
                       </span>
                     </div>
@@ -416,7 +419,7 @@ export default function RankBox() {
 
         <div
           ref={detailPanelRef}
-          className={`relative flex-1 py-3 px-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${isLocked ? "overflow-hidden" : "overflow-y-auto"}`}
+          className={`relative flex-1 px-8 py-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${isLocked ? "overflow-hidden" : "overflow-y-auto"}`}
         >
           {isLocked && <SubscriptionLockOverlay />}
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Icon } from "@iconify/react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import defaultImg from "@/assets/logo/defaultImg.svg";
 
 // 고객 분석 화면 공통 조각 — 카드·배지·세그먼트 버튼
@@ -76,10 +76,7 @@ export function Segmented<T extends string>({
 
 export function LoadingBox({ label = "불러오는 중…" }: { label?: string }) {
   return (
-    <div className="flex items-center justify-center gap-2 py-16 text-[14px] text-tx-alt">
-      <Icon icon="mdi:loading" className="w-5 h-5 animate-spin" />
-      {label}
-    </div>
+    <LoadingMotion label={label} className="py-16" />
   );
 }
 

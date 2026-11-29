@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { PostConfirmBilling, type PlanType } from "@/apis/BillingAPI";
@@ -64,13 +65,7 @@ function BillingSuccessPage() {
     <div className="flex flex-col items-center justify-center w-full h-screen gap-4 bg-white">
       {status === "loading" ? (
         <>
-          <Icon
-            icon="ph:spinner"
-            className="text-4xl animate-spin text-tx-alt"
-          />
-          <p className="text-base font-medium text-tx-default">
-            결제를 처리하고 있어요...
-          </p>
+          <LoadingMotion label="결제를 처리하고 있어요..." />
         </>
       ) : (
         <>

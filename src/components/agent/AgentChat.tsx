@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import LoadingMotion from "@/components/common/LoadingMotion";
 import AgentThread from './AgentThread';
-import { Spin } from './AgentV2Answer';
 import { useAgentConversation } from './useAgentConversation';
 import { useChatStore } from '@/stores/ChatStore';
 import { useFilterStore } from '@/stores/FilterStore';
@@ -168,10 +168,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
           className="flex flex-col h-full gap-4 overflow-y-auto hide-scrollbar"
         >
           {isLoadingHistory && (
-            <div className="flex items-center justify-center h-full gap-2 text-[14px] font-medium text-[#6F7173]">
-              <Spin />
-              대화를 불러오는 중…
-            </div>
+            <LoadingMotion label="대화를 불러오는 중…" className="h-full" />
           )}
 
           {/* Case · new chat — 가운데 3D 로고 · 18px·600 제목 · 14px·500 안내(간격 12px) */}
