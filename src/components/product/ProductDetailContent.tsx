@@ -32,6 +32,9 @@ import TrendIndexBoxMock from "./TrendIndexBoxMock";
 import { formatSalesCount } from "@/lib/utils";
 import { getDisplayPrices } from "@/lib/price";
 import { trackFolderSave, trackProductDetailViewed } from "@/lib/analytics";
+import arrowBackWhiteIcon from "@/assets/etc/arrowBackWhiteIcon.svg";
+import openInNewWhiteIcon from "@/assets/etc/openInNewWhiteIcon.svg";
+import slashIcon from "@/assets/etc/slashIcon.svg";
 
 const hasValue = (v: string | string[] | undefined | null) =>
   Array.isArray(v)
@@ -537,7 +540,8 @@ export default function ProductDetailContent({
         detailData && (
           <>
             <section className="flex flex-col gap-5 mb-6 lg:flex-row">
-              <div className="relative flex-shrink-0 w-[400px] h-[530px] rounded-xl bg-fill-bg-strong">
+              {/* 피그마 Image Box(9999-35956) — 둥글기 4px, 넘침 잘림 */}
+              <div className="relative flex-shrink-0 w-[400px] h-[530px] overflow-hidden rounded-sm bg-fill-bg-strong">
                 <img
                   src={
                     detailData.thumbnail ||
@@ -552,7 +556,7 @@ export default function ProductDetailContent({
                     img.dataset.fallback = "true";
                     img.src = defaultImg;
                   }}
-                  className="w-full h-full object-cover rounded-xl"
+                  className="pointer-events-none w-full h-full object-cover rounded-sm"
                   alt="product"
                 />
 
@@ -561,12 +565,11 @@ export default function ProductDetailContent({
                     onClick={() =>
                       onClose ? onClose() : setSelectedProductId(null)
                     }
-                    className="flex items-center justify-center w-8 h-8 transition-colors bg-white rounded-lg shadow-md hover:bg-gray-50"
+                    // 피그마 9999-36111 — 34×34px, Overlay/Dim rgba(0,0,0,0.5), 여백 4px(아이콘 5px 안쪽), 둥글기 8px, 흰 화살표 24px
+                    aria-label="목록으로"
+                    className="flex items-center justify-center p-1 overflow-hidden rounded-md size-[34px] shrink-0 bg-black/50"
                   >
-                    <Icon
-                      icon="lucide:arrow-left"
-                      className="w-4 h-4 text-tx-default"
-                    />
+                    <img src={arrowBackWhiteIcon} alt="" className="size-6 shrink-0" />
                   </button>
 
                   {detailData.product_detail_url && (
@@ -574,10 +577,12 @@ export default function ProductDetailContent({
                       href={detailData.product_detail_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 px-2 py-[2px] bg-white/90 backdrop-blur-sm rounded-lg shadow-md text-xs font-medium text-tx-alt hover:bg-white transition-colors"
+                      // 피그마 9999-36112 — 높이 34px, 여백 2px 8px, 가운데 정렬, 간격 4px, 둥글기 8px,
+                      // Overlay/Dim 배경, 14px·500 흰색 + 18px 아이콘
+                      className="flex h-[34px] shrink-0 items-center justify-center gap-1 px-2 py-[2px] rounded-md bg-black/50 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-white whitespace-nowrap"
                     >
                       상세페이지
-                      <Icon icon="lucide:external-link" className="w-2 h-2" />
+                      <img src={openInNewWhiteIcon} alt="" className="size-[18px] shrink-0" />
                     </a>
                   )}
                 </div>
@@ -593,15 +598,16 @@ export default function ProductDetailContent({
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between ">
-                  <div className="flex flex-col gap-1">
-                    {/* 브랜드 — Body(md)/small, Text/Normal/Normal */}
-                    <span className="type-body-small text-tx-default">
+                  {/* 피그마 9999-36121 — 브랜드(14px·500 #242628) 아래 카테고리 경로(14px·500 #3D3F41, 사이 20px 사선 아이콘), 간격 4px */}
+                  <div className="flex flex-col items-start gap-1 mb-4">
+                    <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-default whitespace-nowrap">
                       {detailData.brand || "-"}
                     </span>
-                    {/* 카테고리 — Body(md)/small, Text/Normal/Neutral, 항목 간격 4px */}
-                    <div className="flex items-center gap-1 mb-4 type-body-small text-tx-neutral">
+                    <div className="flex items-center text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral whitespace-nowrap">
                       {mainCategory && <span>{mainCategory}</span>}
-                      {mainCategory && subCategory && <span>/</span>}
+                      {mainCategory && subCategory && (
+                        <img src={slashIcon} alt="" className="size-5 shrink-0" />
+                      )}
                       {subCategory && <span>{subCategory}</span>}
                     </div>
                   </div>
@@ -662,7 +668,7 @@ export default function ProductDetailContent({
 
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-1 px-3 py-2 text-base font-semibold text-white rounded-lg bg-fill-primary"
+                        className="flex items-center gap-1 px-3 py-2 text-base font-semibold text-white rounded-md bg-fill-primary"
                       >
                         {isSaved ? "저장됨" : "저장하기"}
                       </button>
@@ -908,7 +914,7 @@ export default function ProductDetailContent({
           </span>
           <button
             onClick={handleUndoSave}
-            className="bg-white text-tx-neutral text-sm font-semibold px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors flex-shrink-0"
+            className="bg-white text-tx-neutral text-sm font-semibold px-3 py-1.5 rounded-md hover:bg-gray-100 transition-colors flex-shrink-0"
           >
             실행 취소
           </button>
@@ -950,7 +956,7 @@ export default function ProductDetailContent({
             <button
               onClick={handleCreateBoard}
               disabled={!newBoardName.trim() || isCreatingBoard}
-              className={`w-full py-3 rounded-xl font-semibold text-base transition-colors ${
+              className={`w-full py-3 rounded-md font-semibold text-base transition-colors ${
                 newBoardName.trim() && !isCreatingBoard
                   ? "bg-fill-primary text-white hover:bg-black cursor-pointer"
                   : "bg-surface-base text-tx-assistive cursor-not-allowed"

@@ -1,4 +1,5 @@
 import FilterSideBar from "@/components/filter/FilterSideBar";
+import { useCompareStore } from "@/stores/CompareStore";
 import ProductBox from "@/components/product/ProductBox";
 import ProductDetailContent from "@/components/product/ProductDetailContent";
 import { useProductStore } from "@/stores/ProductStore";
@@ -60,6 +61,11 @@ function NewProductAnalysis() {
   const sectionRef = useRef<HTMLElement | null>(null);
 
   const isDetailOpen = !!selectedProductId;
+  // 비교 바가 접혀 왼쪽 아래 카드로 떠 있는지(CompareBar 의 isThin 과 같은 조건)
+  const compareCount = useCompareStore((s) => s.items.length);
+  const compareCollapsed = useCompareStore((s) => s.barCollapsed);
+  const compareEmptyOpen = useCompareStore((s) => s.barEmptyOpen);
+  const compareCardFloating = compareCount === 0 ? !compareEmptyOpen : compareCollapsed;
   const {
     selectedColors,
     selectedGenders,
@@ -268,9 +274,11 @@ function NewProductAnalysis() {
   }, [nextCursor, fetchData]);
 
   return (
-    <div className="flex h-full gap-5 px-4 overflow-hidden">
+    <div className="flex h-full gap-5 overflow-hidden">
       {/* 위 24px — 목록은 스크롤 안쪽에 여백을 둬서 스크롤하면 헤더 바로 아래까지 올라간다 */}
-      <div className="pt-6 shrink-0">
+      {/* 필터 패널은 화면 높이 안에 들어오게(위아래 24px) — 넘치면 패널 안에서 스크롤.
+          왼쪽 아래에 접힌 비교 카드(74px, 아래 16px)가 떠 있을 땐 그만큼 더 띄워 초기화 버튼을 가리지 않게 한다 */}
+      <div className={`flex flex-col h-full pt-6 shrink-0 ${compareCardFloating ? "pb-[114px]" : "pb-6"}`}>
         <FilterSideBar
           onOpenFilter={(tab) => {
             setFilterInitialTab(tab);
@@ -358,7 +366,8 @@ function NewProductAnalysis() {
       {isDetailOpen && (
         // 테두리를 실선(1px)으로 둔다 — 그림자만 쓰면 화면 높이를 꽉 채운 박스의
         // 위아래 그림자가 바깥 영역에 잘려 가로선이 흐리게 보였다.
-        <aside className="flex-1 min-w-0 mt-6 h-[calc(100%-24px)] px-5 py-8 overflow-y-auto bg-white hide-scrollbar rounded-xl border border-line-divider shadow-[0_0_8px_0_rgba(0,0,0,0.06)]">
+        // 그림자는 빼고(피그마 9855-23006), 둥글기 16px·테두리 #E4E4E4 만 남긴다
+        <aside className="flex-1 min-w-0 mt-6 h-[calc(100%-24px)] px-5 py-8 overflow-y-auto bg-white hide-scrollbar rounded-xl border border-line-alt">
           <ProductDetailContent product={selectedProduct} />
         </aside>
       )}
@@ -366,7 +375,8 @@ function NewProductAnalysis() {
         isOpen={isFilterOpen}
         onRequestClose={() => setFilterOpen(false)}
         overlayClassName="fixed inset-0 bg-black/30 flex items-center justify-center z-[100]"
-        className="box-border flex flex-col py-4 bg-white shadow-xl outline-none w-125 h-138 rounded-xl"
+        // 테두리는 피그마처럼 안쪽 선(레이아웃 폭을 줄이지 않게 inset 그림자로)
+        className="box-border flex flex-col py-5 bg-white shadow-[inset_0_0_0_1px_#E4E4E4,0_0_30px_0_rgba(0,0,0,0.04)] outline-none w-125 h-138 rounded-xl"
       >
         <SideFilterModal
           onClose={() => setFilterOpen(false)}

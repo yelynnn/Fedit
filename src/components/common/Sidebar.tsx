@@ -3,6 +3,15 @@ import { Icon } from "@iconify/react";
 import { useFilterStore } from "@/stores/FilterStore";
 import { useUIStore } from "@/stores/UIStore";
 import { AGENT_TAB, useChatStore } from "@/stores/ChatStore";
+import profileSparkleIcon from "@/assets/etc/profileSparkleIcon.svg";
+import profileAccountIcon from "@/assets/etc/profileAccountIcon.svg";
+import profileSettingIcon from "@/assets/etc/profileSettingIcon.svg";
+import profileHelpIcon from "@/assets/etc/profileHelpIcon.svg";
+import profileLogoutIcon from "@/assets/etc/profileLogoutIcon.svg";
+
+// 프로필 메뉴 줄(피그마 Dropdown menu) — 호버 rgba(11,14,15,0.05), 누름 0.08
+const PROFILE_ROW =
+  "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#242628] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
 import { useFeatureReleased } from "@/lib/features";
 import { useUserStore } from "@/stores/UserStore";
 import { resetUser } from "@/lib/analytics";
@@ -47,7 +56,8 @@ export default function Sidebar() {
   );
   // 상품 분석은 칸이 많아 들어가면 자동으로 접는다. 거기서 직접 펼친 건 상품 분석에
   // 있는 동안만 유지하고, 다른 메뉴로 가면 저장해 둔 원래 상태로 돌아간다.
-  const isAnalysis = selectedTab === "상품 분석";
+  // FEDI Agent 전체화면도 피그마(9328-117396)처럼 아이콘 레일로 접어서 연다
+  const isAnalysis = selectedTab === "상품 분석" || selectedTab === AGENT_TAB;
   const [analysisExpanded, setAnalysisExpanded] = useState(false);
   const [prevTab, setPrevTab] = useState(selectedTab);
   if (prevTab !== selectedTab) {
@@ -267,85 +277,87 @@ export default function Sidebar() {
         </div>
 
         {profileOpen && (
+          // 피그마 Profile Modal(6950-39179): 흰 바탕·1px #E4E4E4·둥글기 12px·여백 8px·간격 8px
           <div
-            className="fixed z-[100] flex flex-col items-center gap-0 p-2 bg-white border border-line-divider rounded-xl shadow-xl"
+            className="fixed z-[100] flex flex-col items-center gap-2 p-2 bg-white border border-[#E4E4E4] rounded-lg [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.16))]"
             style={{ width: 250, bottom: popupPos.bottom, left: popupPos.left }}
           >
-            {/* 유저 정보 */}
-            <div className="flex items-center w-full gap-2 px-2 py-2">
-              <img
-                src={profileIcon}
-                alt=""
-                className="flex-shrink-0"
-                style={{ width: 34, height: 34, aspectRatio: "1/1" }}
-              />
-              <div className="flex-1 min-w-0">
-                <p className="truncate type-body-small text-tx-neutral">
+            {/* 유저 정보 — 여백 8px, 간격 8px. 30px 동그라미(#FF7B2E, 첫 글자 14px·500 흰색) */}
+            <div className="flex items-center w-full gap-2 p-2 rounded-md">
+              <span className="flex items-center justify-center rounded-full size-[30px] shrink-0 bg-[#FF7B2E] text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-white">
+                {(userName || userEmail || "U").trim().slice(0, 1).toUpperCase()}
+              </span>
+              <div className="flex flex-col flex-1 min-w-0 gap-[2px]">
+                <p className="truncate text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
                   {userName}
                 </p>
-                <p className="truncate type-body-xsmall text-tx-assistive">
+                <p className="truncate text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
                   {userEmail}
                 </p>
               </div>
             </div>
 
-            <div className="w-full h-px my-2 bg-line-divider" />
+            <div className="w-full h-px bg-[#E4E4E4]" />
 
-            {/* 메뉴 항목 — 관리자는 요금제와 무관하게 모든 기능을 써서 업그레이드 유도를 숨긴다 */}
-            {!admin && (
+            {/* Dropdown menu — 높이 36px, 여백 8px, 간격 12px, 둥글기 8px, 20px 아이콘 + 14px·500 #242628 */}
+            <div className="flex flex-col w-full">
+              {/* 관리자는 요금제와 무관하게 모든 기능을 써서 업그레이드 유도를 숨긴다 */}
+              {!admin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    openSettingsModal("구독");
+                    setProfileOpen(false);
+                  }}
+                  className={PROFILE_ROW}
+                >
+                  <img src={profileSparkleIcon} alt="" className="size-5 shrink-0" />
+                  요금제 업그레이드
+                </button>
+              )}
               <button
+                type="button"
                 onClick={() => {
-                  openSettingsModal("구독");
+                  openSettingsModal("내정보");
                   setProfileOpen(false);
                 }}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-[#242628] text-[14px] font-medium leading-[143%] tracking-[-0.07px] hover:bg-surface-base"
+                className={PROFILE_ROW}
               >
-                <Icon icon="ph:sparkle" className="flex-shrink-0 w-5 h-5" />
-                요금제 업그레이드
+                <img src={profileAccountIcon} alt="" className="size-5 shrink-0" />
+                프로필
               </button>
-            )}
-            <button
-              onClick={() => {
-                openSettingsModal("내정보");
-                setProfileOpen(false);
-              }}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-[#242628] text-[14px] font-medium leading-[143%] tracking-[-0.07px] hover:bg-surface-base"
-            >
-              <Icon icon="ph:user-circle" className="flex-shrink-0 w-5 h-5" />
-              프로필
-            </button>
-            <button
-              onClick={() => {
-                openSettingsModal("내정보");
-                setProfileOpen(false);
-              }}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-[#242628] text-[14px] font-medium leading-[143%] tracking-[-0.07px] hover:bg-surface-base"
-            >
-              <Icon
-                icon="material-symbols:settings-outline"
-                className="flex-shrink-0 w-5 h-5"
-              />
-              설정
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  openSettingsModal("내정보");
+                  setProfileOpen(false);
+                }}
+                className={PROFILE_ROW}
+              >
+                <img src={profileSettingIcon} alt="" className="size-5 shrink-0" />
+                설정
+              </button>
+            </div>
 
-            <div className="w-full h-px my-2 bg-line-divider" />
-            <button
-              onClick={() => {
-                openSettingsModal("사용가이드");
-                setProfileOpen(false);
-              }}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-[#242628] text-[14px] font-medium leading-[143%] tracking-[-0.07px] hover:bg-surface-base"
-            >
-              <Icon icon="ph:question" className="flex-shrink-0 w-5 h-5" />
-              도움말
-            </button>
-            <button
-              onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-[14px] font-medium leading-[143%] tracking-[-0.07px] hover:bg-rising-bg"
-            >
-              <Icon icon="ph:sign-out" className="flex-shrink-0 w-5 h-5" />
-              로그아웃
-            </button>
+            <div className="w-full h-px bg-[#E4E4E4]" />
+
+            <div className="flex flex-col w-full">
+              <button
+                type="button"
+                onClick={() => {
+                  openSettingsModal("사용가이드");
+                  setProfileOpen(false);
+                }}
+                className={PROFILE_ROW}
+              >
+                <img src={profileHelpIcon} alt="" className="size-5 shrink-0" />
+                도움말
+              </button>
+              <button type="button" onClick={handleLogout} className={PROFILE_ROW}>
+                <img src={profileLogoutIcon} alt="" className="size-5 shrink-0" />
+                로그아웃
+              </button>
+            </div>
           </div>
         )}
       </div>

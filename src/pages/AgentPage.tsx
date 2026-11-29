@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Icon } from "@iconify/react";
 import AgentThread from "@/components/agent/AgentThread";
 import { Spin } from "@/components/agent/AgentV2Answer";
@@ -6,6 +6,14 @@ import { useAgentConversation } from "@/components/agent/useAgentConversation";
 import { useChatStore } from "@/stores/ChatStore";
 import AgentHistoryPanel from "@/components/agent/AgentHistoryPanel";
 import AgentIntroModal from "@/components/agent/AgentIntroModal";
+import AgentHeroLogo from "@/components/agent/AgentHeroLogo";
+import sendFilledIcon from "@/assets/etc/sendFilledIcon.svg";
+import cancelCircleFilledIcon from "@/assets/etc/cancelCircleFilledIcon.svg";
+import sparkle20Icon from "@/assets/etc/sparkle20Icon.svg";
+import arrowLeftIcon from "@/assets/etc/arrow_left.svg";
+import arrowRightIcon from "@/assets/etc/arrow_right.svg";
+import moreHorizIcon from "@/assets/etc/moreHorizIcon.svg";
+import IconButton from "@/components/common/IconButton";
 
 // 사이드바 "FEDI Agent" 전체화면. 플로팅 패널과 같은 현재 대화를 쓰고,
 // 설정 > FEDI 채팅 목록에서 대화를 고르면 이 화면으로 열린다.
@@ -36,20 +44,43 @@ const SparkIcon = ({
   </svg>
 );
 
-const SendIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M12 19V5M5 12l7-7 7 7" />
-  </svg>
+// 그림 모양만 쓰고 색은 상태에 따라 칠하는 아이콘(마스크)
+const MaskIcon = ({ src, className }: { src: string; className: string }) => (
+  <span
+    aria-hidden
+    className={`shrink-0 ${className}`}
+    style={{
+      maskImage: `url("${src}")`,
+      WebkitMaskImage: `url("${src}")`,
+      maskSize: "100% 100%",
+      WebkitMaskSize: "100% 100%",
+    }}
+  />
 );
+
+// 첫 화면 "템플릿으로 시작하기" — 누르면 입력창에 질문 틀을 채운다
+const TEMPLATES = [
+  {
+    title: "경쟁사 비교",
+    desc: "브랜드와 기간을 고르면 유형·색상·가격대를 한 번에 비교해 드립니다.",
+    prompt: "[브랜드 A]와 [브랜드 B]의 최근 30일 유형·색상·가격대를 비교해줘",
+  },
+  {
+    title: "시즌 기획 근거",
+    desc: "지난 시즌 데이터로 어떤 유형과 색상에 물량을 실을지 근거를 정리합니다.",
+    prompt: "지난 시즌 데이터로 이번 시즌에 어떤 유형과 색상에 물량을 실을지 근거를 정리해줘",
+  },
+  {
+    title: "급상승 리포트",
+    desc: "최근 7일간 랭킹이 크게 오른 아이템과 오른 이유를 뽑아 드립니다.",
+    prompt: "최근 7일간 랭킹이 크게 오른 아이템과 오른 이유를 뽑아줘",
+  },
+  {
+    title: "재고 소진 점검",
+    desc: "소진이 빠른 품목과 리오더가 필요한 시점을 함께 알려 드립니다.",
+    prompt: "소진이 빠른 품목과 리오더가 필요한 시점을 알려줘",
+  },
+];
 
 // 입력창 — Enter 전송, Shift+Enter 줄바꿈, 한글 조합 중 Enter 무시
 function Composer({
@@ -60,6 +91,9 @@ function Composer({
   canSend,
   placeholder,
   tall,
+  textareaRef,
+  generating,
+  onStop,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -68,8 +102,12 @@ function Composer({
   canSend: boolean;
   placeholder: string;
   tall?: boolean;
+  textareaRef?: RefObject<HTMLTextAreaElement | null>;
+  generating?: boolean;
+  onStop?: () => void;
 }) {
-  const ref = useRef<HTMLTextAreaElement>(null);
+  const innerRef = useRef<HTMLTextAreaElement>(null);
+  const ref = textareaRef ?? innerRef;
 
   // 내용에 맞춰 높이를 늘린다(최대 200px 이후 스크롤)
   useEffect(() => {
@@ -77,12 +115,14 @@ function Composer({
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, 200)}px`;
-  }, [value]);
+  }, [value, ref]);
 
+  // 피그마 chat input · large: 1px #E4E4E4(바깥 선), 둥글기 16px, 여백 16px, 입력·버튼 사이 12px
+  // 포커스해도 선 색은 바뀌지 않고, 사용 불가일 때는 바탕이 #F9FAFB
   return (
     <div
-      className={`w-full rounded-2xl border border-[#D9DADB] bg-white px-5 pt-4 pb-3 transition-colors focus-within:border-[#9A9C9E] ${
-        disabled ? "opacity-70" : ""
+      className={`flex w-full flex-col gap-3 rounded-xl p-4 shadow-[0_0_0_1px_#E4E4E4] ${
+        disabled ? "bg-[#F9FAFB]" : "bg-white"
       }`}
     >
       <textarea
@@ -98,24 +138,39 @@ function Composer({
         }}
         disabled={disabled}
         placeholder={placeholder}
-        className={`w-full resize-none bg-transparent text-[16px] leading-[1.5] text-[#111] outline-none placeholder-[#A6A8AA] disabled:cursor-not-allowed ${
-          tall ? "min-h-[72px]" : "min-h-[24px]"
+        className={`w-full resize-none bg-transparent caret-[#56585A] text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] outline-none placeholder:text-[#A1A3A5] disabled:cursor-not-allowed ${
+          tall ? "min-h-[50px]" : "min-h-[24px]"
         }`}
       />
-      <div className="flex justify-end mt-2">
+      {/* 전송 — 여백 8px 동그라미 + 28px 아이콘. 비활성 #E4E4E4 바탕·#BABCBE, 활성 #242628 바탕·흰색 */}
+      <div className="flex justify-end">
+        {generating ? (
+          // 생성 중 — #242628 동그라미 + 28px 정지(취소) 아이콘, 누르면 답변 기다리기를 멈춘다
+          <button
+            type="button"
+            onClick={onStop}
+            aria-label="답변 멈추기"
+            title="답변 멈추기"
+            className="flex items-center p-2 rounded-full bg-[#242628] hover:bg-black"
+          >
+            <MaskIcon src={cancelCircleFilledIcon} className="bg-white size-7" />
+          </button>
+        ) : (
         <button
           type="button"
           onClick={onSubmit}
           disabled={!canSend}
           aria-label="전송"
-          className={`grid w-10 h-10 rounded-full place-items-center transition-colors disabled:cursor-not-allowed ${
-            canSend
-              ? "bg-[#111] text-white hover:bg-[#333]"
-              : "bg-[#EBEBEB] text-[#A6A8AA]"
+          className={`flex items-center p-2 rounded-full transition-colors disabled:cursor-not-allowed ${
+            canSend ? "bg-[#242628] hover:bg-black" : "bg-[#E4E4E4]"
           }`}
         >
-          <SendIcon />
+          <MaskIcon
+            src={sendFilledIcon}
+            className={`size-7 ${canSend ? "bg-white" : "bg-[#BABCBE]"}`}
+          />
         </button>
+        )}
       </div>
     </div>
   );
@@ -139,10 +194,18 @@ function ConversationView({
   conversationId,
   historyOpen,
   onToggleHistory,
+  canBack,
+  canForward,
+  onBack,
+  onForward,
 }: {
   conversationId: string;
   historyOpen: boolean;
   onToggleHistory: () => void;
+  canBack: boolean;
+  canForward: boolean;
+  onBack: () => void;
+  onForward: () => void;
 }) {
   const { updateTitle, openNewConversation, deleteConversation } = useChatStore(
     (s) => s,
@@ -158,6 +221,7 @@ function ConversationView({
     loadingStep,
     suggestions,
     send,
+    stop,
   } = useAgentConversation(conversationId);
 
   const [input, setInput] = useState("");
@@ -165,6 +229,7 @@ function ConversationView({
   const [editingTitle, setEditingTitle] = useState(false);
   const [titleDraft, setTitleDraft] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   const isEmpty = !isLoadingHistory && messages.length === 0 && !isLoading;
@@ -208,77 +273,66 @@ function ConversationView({
 
   return (
     <div className="flex flex-col h-full">
-      {/* 상단 — "FEDI Agent > 대화 제목" + 더보기 */}
-      <header className="sticky top-0 z-20 flex items-center justify-between flex-shrink-0 w-full px-8 bg-white border-b h-15 border-line-divider">
-        <div className="flex items-center min-w-0 gap-2 text-[16px]">
-          {/* 기록 패널을 닫았을 때 다시 여는 버튼 */}
-          {!historyOpen && (
-            <button
-              type="button"
-              onClick={onToggleHistory}
-              title="대화 기록 펼치기"
-              className="grid flex-shrink-0 w-8 h-8 -ml-2 rounded-lg place-items-center text-[#6F7173] hover:bg-surface-base"
-            >
-              <Icon icon="ph:caret-double-right" className="w-4 h-4" />
-            </button>
-          )}
+      {/* 상단 — 피그마 Header(type=chat): 높이 50px, 여백 8px 24px, 간격 8px
+          ← → (34px, 간격 2px, 아이콘 #6F7173 / 못 누를 때 #BABCBE) · 대화 제목(14px·600 #3D3F41) · ⋯(#6F7173) */}
+      <header className="flex items-center flex-shrink-0 w-full h-[50px] gap-2 px-6 py-2 bg-white">
+        {/* 기록 패널을 닫았을 때 다시 여는 버튼 */}
+        {!historyOpen && (
           <button
             type="button"
-            onClick={() => openNewConversation()}
-            className="flex items-center flex-shrink-0 gap-2 font-medium text-[#6F7173] hover:text-[#111]"
-            title="새 대화"
+            onClick={onToggleHistory}
+            title="대화 기록 펼치기"
+            className="flex items-center justify-center p-1 rounded-md size-[34px] shrink-0 text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
           >
-            <SparkIcon size={18} color="currentColor" />
-            FEDI Agent
+            <Icon icon="ph:caret-double-right" className="w-5 h-5" />
           </button>
-          <span className="flex-shrink-0 rounded-full bg-[#EEF0FF] px-2 py-0.5 text-[10px] font-bold text-[#4F46E5]">
-            베타
-          </span>
-          {!isEmpty && (
-            <>
-              <Icon
-                icon="ph:caret-right"
-                className="flex-shrink-0 w-4 h-4 text-[#A6A8AA]"
-              />
-              {editingTitle ? (
-                <input
-                  autoFocus
-                  value={titleDraft}
-                  onChange={(e) => setTitleDraft(e.target.value)}
-                  onBlur={commitTitle}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.nativeEvent.isComposing)
-                      commitTitle();
-                    if (e.key === "Escape") setEditingTitle(false);
-                  }}
-                  className="min-w-0 flex-1 max-w-[480px] font-semibold text-[#111] outline-none border-b border-[#9A9C9E] bg-transparent"
-                />
-              ) : (
-                <button
-                  type="button"
-                  onDoubleClick={() => {
-                    setTitleDraft(title);
-                    setEditingTitle(true);
-                  }}
-                  title="더블클릭으로 제목 수정"
-                  className="min-w-0 font-semibold text-[#111] truncate"
-                >
-                  {title}
-                </button>
-              )}
-            </>
+        )}
+        <div className="flex items-center gap-[2px] shrink-0">
+          {[
+            { label: "이전 대화", src: arrowLeftIcon, can: canBack, go: onBack },
+            { label: "다음 대화", src: arrowRightIcon, can: canForward, go: onForward },
+          ].map((b) => (
+            // Icon Button · tertiary · md (34px, 둥글기 8px, 24px 아이콘)
+            <IconButton key={b.label} icon={b.src} label={b.label} size="md" onClick={b.go} disabled={!b.can} />
+          ))}
+        </div>
+        <div className="flex-1 min-w-0">
+          {editingTitle ? (
+            <input
+              autoFocus
+              value={titleDraft}
+              onChange={(e) => setTitleDraft(e.target.value)}
+              onBlur={commitTitle}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) commitTitle();
+                if (e.key === "Escape") setEditingTitle(false);
+              }}
+              className="w-full max-w-[480px] text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41] outline-none border-b border-[#A1A3A5] bg-transparent"
+            />
+          ) : (
+            <button
+              type="button"
+              onDoubleClick={() => {
+                if (isEmpty) return;
+                setTitleDraft(title);
+                setEditingTitle(true);
+              }}
+              title={isEmpty ? undefined : "더블클릭으로 제목 수정"}
+              className="block max-w-full text-left truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41]"
+            >
+              {title}
+            </button>
           )}
         </div>
 
         <div ref={menuRef} className="relative flex-shrink-0">
-          <button
-            type="button"
+          <IconButton
+            icon={moreHorizIcon}
+            label="더보기"
+            size="md"
+            pressed={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="더보기"
-            className="grid w-9 h-9 rounded-lg place-items-center text-[#6F7173] hover:bg-surface-base"
-          >
-            <Icon icon="ph:dots-three-bold" className="w-5 h-5" />
-          </button>
+          />
           {menuOpen && (
             <div className="absolute right-0 top-11 z-30 w-44 p-1.5 bg-white border border-line-divider rounded-xl shadow-xl text-[14px] text-[#242628]">
               <button
@@ -342,41 +396,70 @@ function ConversationView({
       </header>
 
       {isEmpty ? (
-        /* 시작 화면 */
-        <div className="flex flex-col items-center flex-1 px-8 overflow-y-auto pt-[18vh]">
-          <h1 className="mb-8 text-[26px] font-bold text-[#111] tracking-[-0.01em]">
-            어떤 패션 기획을 진행할까요?
-          </h1>
-          {isLockedPlan && (
-            <button
-              type="button"
-              onClick={() => setIntroOpen(true)}
-              className="mb-4 -mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#EEF0FF] px-3 py-1.5 text-[13px] font-semibold text-[#4F46E5] hover:bg-[#E3E5FF]"
-            >
-              <SparkIcon size={14} color="currentColor" />
-              FEDI Agent 알아보기 · 예시 답변 보기
-            </button>
-          )}
-          <div className="w-full max-w-[900px]">
-            <Composer
-              value={input}
-              onChange={setInput}
-              onSubmit={() => handleSend()}
-              disabled={!isEnterprise}
-              canSend={canSend}
-              placeholder={placeholder}
-              tall
-            />
-            <div className="flex flex-wrap justify-center gap-2 mt-4">
-              {suggestions.map((s) => (
+        /* 시작 화면 — 피그마 Card(9648-62065): 여백 위 40·좌우 64·아래 56, 영역 사이 56px */
+        <div className="flex flex-col items-center flex-1 min-h-0 gap-14 px-16 pt-10 pb-14 overflow-y-auto">
+          {/* Hero — 최대 760px, 간격 20px: 3D 로고 · 제목 24px·600 · 입력창 + 안내 문구 */}
+          <div className="flex flex-col items-center w-full max-w-[760px] gap-5">
+            <AgentHeroLogo />
+            <h1 className="max-w-full truncate text-center text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
+              어떤 패션 기획을 진행할까요?
+            </h1>
+            {isLockedPlan && (
+              <button
+                type="button"
+                onClick={() => setIntroOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF0FF] px-3 py-1.5 text-[13px] font-semibold text-[#4F46E5] hover:bg-[#E3E5FF]"
+              >
+                <SparkIcon size={14} color="currentColor" />
+                FEDI Agent 알아보기 · 예시 답변 보기
+              </button>
+            )}
+            <div className="flex flex-col items-center w-full gap-2">
+              <Composer
+                value={input}
+                onChange={setInput}
+                onSubmit={() => handleSend()}
+                disabled={!isEnterprise}
+                canSend={canSend}
+                placeholder={placeholder}
+                generating={isLoading}
+                onStop={stop}
+                tall
+                textareaRef={composerRef}
+              />
+              <p className="w-full text-center text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+                출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을 확인해주세요.
+              </p>
+            </div>
+          </div>
+
+          {/* 템플릿으로 시작하기 — 최대 760px, 간격 16px, 2열 카드(간격 16px) */}
+          <div className="flex flex-col w-full max-w-[760px] gap-4">
+            <div className="flex items-center gap-2">
+              <img src={sparkle20Icon} alt="" className="size-5 shrink-0" />
+              <span className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                템플릿으로 시작하기
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {TEMPLATES.map((t) => (
                 <button
-                  key={s}
+                  key={t.title}
                   type="button"
-                  onClick={() => handleSend(s)}
-                  disabled={isBusy || !isEnterprise}
-                  className="text-[13px] px-3.5 py-2 border border-[#E6E6E6] rounded-full bg-white text-[#454749] hover:bg-[#F5F5F5] disabled:opacity-50"
+                  disabled={!isEnterprise}
+                  onClick={() => {
+                    setInput(t.prompt);
+                    requestAnimationFrame(() => composerRef.current?.focus());
+                  }}
+                  // 카드 — 흰 배경, 1px #E4E4E4, 둥글기 12px, 여백 20px, 제목·설명 사이 6px
+                  className="flex flex-col items-start self-start gap-[6px] p-5 text-left bg-white border border-[#E4E4E4] rounded-lg transition-colors hover:bg-[#F9FAFB] active:bg-[rgba(11,14,15,0.05)] disabled:opacity-50 disabled:pointer-events-none"
                 >
-                  {s}
+                  <span className="text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#242628]">
+                    {t.title}
+                  </span>
+                  <span className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                    {t.desc}
+                  </span>
                 </button>
               ))}
             </div>
@@ -431,8 +514,10 @@ function ConversationView({
                 disabled={!isEnterprise}
                 canSend={canSend}
                 placeholder={placeholder}
+                generating={isLoading}
+                onStop={stop}
               />
-              <p className="mt-2.5 text-center text-[12px] text-[#8A8C8E]">
+              <p className="mt-2 text-center text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
                 출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을
                 확인해주세요.
               </p>
@@ -450,6 +535,7 @@ export default function AgentPage() {
     activeConversationId,
     conversations,
     openNewConversation,
+    openConversation,
     loadConversation,
   } = useChatStore((s) => s);
   const exists =
@@ -481,19 +567,57 @@ export default function AgentPage() {
     });
   };
 
+  // 헤더 ← → — 이 화면에서 열어 본 대화 순서대로 앞뒤로 오간다(브라우저 뒤로·앞으로처럼)
+  const [nav, setNav] = useState<{ stack: string[]; idx: number }>({ stack: [], idx: -1 });
+  const jumpingRef = useRef(false);
+  useEffect(() => {
+    if (!activeConversationId) return;
+    if (jumpingRef.current) {
+      jumpingRef.current = false;
+      return;
+    }
+    setNav((n) => {
+      if (n.stack[n.idx] === activeConversationId) return n;
+      const stack = [...n.stack.slice(0, n.idx + 1), activeConversationId];
+      return { stack, idx: stack.length - 1 };
+    });
+  }, [activeConversationId]);
+  const existsId = (id: string) => conversations.some((c) => c.id === id);
+  const findStep = (dir: -1 | 1) => {
+    for (let i = nav.idx + dir; i >= 0 && i < nav.stack.length; i += dir) {
+      if (existsId(nav.stack[i])) return i;
+    }
+    return -1;
+  };
+  const backIdx = findStep(-1);
+  const forwardIdx = findStep(1);
+  const goTo = (i: number) => {
+    if (i < 0) return;
+    jumpingRef.current = true;
+    setNav((n) => ({ ...n, idx: i }));
+    openConversation(nav.stack[i]);
+  };
+
+  // 피그마 9328-117396: 기록 패널(220px) 오른쪽 영역은 여백 8px 안에 1px #E4E4E4·둥글기 16px 카드
   return (
     <div className="flex h-full">
-      {historyOpen && <AgentHistoryPanel onCollapse={toggleHistory} />}
-      <div className="flex-1 min-w-0 h-full">
-        {exists && activeConversationId && (
-          // 대화가 바뀌면 입력·칩 상태를 새로 시작하도록 key로 다시 그린다
-          <ConversationView
-            key={activeConversationId}
-            conversationId={activeConversationId}
-            historyOpen={historyOpen}
-            onToggleHistory={toggleHistory}
-          />
-        )}
+      {historyOpen && <AgentHistoryPanel />}
+      <div className="flex-1 min-w-0 h-full p-2">
+        <div className="flex flex-col h-full overflow-hidden bg-white border border-[#E4E4E4] rounded-xl">
+          {exists && activeConversationId && (
+            // 대화가 바뀌면 입력·칩 상태를 새로 시작하도록 key로 다시 그린다
+            <ConversationView
+              key={activeConversationId}
+              conversationId={activeConversationId}
+              historyOpen={historyOpen}
+              onToggleHistory={toggleHistory}
+              canBack={backIdx >= 0}
+              canForward={forwardIdx >= 0}
+              onBack={() => goTo(backIdx)}
+              onForward={() => goTo(forwardIdx)}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

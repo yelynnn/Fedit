@@ -91,7 +91,7 @@ export default function AIAnalysisBox({
   }, [content]);
 
   return (
-    <div className="flex w-full flex-col items-start self-stretch gap-3 rounded-xl border border-data-violet-light bg-data-violet-assistive px-5 py-4 mb-4">
+    <div className="flex w-full flex-col items-start self-stretch gap-3 rounded-lg border border-data-violet-light bg-data-violet-assistive px-5 py-4 mb-4">
       <div className="flex items-center justify-between w-full">
         <div className="relative flex items-center gap-1.5">
           <span className="text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-default">

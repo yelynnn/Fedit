@@ -140,7 +140,7 @@ export default function FeedbackModal({ isOpen, onClose, onSubmit, fixed = false
         <button
           disabled={!isSubmitEnabled}
           onClick={handleSubmit}
-          className={`w-full mt-8 h-10 rounded-xl font-semibold transition-colors ${
+          className={`w-full mt-8 h-10 rounded-md font-semibold transition-colors ${
             isSubmitEnabled
               ? "bg-fill-primary text-white cursor-pointer hover:bg-black"
               : "bg-surface-base text-tx-assistive cursor-not-allowed"

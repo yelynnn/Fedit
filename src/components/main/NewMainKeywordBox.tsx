@@ -196,7 +196,7 @@ function NewMainKeywordBox({
         )}
       </header>
 
-      <div className="pt-4 pb-2 bg-fill-bg-strong rounded-xl">
+      <div className={`bg-fill-bg-strong ${isMonthly ? "rounded-xl pt-4 pb-2" : "rounded-lg p-3"}`}>
         {isMonthly && (
           <div className="flex items-center w-full gap-6 px-5 pt-2 mb-5 border-b border-line-alt">
             {categories.map((cat) => (
@@ -226,7 +226,7 @@ function NewMainKeywordBox({
         )} */}
 
         <div
-          className={`px-5 flex ${isMonthly ? "flex-row gap-5 justify-between" : "flex-col"}`}
+          className={`flex ${isMonthly ? "px-5 flex-row gap-5 justify-between" : "flex-col"}`}
         >
           {chunkedRankings.map((column, colIdx) => {
             const visibleItems = isLocked
@@ -246,7 +246,7 @@ function NewMainKeywordBox({
                   key={item.idx}
                   onMouseEnter={() => setHoveredIdx(item.idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  className={`relative flex items-center justify-center px-2 rounded-lg ${isMonthly ? "h-14 mb-1" : "py-2"}`}
+                  className={`relative flex items-center justify-center rounded-lg ${isMonthly ? "px-2 h-14 mb-1" : "py-2"}`}
                 >
                   {isMonthly && hoveredIdx === item.idx && (
                     <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 bg-fill-primary text-white px-3 py-[6px] rounded-lg shadow-lg min-w-max max-w-50 whitespace-normal break-words z-50">

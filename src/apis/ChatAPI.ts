@@ -30,14 +30,20 @@ export interface ConversationDetailDto extends ConversationSummaryDto {
 
 // 같은 대화의 다음 질문부터 conversationId를 보내야 서버가 최근 3턴을 읽어
 // "그럼 블랙은?" 같은 후속 질문을 이해한다.
+// signal: 답변 생성 중 "정지"를 누르면 요청 기다리기를 그만둔다
 export const PostChat = async (
   message: string,
   conversationId?: string,
+  signal?: AbortSignal,
 ): Promise<PostChatResponse> => {
-  const res = await axiosInstance.post("/chat", {
-    message,
-    ...(conversationId ? { conversationId } : {}),
-  });
+  const res = await axiosInstance.post(
+    "/chat",
+    {
+      message,
+      ...(conversationId ? { conversationId } : {}),
+    },
+    { signal },
+  );
   return res.data;
 };
 

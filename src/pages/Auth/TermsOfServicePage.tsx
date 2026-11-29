@@ -392,7 +392,7 @@ const TermsOfServicePage = () => {
             <button
               type="button"
               onClick={handleBack}
-              className="h-[46px] flex-1 rounded-[7px] border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전으로
             </button>
@@ -400,7 +400,7 @@ const TermsOfServicePage = () => {
             <button
               type="button"
               onClick={handleAgree}
-              className="h-[46px] flex-1 rounded-[7px] bg-fill-primary text-[14px] font-semibold tracking-[-0.03em] text-white transition hover:bg-[#111111]"
+              className="h-[46px] flex-1 rounded-md bg-fill-primary text-[14px] font-semibold tracking-[-0.03em] text-white transition hover:bg-[#111111]"
             >
               동의하고 돌아가기
             </button>

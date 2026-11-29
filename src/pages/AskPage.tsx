@@ -179,7 +179,7 @@ function AskPage() {
 
             <button
               type="submit"
-              className="my-22 w-full flex items-center justify-center h-10 text-base text-tx-default bg-white rounded-lg font-semibold"
+              className="my-22 w-full flex items-center justify-center h-10 text-base text-tx-default bg-white rounded-md font-semibold"
             >
               문의 보내기
             </button>

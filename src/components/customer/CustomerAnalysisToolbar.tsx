@@ -48,7 +48,7 @@ export function CustomerAnalysisHeader({
           <button
             type="button"
             onClick={onOpenReport}
-            className="inline-flex h-[34px] items-center gap-1.5 rounded-lg bg-fill-primary px-3 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-md bg-fill-primary px-3 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
           >
             <Icon icon="ph:file-text" className="h-4 w-4" aria-hidden />
             맞춤 리포트
@@ -58,7 +58,7 @@ export function CustomerAnalysisHeader({
           <button
             type="button"
             onClick={onOpenGuide}
-            className="inline-flex h-[34px] items-center gap-1.5 rounded-lg border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
           >
             <Icon icon="ph:question" className="h-4 w-4" aria-hidden />
             사용법
@@ -67,7 +67,7 @@ export function CustomerAnalysisHeader({
         <button
           type="button"
           onClick={onRequestAnalysis}
-          className="inline-flex h-[34px] items-center gap-1.5 rounded-lg border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+          className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
         >
           <Icon icon={demo ? "ph:lock-simple" : "ph:plus-circle"} className="h-4 w-4" aria-hidden />
           리뷰 분석 신청

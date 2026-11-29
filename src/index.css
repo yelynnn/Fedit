@@ -481,3 +481,45 @@
     transition: none !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   반응형 콘텐츠 폭 — 컨플루언스 "FEDIT 반응형(콘텐츠 폭) 정의서"
+   [SNB][ 콘텐츠 ] 에서 콘텐츠(와 헤더 안쪽)에 최대 폭 + 가운데 정렬 + 좌우 여백.
+   최대 폭은 "내용" 폭이고 여백은 그 바깥에 붙는다.
+   - read(1200): 대시보드·색상·패션쇼·고객 분석 — 넓은 화면에서도 1200 유지
+   - card(1200 → 1440): 유형·내 보드 — 콘텐츠 영역 1920 이상이면 1440
+   - product(1440 → 1760): 상품 분석·상품 상세·상품 비교 — 콘텐츠 영역 1920 이상이면 1760
+   좌우 여백(뷰포트 기준): ≥1440 64/24 · 1024–1439 40/20 · 768–1023 24/16 · <768 20/16 (1200 그룹/상품)
+   ───────────────────────────────────────────────────────────── */
+.content-container {
+  container-type: inline-size;
+}
+.content-frame {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--content-pad);
+  max-width: calc(var(--content-max) + var(--content-pad) * 2);
+  --content-max: 1200px;
+  --content-pad: 20px;
+}
+.content-frame[data-width="product"] {
+  --content-max: 1440px;
+  --content-pad: 16px;
+}
+@media (min-width: 768px) {
+  .content-frame { --content-pad: 24px; }
+  .content-frame[data-width="product"] { --content-pad: 16px; }
+}
+@media (min-width: 1024px) {
+  .content-frame { --content-pad: 40px; }
+  .content-frame[data-width="product"] { --content-pad: 20px; }
+}
+@media (min-width: 1440px) {
+  .content-frame { --content-pad: 64px; }
+  .content-frame[data-width="product"] { --content-pad: 24px; }
+}
+@container (min-width: 1920px) {
+  .content-frame[data-width="card"] { --content-max: 1440px; }
+  .content-frame[data-width="product"] { --content-max: 1760px; }
+}

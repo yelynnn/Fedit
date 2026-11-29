@@ -91,7 +91,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
         <button
           type="button"
           onClick={onRetry}
-          className="h-[34px] rounded-lg border border-line-alt px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+          className="h-[34px] rounded-md border border-line-alt px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
         >
           다시 시도
         </button>

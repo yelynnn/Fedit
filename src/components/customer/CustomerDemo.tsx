@@ -75,7 +75,7 @@ export function CustomerDemoCta({ baseName, onUpgrade }: { baseName: string; onU
         <button
           type="button"
           onClick={onUpgrade}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse"
+          className="inline-flex items-center gap-1.5 rounded-md bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse"
         >
           Pro로 시작하기
           <Icon icon="ph:arrow-right" className="h-4 w-4" aria-hidden />

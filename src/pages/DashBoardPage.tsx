@@ -6,9 +6,9 @@ import SubTitleBox from "@/components/main/SubTitleBox";
 import { useTypeStore, useTypeStoreHydrated } from "@/stores/TypeStore";
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import { Icon } from "@iconify/react";
 import MonthModal from "@/components/main/modal/MonthModal";
 import DateNavNotice from "@/components/main/DateNavNotice";
+import dropdownArrow from "@/assets/etc/dropdownArrow.svg";
 
 // assets/etc/arrow_left·right.svg의 path만 그대로 가져오되 fill을 고정값
 // (#3D3F41) 대신 currentColor로 바꿔 인라인 렌더한다 — <img>나 mask-image로
@@ -260,8 +260,9 @@ function DashBoardPage() {
   }, [selectedMonth, audienceType, isTypeStoreHydrated]);
 
   return (
-    <div className="w-full h-full px-14">
-      <section>
+    // 좌우 64px 여백, 섹션 사이 56px. 위아래 24px는 바깥 공통 래퍼(NewFilterTabBar의 py-6)가 이미 준다
+    <div className="flex flex-col items-center self-stretch w-full h-full gap-14">
+      <section className="w-full">
         <div className="flex items-end gap-2 mb-3">
           <SubTitleBox
             title="플랫폼 내 인기 키워드"
@@ -280,12 +281,12 @@ function DashBoardPage() {
                 }
                 setMonthModalOpen(true);
               }}
-              className="flex items-center gap-1.5 text-base font-semibold text-tx-alt hover:opacity-80 transition-opacity"
+              className="flex items-center gap-2 rounded-md p-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-neutral hover:opacity-80 transition-opacity"
             >
               {isToday
                 ? `오늘(${dayjs().format("YYYY.MM.DD")})`
                 : currentDate.format("YYYY년 M월")}
-              <Icon icon="ph:caret-down" className="w-5 h-5 text-tx-alt" />
+              <img src={dropdownArrow} alt="" className="size-[18px] shrink-0" />
             </button>
 
             <MonthModal
@@ -379,7 +380,7 @@ function DashBoardPage() {
         </div>
       </section>
 
-      <section className="mt-8">
+      <section className="w-full">
         <div className="flex items-end gap-2 mb-3">
           <SubTitleBox
             title="플랫폼 내 인기 랭킹"

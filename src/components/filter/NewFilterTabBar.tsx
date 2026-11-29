@@ -19,6 +19,7 @@ import ProUpgradeOverlay from "@/components/common/ProUpgradeOverlay";
 import { useFeatureReleased } from "@/lib/features";
 import { GetBrandPicks } from "@/apis/AnalysisAPI";
 import { useUIStore } from "@/stores/UIStore";
+import { contentWidthFor } from "@/lib/contentWidth";
 
 // PRO 요금제에서만 이용 가능한 탭
 const PRO_ONLY_TABS = new Set(["패션쇼 분석"]);
@@ -219,10 +220,13 @@ export function NewFilterTabPanels() {
     <div className="flex-1 h-full overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       {/* 상품 분석은 칸마다 따로 스크롤해서 여백을 화면 안에서 둔다. 나머지는 위아래 24px를
           내용과 함께 스크롤되게 둔다(모든 화면 공통) */}
+      {/* 화면별 최대 폭·좌우 여백은 .content-frame(index.css)이 정한다 — 각 화면은 좌우 여백을 따로 두지 않는다 */}
       {selectedTab === "상품 분석" ? (
-        <NewProductAnalysis />
+        <div className="h-full content-frame" data-width="product">
+          <NewProductAnalysis />
+        </div>
       ) : (
-        <div className="py-6">
+        <div className="py-6 content-frame" data-width={contentWidthFor(selectedTab)}>
           {selectedTab === "실시간 랭킹" && <DashBoardPage />}
           {selectedTab === "패션쇼 분석" && <RunwayPage />}
           {selectedTab === "색상 분석" && <NewColorAnalysis demo={isDemo} />}

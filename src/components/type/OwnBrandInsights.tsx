@@ -142,7 +142,8 @@ export default function OwnBrandInsights({ period }: { period: Period }) {
       {!data ? (
         <div className="h-40 rounded-[12px] bg-surface-base animate-pulse" />
       ) : (
-        <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(340px, 520px))" }}>
+        // 화면 폭을 채운다 — 넓으면 두 카드를 나란히(같은 폭), 좁아서 340px 아래로 내려가면 한 줄에 하나
+        <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
           {data.keyword && <KeywordCoverageCard data={data.keyword} />}
           <PricePositionCard prices={data.prices} />
         </div>

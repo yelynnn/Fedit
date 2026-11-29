@@ -154,7 +154,7 @@ const CompanySignupPage = () => {
             <button
               type="submit"
               disabled={!canSubmit || isLoading}
-              className={`h-[42px] w-full rounded-[6px] text-[14px] font-semibold tracking-[-0.03em] transition ${
+              className={`h-[42px] w-full rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
                 canSubmit && !isLoading
                   ? "bg-fill-primary text-white hover:bg-[#111111]"
                   : "cursor-not-allowed bg-surface-base text-icon-alt"

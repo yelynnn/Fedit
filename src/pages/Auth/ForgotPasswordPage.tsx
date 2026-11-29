@@ -91,7 +91,7 @@ const ForgotPasswordPage = () => {
               <button
                 type="submit"
                 disabled={!isValid || isLoading}
-                className={`mt-[2px] h-[42px] rounded-[6px] text-[14px] font-semibold transition ${
+                className={`mt-[2px] h-[42px] rounded-md text-[14px] font-semibold transition ${
                   isValid && !isLoading
                     ? "bg-[#111111] text-white hover:bg-black"
                     : "cursor-not-allowed bg-surface-base text-tx-assistive"

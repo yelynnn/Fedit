@@ -14,6 +14,17 @@ import analysisIcon from "@/assets/etc/analysisIcon.svg";
 import colorIcon from "@/assets/etc/colorIcon.svg";
 import categoryIcon from "@/assets/etc/categoryIcon.svg";
 import runwayIcon from "@/assets/etc/runwayIcon.svg";
+import gridIcon from "@/assets/etc/gridIcon.svg";
+import storeFilledIcon from "@/assets/etc/storeFilledIcon.svg";
+import arrowBackIcon from "@/assets/etc/arrowBackIcon.svg";
+import bookmarkIcon from "@/assets/etc/bookmarkIcon.svg";
+import addIcon from "@/assets/etc/addIcon.svg";
+import linkIcon from "@/assets/etc/linkIcon.svg";
+import sep16Icon from "@/assets/etc/sep16Icon.svg";
+import moreHorizIcon from "@/assets/etc/moreHorizIcon.svg";
+import IconButton from "@/components/common/IconButton";
+import RunwaySeasonSelect from "@/components/runway/RunwaySeasonSelect";
+import { contentWidthFor } from "@/lib/contentWidth";
 
 // 헤더 왼쪽 제목 아이콘 — 사이드바 메뉴 아이콘과 같은 이미지를 쓴다
 const TAB_ICONS: Record<string, { src?: string; iconify?: string }> = {
@@ -29,13 +40,17 @@ const TAB_ICONS: Record<string, { src?: string; iconify?: string }> = {
 // 헤더 오른쪽 버튼 공통 모양 — 높이 34px, 패딩 4px 8px, 아이콘·글씨 간격 6px,
 // 둥글기 8px, 1px #E4E4E4 테두리, 흰 바탕, Body(md)/small(14px·500) #3D3F41
 const HEADER_BUTTON =
-  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-lg border border-[#E4E4E4] bg-white px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41] transition-colors hover:bg-surface-base";
+  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-md border border-[#E4E4E4] bg-white px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41] transition-colors hover:bg-surface-base";
 // 헤더 버튼 아이콘 크기(13.75 × 16.25, #3D3F41)
 const HEADER_ICON = "h-[16.25px] w-[13.75px] shrink-0 text-[#3D3F41]";
 // 저장됨·비교 추가됨 상태 — Fill/Primary/Normal 배경, Text/Normal/Inverse 글자, Body(md)/small
 const HEADER_BUTTON_ACTIVE =
-  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-lg border border-fill-primary bg-fill-primary px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-tx-inverse transition-colors hover:bg-fill-primary-hover";
+  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-md border border-fill-primary bg-fill-primary px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-tx-inverse transition-colors hover:bg-fill-primary-hover";
 const HEADER_ICON_ACTIVE = "h-4 w-4 shrink-0 text-tx-inverse";
+// 1024px 이하(피그마 Header breakpoint=1024, 9587-77288): 상품 줄 버튼은 글씨 없이 34px 정사각 아이콘 버튼(아이콘 22px)
+const COMPACT_BUTTON = "max-[1024px]:w-[34px] max-[1024px]:px-0 max-[1024px]:gap-0";
+const COMPACT_ICON = "max-[1024px]:size-[22px]";
+const COMPACT_LABEL = "max-[1024px]:hidden";
 
 export default function NewHeader() {
   const { isBrandFilterModalOpen, openBrandFilterModal, closeBrandFilterModal, showNotice } =
@@ -90,19 +105,33 @@ export default function NewHeader() {
     .filter((v, i, arr): v is string => !!v && v !== arr[i - 1]);
 
   return (
-    <header className="sticky top-0 z-20 w-full bg-white border-b border-line-divider">
-    <div className="flex items-center justify-between w-full px-16 h-[50px]">
+    // 피그마 Header 정의서(9561-41648): 아래 선 — 기본·비교 #F6F8FA, 상품 상세 #E4E4E4
+    <header
+      className={`sticky top-0 z-20 w-full bg-white border-b content-container ${
+        isProductDetail ? "border-[#E4E4E4]" : "border-[#F6F8FA]"
+      }`}
+    >
+    {/* 위 줄 — 높이 50px(여백 8px + 34px). 좌우 폭·여백은 아래 콘텐츠와 같은 .content-frame
+        (반응형 정의서: 1200 그룹 64/40/24/20, 상품 그룹 24/20/16/16) */}
+    <div
+      className={`content-frame flex items-center justify-between h-[50px] ${
+        isComparePage || isProductDetail ? "gap-3" : ""
+      }`}
+      data-width={contentWidthFor(selectedTab)}
+    >
       {/* 좌측 — 현재 메뉴 아이콘 + 이름, 상품 상세면 경로, 비교 화면이면 ← 상품 비교 n개 아이템 */}
       {isComparePage ? (
-        <div className="flex items-center min-w-0 gap-3 mr-6">
-          <button
-            type="button"
+        // 비교 헤더(9834-26617) — ← · 상품 비교(16px·600) · n개 아이템(14px·500 #A1A3A5), 간격 8px
+        <div className="flex items-center min-w-0 gap-2 mr-6">
+          {/* Icon Button · secondary · box · md */}
+          <IconButton
+            icon={arrowBackIcon}
+            label="상품 목록으로"
+            variant="secondary"
+            shape="box"
+            size="md"
             onClick={closeComparePage}
-            aria-label="상품 목록으로"
-            className={`${HEADER_BUTTON} w-[34px] px-0`}
-          >
-            <Icon icon="ph:arrow-left" className="w-5 h-5 text-[#3D3F41]" />
-          </button>
+          />
           <span className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#242628]">
             상품 비교
           </span>
@@ -111,30 +140,66 @@ export default function NewHeader() {
           </span>
         </div>
       ) : isProductDetail ? (
-        <nav className="flex items-center min-w-0 gap-2 mr-6 text-[16px] leading-[1.5] tracking-[-0.08px]">
-          {/* 누르면 상세(또는 비교 화면)를 닫고 목록으로 돌아간다 */}
-          <button
-            type="button"
+        // 상품 상세 헤더(9999-37505) — ← · 경로(간격 2px): 상품 분석 / ⋯ / 소분류 / 상품명
+        <div className="flex items-center flex-1 min-w-0 gap-3">
+          {/* Icon Button · secondary · box · md — 누르면 상세를 닫고 목록으로 */}
+          <IconButton
+            icon={arrowBackIcon}
+            label="상품 목록으로"
+            variant="secondary"
+            shape="box"
+            size="md"
             onClick={() => setSelectedProductId(null)}
-            className="flex-shrink-0 font-medium text-[#8A8C8E] hover:text-[#242628]"
-          >
-            상품 분석
-          </button>
-          {breadcrumb.map((label, i, crumbs) => {
-            const isLast = i === crumbs.length - 1;
-            return (
-              <span key={`${label}-${i}`} className={`flex items-center gap-2 ${isLast ? "min-w-0" : "flex-shrink-0"}`}>
-                <Icon icon="ph:caret-right" className="flex-shrink-0 w-4 h-4 text-[#A6A8AA]" />
-                <span
-                  title={label}
-                  className={isLast ? "truncate font-semibold text-[#242628]" : "font-medium text-[#8A8C8E]"}
-                >
-                  {label}
-                </span>
-              </span>
-            );
-          })}
-        </nav>
+          />
+          <nav className="flex items-center flex-1 min-w-0 gap-[2px]">
+            {(() => {
+              // Crumb — 높이 28px, 좌우 8px, 둥글기 8px, 14px·600 #6F7173 / 현재 #0B0E0F
+              const CRUMB =
+                "flex items-center h-7 px-2 rounded-md text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] whitespace-nowrap";
+              const sep = <img src={sep16Icon} alt="" className="size-4 shrink-0" />;
+              const current = breadcrumb[breadcrumb.length - 1];
+              const parent = breadcrumb.length > 1 ? breadcrumb[breadcrumb.length - 2] : undefined;
+              // 대분류처럼 사이에 낀 경로는 ⋯ 로 접는다(마우스를 올리면 이름이 보인다)
+              const hidden = breadcrumb.slice(0, Math.max(0, breadcrumb.length - 2));
+              return (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProductId(null)}
+                    className={`${CRUMB} shrink-0 text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]`}
+                  >
+                    상품 분석
+                  </button>
+                  {hidden.length > 0 && (
+                    <>
+                      {sep}
+                      <span
+                        title={hidden.join(" / ")}
+                        className="flex items-center justify-center p-1 rounded-full size-7 shrink-0"
+                      >
+                        <img src={moreHorizIcon} alt="" className="size-5" />
+                      </span>
+                    </>
+                  )}
+                  {parent && (
+                    <>
+                      {sep}
+                      <span className={`${CRUMB} shrink-0 text-[#6F7173]`}>{parent}</span>
+                    </>
+                  )}
+                  {current && (
+                    <>
+                      {sep}
+                      <span title={current} className={`${CRUMB} min-w-0 max-[1024px]:max-w-[240px] text-[#0B0E0F]`}>
+                        <span className="truncate">{current}</span>
+                      </span>
+                    </>
+                  )}
+                </>
+              );
+            })()}
+          </nav>
+        </div>
       ) : (
       <div className="flex items-center gap-2">
         {/* 24×24 아이콘 칸 가운데에 그림 18.001×19.001px — 원본 비율이 달라도 칸 안에 맞춘다 */}
@@ -171,6 +236,9 @@ export default function NewHeader() {
           </button>
         )}
 
+        {/* 패션쇼 분석 — 헤더 오른쪽에 시즌 선택(버튼들과 간격 8px) */}
+        {selectedTab === "패션쇼 분석" && <RunwaySeasonSelect />}
+
         {isReleased("내 보드") && (
           <button
             type="button"
@@ -178,7 +246,7 @@ export default function NewHeader() {
             onClick={() => setSelectedTab("내 보드")}
             className={HEADER_BUTTON}
           >
-            <Icon icon="lucide:layout-panel-left" className={HEADER_ICON} />
+            <img src={gridIcon} alt="" className="size-5 shrink-0" />
             내 보드
           </button>
         )}
@@ -187,13 +255,14 @@ export default function NewHeader() {
           type="button"
           data-tour="brand-chip"
           onClick={openBrandFilterModal}
-          className={HEADER_BUTTON}
+          className="flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-md border border-[#E4E4E4] bg-white py-[2px] pl-[2px] pr-1 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41] transition-colors hover:bg-surface-base"
         >
           {/* 초록 아이콘 박스 — 패딩 4px, 둥글기 8px, #E8FFD8 */}
-          <span className="flex items-center p-1 rounded-lg bg-[#E8FFD8]">
-            <Icon icon="ph:storefront-fill" className={HEADER_ICON} />
+          <span className="flex items-center p-1 rounded-md bg-[#E8FFD8]">
+            <img src={storeFilledIcon} alt="" className="size-[22px] shrink-0" />
           </span>
-          관심 브랜드
+          {/* 1024px 이하에서는 아이콘 + 개수만 */}
+          <span className={COMPACT_LABEL}>관심 브랜드</span>
           {/* 지금 선택된 브랜드 개수(플랫폼 전체 선택은 그 플랫폼 브랜드 수로 계산)
               — 높이·최소 너비 20px, 패딩 4px, #242628, 숫자 10px·500 흰색 */}
           <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#242628] p-1 text-center text-[10px] font-medium leading-[1.33] text-white">
@@ -206,36 +275,33 @@ export default function NewHeader() {
 
       {/* 상품 상세 줄 — 상품 정보 + 통합 지수 + 내 보드에 저장 · 비교 추가 · 공유 */}
       {isProductDetail && productMeta?.itemcode === selectedProductId && (
-        // 높이 56px, 위아래 패딩 8px, 요소 간격 12px(좌우는 위 줄과 맞춰 px-16)
-        <div className="flex items-center self-stretch justify-between w-full h-14 gap-3 px-16 py-2">
-          <div className="flex items-center min-w-0 gap-3">
-            {productMeta.imageUrl ? (
-              <img
-                src={productMeta.imageUrl}
-                alt=""
-                className="flex-shrink-0 object-cover w-10 h-10 rounded-lg bg-surface-base"
-              />
-            ) : (
-              <span className="grid flex-shrink-0 w-10 h-10 text-[16px] font-semibold text-white rounded-lg place-items-center bg-[#242628]">
-                {(productMeta.brand || productMeta.name).slice(0, 1)}
-              </span>
-            )}
-            <div className="min-w-0">
-              <p className="truncate text-[13px] leading-[1.38] text-[#8A8C8E]">
-                {[productMeta.brand, productMeta.category ?? productMeta.mainCategory]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-              <p className="truncate text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#242628]">
-                {productMeta.name}
-              </p>
+        // Item bar / 상품(2단) — 높이 56px, 위아래 8px, 간격 12px, 좌우는 위 줄과 같은 상품 그룹 폭·여백
+        <div className="flex items-center self-stretch gap-3 py-2 overflow-hidden content-frame h-14" data-width="product">
+          {/* 첫 글자 배지 — 폭 32px, 여백 6px, #242628 바탕·1px #E4E4E4, 둥글기 8px, 14px·600 흰색 */}
+          <span className="flex flex-col items-center justify-center shrink-0 w-8 p-[6px] overflow-hidden rounded-md bg-[#242628] border border-[#E4E4E4] text-center text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">
+            {(productMeta.name || productMeta.brand || "").slice(0, 1)}
+          </span>
+          {/* 제목 — 브랜드 · 분류(12px·500 #6F7173, 4px 점) / 상품명(14px·600 #3D3F41), 간격 1px */}
+          <div className="flex flex-col flex-1 min-w-0 gap-px overflow-hidden">
+            <div className="flex items-center min-w-0 gap-1 text-[12px] font-medium leading-[1.33] text-[#6F7173]">
+              {[productMeta.brand, productMeta.category ?? productMeta.mainCategory]
+                .filter(Boolean)
+                .map((t, i) => (
+                  <span key={`${t}-${i}`} className="flex items-center gap-1 whitespace-nowrap">
+                    {i > 0 && <span className="size-1 shrink-0 rounded-full bg-[rgba(11,14,15,0.08)]" />}
+                    {t}
+                  </span>
+                ))}
             </div>
+            <p className="truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
+              {productMeta.name}
+            </p>
           </div>
 
-          {/* 오른쪽 배지·버튼 사이 가로 간격 12px */}
-          <div className="flex items-center flex-shrink-0 gap-3">
+          {/* Tag · rising · sm — #FEECEC 바탕, 여백 4px 8px, 둥글기 4px, 12px·600 #FF4242 / 버튼들 간격 8px */}
+          <div className="flex items-center flex-shrink-0 gap-2">
             {productMeta.trendScore != null && (
-              <span className="rounded-md bg-[#FFEDED] px-2 py-1 text-[13px] font-semibold leading-[1.38] text-[#E5484D]">
+              <span className="mr-1 flex items-center justify-center rounded-sm bg-[#FEECEC] px-2 py-1 text-[12px] font-semibold leading-[1.33] text-[#FF4242] whitespace-nowrap">
                 통합 지수 {Math.round(productMeta.trendScore)}점
                 {productMeta.trendBand ? ` · ${productMeta.trendBand}` : ""}
               </span>
@@ -246,10 +312,12 @@ export default function NewHeader() {
               brand={productMeta.brand}
               category={productMeta.mainCategory ?? productMeta.category}
               imageUrl={productMeta.imageUrl}
-              className={HEADER_BUTTON}
-              iconClassName={HEADER_ICON}
-              activeClassName={HEADER_BUTTON_ACTIVE}
+              className={`${HEADER_BUTTON} ${COMPACT_BUTTON}`}
+              iconClassName={`size-5 shrink-0 ${COMPACT_ICON}`}
+              iconSrc={bookmarkIcon}
+              activeClassName={`${HEADER_BUTTON_ACTIVE} ${COMPACT_BUTTON}`}
               activeIconClassName={HEADER_ICON_ACTIVE}
+              labelClassName={COMPACT_LABEL}
             />
             {/* 비교 담기(최대 4개) — 이미 담긴 상품이면 다시 누를 때 빠진다 */}
             <button
@@ -269,13 +337,16 @@ export default function NewHeader() {
                   showNotice(`최대 ${COMPARE_MAX}개까지 비교할 수 있어요`);
                 }
               }}
-              className={isInCompare ? HEADER_BUTTON_ACTIVE : HEADER_BUTTON}
+              aria-label={isInCompare ? "비교 추가됨" : "비교 추가"}
+              title={isInCompare ? "비교 추가됨" : "비교 추가"}
+              className={`${isInCompare ? HEADER_BUTTON_ACTIVE : HEADER_BUTTON} ${COMPACT_BUTTON}`}
             >
-              <Icon
-                icon={isInCompare ? "ph:check-bold" : "ph:plus"}
-                className={isInCompare ? HEADER_ICON_ACTIVE : HEADER_ICON}
-              />
-              {isInCompare ? "비교 추가됨" : "비교 추가"}
+              {isInCompare ? (
+                <Icon icon="ph:check-bold" className={HEADER_ICON_ACTIVE} />
+              ) : (
+                <img src={addIcon} alt="" className={`size-5 shrink-0 ${COMPACT_ICON}`} />
+              )}
+              <span className={COMPACT_LABEL}>{isInCompare ? "비교 추가됨" : "비교 추가"}</span>
             </button>
             {/* 이 상품을 바로 여는 링크(/?product=상품코드)를 복사한다 */}
             <button
@@ -289,10 +360,12 @@ export default function NewHeader() {
                   showNotice("링크를 복사하지 못했어요.");
                 }
               }}
-              className={HEADER_BUTTON}
+              aria-label="공유"
+              title="공유"
+              className={`${HEADER_BUTTON} ${COMPACT_BUTTON}`}
             >
-              <Icon icon="ph:link" className={HEADER_ICON} />
-              공유
+              <img src={linkIcon} alt="" className={`size-5 shrink-0 ${COMPACT_ICON}`} />
+              <span className={COMPACT_LABEL}>공유</span>
             </button>
           </div>
         </div>

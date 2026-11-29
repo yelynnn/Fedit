@@ -1,6 +1,5 @@
 import { useState } from "react";
 import helpSmall from "@/assets/etc/helpSmall.png";
-import { Icon } from "@iconify/react";
 
 interface QuestionTooltipProps {
   label: string;
@@ -10,23 +9,16 @@ interface QuestionTooltipProps {
 function QuestionTooltip({ label, infoText }: QuestionTooltipProps) {
   const [showTooltip, setShowTooltip] = useState(false);
 
-  const handleClick = () => {
-    setShowTooltip(true);
-    setTimeout(() => setShowTooltip(false), 3000);
-  };
-
+  // 누를 필요 없이 마우스를 올리면 바로 도움말이 뜨고, 벗어나면 닫힌다
   return (
-    <div className="relative inline-block">
-      <button
-        onClick={handleClick}
-        className="flex items-center gap-1 px-2 py-1 border border-[#B1C9FF] bg-falling-bg rounded-full transition-all hover:bg-falling-bg active:scale-95"
-      >
-        <Icon
-          icon="material-symbols:help-outline-rounded"
-          className="w-4 text-tx-alt opacity-70"
-        />
-        <span className="text-tx-alt text-xs font-semibold">{label}</span>
-      </button>
+    <div
+      className="relative inline-block"
+      onMouseEnter={() => setShowTooltip(true)}
+      onMouseLeave={() => setShowTooltip(false)}
+    >
+      <div className="flex cursor-default items-center gap-1 px-2 py-1 border border-data-blue-medium bg-falling-bg rounded-full">
+        <span className="text-tx-alt text-xs font-semibold leading-[1.33] whitespace-nowrap">{label}</span>
+      </div>
 
       {showTooltip && (
         <div className="absolute left-0 top-[calc(100%+12px)] w-max max-w-[300px] bg-fill-primary text-white rounded-2xl text-sm py-3 px-5 shadow-lg z-50">

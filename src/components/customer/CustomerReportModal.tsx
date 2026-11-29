@@ -133,7 +133,7 @@ export function CustomerReportStrip({ onOpen }: { onOpen: () => void }) {
           <button
             type="button"
             onClick={cta.onClick}
-            className="inline-flex items-center justify-center rounded-lg bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-md bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
           >
             {cta.label}
           </button>

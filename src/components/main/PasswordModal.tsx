@@ -109,7 +109,7 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
               <button
                 type="submit"
                 disabled={isSubmitting || !password.trim()}
-                className="w-full h-12 rounded-xl bg-fill-primary text-white text-base font-semibold disabled:cursor-not-allowed"
+                className="w-full h-12 rounded-md bg-fill-primary text-white text-base font-semibold disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "로그인 중..." : "로그인"}
               </button>

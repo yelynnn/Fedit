@@ -252,10 +252,13 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
 
   if (message.role === 'user') {
     return (
-      // 참고 화면 .u/.b — 회색 말풍선
-      <div className="self-end max-w-[88%]">
-        <div className="bg-[#F5F5F5] rounded-[14px] px-[13px] py-2.5 text-[13px] leading-[1.55] text-[#111] whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
-          {message.content}
+      // 피그마 chat/bubble — 오른쪽 정렬, 폭 최대 86%(패널 460 중 396), #F9FAFB 바탕·1px #E4E4E4·둥글기 20px,
+      // 바깥 여백 4px + 안쪽 12px 16px, 16px·500 #3D3F41
+      <div className="self-end max-w-[86%]">
+        <div className="p-1 bg-[#F9FAFB] border border-[#E4E4E4] rounded-[20px]">
+          <div className="px-4 py-3 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
+            {message.content}
+          </div>
         </div>
       </div>
     );
@@ -364,7 +367,7 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
                   {p.products.map((product, i) => (
                     <div
                       key={product.id}
-                      className="flex-shrink-0 w-[148px] bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden"
+                      className="flex-shrink-0 w-[148px] bg-white rounded-2xl border border-black/5 overflow-hidden"
                     >
                       <div
                         className="relative w-full h-[120px] flex items-center justify-center"

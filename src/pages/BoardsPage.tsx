@@ -117,7 +117,7 @@ export default function BoardsPage() {
   };
 
   return (
-    <div className="px-12">
+    <div>
       {selectedBoard ? (
         <div>
           <div className="flex items-center gap-3 mb-6">
@@ -242,7 +242,7 @@ export default function BoardsPage() {
             <button
               onClick={handleEditSave}
               disabled={!editName.trim()}
-              className={`w-full py-3 rounded-xl font-semibold text-base transition-colors mb-3 ${
+              className={`w-full py-3 rounded-md font-semibold text-base transition-colors mb-3 ${
                 editName.trim() ? "bg-fill-primary text-white hover:bg-black cursor-pointer" : "bg-surface-base text-tx-assistive cursor-not-allowed"
               }`}
             >
@@ -250,7 +250,7 @@ export default function BoardsPage() {
             </button>
             <button
               onClick={handleDeleteBoard}
-              className="w-full py-3 rounded-xl font-semibold text-base text-status-error border border-[#FEE4E2] hover:bg-rising-bg transition-colors"
+              className="w-full py-3 rounded-md font-semibold text-base text-status-error border border-[#FEE4E2] hover:bg-rising-bg transition-colors"
             >
               보드 삭제
             </button>

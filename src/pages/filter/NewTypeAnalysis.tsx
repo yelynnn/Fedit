@@ -1,6 +1,6 @@
 import NewTypeBox from "@/components/type/NewTypeBox";
 import { MockNewTypeData } from "@/data/mock/MockNewTypeData";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { GetCategoryGraph } from "@/apis/AnalysisAPI";
 import QuestionTooltip from "@/components/common/QuestionTooltip";
 import { useFilterStore, useFilterStoreHydrated } from "@/stores/FilterStore";
@@ -33,24 +33,6 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
   const periodParams = useAnalysisPeriodParams(period);
 
   // 카드 목록은 카드 폭(340~400px)이 정해져 있어 화면 오른쪽 끝까지 차지 않는다.
-  // 연도·시즌 칸이 카드보다 더 오른쪽으로 나가지 않도록, 머리 줄 폭을 '카드가 실제로 끝나는 위치'에 맞춘다.
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [headerWidth, setHeaderWidth] = useState<number | undefined>(undefined);
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const measure = () => {
-      const left = grid.getBoundingClientRect().left;
-      const cards = Array.from(grid.children) as HTMLElement[];
-      const right = cards.reduce((m, el) => Math.max(m, el.getBoundingClientRect().right - left), 0);
-      setHeaderWidth(right > 0 ? right : undefined);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(grid);
-    return () => ro.disconnect();
-  }, [blocks, loading]);
-
   useEffect(() => {
     if (!isFilterHydrated && !demo) return;
     const load = async () => {
@@ -78,7 +60,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
   }, [brandList, isFilterHydrated, demo, periodParams]);
 
   return (
-    <div className="px-14">
+    <div>
       {demo && (
         <div className="mb-6">
           <AnalysisDemoBanner brandNames={ANALYSIS_DEMO_BRANDS} />
@@ -94,10 +76,10 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
             infoText="상품 유형별 출시 비중과 최근 빠르게 증가한 실루엣을 확인하고, 시장에서 성장하고 있는 유형의 흐름을 남보다 먼저 잡아보세요."
           />
         </div>
-        {/* 연도·시즌은 설명 문구 줄의 오른쪽 끝 — 단, 아래 카드 목록의 오른쪽 끝을 넘지 않게 */}
+        {/* 연도·시즌은 설명 문구 줄의 오른쪽 끝(아래 카드들이 화면 폭을 채우므로 끝이 맞는다) */}
         <div
-          className="flex items-center justify-between gap-4"
-          style={{ maxWidth: headerWidth }}
+          // 좁은 화면에서는 연도·시즌이 설명 아래 줄로 내려간다
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3"
         >
           <p className="text-base font-semibold leading-6 text-icon-neutral">
             최근 주목받는 상품 유형과 연관 키워드를 탐색해보세요.
@@ -111,12 +93,11 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
       {!demo && periodEnabled && <OwnBrandInsights period={periodParams} />}
 
       <div
-        ref={gridRef}
-        // 표 폭은 340~400px 사이에서만 움직이고 개수는 화면에 맞춘다 — 노트북에서 한 줄 3개, 큰 화면은 4개 이상.
-        // 화면이 커져도 표가 끝없이 늘어나지 않게 최대 폭을 둔다.
-        className="grid justify-start gap-6 mt-8"
+        // 표는 최소 340px — 한 줄에 들어가는 만큼 놓고 남는 폭은 고르게 나눠 오른쪽 빈 공간 없이 채운다
+        // (노트북 2~3개, 큰 화면 4개 이상). 화면이 340px보다 좁으면 화면 폭에 맞춘다.
+        className="grid gap-6 mt-8"
         style={{
-          gridTemplateColumns: "repeat(auto-fill, minmax(340px, 400px))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
         }}
       >
         {loading && (

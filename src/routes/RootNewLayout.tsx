@@ -9,6 +9,8 @@ import SessionExpiredModal from "@/components/common/SessionExpiredModal";
 import AgentChat from "@/components/agent/AgentChat";
 import SettingsPage from "@/pages/SettingsPage";
 import AgentPage from "@/pages/AgentPage";
+import fediAgentFilledIcon from "@/assets/etc/fediAgentFilledIcon.svg";
+import cancel28WhiteIcon from "@/assets/etc/cancel28WhiteIcon.svg";
 import CompareBar from "@/components/compare/CompareBar";
 import ComparePage from "@/components/compare/ComparePage";
 import { useCompareStore } from "@/stores/CompareStore";
@@ -336,7 +338,8 @@ function RootNewLayout() {
             >
               {/* 위아래 24px 여백은 각 화면이 스크롤되는 내용 안에 둔다 — 여기(스크롤 바깥)에
                   두면 스크롤할 때 위아래에 흰 띠가 고정으로 남았다 */}
-              <div className="h-full">
+              {/* 콘텐츠 폭 기준 칸 — 1920 이상에서 넓은 화면 폭으로 바뀌는 기준(컨테이너 쿼리) */}
+              <div className="h-full content-container">
                 {/* 상품 분석에서 "비교하기"를 누르면 목록 대신 상품 비교 화면 */}
                 {isComparePage ? <ComparePage /> : <NewFilterTabPanels />}
               </div>
@@ -361,12 +364,13 @@ function RootNewLayout() {
       {/* FEDI Agent 플로팅 버튼 & 채팅창 — 전체화면(FEDI Agent 탭)이거나
           챗봇이 미공개 기능이면 숨김 */}
       <div
-        className={`fixed z-50 flex flex-col items-end gap-3 right-6 ${
+        // 피그마 정의서(8765-41566): 화면 오른쪽·아래 여백 32px, 패널은 런처 위 8px
+        className={`fixed z-50 flex flex-col items-end gap-2 right-8 ${
           compareBarMode === "full"
             ? "bottom-24"
             : compareBarMode === "thin"
               ? "bottom-14"
-              : "bottom-6"
+              : "bottom-8"
         } ${
           isAgentPage || !isReleased(AGENT_TAB) ? "hidden" : ""
         }`}
@@ -378,15 +382,18 @@ function RootNewLayout() {
             onClose={closeAgent}
           />
         )}
+        {/* chat/launcher — 48px 원, #242628(호버 #0B0E0F), 그림자 0 2 8 rgba(0,0,0,0.08)(누름 0 2 4),
+            닫힘: FEDI Agent 아이콘 / 열림: 닫기 아이콘(28px 흰색) */}
         <button
           onClick={() => (isAgentOpen ? closeAgent() : openAgent())}
           title="FEDI Agent (베타 테스트 중)"
-          className="flex items-center justify-center w-12 h-12 transition-colors bg-gray-900 rounded-full shadow-lg hover:bg-gray-700"
+          aria-label={isAgentOpen ? "챗봇 닫기" : "챗봇 열기"}
+          className="flex items-center justify-center transition-colors rounded-full size-12 bg-[#242628] shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#0B0E0F] active:bg-[#242628] active:shadow-[0_2px_4px_0_rgba(0,0,0,0.08)]"
         >
-          <Icon
-            icon={isAgentOpen ? "mdi:close" : "ph:star-four-fill"}
-            width={20}
-            className="text-white"
+          <img
+            src={isAgentOpen ? cancel28WhiteIcon : fediAgentFilledIcon}
+            alt=""
+            className="size-7"
           />
         </button>
       </div>

@@ -1,22 +1,42 @@
-import { useState, useRef, useEffect } from 'react';
-import { Icon } from '@iconify/react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import AgentThread from './AgentThread';
 import { Spin } from './AgentV2Answer';
 import { useAgentConversation } from './useAgentConversation';
 import { useChatStore } from '@/stores/ChatStore';
-import { useUIStore } from '@/stores/UIStore';
 import { useFilterStore } from '@/stores/FilterStore';
+import AgentHeroLogo from '@/components/agent/AgentHeroLogo';
+import star2Icon from '@/assets/etc/star2Icon.svg';
+import openInFullIcon from '@/assets/etc/openInFullIcon.svg';
+import cancel24Icon from '@/assets/etc/cancel24Icon.svg';
+import sendFilledIcon from '@/assets/etc/sendFilledIcon.svg';
+import arrowDown24Icon from '@/assets/etc/arrowDown24Icon.svg';
+import stopIcon from '@/assets/etc/stopIcon.svg';
+import IconButton from '@/components/common/IconButton';
 
 interface Props {
   conversationId: string;
   onClose?: () => void;
 }
 
-// 플로팅 FEDI 챗봇 패널. 전체화면은 사이드바 "FEDI Agent"(AgentPage)이고,
-// 같은 현재 대화를 이어서 보여준다.
+// 그림 모양만 쓰고 색은 상태에 따라 칠하는 아이콘(마스크)
+const MaskIcon = ({ src, className }: { src: string; className: string }) => (
+  <span
+    aria-hidden
+    className={`shrink-0 ${className}`}
+    style={{
+      maskImage: `url("${src}")`,
+      WebkitMaskImage: `url("${src}")`,
+      maskSize: '100% 100%',
+      WebkitMaskSize: '100% 100%',
+    }}
+  />
+);
+
+// 플로팅 FEDI 챗봇 패널 — 피그마 정의서 8765-41566(FEDI_챗봇)
+// 패널 500×600 · 여백 20 · 간격 8 · 내부 폭 460. 헤더 34 + 대화 영역(가변) + 입력(칩 노출 92 / 미노출 58)
+// 전체화면은 사이드바 "FEDI Agent"(AgentPage)이고, 같은 현재 대화를 이어서 보여준다.
 export default function AgentChat({ conversationId, onClose }: Props) {
-  const { updateTitle, openNewConversation, closeAgent } = useChatStore((s) => s);
-  const openSettingsModal = useUIStore((s) => s.openSettingsModal);
+  const { updateTitle, closeAgent } = useChatStore((s) => s);
   const setSelectedTab = useFilterStore((s) => s.setSelectedTab);
   const {
     conv,
@@ -29,31 +49,48 @@ export default function AgentChat({ conversationId, onClose }: Props) {
     loadingStep,
     suggestions,
     send,
+    retry,
+    stop,
   } = useAgentConversation(conversationId);
 
   const [input, setInput] = useState('');
   const [editingTitle, setEditingTitle] = useState(false);
   const [titleDraft, setTitleDraft] = useState(conv?.title ?? '새 대화');
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const titleInputRef = useRef<HTMLInputElement>(null);
 
+  // 스크롤 — 들어올 때·새 답변을 받을 때 맨 아래로. 위로 올리면 상단 페이드 + '맨 아래로' 버튼
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [scrolledUp, setScrolledUp] = useState(false);
+  const [scrolledFromTop, setScrolledFromTop] = useState(false);
+  const scrollToBottom = useCallback((smooth = true) => {
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+  }, []);
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setScrolledFromTop(el.scrollTop > 0);
+    setScrolledUp(el.scrollHeight - el.scrollTop - el.clientHeight > 24);
+  };
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [conv?.messages, isLoading]);
+    scrollToBottom();
+  }, [conv?.messages, isLoading, scrollToBottom]);
 
   useEffect(() => {
     if (editingTitle) titleInputRef.current?.focus();
   }, [editingTitle]);
 
-  // Sync title draft when conversation title changes externally
+  // 제목이 바깥에서 바뀌면 입력값도 맞춘다
   useEffect(() => {
     if (conv?.title && !editingTitle) setTitleDraft(conv.title);
   }, [conv?.title, editingTitle]);
 
+  const currentTitle = conv?.title ?? '새 대화';
+
   const commitTitle = () => {
     const trimmed = titleDraft.trim();
     if (trimmed) updateTitle(conversationId, trimmed);
-    else setTitleDraft(conv?.title ?? '새 대화');
+    else setTitleDraft(currentTitle);
     setEditingTitle(false);
   };
 
@@ -64,25 +101,19 @@ export default function AgentChat({ conversationId, onClose }: Props) {
     send(query);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    // 한글 조합 중 Enter는 무시(조합 확정 Enter로 두 번 전송되는 것 방지)
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault();
-      handleSend();
-    }
-  };
+  const isEmpty = !isLoadingHistory && messages.length === 0 && !isLoading;
+  // 제안 칩 — 새 대화에서만, 입력을 시작하면 숨긴다(입력 92 → 58)
+  const showChips = isEmpty && !input && suggestions.length > 0;
+  const canSend = isEnterprise && !!input.trim() && !isBusy;
 
-  const currentTitle = conv?.title ?? '새 대화';
 
-  // 참고 화면(fedi-chat-reference/index.html)의 .panel/.hd/.thread/.chips/.in 모양
   return (
-    <div className="panel flex flex-col w-[520px] h-[min(640px,calc(100vh-180px))] bg-white border border-[#E6E6E6] rounded-[18px] shadow-2xl overflow-hidden text-[#111]">
-      {/* 헤더 */}
-      <div className="flex items-center justify-between px-4 py-[13px] border-b border-[#F0F0F0]">
-        <div className="flex items-center gap-[7px] flex-1 min-w-0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#111" className="flex-shrink-0">
-            <path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z" />
-          </svg>
+    // 둥글기 20px, 1px #E4E4E4(안쪽 선 — 내부 폭 460 유지), 그림자 0 0 30 rgba(0,0,0,0.04), 흰색(29.231%) → #F4FFEE(156.54%) 세로 그라데이션
+    <div className="flex flex-col w-[500px] h-[min(600px,calc(100vh-120px))] gap-2 p-5 overflow-hidden rounded-[20px] shadow-[inset_0_0_0_1px_#E4E4E4,0_0_30px_0_rgba(0,0,0,0.04)] bg-[linear-gradient(180deg,#FFFFFF_29.231%,#F4FFEE_156.54%)]">
+      {/* chat/panel-header — 간격 24px. 제목 영역(별 20px + 18px·600 #242628, 간격 12px) · 전체화면·닫기(간격 4px) */}
+      <div className="flex items-center w-full gap-6 shrink-0">
+        <div className="flex items-center flex-1 min-w-0 gap-3">
+          <img src={star2Icon} alt="" className="size-5 shrink-0" />
           {editingTitle ? (
             <input
               ref={titleInputRef}
@@ -90,145 +121,172 @@ export default function AgentChat({ conversationId, onClose }: Props) {
               onChange={(e) => setTitleDraft(e.target.value)}
               onBlur={commitTitle}
               onKeyDown={(e) => {
-                if (e.key === 'Enter') commitTitle();
+                if (e.key === 'Enter' && !e.nativeEvent.isComposing) commitTitle();
                 if (e.key === 'Escape') {
                   setTitleDraft(currentTitle);
                   setEditingTitle(false);
                 }
               }}
-              className="flex-1 min-w-0 text-[14px] font-bold bg-white rounded-lg px-2 py-0.5 outline-none border border-[#E6E6E6]"
+              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]"
             />
           ) : (
             <button
+              type="button"
               onDoubleClick={() => {
+                if (isEmpty) return;
                 setTitleDraft(currentTitle);
                 setEditingTitle(true);
               }}
-              title="더블클릭으로 제목 수정"
-              className="text-[14px] font-bold truncate text-left"
+              title={isEmpty ? undefined : '더블클릭으로 제목 수정'}
+              className="min-w-0 text-left truncate text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]"
             >
               {currentTitle}
             </button>
           )}
         </div>
-        <span className="flex-shrink-0 text-[10px] font-bold px-[7px] py-px rounded-full bg-[#EEF0FF] text-[#4F46E5] whitespace-nowrap">
-          베타 테스트 중
-        </span>
-        <div className="flex items-center gap-3 flex-shrink-0 ml-3 text-[11.5px] text-[#666]">
-          <button
-            onClick={() => {
-              setTitleDraft(currentTitle);
-              setEditingTitle(true);
-            }}
-            title="제목 수정"
-            className="px-0.5 py-1 hover:text-[#111]"
-          >
-            <Icon icon="lucide:pencil" width={13} />
-          </button>
+        <div className="flex items-center gap-1 shrink-0">
           {/* 전체화면 — 같은 대화를 사이드바 "FEDI Agent" 화면으로 옮겨서 연다 */}
-          <button
+          {/* Icon Button · tertiary · md */}
+          <IconButton
+            icon={openInFullIcon}
+            label="전체화면으로 보기"
+            size="md"
             onClick={() => {
               closeAgent();
               setSelectedTab('FEDI Agent');
             }}
-            title="전체화면으로 보기"
-            className="px-0.5 py-1 hover:text-[#111]"
-          >
-            <Icon icon="lucide:maximize-2" width={13} />
-          </button>
-          {/* 이전 대화 목록(설정 > FEDI 채팅 목록) — 고르면 그 대화로 다시 열린다 */}
-          <button
-            onClick={() => {
-              closeAgent();
-              openSettingsModal('FEDI대화');
-            }}
-            className="px-0.5 py-1 hover:text-[#111]"
-          >
-            기록
-          </button>
-          <button
-            onClick={() => openNewConversation()}
-            disabled={messages.length === 0}
-            className="px-0.5 py-1 hover:text-[#111] disabled:opacity-40 disabled:hover:text-[#666]"
-          >
-            새 대화
-          </button>
-          <button onClick={onClose} className="px-0.5 py-1 hover:text-[#111]">
-            닫기
-          </button>
+          />
+          <IconButton icon={cancel24Icon} label="닫기" size="md" onClick={onClose} />
         </div>
       </div>
 
-      {/* 메시지 영역(.thread) */}
-      <div className="flex-1 overflow-y-auto hide-scrollbar p-[14px] flex flex-col gap-3">
-        {isLoadingHistory && (
-          <div className="flex items-center justify-center h-full gap-2 text-[12px] text-[#8A8A8A]">
-            <Spin />
-            대화를 불러오는 중…
-          </div>
+      {/* Messages — 스크롤 컨테이너(대화 영역은 가변), 간격 16px */}
+      <div className="relative flex-1 min-h-0">
+        <div
+          ref={scrollRef}
+          onScroll={onScroll}
+          className="flex flex-col h-full gap-4 overflow-y-auto hide-scrollbar"
+        >
+          {isLoadingHistory && (
+            <div className="flex items-center justify-center h-full gap-2 text-[14px] font-medium text-[#6F7173]">
+              <Spin />
+              대화를 불러오는 중…
+            </div>
+          )}
+
+          {/* Case · new chat — 가운데 3D 로고 · 18px·600 제목 · 14px·500 안내(간격 12px) */}
+          {isEmpty && (
+            <div className="flex flex-col items-center justify-center flex-1 gap-3 text-center">
+              <AgentHeroLogo />
+              <p className="text-[18px] font-semibold leading-[1.44] tracking-[-0.09px] text-[#242628]">
+                무엇을 도와드릴까요?
+              </p>
+              <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                상품·브랜드·트렌드를 물어보세요.
+                <br />
+                수집된 데이터를 근거로 답변합니다.
+              </p>
+            </div>
+          )}
+
+          <AgentThread
+            messages={messages}
+            isLoading={isLoading}
+            loadingStep={loadingStep}
+            onSend={handleSend}
+            sendDisabled={isBusy || !isEnterprise}
+            variant="panel"
+            onRetry={retry}
+          />
+        </div>
+
+        {/* 상단 페이드 40px(흰색 → 투명) — 위에서 내려왔을 때만 */}
+        {scrolledFromTop && (
+          <div className="absolute inset-x-0 top-0 h-10 pointer-events-none bg-gradient-to-b from-white to-transparent" />
         )}
-
-        {!isLoadingHistory && messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full gap-3 text-[#8A8A8A]">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="#C7C7C7">
-              <path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7z" />
-            </svg>
-            <p className="text-[13px] font-medium">무엇이든 물어보세요</p>
-          </div>
-        )}
-
-        <AgentThread
-          messages={messages}
-          isLoading={isLoading}
-          loadingStep={loadingStep}
-          onSend={handleSend}
-          sendDisabled={isBusy || !isEnterprise}
-        />
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* 연관 질문(.chips) */}
-      <div className="flex gap-1.5 overflow-x-auto hide-scrollbar px-[14px] pt-2.5">
-        {suggestions.map((s) => (
+        {/* '맨 아래로' FAB — 하단 가운데, 아래 여백 8px. 40px 흰 원·1px #E4E4E4·그림자 0 2 8 rgba(0,0,0,0.08) */}
+        {scrolledUp && (
           <button
-            key={s}
-            onClick={() => handleSend(s)}
-            disabled={isBusy || !isEnterprise}
-            className="flex-none text-[11.5px] px-[11px] py-[7px] border border-[#E6E6E6] rounded-full bg-white text-[#111] hover:bg-[#F5F5F5] whitespace-nowrap disabled:opacity-50"
+            type="button"
+            onClick={() => scrollToBottom()}
+            aria-label="맨 아래로"
+            className="absolute flex items-center justify-center p-2 -translate-x-1/2 bg-white border border-[#E4E4E4] rounded-full left-1/2 bottom-2 size-10 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
           >
-            {s}
+            <img src={arrowDown24Icon} alt="" className="size-6" />
           </button>
-        ))}
+        )}
       </div>
 
-      {/* 입력창(.in) */}
-      <div className="flex items-center gap-2 px-[14px] pt-2.5 pb-[14px]">
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          disabled={!isEnterprise}
-          placeholder={
-            isEnterprise || !planLoaded
-              ? '어떤 것을 도와드릴까요?'
-              : 'Enterprise 요금제에서만 이용할 수 있어요'
-          }
-          className="flex-1 min-w-0 h-10 border border-[#E6E6E6] rounded-xl px-3 text-[13px] outline-none bg-white text-[#111] placeholder-[#8A8A8A] disabled:cursor-not-allowed"
-        />
-        <button
-          onClick={() => handleSend()}
-          disabled={!isEnterprise || !input.trim() || isBusy}
-          aria-label="전송"
-          className={`w-9 h-9 rounded-full grid place-items-center flex-none transition-colors disabled:cursor-not-allowed ${
-            isEnterprise && input.trim() && !isBusy ? 'bg-[#111] text-white' : 'bg-[#E7E7E7] text-[#777]'
+      {/* chat input · small — 제안 칩(간격 8px) + 입력(간격 4px) */}
+      <div className="flex flex-col items-end w-full gap-1 shrink-0">
+        {showChips && (
+          <div className="flex w-full gap-2 overflow-x-auto hide-scrollbar">
+            {suggestions.map((s) => (
+              // capsule button · secondary · sm — 높이 30px, 여백 4px 10px, 1px #E4E4E4, 12px·500 #3D3F41
+              <button
+                key={s}
+                type="button"
+                onClick={() => handleSend(s)}
+                disabled={isBusy || !isEnterprise}
+                className="flex items-center justify-center h-[30px] shrink-0 px-[10px] py-1 bg-white border border-[#E4E4E4] rounded-full text-[12px] font-medium leading-[1.33] text-[#3D3F41] whitespace-nowrap hover:bg-[#F9FAFB] disabled:opacity-50"
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+        {/* 입력(피그마 chat input · small) — 흰 바탕(사용 불가 #F9FAFB), 1px #F6F8FA(높이 58px에 포함), 알약 모양, 여백 6px,
+            간격 12px, 그림자 0 0 15 #FEF4E6. 포커스해도 선 색은 바뀌지 않는다 */}
+        <div
+          className={`flex items-center w-full gap-3 p-[6px] border border-[#F6F8FA] rounded-full shadow-[0_0_15px_0_#FEF4E6] ${
+            isEnterprise ? 'bg-white' : 'bg-[#F9FAFB]'
           }`}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
+          <div className="flex items-center flex-1 min-w-0 px-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                // 한글 조합 중 Enter는 무시(조합 확정 Enter로 두 번 전송되는 것 방지)
+                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+              disabled={!isEnterprise}
+              placeholder={
+                isEnterprise || !planLoaded ? '어떤 것을 도와드릴까요?' : 'Enterprise 요금제에서만 이용할 수 있어요'
+              }
+              className="flex-1 min-w-0 bg-transparent outline-none caret-[#56585A] text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] placeholder:text-[#A1A3A5] disabled:cursor-not-allowed"
+            />
+          </div>
+          {/* 생성 중 — 정지 버튼(rgba(0,0,0,0.5) 동그라미 + 28px 정지 아이콘), 누르면 답변 기다리기를 멈춘다 */}
+          {isLoading ? (
+            <button
+              type="button"
+              onClick={stop}
+              aria-label="답변 멈추기"
+              title="답변 멈추기"
+              className="flex items-center p-2 rounded-full shrink-0 bg-[rgba(0,0,0,0.5)] hover:bg-[rgba(0,0,0,0.6)]"
+            >
+              <MaskIcon src={stopIcon} className="bg-white size-7" />
+            </button>
+          ) : (
+          // 전송 — 여백 8px 동그라미 + 28px 아이콘. 비활성 #E4E4E4·#BABCBE, 활성 #242628·흰색
+          <button
+            type="button"
+            onClick={() => handleSend()}
+            disabled={!canSend}
+            aria-label="전송"
+            className={`flex items-center p-2 rounded-full shrink-0 transition-colors disabled:cursor-not-allowed ${
+              canSend ? 'bg-[#242628] hover:bg-black' : 'bg-[#E4E4E4]'
+            }`}
+          >
+            <MaskIcon src={sendFilledIcon} className={`size-7 ${canSend ? 'bg-white' : 'bg-[#BABCBE]'}`} />
+          </button>
+          )}
+        </div>
       </div>
     </div>
   );

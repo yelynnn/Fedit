@@ -322,7 +322,7 @@ export function ReportDocument({
   return (
     <article
       id="report-doc"
-      className="relative mx-auto w-full max-w-[820px] border border-[#E3E4E5] bg-white px-10 py-9 shadow-[0_2px_12px_rgba(0,0,0,0.05)]"
+      className="relative mx-auto w-full max-w-[820px] border border-[#E3E4E5] bg-white px-10 py-9"
     >
       {example && (
         <span className="absolute right-10 top-9 rounded-[3px] border border-[#DADCDD] px-1.5 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] text-[#8A8C8E]">

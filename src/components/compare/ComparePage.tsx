@@ -164,8 +164,9 @@ export default function ComparePage() {
     gridTemplateColumns: `160px repeat(${data?.items.length ?? 0}, minmax(0, 292px))`,
   };
   return (
-    <div className="h-full px-16 py-6 overflow-y-auto">
-      <div className="mx-auto w-full max-w-[1400px]">
+    // 상품 비교 — 상품 분석과 같은 폭(product 그룹)
+    <div className="h-full py-6 overflow-y-auto">
+      <div className="content-frame" data-width="product">
         {/* 제목·뒤로가기·비교 초기화는 상단 헤더(NewHeader)에 있다 */}
         <div className="relative">
           {!data && loading && (
@@ -181,7 +182,7 @@ export default function ComparePage() {
               <button
                 type="button"
                 onClick={() => setReloadKey((k) => k + 1)}
-                className="h-[34px] rounded-lg border border-[#E4E4E4] px-3 text-[14px] font-medium text-[#3D3F41] hover:bg-surface-base"
+                className="h-[34px] rounded-md border border-[#E4E4E4] px-3 text-[14px] font-medium text-[#3D3F41] hover:bg-surface-base"
               >
                 다시 시도
               </button>

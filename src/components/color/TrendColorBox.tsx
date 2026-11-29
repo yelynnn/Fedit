@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Icon } from "@iconify/react";
+import starFilledIcon from "@/assets/etc/starFilledIcon.svg";
+import arrowDownSmallIcon from "@/assets/etc/arrowDownSmallIcon.svg";
 import { GetColorRelatedProducts, type ColorProductItem } from "@/apis/ColorAPI";
 import RelatedItemModal from "./RelatedItemModal";
 import { useFilterStore } from "@/stores/FilterStore";
@@ -30,7 +31,8 @@ interface Props {
 }
 
 const TrendColorBox = ({ data, period }: Props) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  // 브랜드 목록은 기본으로 펼쳐 둔다
+  const [isExpanded, setIsExpanded] = useState(true);
   const { brandList } = useFilterStore();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalItems, setModalItems] = useState<ColorProductItem[]>([]);
@@ -64,106 +66,111 @@ const TrendColorBox = ({ data, period }: Props) => {
     }
   };
 
+  const hasScore = typeof data.score === "number" && data.score > 0;
+  const growth = Math.round(data.growthRate ?? 0);
+
   return (
     <>
+    {/* 카드 — #F9FAFB, 테두리 #E4E4E4, 둥글기 12px. AI 추천(isTotal) 카드는 보라 테두리 */}
     <div
-      className={`w-full max-w-[400px] rounded-xl p-4 border transition-all ${
-        data.isTotal
-          ? "border-[#9E86FC] bg-[#FBFAFF]"
-          : "border-transparent bg-fill-bg-strong"
+      className={`flex w-full flex-col overflow-hidden rounded-lg border ${
+        data.isTotal ? "border-[#9E86FC] bg-[#FBFAFF]" : "border-line-alt bg-fill-bg-strong"
       }`}
     >
-      {" "}
-      {/* 1. 상단 정보 영역 */}
-      <div className="flex flex-col gap-4 mb-5">
-        <div
-          className="w-7 h-7 rounded-full flex items-center justify-center text-[14px] font-medium"
-          style={{
-            backgroundColor: data.colorHex,
-            color:
-              data.colorHex === "#000000" || data.colorHex === "#1A1A1A"
-                ? "#fff"
-                : "#333",
-          }}
-        >
-          {data.rank}
-        </div>
-        <div className="flex gap-2">
-          <h3 className="text-base font-semibold text-tx-default">
+      {/* 1. 요약 — 순위 · 색상명 · 성장 가속도 · 동시 출시 태그 */}
+      <div className="flex w-full flex-col gap-3 p-4">
+        <div className="flex w-full items-center gap-2">
+          <span className="flex shrink-0 items-center justify-center rounded-md bg-[rgba(11,14,15,0.05)] px-[11px] py-[3px] text-base font-medium leading-[1.5] tracking-[-0.08px] text-tx-default">
+            {data.rank}
+          </span>
+          <h3 className="min-w-0 flex-1 truncate text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-default">
             {data.colorName}
           </h3>
-
-          {/* <div className="flex items-center gap-1 px-2 py-1 bg-white rounded-lg">
-            <span className="text-sm font-medium text-tx-default">
-              {data.score}점
+          {data.isTotal && (
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F0ECFE] px-2 py-1">
+              <img src={starFilledIcon} alt="" className="size-[18px] shrink-0" />
+              <span className="text-xs font-semibold leading-[1.33] text-[#9E86FC] whitespace-nowrap">
+                AI 추천
+              </span>
             </span>
-            <Icon icon="ph:question-light" className="w-4 h-4 text-gray-400" />
-          </div> */}
+          )}
         </div>
-        <div className="flex flex-col flex-wrap gap-2">
-          {/* <div className="px-2 py-1 text-xs font-semibold rounded-lg w-fit bg-falling-bg text-data-blue">
-            성장 가속도 {data.growthRate}% 증가
-          </div> */}
-          <div className="px-2 py-1 text-xs font-semibold rounded-lg w-fit bg-falling-bg text-data-blue">
-            {data.competitorCount}개 이상 경쟁사에서 동시 출시
-          </div>
-        </div>
-      </div>
-      <div className="w-full h-[1px] bg-gray-200/60 mb-5" />
-      {/* 2. 중간 요약 영역 */}
-      <div className="flex flex-col gap-2 mb-4">
-        <div className="flex items-baseline gap-2 text-base font-semibold text-tx-default">
-          <span>평균 비중</span>
-          <span>{data.averagePercent}%</span>
-        </div>
-        <p className="text-sm font-medium text-tx-neutral">
-          총 {data.totalItemCount}개의 아이템 출시
-        </p>
-      </div>
-      {/* 3. 토글 버튼 */}
-      <button
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="flex items-center gap-1 mb-2 group focus:outline-none"
-      >
-        <span className="text-xs font-medium text-tx-neutral">
-          {data.totalItemCount}개 아이템
-        </span>
-        <Icon
-          icon="tabler:chevron-down"
-          className={`w-5 h-5 text-tx-alt transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
-        />
-      </button>
-      {/* 4. 브랜드 리스트 (조건부 렌더링 - 애니메이션 없음) */}
-      {isExpanded && (
-        <div className="flex flex-col gap-3">
-          {data.brands.map((brand, idx) => (
-            <div
-              key={`${brand.brandName}-${idx}`}
-              className="flex items-center justify-between px-4 py-3 bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
-            >
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-tx-neutral">
-                    {brand.brandName}
-                  </span>
-                  <span className="text-sm font-semibold text-tx-neutral">
-                    {brand.percent}%
-                  </span>
-                </div>
-                <span className="text-xs font-medium text-tx-assistive">
-                  {brand.itemCount}개 아이템
-                </span>
-              </div>
-              <button
-                onClick={() => handleRelatedItemClick(brand.brandName)}
-                className="flex h-7 shrink-0 items-center justify-center gap-1 rounded-lg px-2 bg-[rgba(11,14,15,0.05)] text-[#3D3F41] text-xs font-semibold leading-[1.33] hover:bg-[rgba(11,14,15,0.08)] transition-colors"
-              >
-                관련 아이템
-              </button>
+        <div className="flex w-full flex-col items-start gap-2">
+          {growth !== 0 && (
+            <div className="flex flex-wrap items-center gap-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] whitespace-nowrap">
+              <span className="text-tx-alt">성장 가속도</span>
+              <span className={growth > 0 ? "text-[#FF4242]" : "text-data-blue"}>
+                {growth > 0 ? "+" : ""}
+                {growth}%
+              </span>
             </div>
-          ))}
+          )}
+          <span className="rounded-sm bg-falling-bg px-2 py-1 text-xs font-semibold leading-[1.33] text-data-blue whitespace-nowrap">
+            {data.competitorCount}개 이상 경쟁사에서 동시 출시
+          </span>
         </div>
-      )}
+      </div>
+
+      {/* 2. 상세 — 평균 비중 · 점수, 브랜드 목록(기본 펼침, 4개 넘으면 안에서 스크롤) */}
+      <div className="flex w-full flex-col gap-3 border-t border-line-alt p-4">
+        <div className="flex w-full items-start gap-3 text-base font-semibold leading-[1.5] tracking-[-0.08px] whitespace-nowrap">
+          <div className="flex min-w-0 flex-1 items-center gap-2 text-tx-default">
+            <span>평균 비중</span>
+            <span>{data.averagePercent}%</span>
+          </div>
+          {hasScore ? (
+            <div className="flex shrink-0 items-start gap-1 text-tx-default">
+              <span>{data.score}</span>
+              <span>점</span>
+            </div>
+          ) : (
+            <span className="shrink-0 text-tx-assistive">점수 준비중</span>
+          )}
+        </div>
+
+        <div className="flex w-full flex-col gap-2">
+          <button
+            onClick={() => setIsExpanded(!isExpanded)}
+            className="flex w-fit items-center gap-1 focus:outline-none"
+          >
+            <span className="text-xs font-medium leading-[1.33] text-tx-alt">
+              총 {data.totalItemCount}개의 아이템 출시
+            </span>
+            <img
+              src={arrowDownSmallIcon}
+              alt=""
+              className={`size-[18px] shrink-0 transition-transform duration-300 ${isExpanded ? "" : "-rotate-90"}`}
+            />
+          </button>
+          {isExpanded && (
+            // 브랜드 행 높이 62px × 4 + 간격 2px × 3 = 254px 까지 보이고 그 뒤는 스크롤
+            <div className="flex max-h-[254px] w-full flex-col gap-[2px] overflow-y-auto rounded-lg">
+              {data.brands.map((brand, idx) => (
+                <div
+                  key={`${brand.brandName}-${idx}`}
+                  className="flex w-full shrink-0 items-center justify-between border border-[#F6F8FA] bg-white px-4 py-3"
+                >
+                  <div className="flex min-w-0 flex-col items-start gap-[2px] whitespace-nowrap">
+                    <div className="flex items-center gap-2 text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+                      <span className="truncate">{brand.brandName}</span>
+                      <span>{brand.percent}%</span>
+                    </div>
+                    <span className="text-xs font-medium leading-[1.33] text-tx-assistive">
+                      {brand.itemCount}개 아이템
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => handleRelatedItemClick(brand.brandName)}
+                    className="flex h-7 shrink-0 items-center justify-center gap-1 rounded-md px-2 py-1 bg-[rgba(11,14,15,0.05)] text-[#3D3F41] text-xs font-semibold leading-[1.33] hover:bg-[rgba(11,14,15,0.08)] transition-colors"
+                  >
+                    관련 아이템
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
     <RelatedItemModal
       isOpen={modalOpen}
