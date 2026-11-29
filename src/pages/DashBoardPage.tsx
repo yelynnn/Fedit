@@ -266,7 +266,8 @@ function DashBoardPage() {
         {/* 피그마 9855-22987 — 제목 줄과 날짜 줄 사이 4px */}
         <div className="flex items-end gap-2 mb-1">
           <SubTitleBox
-            title="플랫폼 내 인기 키워드"
+            // 여성/남성 탭에 따라 "플랫폼 내 여성 인기 키워드" / "플랫폼 내 남성 인기 키워드"
+            title={`플랫폼 내 ${audienceType === "male" ? "남성" : "여성"} 인기 키워드`}
             label="플랫폼 검색어"
             infoText="무신사·W컨셉·네이버의 검색어 데이터에 매거진·SNS 언급량 분석을 더해, 주간 종합 랭킹과 최근 주목도가 급상승한 트렌드 키워드를 함께 보여드려요."
           />
@@ -385,7 +386,7 @@ function DashBoardPage() {
         {/* 피그마 9855-22987 — 제목 줄과 날짜 줄 사이 4px */}
         <div className="flex items-end gap-2 mb-1">
           <SubTitleBox
-            title="플랫폼 내 인기 랭킹"
+            title={`플랫폼 내 ${audienceType === "male" ? "남성" : "여성"} 인기 랭킹`}
             label="플랫폼 랭킹"
             infoText="판매량과 소비자 관심 데이터를 바탕으로 FEDIT만의 자체 로직으로 분석해 현재 트렌드에 부합하는 상품을 매월 선정한 랭킹이에요."
           />
