@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import Toast from "@/components/common/Toast";
 import { Icon } from "@iconify/react";
 import Sidebar from "@/components/common/Sidebar";
 import { AGENT_TAB, useChatStore } from "@/stores/ChatStore";
@@ -424,14 +425,11 @@ function RootNewLayout() {
       </div>
 
       {notice && (
-        <div
-          role="status"
-          // 관심 브랜드 창 등 모달 위에도 보이게(모달 z-[9999]보다 위)
-          className="fixed z-[10001] bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111214] text-white typo-body-sm shadow-[0_6px_18px_0_rgba(0,0,0,0.22)]"
-        >
-          <Icon icon="ph:hourglass-medium" className="w-4 h-4" />
+        // 안내(제한·미공개 기능 등)도 공통 토스트 컴포넌트(7966-51286)로 — 완료가 아니라 체크 아이콘은 뺀다.
+        // 관심 브랜드 창 등 모달 위에도 보이게(모달 z-[9999]보다 위)
+        <Toast showIcon={false} position="pointer-events-none fixed bottom-24 left-1/2 -translate-x-1/2 z-[10001]">
           {notice}
-        </div>
+        </Toast>
       )}
 
       {simulated && (

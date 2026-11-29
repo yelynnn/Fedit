@@ -394,9 +394,10 @@ function NewProductAnalysis() {
       <Modal
         isOpen={isFilterOpen}
         onRequestClose={() => setFilterOpen(false)}
-        overlayClassName="fixed inset-0 bg-black/30 flex items-center justify-center z-[100]"
-        // 테두리는 피그마처럼 안쪽 선(레이아웃 폭을 줄이지 않게 inset 그림자로)
-        className="box-border flex flex-col py-5 bg-white shadow-[inset_0_0_0_1px_#E4E4E4,0_0_30px_0_rgba(0,0,0,0.04)] outline-none w-125 h-138 rounded-xl"
+        overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[100]"
+        // 테두리 1px #E4E4E4(피그마 안쪽 선 = border-box 테두리). inset 그림자로 그리면 칩 줄 배경(#F9FAFB)이
+        // 그 위를 덮어 좌우 선이 끊겨 보여서 실제 테두리로 그린다. 그림자 Shadow/Modal 0 0 30 4%
+        className="box-border flex flex-col py-5 bg-white border border-[#E4E4E4] shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none w-125 h-138 rounded-xl overflow-hidden"
       >
         <SideFilterModal
           onClose={() => setFilterOpen(false)}

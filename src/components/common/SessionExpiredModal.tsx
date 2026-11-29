@@ -23,7 +23,7 @@ function SessionExpiredModal() {
       aria-modal="true"
       role="dialog"
     >
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-scrim" />
 
       <div className="relative flex flex-col items-center p-6 bg-white shadow-xl outline-none w-100 rounded-xl">
         <h2 className="typo-title-lg text-tx-default mb-2">

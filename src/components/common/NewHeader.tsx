@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import { showToast } from "@/stores/ToastStore";
 // 비교 추가 아이콘 — 피그마 add_300(20px, #3D3F41)
 import add300Icon20 from "@/assets/etc/add300Icon20.svg";
 import { useEffect, useState } from "react";
@@ -228,7 +229,7 @@ export default function NewHeader() {
             onClick={() => {
               clearCompare();
               closeComparePage();
-              showNotice("비교함을 비웠어요");
+              showToast("비교함을 비웠어요");
             }}
             className={HEADER_BUTTON}
           >
@@ -357,7 +358,7 @@ export default function NewHeader() {
                 const url = `${window.location.origin}/?product=${encodeURIComponent(productMeta.itemcode)}`;
                 try {
                   await navigator.clipboard.writeText(url);
-                  showNotice("상품 링크를 복사했어요.");
+                  showToast("상품 링크를 복사했어요");
                 } catch {
                   showNotice("링크를 복사하지 못했어요.");
                 }

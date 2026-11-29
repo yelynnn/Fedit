@@ -35,6 +35,8 @@ export default function CompareBar() {
 
   // "비교에 추가되었습니다" 토스트 — 담은 직후 3초. 삭제하기로 방금 담은 상품을 뺀다
   const [addedToast, setAddedToast] = useState<string | null>(null);
+  // 담은 상품을 다시 빼면(취소) "비교에서 삭제되었습니다" 토스트 — 3초
+  const [removedToast, setRemovedToast] = useState(false);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -47,7 +49,14 @@ export default function CompareBar() {
       setCollapsed(false);
       setAddedToast(items[items.length - 1].itemcode);
       if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      setRemovedToast(false);
       toastTimerRef.current = setTimeout(() => setAddedToast(null), 3000);
+    }
+    if (items.length < prevCountRef.current) {
+      setAddedToast(null);
+      setRemovedToast(true);
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => setRemovedToast(false), 3000);
     }
     if (items.length === 0 && prevCountRef.current > 0) setEmptyOpen(false);
     prevCountRef.current = items.length;
@@ -161,6 +170,11 @@ export default function CompareBar() {
           }}
         >
           비교에 추가되었습니다
+        </Toast>
+      )}
+      {removedToast && (
+        <Toast showIcon={false} position="absolute bottom-full left-1/2 z-30 mb-[13px] -translate-x-1/2">
+          비교에서 삭제되었습니다
         </Toast>
       )}
       {isThin ? (

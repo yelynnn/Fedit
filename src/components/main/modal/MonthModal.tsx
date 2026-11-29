@@ -31,7 +31,7 @@ const MonthModal: React.FC<MonthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/30" onClick={onClose}></div>
+      <div className="absolute inset-0 bg-scrim" onClick={onClose}></div>
 
       <div className="relative p-4 bg-white shadow-xl rounded-xl w-125 h-110">
         <div className="flex items-center justify-between mb-4">

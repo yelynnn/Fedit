@@ -72,7 +72,7 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
       aria-modal="true"
       role="dialog"
     >
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-scrim" />
 
       <div className="relative flex flex-col p-6 bg-white shadow-xl outline-none h-96 w-125 rounded-xl">
         <form onSubmit={handleSubmit} className="flex flex-col h-full">

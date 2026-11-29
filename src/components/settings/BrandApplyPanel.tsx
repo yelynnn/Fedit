@@ -290,7 +290,7 @@ export default function BrandApplyPanel() {
       )}
 
       {showApplyConfirm && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
           <div className="flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFBF3]">
               <Icon
@@ -328,7 +328,7 @@ export default function BrandApplyPanel() {
       )}
 
       {applyErrorMessage && (
-        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
           <div className="flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FDECEC]">
               <Icon

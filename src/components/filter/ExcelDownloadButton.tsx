@@ -180,7 +180,11 @@ function ExcelDownloadButton() {
     };
   }, []);
 
-  async function downloadXlsxWithImages(rows: ApiDetail[], brandLabel?: string) {
+  // signal: 중단을 누르면 이미지 받기 도중에도 바로 멈추고 파일을 저장하지 않는다
+  async function downloadXlsxWithImages(rows: ApiDetail[], brandLabel?: string, signal?: AbortSignal) {
+    const throwIfAborted = () => {
+      if (signal?.aborted) throw new DOMException("다운로드 중단", "AbortError");
+    };
     const ExcelJS = (await import("exceljs")).default;
     const { saveAs } = await import("file-saver");
     const wb = new ExcelJS.Workbook();
@@ -266,6 +270,8 @@ function ExcelDownloadButton() {
     const baseCellHeightPx = colCharsToPx(imgColWidthChars);
 
     for (let i = 0; i < rows.length; i++) {
+      // 이미지 받기(가장 오래 걸리는 구간)에서도 상품마다 중단 여부를 확인한다
+      throwIfAborted();
       const url = rows[i].thumbnail || rows[i].front_image_url;
       const rowIndex = i + 2;
       // 이미지를 못 심으면(대부분 썸네일 서버가 CORS로 fetch 자체를 막는
@@ -276,6 +282,7 @@ function ExcelDownloadButton() {
         // 허용하는 공개 이미지 프록시(weserv)를 한 번 거쳐서 가져온다.
         const res = await fetch(
           `https://images.weserv.nl/?url=${encodeURIComponent(url)}`,
+          { signal },
         );
         if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
         const blob = await res.blob();
@@ -313,7 +320,9 @@ function ExcelDownloadButton() {
       }
     }
 
+    throwIfAborted();
     const buf = await wb.xlsx.writeBuffer();
+    throwIfAborted();
     const blob = new Blob([buf], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     });
@@ -447,7 +456,7 @@ function ExcelDownloadButton() {
         if (combinesFiles) {
           combinedRows.push(...rows);
         } else if (rows.length > 0) {
-          await downloadXlsxWithImages(rows, getTargetLabel(target));
+          await downloadXlsxWithImages(rows, getTargetLabel(target), controller.signal);
           trackExcelDownload(
             EXPORT_TYPE_BY_TAB[selectedTab] ?? "unknown",
             brandList,
@@ -480,6 +489,7 @@ function ExcelDownloadButton() {
         await downloadXlsxWithImages(
           combinedRows,
           finalTargets.length === 1 ? getTargetLabel(finalTargets[0]) : undefined,
+          controller.signal,
         );
         trackExcelDownload(
           EXPORT_TYPE_BY_TAB[selectedTab] ?? "unknown",

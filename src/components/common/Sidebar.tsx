@@ -167,7 +167,9 @@ export default function Sidebar() {
           </>
         ) : (
           <div
-            className="relative flex items-center justify-center flex-shrink-0 w-9 h-9 rounded-xl bg-white border border-line-alt cursor-pointer group"
+            // SNB Logo button(피그마 6940-38381) — 36px, 둥글기 8, 흰 바탕 + 1px #E4E4E4는 로고 SVG에 들어 있다.
+            // 감싼 칸에 테두리를 또 두면(둥글기 16) 뒤에 선이 겹쳐 보여서, 호버로 로고를 숨길 때만 같은 테두리를 안쪽 링으로 그린다
+            className="relative flex items-center justify-center flex-shrink-0 w-9 h-9 rounded-md cursor-pointer group hover:bg-white hover:ring-1 hover:ring-inset hover:ring-line-alt"
             onClick={() => toggleCollapsed(false)}
           >
             <img

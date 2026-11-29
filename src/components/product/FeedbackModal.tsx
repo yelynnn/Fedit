@@ -57,7 +57,7 @@ export default function FeedbackModal({ isOpen, onClose, onSubmit, fixed = false
   return (
     <div className={`${fixed ? "fixed" : "absolute"} inset-0 z-[110] flex items-center justify-center p-4`}>
       <div
-        className="absolute inset-0 bg-white/60 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-scrim-[2px]"
         onClick={handleClose}
       />
       <div className="relative w-full max-w-[440px] bg-white rounded-2xl p-8 shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-line-divider">

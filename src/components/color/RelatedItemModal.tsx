@@ -66,7 +66,7 @@ export default function RelatedItemModal({
     return (
       <div className="fixed inset-0 z-[130] flex items-center justify-center p-4">
         <div
-          className="absolute inset-0 bg-black/40 backdrop-blur-[2px] cursor-default"
+          className="absolute inset-0 bg-scrim-[2px] cursor-default"
           onClick={() => setSelectedItemcode(null)}
         />
         <div className="relative w-full max-w-[900px] max-h-[90vh] overflow-y-auto bg-white rounded-2xl p-8 shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-line-divider [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
@@ -84,7 +84,7 @@ export default function RelatedItemModal({
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
       {/* 배경 가림막 */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-[2px] cursor-default"
+        className="absolute inset-0 bg-scrim-[2px] cursor-default"
         onClick={onClose}
       />
 

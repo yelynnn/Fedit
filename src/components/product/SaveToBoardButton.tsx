@@ -313,13 +313,13 @@ export default function SaveToBoardButton({
 
       {removedToast && (
         // 삭제 토스트 — 같은 배경, 16px·600 흰색, 여백 8px(글자 칸 좌우 8px 추가)
-        <Toast>보드에서 삭제되었습니다.</Toast>
+        <Toast showIcon={false}>보드에서 삭제되었습니다.</Toast>
       )}
 
       {createOpen && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-black/30"
+            className="absolute inset-0 bg-scrim"
             onClick={() => {
               setCreateOpen(false);
               setCreateError(null);

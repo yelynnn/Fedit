@@ -76,7 +76,7 @@ function useRequestedBrands(isOpen: boolean) {
   return [requested, add] as const;
 }
 
-const MODAL_OVERLAY = "fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4";
+const MODAL_OVERLAY = "fixed inset-0 bg-scrim flex items-center justify-center z-[9999] p-4";
 const PRIMARY_BUTTON =
   "h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 

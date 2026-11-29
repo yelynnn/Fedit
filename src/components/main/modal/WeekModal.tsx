@@ -41,7 +41,7 @@ const WeekModal: React.FC<WeekModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center">
-      <div className="absolute inset-0 bg-black/30" onClick={onClose}></div>
+      <div className="absolute inset-0 bg-scrim" onClick={onClose}></div>
 
       {/* 모달 크기를 MonthModal과 유사하게 w-125(500px), h-110(440px) 수준으로 조정 */}
       <div className="relative p-6 bg-white shadow-xl rounded-2xl w-[500px] h-[460px] flex flex-col">

@@ -22,7 +22,7 @@ type Props = {
 // 이름 비교 — 대소문자·띄어쓰기는 무시한다("무신사 스탠다드" = "무신사스탠다드")
 const nameKey = (s: string) => s.replace(/\s+/g, "").toLowerCase();
 
-const MODAL_OVERLAY = "fixed inset-0 bg-black/50 flex items-center justify-center z-[10000] p-4";
+const MODAL_OVERLAY = "fixed inset-0 bg-scrim flex items-center justify-center z-[10000] p-4";
 const PRIMARY_BUTTON =
   "h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40";
 const SECONDARY_BUTTON =

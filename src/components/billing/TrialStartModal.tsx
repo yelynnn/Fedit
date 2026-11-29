@@ -55,7 +55,7 @@ export default function TrialStartModal() {
 
   return (
     <div className="fixed inset-0 z-[600] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/40" onClick={closeTrialModal} aria-hidden />
+      <div className="absolute inset-0 bg-scrim" onClick={closeTrialModal} aria-hidden />
       <div
         role="dialog"
         aria-modal="true"

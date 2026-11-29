@@ -44,7 +44,7 @@ export default function CustomerReportModal({ isOpen, onClose }: { isOpen: boole
       onRequestClose={onClose}
       ariaHideApp={false}
       parentSelector={parentSelector}
-      overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4"
+      overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999] p-4"
       className="box-border flex max-h-[92vh] w-[920px] max-w-full flex-col overflow-hidden rounded-xl bg-white shadow-[0_8px_32px_0_rgba(0,0,0,0.16)] outline-none"
       shouldCloseOnOverlayClick
     >

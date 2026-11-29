@@ -173,7 +173,7 @@ const NextSignupPage = () => {
   return (
     <div className="flex min-h-screen flex-col bg-white text-tx-default">
       {showSuccess && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim">
           <div className="flex flex-col items-center gap-[14px] rounded-[16px] bg-white px-[40px] py-[36px] shadow-[0_8px_40px_rgba(0,0,0,0.18)]">
             <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-fill-primary">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
