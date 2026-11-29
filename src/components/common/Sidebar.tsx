@@ -47,6 +47,9 @@ const TABS_CONFIG: {
   { label: AGENT_TAB, iconify: "ph:sparkle-fill" },
 ];
 
+// SNB 자동 접힘 기준 — 화면(뷰포트) 폭 1440 미만
+const NARROW_QUERY = "(max-width: 1439.98px)";
+
 export default function Sidebar() {
   const { selectedTab, setSelectedTab } = useFilterStore((s) => s);
   const { openSettingsModal, sidebarCollapseOverride } = useUIStore();
@@ -64,8 +67,22 @@ export default function Sidebar() {
     setPrevTab(selectedTab);
     setAnalysisExpanded(false);
   }
+  // 화면 폭 1440 미만이면 자동으로 접는다(1440에서 펼치면 콘텐츠가 1220로 1200 화면 최대 폭+여백보다 좁아짐).
+  // 좁은 화면에서 직접 펼친 건 그 상태에서만 유지하고, 1440 이상으로 넓어지면 저장된 원래 상태로 돌아간다.
+  const [isNarrow, setIsNarrow] = useState(() => window.matchMedia(NARROW_QUERY).matches);
+  const [narrowExpanded, setNarrowExpanded] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW_QUERY);
+    const onChange = () => {
+      setIsNarrow(mq.matches);
+      setNarrowExpanded(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
   const isCollapsed =
-    sidebarCollapseOverride ?? (isAnalysis ? !analysisExpanded : storedCollapsed);
+    sidebarCollapseOverride ??
+    (isAnalysis ? !analysisExpanded : isNarrow ? !narrowExpanded : storedCollapsed);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const profileButtonRef = useRef<HTMLButtonElement>(null);
@@ -84,6 +101,10 @@ export default function Sidebar() {
   const toggleCollapsed = (value: boolean) => {
     if (isAnalysis) {
       setAnalysisExpanded(!value);
+      return;
+    }
+    if (isNarrow) {
+      setNarrowExpanded(!value);
       return;
     }
     setStoredCollapsed(value);

@@ -337,7 +337,8 @@ function RootNewLayout() {
   }, []);
 
   return (
-    <div className="flex w-full h-screen overflow-hidden bg-white">
+    // 화면 최소 폭 1280 — 피그마 화면 프레임(min 1280 · max 1920). 이보다 좁으면 줄어들지 않고 가로 스크롤
+    <div className="flex w-full min-w-[1280px] h-screen overflow-hidden bg-white">
       <Sidebar />
 
       <div className="flex flex-col flex-1 h-full min-w-0">
