@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { chatTitle } from '@/stores/ChatStore';
 import { useChatAutoScroll } from '@/lib/useChatAutoScroll';
 import LoadingMotion from "@/components/common/LoadingMotion";
 import AgentThread from './AgentThread';
@@ -6,8 +7,8 @@ import { useAgentConversation } from './useAgentConversation';
 import { useChatStore } from '@/stores/ChatStore';
 import { useFilterStore } from '@/stores/FilterStore';
 import AgentHeroLogo from '@/components/agent/AgentHeroLogo';
-import star2Icon from '@/assets/etc/star2Icon.svg';
-import openInFullIcon from '@/assets/etc/openInFullIcon.svg';
+import openInFullIcon from '@/assets/etc/openInFull24Icon.svg';
+import addSmall300Icon from '@/assets/etc/addSmall300Icon.svg';
 import cancel24Icon from '@/assets/etc/cancel24Icon.svg';
 import sendFilledIcon from '@/assets/etc/sendFilledIcon.svg';
 import ScrollDownFab from './ScrollDownFab';
@@ -37,7 +38,7 @@ const MaskIcon = ({ src, className }: { src: string; className: string }) => (
 // 패널 500×600 · 여백 20 · 간격 8 · 내부 폭 460. 헤더 34 + 대화 영역(가변) + 입력(칩 노출 92 / 미노출 58)
 // 전체화면은 사이드바 "FEDI Agent"(AgentPage)이고, 같은 현재 대화를 이어서 보여준다.
 export default function AgentChat({ conversationId, onClose }: Props) {
-  const { updateTitle, closeAgent } = useChatStore((s) => s);
+  const { updateTitle, closeAgent, openNewConversation } = useChatStore((s) => s);
   const setSelectedTab = useFilterStore((s) => s.setSelectedTab);
   const {
     conv,
@@ -56,7 +57,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
 
   const [input, setInput] = useState('');
   const [editingTitle, setEditingTitle] = useState(false);
-  const [titleDraft, setTitleDraft] = useState(conv?.title ?? '새 대화');
+  const [titleDraft, setTitleDraft] = useState(chatTitle(conv?.title));
   const titleInputRef = useRef<HTMLInputElement>(null);
 
   // 스크롤 — 들어올 때·새 답변을 받을 때 맨 아래로. 위로 올리면 상단 페이드 + '맨 아래로' 버튼
@@ -88,7 +89,8 @@ export default function AgentChat({ conversationId, onClose }: Props) {
     if (conv?.title && !editingTitle) setTitleDraft(conv.title);
   }, [conv?.title, editingTitle]);
 
-  const currentTitle = conv?.title ?? '새 대화';
+  // 새 대화(제목 없음)는 머리에 'FEDI Agent'로 보인다
+  const currentTitle = chatTitle(conv?.title);
 
   const commitTitle = () => {
     const trimmed = titleDraft.trim();
@@ -113,10 +115,9 @@ export default function AgentChat({ conversationId, onClose }: Props) {
   return (
     // 둥글기 20px, 1px #E4E4E4(안쪽 선 — 내부 폭 460 유지), 그림자 0 0 30 rgba(0,0,0,0.04), 흰색(29.231%) → #F4FFEE(156.54%) 세로 그라데이션
     <div className="flex flex-col w-[500px] h-[min(600px,calc(100vh-120px))] gap-2 p-5 overflow-hidden rounded-[20px] shadow-[inset_0_0_0_1px_#E4E4E4,0_0_30px_0_rgba(0,0,0,0.04)] bg-[linear-gradient(180deg,#FFFFFF_29.231%,#F4FFEE_156.54%)]">
-      {/* chat/panel-header — 간격 24px. 제목 영역(별 20px + 18px·600 #242628, 간격 12px) · 전체화면·닫기(간격 4px) */}
+      {/* chat/panel-header — 피그마 9349-95087: 간격 24px. 제목 Title(sb)/medium 16·600 #242628(말줄임, 아이콘 없음) · 새 채팅·전체 화면·닫기(간격 4px) */}
       <div className="flex items-center w-full gap-6 shrink-0">
         <div className="flex items-center flex-1 min-w-0 gap-3">
-          <img src={star2Icon} alt="" className="size-5 shrink-0" />
           {editingTitle ? (
             <input
               ref={titleInputRef}
@@ -130,7 +131,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                   setEditingTitle(false);
                 }
               }}
-              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none typo-title-lg text-[#242628]"
+              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none typo-title-md text-[#242628]"
             />
           ) : (
             <button
@@ -141,25 +142,39 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                 setEditingTitle(true);
               }}
               title={isEmpty ? undefined : '더블클릭으로 제목 수정'}
-              className="min-w-0 text-left truncate typo-title-lg text-[#242628]"
+              className="min-w-0 text-left truncate typo-title-md text-[#242628]"
             >
               {currentTitle}
             </button>
           )}
         </div>
+        {/* actions — 피그마 9349-95084: Icon Button · tertiary · md 34(아이콘 24), 간격 4 — 새 대화 · 전체화면 · 닫기 */}
         <div className="flex items-center gap-1 shrink-0">
+          {/* 새 채팅 — 빈 대화를 열어 처음 화면으로. 이미 새 채팅이면 버튼을 두지 않는다 */}
+          {!isEmpty && (
+            <IconButton
+              icon={addSmall300Icon}
+              label="새 채팅"
+              tooltip="새 채팅"
+              tooltipSide="bottom"
+              size="md"
+              onClick={() => openNewConversation()}
+            />
+          )}
           {/* 전체화면 — 같은 대화를 사이드바 "FEDI Agent" 화면으로 옮겨서 연다 */}
           {/* Icon Button · tertiary · md */}
           <IconButton
             icon={openInFullIcon}
-            label="전체화면으로 보기"
+            label="전체 화면"
+            tooltip="전체 화면"
+            tooltipSide="bottom"
             size="md"
             onClick={() => {
               closeAgent();
               setSelectedTab('FEDI Agent');
             }}
           />
-          <IconButton icon={cancel24Icon} label="닫기" size="md" onClick={onClose} />
+          <IconButton icon={cancel24Icon} label="닫기" tooltip="닫기" tooltipSide="bottom" size="md" onClick={onClose} />
         </div>
       </div>
 
