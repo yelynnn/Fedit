@@ -1,5 +1,4 @@
 import NewTypeBox from "@/components/type/NewTypeBox";
-import LoadingMotion from "@/components/common/LoadingMotion";
 import { MockNewTypeData } from "@/data/mock/MockNewTypeData";
 import { useEffect, useState } from "react";
 import { GetCategoryGraph } from "@/apis/AnalysisAPI";
@@ -19,7 +18,8 @@ type TypeBlock = (typeof MockNewTypeData)[number];
 // demo: 멤버십 전 고객의 예시 화면 — 필터 대신 예시 브랜드(ANALYSIS_DEMO_BRANDS)로 조회한다
 function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
   const [blocks, setBlocks] = useState<TypeBlock[]>([]);
-  const [loading, setLoading] = useState(false);
+  // 처음엔 불러오는 중으로 시작 — 첫 조회 전 빈 화면 대신 스켈레톤
+  const [loading, setLoading] = useState(true);
   // GetCategoryGraph는 브랜드 필터를 인자로 안 받고 useFilterStore.getState()로
   // 직접 읽는다. 이 effect는 원래 마운트 시 한 번만(deps=[]) 돌아서, 새로고침
   // 직후 localStorage 복원이 끝나기 전에 실행되면 brandList가 계속 빈
@@ -101,9 +101,8 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
           gridTemplateColumns: "repeat(auto-fill, minmax(min(340px, 100%), 1fr))",
         }}
       >
-        {loading && (
-          <LoadingMotion className="col-span-full py-20" />
-        )}
+        {/* 불러오는 동안 — 유형 표(NewTypeBox) 모양 스켈레톤 3개 */}
+        {loading && [0, 1, 2].map((i) => <TypeBoxSkeleton key={i} />)}
         {!loading && blocks.length === 0 && (
           <div className="px-1 text-sm text-gray-500">
             표시할 데이터가 없어요.
@@ -112,6 +111,35 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
         {!loading &&
           blocks.map((block) => <NewTypeBox key={block.brand} block={block} />)}
       </div>
+    </div>
+  );
+}
+
+// 유형 표 스켈레톤 — 브랜드·합계 줄 + 머리(#242628 자리) + 행 6개
+function TypeBoxSkeleton() {
+  const bar = "animate-pulse rounded-sm bg-[rgba(11,14,15,0.06)]";
+  return (
+    <div aria-hidden className="h-fit w-full min-w-0">
+      <div className={`${bar} h-7 w-40`} />
+      <section className="mt-5 w-full overflow-hidden rounded-xl border border-gray-200">
+        <div className="h-9 animate-pulse bg-[rgba(11,14,15,0.12)]" />
+        <div className="divide-y divide-gray-200">
+          {[0, 1, 2, 3, 4, 5].map((r) => (
+            <div key={r} className="flex items-center gap-3 bg-white px-4 py-3">
+              <div className="flex flex-1 items-center gap-2">
+                <div className="size-3 animate-pulse rounded-full bg-[rgba(11,14,15,0.06)]" />
+                <div className={`${bar} h-4 w-20`} />
+              </div>
+              <div className="flex flex-1 justify-center">
+                <div className={`${bar} h-4 w-10`} />
+              </div>
+              <div className="flex flex-1 justify-center">
+                <div className={`${bar} h-4 w-12`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

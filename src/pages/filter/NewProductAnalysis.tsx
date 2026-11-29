@@ -44,6 +44,9 @@ function NewProductAnalysis() {
 
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [isFetching, setIsFetching] = useState(false);
+  // 첫 조회(또는 필터 변경 후 재조회)가 끝났는지 — 끝나기 전엔 스켈레톤, 끝났는데 비었으면 안내 문구
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [isResetting, setIsResetting] = useState(true);
   const isFetchingRef = useRef(false);
   // 필터가 바뀌어 처음부터 다시 불러올 때(cursor=null) 쓰는, "지금 유효한
   // 요청"을 가리키는 컨트롤러. 새로고침 직후처럼 필터 스토어가 아직
@@ -121,6 +124,7 @@ function NewProductAnalysis() {
       try {
         isFetchingRef.current = true;
         setIsFetching(true);
+        if (!cursor) setIsResetting(true);
         const data = await GetProductList({
           brandList,
           platformList,
@@ -168,6 +172,8 @@ function NewProductAnalysis() {
         if (fetchAbortRef.current === controller) {
           isFetchingRef.current = false;
           setIsFetching(false);
+          setIsResetting(false);
+          setHasLoaded(true);
         }
       }
     },
@@ -330,7 +336,24 @@ function NewProductAnalysis() {
               isLocked ? { opacity: 0.5, filter: "blur(1.75px)" } : undefined
             }
           >
-            {resultLists.map((product, index) => (
+            {/* 처음·필터 변경 후 불러오는 동안 — 상품 카드 모양 스켈레톤 */}
+            {isResetting && !isLocked && (
+              <ProductSkeletonList count={isDetailOpen ? 3 : 12} />
+            )}
+
+            {/* 불러왔는데 조건에 맞는 상품이 없을 때 */}
+            {hasLoaded && !isFetching && !isResetting && resultLists.length === 0 && (
+              <div className="flex w-full flex-col items-center justify-center gap-2 py-24 text-center">
+                <p className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
+                  조건에 맞는 상품이 없어요
+                </p>
+                <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                  왼쪽 필터에서 조건을 줄이거나 바꿔 보세요.
+                </p>
+              </div>
+            )}
+
+            {!isResetting && resultLists.map((product, index) => (
               <button
                 key={product.itemcode}
                 ref={(el) => {
@@ -352,12 +375,9 @@ function NewProductAnalysis() {
               <div ref={loadMoreRef} className="w-full h-10" />
             )}
 
-            {isFetching && (
-              <div className="flex items-center justify-center w-full h-24">
-                <div className="text-sm font-medium text-gray-400 animate-pulse">
-                  상품 목록을 불러오고 있습니다...
-                </div>
-              </div>
+            {/* 다음 페이지(무한 스크롤) 불러오는 중 — 카드 스켈레톤 한 줄 */}
+            {isFetching && !isResetting && resultLists.length > 0 && (
+              <ProductSkeletonList count={isDetailOpen ? 1 : 4} />
             )}
           </div>
         </section>
@@ -384,6 +404,33 @@ function NewProductAnalysis() {
         />
       </Modal>
     </div>
+  );
+}
+
+// 상품 카드(ProductBox 220×370) 모양 스켈레톤 — 이미지 220 + 브랜드·상품명·가격·태그 자리
+function ProductSkeletonList({ count }: { count: number }) {
+  const bar = "animate-pulse rounded-sm bg-[rgba(11,14,15,0.06)]";
+  return (
+    <>
+      {Array.from({ length: count }).map((_, i) => (
+        <div
+          key={i}
+          aria-hidden
+          className="flex h-[370px] w-55 flex-col overflow-hidden border border-surface-base bg-white"
+        >
+          <div className="h-[220px] w-full shrink-0 animate-pulse bg-[rgba(11,14,15,0.06)]" />
+          <div className="flex w-full flex-col gap-3 px-3 pb-4 pt-2">
+            <div className={`${bar} h-4 w-24`} />
+            <div className={`${bar} h-4 w-full`} />
+            <div className={`${bar} h-5 w-20`} />
+            <div className="flex gap-1">
+              <div className={`${bar} h-5 w-12`} />
+              <div className={`${bar} h-5 w-12`} />
+            </div>
+          </div>
+        </div>
+      ))}
+    </>
   );
 }
 

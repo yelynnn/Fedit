@@ -1,3 +1,4 @@
+import { TYPE_COLORS } from "@/lib/typeColors";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Bar } from "react-chartjs-2";
 import {
@@ -19,9 +20,9 @@ type RawRow = {
   ratio?: string | number;
 };
 
-const COLORS = ["#60A5FA", "#F87171", "#34D399", "#22D3EE", "#FBBF24"];
+const COLORS = TYPE_COLORS;
 // 폭은 부모(유형 분석 카드)에 맞춰 늘고 준다 — 높이만 고정
-const HEIGHT = 40;
+const HEIGHT = 39;
 const RADIUS = 8;
 
 function normalize(rows: RawRow[]) {
@@ -56,18 +57,17 @@ function CustomTooltip({
   y: number;
 }) {
   return (
+    // Tooltip · type-analysis(피그마 1110-8747) — rgba(0,0,0,0.75)·둥글기 8·좌우 20 위아래 8·폭 158, 그림자 0 4 16 rgba(0,0,0,0.1)
+    // 색 칩 12 + 이름 12px 500 흰색(간격 8) / 값 14px 600 흰색
     <div
-      className="absolute flex justify-between items-center rounded-md bg-fill-primary text-white shadow-md px-5 py-2 text-sm w-39"
+      className="pointer-events-none absolute z-20 flex w-[158px] items-center justify-between gap-2 rounded-md bg-black/75 px-5 py-2 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]"
       style={{ left: x, top: y, transform: "translate(-50%, -120%)" }}
     >
-      <div className="flex items-center gap-2">
-        <span
-          className="w-3 h-3 rounded-full"
-          style={{ backgroundColor: color }}
-        />
-        <span className="text-xs font-medium">{category}</span>
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+        <span className="truncate text-[12px] font-medium leading-[1.33] text-white">{category}</span>
       </div>
-      <div className="text-sm font-semibold">{count}</div>
+      <div className="shrink-0 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">{count}</div>
     </div>
   );
 }

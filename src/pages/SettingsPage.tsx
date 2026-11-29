@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SearchBar from "@/components/common/SearchBar";
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 import { AGENT_TAB, useChatStore } from "@/stores/ChatStore";
@@ -985,19 +986,7 @@ export default function SettingsPage() {
                 {/* 검색 — 목록은 항상 최신순 */}
                 <div className="flex items-center gap-2 mb-5">
                   <div className="flex-1" />
-                  <div className="flex items-center gap-2 border border-line-divider rounded-lg px-3 py-1.5 bg-white">
-                    <input
-                      type="text"
-                      placeholder="검색어를 입력하세요."
-                      value={chatSearch}
-                      onChange={(e) => setChatSearch(e.target.value)}
-                      className="text-sm outline-none text-tx-neutral placeholder-icon-alt w-44"
-                    />
-                    <Icon
-                      icon="ph:magnifying-glass"
-                      className="flex-shrink-0 w-4 h-4 text-tx-assistive"
-                    />
-                  </div>
+                  <SearchBar className="w-[260px]" value={chatSearch} onValueChange={setChatSearch} />
                 </div>
 
                 {filteredConversations.length === 0 && listLoading ? (

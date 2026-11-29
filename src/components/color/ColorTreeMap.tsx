@@ -15,6 +15,26 @@ interface ColorTreeMapProps {
 // - 무채색(채도 낮음·아주 어두움): 어두우면 연회색, 밝으면 #F6F8FA
 // - 노랑·초록·파랑·주황 계열은 피그마 지정색, 그 밖(빨강·분홍·보라 등) 유채색: 색상(H)은 유지, 채도는 높이고(60~100%), 명도는 82%(노랑 계열은 원래 밝아서 92%)
 // - 갈색처럼 어둡고 따뜻한 색은 채도를 눌러(≤50%) 명도 78% — 주황으로 보이지 않게
+// 색 이름으로 먼저 정한다 — 같은 이름(예: 옐로)이 브랜드마다 실제 색 코드가 달라 다른 색으로 칠해지던 문제
+// 노랑·초록·파랑·주황·무채색은 피그마 지정색, 빨강·분홍·보라·갈색은 같은 톤의 파스텔로 고정
+const NAME_TILE: [RegExp, string][] = [
+  [/오프\s?화이트|화이트|아이보리|크림|에크루/, "#F6F8FA"],
+  [/블랙|차콜|그레이|실버|멜란지/, "#EBEBEC"],
+  [/네이비|블루|스카이|인디고|데님|코발트/, "#A7D3FF"],
+  [/그린|카키|올리브|민트|세이지/, "#B0ECA7"],
+  [/옐로|머스타드|레몬|버터/, "#F7FFDC"],
+  [/오렌지|코랄|테라코타/, "#FFC69B"],
+  [/브라운|베이지|카멜|탄|모카|초코/, "#E8D4C0"],
+  [/핑크|로즈/, "#FBC8DD"],
+  [/퍼플|보라|바이올렛|라벤더|라일락/, "#D9C8F7"],
+  [/레드|버건디|와인|체리/, "#FBB0AE"],
+];
+function tileColorFor(name: string | undefined, hex?: string): string {
+  const n = String(name ?? "");
+  const hit = NAME_TILE.find(([re]) => re.test(n));
+  return hit ? hit[1] : tileColor(hex);
+}
+
 function tileColor(hex?: string): string {
   if (!hex) return "#EBEBEC";
   const m = hex.replace("#", "").match(/^([0-9a-f]{3}|[0-9a-f]{6})$/i);
@@ -37,7 +57,9 @@ function tileColor(hex?: string): string {
     h *= 60;
     if (h < 0) h += 360;
   }
-  if (sat < 0.15 || l < 0.18) return l < 0.6 ? "#EBEBEC" : "#F6F8FA";
+  // 무채색 판단은 채도(HSL)보다 실제 색 차이(chroma)로 — 아이보리·라이트 그레이처럼 밝은데 살짝 색이 도는 색은
+  // HSL 채도가 높게 나와 주황·노랑으로 칠해지던 문제가 있었다
+  if (d < 0.12 || l < 0.18) return l < 0.85 ? "#EBEBEC" : "#F6F8FA";
   // 피그마에 정해 둔 계열 색은 그대로 쓴다 — 노랑 #F7FFDC, 초록 #B0ECA7, 파랑 #A7D3FF, 주황 #FFC69B (갈색은 아래 규칙)
   const warmDark = l < 0.4 && h >= 10 && h <= 45;
   if (h >= 45 && h < 75) return "#F7FFDC";
@@ -58,6 +80,27 @@ const TILE_GAP = 4;
 // 타일 안쪽 여백 16px
 const PAD = 16;
 
+// 글자 폭 대략 계산 — 한글 ≈ 글자 크기, 영문·숫자 ≈ 0.6배, 공백 ≈ 0.3배
+const textWidth = (text: string, size: number) =>
+  [...text].reduce((w, ch) => {
+    if (/\s/.test(ch)) return w + size * 0.3;
+    if (/[\u3131-\uD79D]/.test(ch)) return w + size * 0.95;
+    return w + size * 0.6;
+  }, 0);
+
+// 타일 크기에 맞춰 글자 배치를 고른다 — 잘리지 않게, 안 들어가면 한 단계씩 줄인다
+// large: '이름 00%' 한 줄 16px / medium: 이름·% 두 줄 14px / small: % 만 / none: 색만
+function tileLayout(name: string, size: number, tw: number, th: number) {
+  const pct = `${size}%`;
+  const line = `${name} ${pct}`;
+  if (th >= 56 && PAD * 2 + textWidth(line, 16) <= tw) return "large";
+  // 한 단계 작게(14px) 한 줄 — 안 되면 두 줄
+  if (th >= 44 && 24 + textWidth(line, 14) <= tw) return "mediumLine";
+  if (th >= 60 && 24 + Math.max(textWidth(name, 14), textWidth(pct, 14)) <= tw) return "medium";
+  if (th >= 24 && 12 + textWidth(pct, 11) <= tw) return "small";
+  return "none";
+}
+
 const CustomContent = (props: any) => {
   const { x, y, width, height, name, size, fill, depth } = props;
 
@@ -71,10 +114,12 @@ const CustomContent = (props: any) => {
 
   const clipId = `treemap-clip-${Math.round(x)}-${Math.round(y)}`;
 
-  // 셀 크기에 따라 텍스트 레이아웃 결정
-  const isLarge = tw >= 110 && th >= 56;
-  const isMedium = tw >= 64 && th >= 48;
-  const isSmall = tw >= 32 && th >= 24;
+  // 셀 크기·글자 길이에 따라 텍스트 레이아웃 결정(잘리지 않게)
+  const layout = tileLayout(String(name), Number(size), tw, th);
+  const isLarge = layout === "large";
+  const isMediumLine = layout === "mediumLine";
+  const isMedium = isLarge || isMediumLine || layout === "medium";
+  const isSmall = isMedium || layout === "small";
 
   return (
     <g>
@@ -91,7 +136,7 @@ const CustomContent = (props: any) => {
         width={tw}
         height={th}
         style={{
-          fill: tileColor(fill),
+          fill: tileColorFor(name, fill),
           stroke: "#F6F8FA",
           strokeWidth: 1,
         }}
@@ -113,7 +158,21 @@ const CustomContent = (props: any) => {
           </text>
         )}
 
-        {!isLarge && isMedium && (
+        {isMediumLine && (
+          <text
+            x={tx + 12}
+            y={ty + 12 + 15}
+            fill="#3D3F41"
+            fontSize="14"
+            fontWeight="600"
+            letterSpacing="-0.07"
+          >
+            {name}
+            <tspan dx="4">{size}%</tspan>
+          </text>
+        )}
+
+        {!isLarge && !isMediumLine && isMedium && (
           <>
             <text
               x={tx + 12}
@@ -164,8 +223,9 @@ const SmallTileTooltip = (props: any) => {
   const node = payload[0]?.payload ?? {};
   const w = Math.max((node.width ?? 0) - TILE_GAP, 0);
   const h = Math.max((node.height ?? 0) - TILE_GAP, 0);
-  // 이름까지 보이는 타일(중간 이상)은 툴팁이 필요 없다
-  if (w >= 64 && h >= 48) return null;
+  // 이름까지 보이는 타일은 툴팁이 필요 없다
+  const layout = tileLayout(String(node.name ?? ""), Number(node.size ?? 0), w, h);
+  if (layout === "large" || layout === "mediumLine" || layout === "medium") return null;
   return (
     <div className="flex w-[158px] flex-col gap-2 rounded-md bg-black/75 px-5 py-2 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
       <div className="flex w-full items-center justify-between gap-2">
