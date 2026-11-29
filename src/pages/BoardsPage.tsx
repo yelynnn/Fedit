@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import emptyBox80 from "@/assets/etc/emptyBox80.svg";
 import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import { useProductStore } from "@/stores/ProductStore";
@@ -138,7 +139,8 @@ export default function BoardsPage() {
             <LoadingMotion className="py-24" />
           ) : boardItems.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
-              <Icon icon="ph:bookmark" className="w-12 h-12 mb-3" />
+              {/* 빈 상태 일러스트 — 피그마 10031-49078 empty-box 80px */}
+              <img src={emptyBox80} alt="" className="mb-3 size-20" />
               <p className="typo-body-md">저장된 상품이 없습니다</p>
             </div>
           ) : (
@@ -182,7 +184,8 @@ export default function BoardsPage() {
 
           {boards.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 text-tx-assistive">
-              <Icon icon="ph:folder" className="w-12 h-12 mb-3" />
+              {/* 빈 상태 일러스트 — 피그마 10031-49078 empty-box 80px */}
+              <img src={emptyBox80} alt="" className="mb-3 size-20" />
               <p className="typo-body-md">저장된 보드가 없습니다</p>
               <p className="typo-label-sm mt-1">상품을 저장하면 보드가 생성됩니다</p>
             </div>
@@ -220,7 +223,7 @@ export default function BoardsPage() {
 
       {editBoard && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/30" onClick={() => setEditBoard(null)} />
+          <div className="absolute inset-0 bg-scrim" onClick={() => setEditBoard(null)} />
           <div className="relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
               <h2 className="typo-title-xl text-tx-default">보드 수정</h2>

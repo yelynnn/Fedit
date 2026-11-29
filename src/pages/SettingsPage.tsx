@@ -742,7 +742,7 @@ export default function SettingsPage() {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-scrim"
       onClick={closeSettingsModal}
     >
       <div
@@ -1768,7 +1768,7 @@ export default function SettingsPage() {
           onClick={(e) => e.stopPropagation()}
         >
           <div
-            className="absolute inset-0 bg-black/30"
+            className="absolute inset-0 bg-scrim"
             onClick={() => {
               if (withdrawStep !== "complete") setWithdrawStep(null);
             }}
@@ -2057,7 +2057,7 @@ export default function SettingsPage() {
           onClick={(e) => e.stopPropagation()}
         >
           <div
-            className="absolute inset-0 bg-black/30"
+            className="absolute inset-0 bg-scrim"
             onClick={() => !isCanceling && setShowCancelModal(false)}
           />
           <div className="relative w-full max-w-[380px] p-8 text-center bg-white shadow-xl rounded-2xl">
@@ -2097,7 +2097,7 @@ export default function SettingsPage() {
           onClick={(e) => e.stopPropagation()}
         >
           <div
-            className="absolute inset-0 bg-black/30"
+            className="absolute inset-0 bg-scrim"
             onClick={closePendingPlanModal}
           />
           <div className="relative w-full max-w-[440px] p-8 bg-white shadow-xl rounded-2xl">

@@ -131,6 +131,7 @@
   --color-status-info:    var(--color-system-info);    /* #0066ff */
 
   /* ---------- FEDIT 오버레이 ---------- */
+  --color-scrim:      var(--color-material-scrim);     /* 모달 뒤 Scrim(피그마 4866-21652) — rgba(255,255,255,0.5) */
   --color-dim:        var(--color-overlay-dim);        /* rgba(0,0,0,0.5) */
   --color-dim-strong: var(--color-overlay-dim-strong); /* rgba(0,0,0,0.75) */
   --color-lighten-strong: var(--color-overlay-lighten-strong); /* rgba(255,255,255,0.75) */

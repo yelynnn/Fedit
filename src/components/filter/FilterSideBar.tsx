@@ -13,9 +13,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-// 연도·시즌 선택칸 — 높이 34px, 흰 배경, 여백 12/8px, 14px·600 #3D3F41, 화살표 24px(기본 화살표는 숨김)
+// 연도·시즌 선택칸 — 피그마 5332-23540: 높이 34px, 흰 배경, 여백 8px(사방), 간격 4px, 가운데 정렬,
+// 14px·600 #3D3F41, 화살표 24px(기본 화살표는 숨김)
 const SELECT_TRIGGER =
-  "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none px-3 py-2 typo-title-sm text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
+  "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none p-2 typo-title-sm text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
 
 // 연도 필터에 보여 줄 가장 이른 연도
 const MIN_FILTER_YEAR = 2020;

@@ -69,7 +69,7 @@ export default function BrandCompareModal({
       onRequestClose={handleClose}
       ariaHideApp={false}
       parentSelector={parentSelector}
-      overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
+      overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999]"
       // 피그마 9561-41954 — 720×740, 흰 바탕·1px #E4E4E4·둥글기 16, 좌우 24·위아래 28, 간격 16, Shadow/Modal 0 0 30 rgba(0,0,0,0.04)
       className="box-border flex h-[740px] max-h-[calc(100vh-32px)] w-[720px] max-w-[calc(100vw-32px)] flex-col gap-4 rounded-xl border border-[#E4E4E4] bg-white px-6 py-7 shadow-[0_0_30px_rgba(0,0,0,0.04)] outline-none"
       shouldCloseOnOverlayClick

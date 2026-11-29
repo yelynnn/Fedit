@@ -11,7 +11,7 @@ import { useOwnBrandStore } from "@/stores/OwnBrandStore";
 // - 고르는 범위: Basic·Pro 는 고른 관심 브랜드 안에서, Enterprise 는 전체 브랜드.
 // - 목록에 우리 브랜드가 없으면 '자사 브랜드 분석 신청'(/brand/own/apply) — 영업일 1~2일 내 반영.
 
-const MODAL_OVERLAY = "fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]";
+const MODAL_OVERLAY = "fixed inset-0 bg-scrim flex items-center justify-center z-[9999]";
 const MODAL_BOX =
   "box-border flex flex-col w-[560px] max-h-[720px] rounded-2xl border border-[#E4E4E4] bg-white p-8 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none";
 

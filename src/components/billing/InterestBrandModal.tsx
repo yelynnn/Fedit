@@ -273,7 +273,7 @@ export default function InterestBrandModal({
         onRequestClose={onClose}
         ariaHideApp={false}
         parentSelector={parentSelector}
-        overlayClassName="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
+        overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999]"
         className="box-border flex h-[740px] w-[1060px] gap-6 rounded-2xl border border-[#E4E4E4] bg-white p-9 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
         shouldCloseOnOverlayClick
       >
@@ -538,7 +538,7 @@ export default function InterestBrandModal({
         </div>
 
         {showStartConfirm && (
-          <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
+          <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
             <div className="flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFBF3]">
                 <Icon

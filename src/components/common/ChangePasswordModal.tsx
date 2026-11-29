@@ -122,7 +122,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: Props) {
       role="dialog"
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
+      <div className="absolute inset-0 bg-scrim" onClick={handleClose} />
 
       <div
         className="relative flex w-[420px] flex-col items-center gap-4 rounded-xl bg-surface-modal p-6"
