@@ -136,8 +136,11 @@ export default function SaveToBoardButton({
     }
   };
 
-  const toggleBoard = (board: BoardListItem) =>
-    savedIn.has(board.boardId) ? removeFrom(board) : saveTo(board);
+  // 체크박스를 누르면 저장/해제와 함께 보드 선택 창을 닫는다(결과는 토스트로 알린다)
+  const toggleBoard = (board: BoardListItem) => {
+    setOpen(false);
+    return savedIn.has(board.boardId) ? removeFrom(board) : saveTo(board);
+  };
 
   const saveTo = async (board: BoardListItem) => {
     if (savedIn.has(board.boardId)) return;
@@ -189,6 +192,7 @@ export default function SaveToBoardButton({
       setBoards((prev) => [...prev, board]);
       setNewName("");
       setCreateOpen(false);
+      setOpen(false);
       await saveTo(board);
     } catch (error: any) {
       setCreateError(error?.message ?? "보드를 만들지 못했어요.");
