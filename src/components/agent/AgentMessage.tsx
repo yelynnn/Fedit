@@ -294,8 +294,11 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
     const notice = p?.v2?.answer?.summary || p?.message?.summary || message.content;
     return (
       <div className="flex flex-col gap-2">
-        <div className="bubble-bot typo-label-sm text-gray-800" aria-live="polite">
-          <p className="typo-label-sm text-gray-600 [word-break:keep-all]">{notice}</p>
+        {/* 안내 문구도 답변 본문과 같은 Body(md)/medium 16·500 */}
+        <div className="bubble-bot" aria-live="polite">
+          <div className="chat-body">
+            <p>{notice}</p>
+          </div>
         </div>
       </div>
     );

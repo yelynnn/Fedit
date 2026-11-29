@@ -27,6 +27,8 @@ interface Props extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"
   iconColor?: string;
   // 호버 툴팁(피그마 10209-49059): 버튼 위 6px, rgba(0,0,0,0.75)·둥글기 8·좌우 8 상하 4, Body(md)/xsmall 흰색, 아래 꼬리 8×5
   tooltip?: string;
+  // 툴팁 위치 — 기본은 버튼 위. 패널 머리처럼 위가 잘리는 곳은 'bottom'(꼬리가 위를 향함)
+  tooltipSide?: "top" | "bottom";
 }
 
 export default function IconButton({
@@ -40,6 +42,7 @@ export default function IconButton({
   disabled,
   className = "",
   tooltip,
+  tooltipSide = "top",
   ...rest
 }: Props) {
   // 아이콘: secondary · box · md 는 22px, secondary 의 md·lg 는 #3D3F41(누름 #242628), 나머지는 #6F7173
@@ -85,10 +88,18 @@ export default function IconButton({
       {button}
       <span
         role="tooltip"
-        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1.5 flex -translate-x-1/2 flex-col items-center opacity-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-opacity duration-150 group-hover/tip:opacity-100 group-has-[:focus-visible]/tip:opacity-100"
+        className={`pointer-events-none absolute left-1/2 z-50 flex -translate-x-1/2 items-center ${
+          tooltipSide === "bottom" ? "top-full mt-1.5 flex-col-reverse" : "bottom-full mb-1.5 flex-col"
+        } opacity-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-opacity duration-150 group-hover/tip:opacity-100 group-has-[:focus-visible]/tip:opacity-100`}
       >
         <span className="whitespace-nowrap rounded-md bg-black/75 px-2 py-1 typo-body-xs text-white">{tooltip}</span>
-        <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden className="shrink-0">
+        <svg
+          width="8"
+          height="5"
+          viewBox="0 0 8 5"
+          aria-hidden
+          className={`shrink-0 ${tooltipSide === "bottom" ? "rotate-180" : ""}`}
+        >
           <path d="M4 5L0 0L8 0Z" fill="black" fillOpacity="0.75" />
         </svg>
       </span>

@@ -338,7 +338,8 @@ function Row({ r }: { r: V2ListRow }) {
   const nameCls = 'text-inherit no-underline hover:underline';
   const m1Down = /^[-−]/.test(String(r.m1 ?? '').trim());
   return (
-    <div className="flex items-center gap-3 px-4 py-2">
+    // 좁은 칸(챗봇 패널 등, 표 폭 560 미만)에서는 지표를 이름 아래 한 줄로 내린다 — 이름이 잘리지 않게
+    <div className="flex items-start gap-3 px-4 py-2 @[560px]/rank:items-center">
       <div className="relative size-12 shrink-0 overflow-hidden rounded-[2px] border border-[#F6F8FA]">
         <Thumb src={r.img} className="size-full" />
         {r.rank != null && (
@@ -347,6 +348,7 @@ function Row({ r }: { r: V2ListRow }) {
           </span>
         )}
       </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2 @[560px]/rank:flex-row @[560px]/rank:items-center @[560px]/rank:gap-3">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5 font-medium">
         <div className="truncate typo-body-md text-[#0B0E0F]">
           {/* itemcode가 있으면 우리 상품 상세(모달), 없으면 원문 새 탭 */}
@@ -377,10 +379,11 @@ function Row({ r }: { r: V2ListRow }) {
           </div>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-2 text-right typo-label-sm">
-        <div className={`min-w-16 whitespace-nowrap font-semibold ${m1Down ? 'text-[#3D3F41]' : 'text-[#FF4242]'}`}>{r.m1}</div>
-        <div className="min-w-20 whitespace-nowrap font-medium text-[#3D3F41]">{r.m2}</div>
-        <div className="min-w-16 whitespace-nowrap font-medium text-[#3D3F41]">{r.m3}</div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 typo-label-sm @[560px]/rank:shrink-0 @[560px]/rank:flex-nowrap @[560px]/rank:gap-2 @[560px]/rank:text-right">
+        <div className={`whitespace-nowrap font-semibold @[560px]/rank:min-w-16 ${m1Down ? 'text-[#3D3F41]' : 'text-[#FF4242]'}`}>{r.m1}</div>
+        <div className="whitespace-nowrap font-medium text-[#3D3F41] @[560px]/rank:min-w-20">{r.m2}</div>
+        <div className="whitespace-nowrap font-medium text-[#3D3F41] @[560px]/rank:min-w-16">{r.m3}</div>
+      </div>
       </div>
     </div>
   );
@@ -399,7 +402,7 @@ function ListBody({ data }: BodyProps) {
   // 머리: 배경 #F9FAFB, 좌우 16·상하 12, 제목 14·600 #6F7173 — 순위표는 범례(랭킹·좋아요 점)를 두지 않는다(디자이너 요청)
   const extra = (data.tiles && data.tiles.length > 0) || (data.breakdown?.axes?.length ?? 0) > 0;
   return (
-    <div className="flex max-h-[480px] w-full flex-col overflow-hidden rounded-lg border border-[#E4E4E4] bg-white">
+    <div className="@container/rank flex max-h-[480px] w-full flex-col overflow-hidden rounded-lg border border-[#E4E4E4] bg-white">
       {data.title && (
         <div className="flex shrink-0 items-center justify-between gap-3 bg-[#F9FAFB] px-4 py-3">
           <div className="min-w-0 truncate typo-title-sm text-[#6F7173]">
@@ -412,7 +415,7 @@ function ListBody({ data }: BodyProps) {
           <Row key={`${r.itemcode ?? r.url ?? r.nm}-${i}`} r={r} />
         ))}
         {extra && (
-          <div className="px-4 pb-4 pt-2">
+          <div className="px-4 pb-4 pt-6">
             {data.tiles && data.tiles.length > 0 && (
               <div className="grid grid-cols-3 gap-2">
                 {data.tiles.map((t) => (
@@ -461,15 +464,16 @@ function GraphBody({ data }: BodyProps) {
           </div>
         ))}
         {data.priority && data.priority.length > 0 && (
-          <div className="grid grid-cols-3 gap-1.5 mt-2">
+          // 표 아래 요약 카드 — 표와 간격 24로 여유 있게(디자이너 요청). 1순위만 1px #0B0E0F 테두리
+          <div className="mt-6 grid grid-cols-3 gap-2">
             {data.priority.map((p) => (
               <div
                 key={p.n}
-                className={`bg-white rounded-[9px] px-[9px] py-[7px] typo-label-xs ${p.n === 1 ? 'border-[1.5px] border-[#111]' : ''}`}
+                className={`flex flex-col gap-0.5 rounded-lg bg-[#F9FAFB] p-3 ${p.n === 1 ? 'border border-[#0B0E0F]' : 'border border-transparent'}`}
               >
-                <span className="text-[#A1A3A5]">{p.n}순위</span>
-                <b className="block typo-label-xs">{p.t}</b>
-                {p.sub}
+                <span className="typo-body-xs text-[#A1A3A5]">{p.n}순위</span>
+                <span className="typo-title-sm text-[#0B0E0F]">{p.t}</span>
+                {p.sub && <span className="typo-body-xs text-[#6F7173]">{p.sub}</span>}
               </div>
             ))}
           </div>
@@ -660,7 +664,9 @@ export default function AgentV2Answer({ v2, onSend, sendDisabled, question }: Pr
   const noDataAnswer =
     !v2.data?.rows?.length &&
     (v2.intent === 'knowledge' ||
-      (v2.labels ?? []).some((l) => /FEDIT 데이터 아님/.test(l)) ||
+      // 되묻기(조건 확인) 답변도 아직 조회 전이라 데이터가 없다
+      v2.format === 'clarify' ||
+      (v2.labels ?? []).some((l) => /FEDIT 데이터 아님|되묻기/.test(l)) ||
       /FEDIT 데이터 아님|조회 기능 범위 밖/.test(Array.isArray(v2.evidence) ? v2.evidence.join(' ') : (v2.evidence ?? '')));
   // 일반 지식 답변처럼 본문(data.text)이 결론과 같은 글이면 두 번 보이지 않게 본문 쪽을 뺀다
   const norm = (t?: string | null) => (t ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');

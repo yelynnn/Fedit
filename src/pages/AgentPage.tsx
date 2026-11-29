@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { chatTitle } from "@/stores/ChatStore";
 import { useChatAutoScroll } from "@/lib/useChatAutoScroll";
 import ScrollDownFab from "@/components/agent/ScrollDownFab";
 import LoadingMotion from "@/components/common/LoadingMotion";
@@ -249,7 +250,8 @@ function ConversationView({
   useEffect(() => {
     if (isLockedPlan) setIntroOpen(true);
   }, [isLockedPlan]);
-  const title = conv?.title ?? "새 대화";
+  // 새 대화(제목 없음)는 머리에 "FEDI Agent"로 보인다
+  const title = chatTitle(conv?.title);
 
   const scrollThreadToBottom = useCallback((smooth: boolean) => {
     const el = scrollAreaRef.current;

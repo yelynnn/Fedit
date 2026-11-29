@@ -24,6 +24,8 @@ import {
 const RESUME_WINDOW_MS = 30 * 60 * 1000;
 const TITLE_MAX = 30;
 export const DEFAULT_TITLE = '새 대화';
+// 채팅 머리에 보이는 제목 — 아직 제목이 없는 새 대화는 'FEDI Agent'
+export const chatTitle = (title?: string | null) => (!title || title === DEFAULT_TITLE ? 'FEDI Agent' : title);
 // 사이드바·화면 전환에 쓰는 전체화면 챗봇 탭 이름(FilterStore.selectedTab)
 export const AGENT_TAB = 'FEDI Agent';
 
