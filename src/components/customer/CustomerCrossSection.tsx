@@ -39,11 +39,11 @@ function BrandBarRow({
   return (
     <li className="contents">
       <span
-        className={`truncate text-[13px] ${accent ? "font-semibold text-[var(--palette-violet-50)]" : "text-tx-neutral"}`}
+        className={`truncate typo-label-sm ${accent ? "font-semibold text-[var(--palette-violet-50)]" : "text-tx-neutral"}`}
         title={label}
       >
         {label}
-        {tag && <span className="ml-1 text-[11px] font-normal text-tx-assistive">{tag}</span>}
+        {tag && <span className="ml-1 typo-label-xs text-tx-assistive">{tag}</span>}
       </span>
       <span className="relative h-2.5 min-w-[40px] overflow-hidden rounded-full bg-surface-base">
         {n > 0 && (
@@ -53,7 +53,7 @@ function BrandBarRow({
           />
         )}
       </span>
-      <span className="flex items-center justify-end gap-1.5 whitespace-nowrap text-[13px] text-tx-alt">
+      <span className="flex items-center justify-end gap-1.5 whitespace-nowrap typo-label-sm text-tx-alt">
         {n === 0 ? (
           <>
             <b className="font-semibold text-tx-neutral">0%</b> · 미포착
@@ -85,10 +85,10 @@ function CrossBody({
   if (!isCrossPlatform(cross.platform)) {
     return (
       <div className="rounded-xl border border-line-alt bg-fill-bg-strong p-5">
-        <p className="text-[14px] font-semibold text-tx-neutral">
+        <p className="typo-title-sm text-tx-neutral">
           {brandName} 리뷰는 {label}에서만 모아 교차 구매를 볼 수 없어요.
         </p>
-        <p className="mt-1 text-[13px] leading-[1.6] text-tx-alt">
+        <p className="mt-1 typo-label-sm text-tx-alt">
           {label}에서는 다른 브랜드 리뷰를 모으지 않아, 같은 고객이 어떤 브랜드를 같이 샀는지 알 수 없어요. 위의 리뷰 분석은 그대로 볼 수 있어요.
         </p>
       </div>
@@ -98,10 +98,10 @@ function CrossBody({
   if (cross.cross === 0) {
     return (
       <div className="rounded-xl border border-[var(--palette-orange-90)] bg-[var(--palette-orange-95)] p-5">
-        <p className="text-[14px] font-semibold text-[var(--palette-orange-30)]">
+        <p className="typo-title-sm text-[var(--palette-orange-30)]">
           {label}에서 다른 브랜드도 산 {gp}고객이 아직 없어요.
         </p>
-        <p className="mt-1 text-[13px] leading-[1.6] text-[var(--palette-orange-30)]">
+        <p className="mt-1 typo-label-sm text-[var(--palette-orange-30)]">
           {brandName} {gp}고객 {fmtNum(cross.reviewers)}명의 리뷰 이력에서 다른 브랜드 구매가 잡히지 않았어요.
           기간을 늘리면 결과가 나올 수 있어요.
         </p>
@@ -118,11 +118,11 @@ function CrossBody({
           title={
             <>
               {category} 구매 브랜드{" "}
-              <span className="text-[12px] font-medium text-tx-assistive">구매 고객 비율</span>
+              <span className="typo-body-xs text-tx-assistive">구매 고객 비율</span>
             </>
           }
         >
-          <p className="-mt-2 mb-4 text-[13px] leading-[1.6] text-tx-alt">
+          <p className="-mt-2 mb-4 typo-label-sm text-tx-alt">
             {brandName} {gp}고객 {fmtNum(cross.reviewers)}명 중 {label}의 각 브랜드에서 {category}
             {objectParticle(category)} 산 고객 비율이에요.
           </p>
@@ -143,23 +143,23 @@ function CrossBody({
               accent
             />
           </ul>
-          <p className="mt-4 text-[12px] text-tx-assistive">
+          <p className="mt-4 typo-label-xs text-tx-assistive">
             보라색은 비교용으로, {brandName} {category}
             {objectParticle(category)} 산 고객이에요.
           </p>
         </Card>
 
         <Card title={`${category} 종류별 구매율 · 선호 키워드`}>
-          <p className="-mt-2 mb-4 text-[13px] leading-[1.6] text-tx-alt">
+          <p className="-mt-2 mb-4 typo-label-sm text-tx-alt">
             다른 브랜드에서 산 {category}를 종류별로 나눴어요. 오른쪽은 상품명에 자주 나온 단어예요.
           </p>
           {cross.kinds.length === 0 ? (
             <EmptyText>아직 잡힌 구매가 없어요.</EmptyText>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-[13px]">
+              <table className="w-full text-left typo-label-sm">
                 <thead>
-                  <tr className="border-b border-line-divider text-[12px] text-tx-alt">
+                  <tr className="border-b border-line-divider typo-label-xs text-tx-alt">
                     <th className="py-2 pr-3 font-medium whitespace-nowrap">종류</th>
                     <th className="py-2 pr-3 font-medium whitespace-nowrap">구매자</th>
                     <th className="py-2 font-medium">상품명에 많이 나온 특징</th>
@@ -189,7 +189,7 @@ function CrossBody({
         title={
           <>
             많이 산 {category} TOP 6{" "}
-            <span className="text-[12px] font-medium text-tx-assistive">
+            <span className="typo-body-xs text-tx-assistive">
               구매 고객 수 기준 · 누르면 상품 페이지로 이동
             </span>
           </>
@@ -223,16 +223,16 @@ function TopItemCard({ item, rank }: { item: CrossTopRow; rank: number }) {
         <div className="aspect-[5/6] w-full overflow-hidden rounded-lg border border-line-divider bg-surface-base">
           <ProductThumb src={item.productImage} className="w-full h-full" />
         </div>
-        <span className="absolute left-1.5 top-1.5 rounded-[5px] bg-fill-primary px-1.5 text-[11px] font-bold leading-[18px] text-tx-inverse">
+        <span className="absolute left-1.5 top-1.5 rounded-[5px] bg-fill-primary px-1.5 typo-title-xs text-tx-inverse">
           {rank}
         </span>
       </div>
-      <p className="truncate text-[12px] font-semibold text-tx-strong">{item.brand}</p>
-      <p className="line-clamp-2 text-[12px] leading-[1.4] text-tx-neutral" title={item.name}>
+      <p className="truncate typo-title-xs text-tx-strong">{item.brand}</p>
+      <p className="line-clamp-2 typo-label-xs text-tx-neutral" title={item.name}>
         {item.name}
       </p>
-      {meta && <p className="truncate text-[11px] text-tx-assistive">{meta}</p>}
-      <p className="mt-0.5 text-[12px] font-semibold text-[var(--palette-violet-50)]">구매 {fmtNum(item.n)}명</p>
+      {meta && <p className="truncate typo-label-xs text-tx-assistive">{meta}</p>}
+      <p className="mt-0.5 typo-title-xs text-[var(--palette-violet-50)]">구매 {fmtNum(item.n)}명</p>
     </>
   );
   if (!item.url) return <div className="block">{body}</div>;
@@ -320,9 +320,9 @@ export function CustomerCrossSection({
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-col min-w-0 gap-1">
-          <h3 className="text-[18px] font-semibold text-tx-default">교차 구매</h3>
+          <h3 className="typo-title-lg text-tx-default">교차 구매</h3>
           {data && (
-            <p className="text-[14px] text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               {brandName} {gp}고객 {fmtNum(data.reviewers)}명이 다른 브랜드에서 무엇을 샀는지 보여줘요.
             </p>
           )}

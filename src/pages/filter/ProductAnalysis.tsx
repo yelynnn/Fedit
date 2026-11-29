@@ -52,7 +52,7 @@
 //       >
 //         <header className="flex justify-between mt-4 mb-6 ml-4">
 //           {selectedProductId == null ? (
-//             <span className="text-xl font-semibold">선택된 상품 전체보기</span>
+//             <span className="typo-title-xl">선택된 상품 전체보기</span>
 //           ) : (
 //             <div></div>
 //           )}

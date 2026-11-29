@@ -237,7 +237,7 @@ function CustomerAnalysisPage() {
     if (!brand) return null;
     if (availability === "collecting") {
       return (
-        <div className="rounded-xl border border-line-alt bg-fill-bg-strong px-5 py-12 text-center text-[14px] text-tx-alt">
+        <div className="rounded-xl border border-line-alt bg-fill-bg-strong px-5 py-12 text-center typo-label-sm text-tx-alt">
           이 브랜드는 리뷰를 수집하는 중이에요. 내일 오전까지 반영돼요.
         </div>
       );
@@ -245,7 +245,7 @@ function CustomerAnalysisPage() {
     if (availability !== "ok") {
       const label = platformLabel(platform);
       return (
-        <div className="rounded-xl border border-line-alt bg-fill-bg-strong px-5 py-12 text-center text-[14px] text-tx-alt">
+        <div className="rounded-xl border border-line-alt bg-fill-bg-strong px-5 py-12 text-center typo-label-sm text-tx-alt">
           {availability === "unlisted"
             ? `${brand.name}${topicParticle(brand.name)} ${label}에 입점하지 않아 ${label} 리뷰가 없어요.`
             : `${brand.name}의 ${label} 리뷰는 아직 수집하지 않았어요.`}

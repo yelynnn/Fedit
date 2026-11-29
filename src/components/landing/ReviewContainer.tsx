@@ -45,7 +45,7 @@ function ReviewContainer() {
   return (
     <section className="flex flex-col items-center mt-30 sm:mt-50 mb-37 sm:mb-110">
       <CategoryBox category="Review" />
-      <p className="mt-3 sm:mt-6 mb-3 sm:mb-26 text-center text-white font-semibold leading-9 sm:leading-[60px] text-2xl sm:text-[40px]">
+      <p className="mt-3 sm:mt-6 mb-3 sm:mb-26 text-center text-white typo-headline sm:typo-display">
         FEDIT 사용자가 직접 전하는
         <br /> 생생한 후기
       </p>

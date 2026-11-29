@@ -232,7 +232,7 @@ export default function SaveToBoardButton({
         <div className={`absolute right-0 z-50 flex max-h-[280px] w-[240px] flex-col gap-[2px] overflow-hidden rounded-lg border border-line-alt bg-white p-2 shadow-[0_8px_24px_0_rgba(0,0,0,0.12)] ${openUp ? "bottom-full mb-1" : "top-full mt-1"}`}>
           {/* 머리 — 14px·500 #6F7173, 여백 8/6px */}
           <div className="flex shrink-0 px-2 py-1.5">
-            <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt whitespace-nowrap">
+            <span className="typo-body-sm text-tx-alt whitespace-nowrap">
               저장할 보드
             </span>
           </div>
@@ -241,7 +241,7 @@ export default function SaveToBoardButton({
             // ③ 보드 없음 — 80px 그림 + 14px·500 #A1A3A5, 여백 8/16px, 간격 4px
             <div className="flex shrink-0 flex-col items-center gap-1 px-2 py-4">
               <img src={emptyBoxIcon} alt="" className="size-20 shrink-0" />
-              <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-assistive whitespace-nowrap">
+              <span className="typo-body-sm text-tx-assistive whitespace-nowrap">
                 아직 만든 보드가 없어요
               </span>
             </div>
@@ -266,12 +266,12 @@ export default function SaveToBoardButton({
                         className="size-6 shrink-0"
                       />
                       <span
-                        className={`truncate text-base font-medium leading-[1.5] tracking-[-0.08px] ${saved ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
+                        className={`truncate typo-body-md ${saved ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
                       >
                         {b.name}
                       </span>
                     </span>
-                    <span className="shrink-0 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-alt">
+                    <span className="shrink-0 typo-body-sm text-tx-alt">
                       {b.itemCount ?? 0}
                     </span>
                   </button>
@@ -292,7 +292,7 @@ export default function SaveToBoardButton({
             className={`${ROW} h-9 shrink-0 gap-3`}
           >
             <img src={add400Icon} alt="" className="size-5 shrink-0" />
-            <span className="flex-1 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-default">
+            <span className="flex-1 typo-body-sm text-tx-default">
               새 보드 만들기
             </span>
           </button>
@@ -323,7 +323,7 @@ export default function SaveToBoardButton({
           />
           <div className="relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-semibold text-tx-default">보드 만들기</h2>
+              <h2 className="typo-title-xl text-tx-default">보드 만들기</h2>
               <button
                 type="button"
                 onClick={() => {
@@ -335,9 +335,9 @@ export default function SaveToBoardButton({
               </button>
             </div>
             <div className="px-4 py-3 mb-2 border border-line-divider rounded-xl">
-              <div className="mb-1 text-xs text-tx-assistive">보드 이름</div>
+              <div className="mb-1 typo-label-xs text-tx-assistive">보드 이름</div>
               <input
-                className="w-full text-sm font-semibold text-tx-default outline-none placeholder:font-normal placeholder:text-[#C4C6C8]"
+                className="w-full typo-title-sm text-tx-default outline-none placeholder:font-normal placeholder:text-[#C4C6C8]"
                 placeholder="보드 이름을 입력하세요"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
@@ -345,12 +345,12 @@ export default function SaveToBoardButton({
                 autoFocus
               />
             </div>
-            <p className="mb-4 text-xs text-status-error min-h-4">{createError}</p>
+            <p className="mb-4 typo-label-xs text-status-error min-h-4">{createError}</p>
             <button
               type="button"
               onClick={createAndSave}
               disabled={!newName.trim() || isCreating}
-              className={`w-full py-3 rounded-md font-semibold text-base transition-colors ${
+              className={`w-full py-3 rounded-md typo-title-md transition-colors ${
                 newName.trim() && !isCreating
                   ? "bg-fill-primary text-white hover:bg-black cursor-pointer"
                   : "bg-surface-base text-tx-assistive cursor-not-allowed"

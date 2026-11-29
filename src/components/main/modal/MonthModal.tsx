@@ -35,7 +35,7 @@ const MonthModal: React.FC<MonthModalProps> = ({
 
       <div className="relative p-4 bg-white shadow-xl rounded-xl w-125 h-110">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-tx-default">기간</h2>
+          <h2 className="typo-title-xl text-tx-default">기간</h2>
 
           <button onClick={onClose}>
             <Icon icon="formkit:close" className="h-6 w-8 text-tx-neutral" />
@@ -47,7 +47,7 @@ const MonthModal: React.FC<MonthModalProps> = ({
             <button
               key={year}
               onClick={() => setSelectedYear(parseInt(year))}
-              className={`pb-2 text-base font-semibold ${
+              className={`pb-2 typo-title-md ${
                 selectedYear === parseInt(year)
                   ? "text-tx-default border-b-2 border-line-default"
                   : "text-tx-alt"
@@ -66,7 +66,7 @@ const MonthModal: React.FC<MonthModalProps> = ({
                 onSelect(`${selectedYear}-${month}`);
                 onClose();
               }}
-              className="text-sm text-tx-neutral font-semibold cursor-pointer "
+              className="typo-title-sm text-tx-neutral cursor-pointer "
             >
               {parseInt(month)}월
             </p>

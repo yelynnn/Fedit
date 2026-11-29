@@ -12,7 +12,8 @@ import {
 // 플로팅 패널(AgentChat)과 전체화면(AgentPage)이 같이 쓰는 대화 상태·전송 로직.
 
 // 응답이 3~8초 걸려서 기다리는 동안 단계를 보여준다(실제 진행과 연동되진 않음)
-export const LOADING_STEPS = ['질문 이해', '데이터 조회', '답변 정리'];
+// 피그마 10003-22958 단계 이름
+export const LOADING_STEPS = ['질문 이해', '데이터 조회', '근거 정리'];
 const LOADING_STEP_DELAYS_MS = [1200, 3200];
 
 export const DEFAULT_SUGGESTIONS = [

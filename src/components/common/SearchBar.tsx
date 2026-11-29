@@ -49,7 +49,7 @@ export default function SearchBar({
           onBlur?.(e);
         }}
         placeholder={placeholder}
-        className="min-w-0 flex-1 bg-transparent text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#242628] caret-[#56585A] outline-none placeholder:text-[#A1A3A5]"
+        className="min-w-0 flex-1 bg-transparent typo-body-md text-[#242628] caret-[#56585A] outline-none placeholder:text-[#A1A3A5]"
         {...rest}
       />
       {focused && hasValue && (

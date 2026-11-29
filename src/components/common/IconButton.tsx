@@ -25,6 +25,8 @@ interface Props extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"
   pressed?: boolean;
   // 아이콘 색을 정의서와 다르게 써야 할 때만(기본 #6F7173)
   iconColor?: string;
+  // 호버 툴팁(피그마 10209-49059): 버튼 위 6px, rgba(0,0,0,0.75)·둥글기 8·좌우 8 상하 4, Body(md)/xsmall 흰색, 아래 꼬리 8×5
+  tooltip?: string;
 }
 
 export default function IconButton({
@@ -37,6 +39,7 @@ export default function IconButton({
   iconColor,
   disabled,
   className = "",
+  tooltip,
   ...rest
 }: Props) {
   // 아이콘: secondary · box · md 는 22px, secondary 의 md·lg 는 #3D3F41(누름 #242628), 나머지는 #6F7173
@@ -55,11 +58,11 @@ export default function IconButton({
         : pressed
           ? "bg-[rgba(11,14,15,0.08)]"
           : "hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
-  return (
+  const button = (
     <button
       type="button"
       aria-label={label}
-      title={label}
+      title={tooltip ? undefined : label}
       disabled={disabled}
       className={`flex items-center justify-center shrink-0 overflow-hidden transition-colors disabled:cursor-default ${SIZE[size].box} ${radius} ${surface} ${className}`}
       {...rest}
@@ -75,5 +78,20 @@ export default function IconButton({
         }}
       />
     </button>
+  );
+  if (!tooltip) return button;
+  return (
+    <span className="group/tip relative inline-flex shrink-0">
+      {button}
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-1.5 flex -translate-x-1/2 flex-col items-center opacity-0 drop-shadow-[0_4px_16px_rgba(0,0,0,0.1)] transition-opacity duration-150 group-hover/tip:opacity-100 group-has-[:focus-visible]/tip:opacity-100"
+      >
+        <span className="whitespace-nowrap rounded-md bg-black/75 px-2 py-1 typo-body-xs text-white">{tooltip}</span>
+        <svg width="8" height="5" viewBox="0 0 8 5" aria-hidden className="shrink-0">
+          <path d="M4 5L0 0L8 0Z" fill="black" fillOpacity="0.75" />
+        </svg>
+      </span>
+    </span>
   );
 }

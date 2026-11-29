@@ -1,5 +1,4 @@
 import AgentMessage from './AgentMessage';
-import { IconCheck, Spin } from './AgentV2Answer';
 import { LOADING_STEPS } from './useAgentConversation';
 import type { Message } from '@/types/chat';
 import resetIcon from '@/assets/etc/resetIcon.svg';
@@ -12,7 +11,7 @@ interface Props {
   loadingStep: number;
   onSend: (text: string) => void;
   sendDisabled: boolean;
-  // 'panel' — 플로팅 챗봇 패널(피그마 8765-41566): 생성 중·오류 블록을 정의서 모양으로 그린다
+  // 'panel' — 플로팅 챗봇 패널. 생성 중·오류 블록은 이제 패널·전체화면이 같은 모양(피그마 10003-22958/22966)
   variant?: 'page' | 'panel';
   onRetry?: () => void;
 }
@@ -23,23 +22,21 @@ export default function AgentThread({
   loadingStep,
   onSend,
   sendDisabled,
-  variant = 'page',
   onRetry,
 }: Props) {
-  const isPanel = variant === 'panel';
   return (
     <>
       {messages.map((msg, i) =>
-        // Case · error — #F9FAFB 바탕·1px #E4E4E4·둥글기 12px·여백 16px·간격 8px
-        isPanel && msg.role === 'assistant' && msg.id.endsWith('-error') ? (
+        // Error — 피그마 10003-22966(패널·전체화면 공통): #F9FAFB 바탕·1px #E4E4E4·둥글기 12·여백 16·간격 8
+        msg.role === 'assistant' && msg.id.endsWith('-error') ? (
           <div
             key={msg.id}
-            className="flex flex-col items-start w-full gap-2 p-4 bg-[#F9FAFB] border border-[#E4E4E4] rounded-lg"
+            className="flex w-full max-w-[800px] flex-col items-start gap-2 rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] p-4"
           >
-            <p className="text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#0B0E0F]">
+            <p className="typo-title-sm text-[#0B0E0F]">
               답변을 가져오지 못했어요
             </p>
-            <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+            <p className="typo-body-sm text-[#6F7173]">
               일시적인 오류입니다. 질문은 그대로 두었으니 다시 시도해 주세요.
             </p>
             {i === messages.length - 1 && onRetry && (
@@ -48,7 +45,7 @@ export default function AgentThread({
                 type="button"
                 onClick={onRetry}
                 disabled={sendDisabled}
-                className="flex items-center h-7 gap-1 px-2 py-1 rounded-md bg-[rgba(11,14,15,0.05)] text-[12px] font-semibold leading-[1.33] text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)] disabled:opacity-40"
+                className="flex items-center h-7 gap-1 px-2 py-1 rounded-md bg-[rgba(11,14,15,0.05)] typo-title-xs text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)] disabled:opacity-40"
               >
                 <img src={resetIcon} alt="" className="size-[18px]" />
                 다시 시도
@@ -69,47 +66,29 @@ export default function AgentThread({
         ),
       )}
 
-      {/* Case · generating — 흰 바탕·둥글기 12px·여백 16px·간격 10px, 단계(지난·다음 #6F7173, 지금 #242628) + 스켈레톤 */}
-      {isLoading && isPanel && (
-        <div className="flex flex-col w-full gap-[10px] p-4 bg-white rounded-lg">
-          <p className="text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
-            답변을 만들고 있어요
-          </p>
+      {/* Generating — 피그마 10003-22958(패널·전체화면 공통): 흰 바탕·둥글기 12·여백 16·간격 10.
+          '답변을 만들고 있어요' Body(md)/medium #3D3F41, 단계 Body(md)/small — 지금 단계 #242628 '중…', 나머지 #6F7173.
+          인터랙션: 나타날 때 살짝 떠오르며 등장, 단계 색은 부드럽게 넘어가고, 스켈레톤은 은은하게 깜빡인다. */}
+      {isLoading && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex w-full max-w-[800px] flex-col gap-[10px] rounded-lg bg-white p-4 animate-in fade-in slide-in-from-bottom-1 duration-300"
+        >
+          <p className="typo-body-md text-[#3D3F41]">답변을 만들고 있어요</p>
           {LOADING_STEPS.map((step, i) => (
             <p
               key={step}
-              className={`text-[14px] font-medium leading-[1.43] tracking-[-0.07px] ${
-                i === loadingStep ? 'text-[#242628]' : 'text-[#6F7173]'
-              }`}
+              className={`typo-body-sm transition-colors duration-300 ${i === loadingStep ? 'text-[#242628]' : 'text-[#6F7173]'}`}
             >
               {i + 1}. {step}
               {i === loadingStep ? ' 중…' : ''}
             </p>
           ))}
-          <div className="flex flex-col gap-2 animate-pulse">
+          <div className="flex flex-col gap-2 animate-pulse" aria-hidden>
             <span className="h-3 w-full rounded-sm bg-[#ECEEF0]" />
             <span className="h-3 w-[72%] rounded-sm bg-[#ECEEF0]" />
           </div>
-        </div>
-      )}
-
-      {/* .steps — 응답 대기 중 "생각 중…" + 단계 목록(가짜 진행) */}
-      {isLoading && !isPanel && (
-        <div className="text-[12px] text-[#666]">
-          <div className="flex items-center gap-[5px] py-0.5">
-            <Spin />
-            <span className="text-[10px] font-bold px-[7px] py-px rounded-full bg-[#F1F1F1] text-[#666]">
-              생각 중…
-            </span>
-          </div>
-          <ol className="mt-1.5 flex flex-col gap-1 text-[11.5px] text-[#8A8A8A]">
-            {LOADING_STEPS.slice(0, loadingStep + 1).map((step, i) => (
-              <li key={step} className="flex gap-1.5 items-start">
-                {i < loadingStep ? <IconCheck /> : <Spin />}
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
         </div>
       )}
     </>

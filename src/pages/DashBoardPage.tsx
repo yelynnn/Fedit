@@ -282,7 +282,7 @@ function DashBoardPage() {
                 }
                 setMonthModalOpen(true);
               }}
-              className="flex items-center gap-2 rounded-md p-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-neutral hover:opacity-80 transition-opacity"
+              className="flex items-center gap-2 rounded-md p-2 typo-title-md text-tx-neutral hover:opacity-80 transition-opacity"
             >
               {isToday
                 ? `오늘(${dayjs().format("YYYY.MM.DD")})`
@@ -329,7 +329,7 @@ function DashBoardPage() {
               type="button"
               onClick={goToCurrentMonth}
               disabled={isCurrentMonth}
-              className={`flex h-[34px] items-center justify-center gap-2 rounded-full border border-line-alt bg-white px-3 py-2 text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral transition-colors ${
+              className={`flex h-[34px] items-center justify-center gap-2 rounded-full border border-line-alt bg-white px-3 py-2 typo-body-sm text-tx-neutral transition-colors ${
                 isCurrentMonth ? "cursor-default" : "hover:bg-fill-bg-strong"
               }`}
             >
@@ -374,7 +374,7 @@ function DashBoardPage() {
           ))}
 
           {keywordList.length === 0 && (
-            <div className="col-span-full text-sm text-gray-500">
+            <div className="col-span-full typo-label-sm text-gray-500">
               표시할 키워드가 없어요.
             </div>
           )}
@@ -403,7 +403,7 @@ function DashBoardPage() {
             <button
               key={type}
               onClick={() => setAudienceType(type)}
-              className={`box-border flex h-[46px] w-[60px] flex-col items-center justify-center gap-2.5 rounded-full px-3 py-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] transition-colors duration-200 ${
+              className={`box-border flex h-[46px] w-[60px] flex-col items-center justify-center gap-2.5 rounded-full px-3 py-2 typo-title-md transition-colors duration-200 ${
                 isSelected
                   ? "bg-fill-primary text-tx-inverse"
                   : "text-tx-neutral"

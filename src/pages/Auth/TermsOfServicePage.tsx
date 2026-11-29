@@ -40,10 +40,10 @@ const TermsOfServicePage = () => {
       <main className="flex flex-1 justify-center px-5 py-[56px]">
         <section className="w-full max-w-[720px]">
           <div className="mb-[28px]">
-            <h1 className="mb-[10px] text-[24px] font-semibold tracking-[-0.04em] text-tx-default">
+            <h1 className="mb-[10px] typo-headline text-tx-default">
               fedit 서비스 이용약관
             </h1>
-            <p className="text-[14px] leading-[1.7] tracking-[-0.03em] text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               본 약관은 fedit 서비스 이용에 관한 회원과 회사 간의 권리·의무 및
               책임사항을 규정합니다.
             </p>
@@ -392,7 +392,7 @@ const TermsOfServicePage = () => {
             <button
               type="button"
               onClick={handleBack}
-              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white typo-title-sm text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전으로
             </button>
@@ -400,7 +400,7 @@ const TermsOfServicePage = () => {
             <button
               type="button"
               onClick={handleAgree}
-              className="h-[46px] flex-1 rounded-md bg-fill-primary text-[14px] font-semibold tracking-[-0.03em] text-white transition hover:bg-[#111111]"
+              className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-sm text-white transition hover:bg-[#111111]"
             >
               동의하고 돌아가기
             </button>

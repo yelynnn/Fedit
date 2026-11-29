@@ -10,7 +10,7 @@ const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&
 type Status = "checking" | "ready" | "invalid" | "done";
 
 const inputClass =
-  "h-[42px] rounded-[6px] border border-line-alt px-3 text-[14px] outline-none transition placeholder:text-icon-alt focus:border-fill-primary";
+  "h-[42px] rounded-[6px] border border-line-alt px-3 typo-label-sm outline-none transition placeholder:text-icon-alt focus:border-fill-primary";
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();
@@ -75,25 +75,25 @@ const ResetPasswordPage = () => {
       <main className="flex flex-1 justify-center px-5 pt-[40px] pb-[70px]">
         <section className="w-full max-w-[420px]">
           <div className="mb-[26px]">
-            <h1 className="mb-2 text-[22px] font-semibold tracking-[-0.04em]">{title}</h1>
-            <p className="text-[14px] font-normal text-tx-alt">{subtitle}</p>
+            <h1 className="mb-2 typo-title-xl">{title}</h1>
+            <p className="typo-label-sm text-tx-alt">{subtitle}</p>
           </div>
 
-          {status === "checking" && <p className="text-[13px] text-tx-alt">링크를 확인하고 있어요...</p>}
+          {status === "checking" && <p className="typo-label-sm text-tx-alt">링크를 확인하고 있어요...</p>}
 
           {status === "invalid" && (
             <div className="flex flex-col gap-[14px]">
               <button
                 type="button"
                 onClick={() => navigate("/forgot-password")}
-                className="h-[42px] rounded-[6px] bg-[#111111] text-[14px] font-semibold text-white hover:bg-black"
+                className="h-[42px] rounded-[6px] bg-[#111111] typo-title-sm text-white hover:bg-black"
               >
                 비밀번호 찾기 다시 하기
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/login")}
-                className="mx-auto block bg-transparent text-[13px] text-tx-default hover:underline"
+                className="mx-auto block bg-transparent typo-label-sm text-tx-default hover:underline"
               >
                 로그인으로 돌아가기
               </button>
@@ -104,7 +104,7 @@ const ResetPasswordPage = () => {
             <button
               type="button"
               onClick={() => navigate("/login")}
-              className="h-[42px] w-full rounded-[6px] bg-[#111111] text-[14px] font-semibold text-white hover:bg-black"
+              className="h-[42px] w-full rounded-[6px] bg-[#111111] typo-title-sm text-white hover:bg-black"
             >
               로그인하러 가기
             </button>
@@ -113,7 +113,7 @@ const ResetPasswordPage = () => {
           {status === "ready" && (
             <form onSubmit={handleSubmit} className="flex flex-col gap-[22px]">
               <div className="flex flex-col gap-2">
-                <label htmlFor="new-password" className="text-[13px] font-semibold text-tx-default">
+                <label htmlFor="new-password" className="typo-title-sm text-tx-default">
                   <span className="mr-[2px] text-rising">*</span>
                   새 비밀번호
                 </label>
@@ -126,11 +126,11 @@ const ResetPasswordPage = () => {
                   placeholder="8~20자, 영문·숫자·특수문자 포함"
                   className={inputClass}
                 />
-                {ruleError && <p className="text-[12px] text-rising">{ruleError}</p>}
+                {ruleError && <p className="typo-label-xs text-rising">{ruleError}</p>}
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="new-password-confirm" className="text-[13px] font-semibold text-tx-default">
+                <label htmlFor="new-password-confirm" className="typo-title-sm text-tx-default">
                   <span className="mr-[2px] text-rising">*</span>
                   새 비밀번호 확인
                 </label>
@@ -142,17 +142,17 @@ const ResetPasswordPage = () => {
                   placeholder="한 번 더 입력해주세요"
                   className={inputClass}
                 />
-                {sameError && <p className="text-[12px] text-rising">{sameError}</p>}
+                {sameError && <p className="typo-label-xs text-rising">{sameError}</p>}
               </div>
 
               {errorMessage && (
-                <p className="-mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-rising">{errorMessage}</p>
+                <p className="-mt-[6px] typo-body-sm text-rising">{errorMessage}</p>
               )}
 
               <button
                 type="submit"
                 disabled={!ruleOk || !sameOk || isLoading}
-                className={`mt-[2px] h-[42px] rounded-md text-[14px] font-semibold transition ${
+                className={`mt-[2px] h-[42px] rounded-md typo-title-sm transition ${
                   ruleOk && sameOk && !isLoading
                     ? "bg-[#111111] text-white hover:bg-black"
                     : "cursor-not-allowed bg-surface-base text-tx-assistive"

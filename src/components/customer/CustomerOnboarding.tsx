@@ -64,39 +64,39 @@ export function CustomerOnboarding({
   return (
     <section className="flex flex-col gap-6 rounded-xl border border-line-alt bg-surface-card p-6 sm:p-8">
       <div className="flex flex-col gap-2">
-        <h3 className="text-[18px] font-semibold text-tx-strong">리뷰로 브랜드의 고객을 분석해요</h3>
-        <p className="text-[14px] leading-[1.6] text-tx-alt">
+        <h3 className="typo-title-lg text-tx-strong">리뷰로 브랜드의 고객을 분석해요</h3>
+        <p className="typo-label-sm text-tx-alt">
           무신사·29CM·W컨셉 리뷰로 누가 사는지, 무엇에 만족하고 아쉬워하는지, 다른 어떤 브랜드를 같이
           사는지 보여줘요. 다음 시즌 기획과 리오더 판단의 근거로 써 보세요.
         </p>
       </div>
 
       <div className="flex flex-col gap-3">
-        <p className="text-[14px] font-semibold text-tx-default">기획에 이렇게 써요</p>
+        <p className="typo-title-sm text-tx-default">기획에 이렇게 써요</p>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {USES.map((u) => (
             <div key={u.title} className="flex gap-3 rounded-lg bg-fill-bg-strong p-4">
               <Icon icon={u.icon} className="mt-0.5 h-5 w-5 shrink-0 text-icon-neutral" aria-hidden />
               <div className="flex flex-col gap-1">
-                <p className="text-[14px] font-semibold text-tx-default">{u.title}</p>
-                <p className="text-[13px] leading-[1.5] text-tx-alt">{u.desc}</p>
-                <p className="text-[12px] text-tx-assistive">{u.from}에서 확인</p>
+                <p className="typo-title-sm text-tx-default">{u.title}</p>
+                <p className="typo-label-sm text-tx-alt">{u.desc}</p>
+                <p className="typo-label-xs text-tx-assistive">{u.from}에서 확인</p>
               </div>
             </div>
           ))}
         </div>
         <div className="flex flex-col gap-3 rounded-lg border border-line-alt p-4">
           <div className="flex flex-col gap-0.5">
-            <p className="text-[14px] font-semibold text-tx-default">교차 구매로 같이 사는 브랜드와 기회 찾기</p>
-            <p className="text-[13px] text-tx-alt">우리 고객이 다른 브랜드에서 산 기록으로 볼 수 있어요.</p>
+            <p className="typo-title-sm text-tx-default">교차 구매로 같이 사는 브랜드와 기회 찾기</p>
+            <p className="typo-label-sm text-tx-alt">우리 고객이 다른 브랜드에서 산 기록으로 볼 수 있어요.</p>
           </div>
           <ul className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-3">
             {CROSS_USES.map((u) => (
               <li key={u.title} className="flex gap-3">
                 <Icon icon={u.icon} className="mt-0.5 h-5 w-5 shrink-0 text-icon-neutral" aria-hidden />
                 <div className="flex flex-col gap-1">
-                  <p className="text-[14px] font-semibold text-tx-default">{u.title}</p>
-                  <p className="text-[13px] leading-[1.5] text-tx-alt">{u.desc}</p>
+                  <p className="typo-title-sm text-tx-default">{u.title}</p>
+                  <p className="typo-label-sm text-tx-alt">{u.desc}</p>
                 </div>
               </li>
             ))}
@@ -105,18 +105,18 @@ export function CustomerOnboarding({
       </div>
 
       <div className="flex flex-col gap-3">
-        <p className="text-[14px] font-semibold text-tx-default">사용 방법</p>
+        <p className="typo-title-sm text-tx-default">사용 방법</p>
         <ol className="flex flex-col gap-2.5">
           {STEPS.map((step, i) => (
             <li key={step} className="flex items-start gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fill-primary text-[12px] font-semibold text-tx-inverse">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-fill-primary typo-title-xs text-tx-inverse">
                 {i + 1}
               </span>
-              <p className="text-[14px] leading-6 text-tx-neutral">{step}</p>
+              <p className="typo-label-sm text-tx-neutral">{step}</p>
             </li>
           ))}
         </ol>
-        <p className="text-[12px] leading-[1.6] text-tx-assistive">
+        <p className="typo-label-xs text-tx-assistive">
           교차 구매는 같은 플랫폼(무신사·29CM·W컨셉)에 입점한 브랜드끼리만 추적할 수 있고, 리뷰가 있는 브랜드만
           분석할 수 있어요.
         </p>
@@ -126,13 +126,13 @@ export function CustomerOnboarding({
         <button
           type="button"
           onClick={onSelectBrands}
-          className="inline-flex h-[46px] w-full items-center justify-center gap-1.5 rounded-md bg-fill-primary type-title-medium text-tx-inverse hover:opacity-90 sm:w-fit sm:px-8"
+          className="inline-flex h-[46px] w-full items-center justify-center gap-1.5 rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90 sm:w-fit sm:px-8"
         >
           <Icon icon={startLabel ? "ph:arrow-right" : demo ? "ph:eye" : "ph:plus"} className="h-4 w-4" aria-hidden />
           {startLabel ?? (demo ? "예시 분석 보기" : "분석할 브랜드 선택")}
         </button>
         {demo && (
-          <p className="text-[13px] text-tx-alt">
+          <p className="typo-label-sm text-tx-alt">
             실제 브랜드의 리뷰로 만든 분석이에요. 브랜드를 직접 골라 분석하는 건 Pro에서 할 수 있어요.
           </p>
         )}

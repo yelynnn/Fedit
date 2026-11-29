@@ -61,7 +61,7 @@ const LoginPage = () => {
             <button
               type="button"
               onClick={() => setLoginType("personal")}
-              className={`flex h-[44px] items-center justify-center gap-2 rounded-[6px] border text-[14px] font-semibold transition ${
+              className={`flex h-[44px] items-center justify-center gap-2 rounded-[6px] border typo-title-sm transition ${
                 isActivePersonal
                   ? "border-fill-primary bg-white text-tx-default"
                   : "border-line-alt bg-surface-base text-tx-assistive"
@@ -74,7 +74,7 @@ const LoginPage = () => {
             <button
               type="button"
               onClick={() => setLoginType("company")}
-              className={`flex h-[44px] items-center justify-center gap-2 rounded-[6px] border text-[14px] font-semibold transition ${
+              className={`flex h-[44px] items-center justify-center gap-2 rounded-[6px] border typo-title-sm transition ${
                 isActiveCompany
                   ? "border-fill-primary bg-white text-tx-default"
                   : "border-line-alt bg-surface-base text-tx-assistive"
@@ -86,11 +86,11 @@ const LoginPage = () => {
           </div>
 
           <div className="mb-[26px]">
-            <h1 className="mb-2 text-[22px] font-semibold tracking-[-0.04em]">
+            <h1 className="mb-2 typo-title-xl">
               FEDIT {isActivePersonal ? "개인 회원" : "기업 회원"} 로그인
             </h1>
 
-            <p className="text-[14px] font-normal text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               환영합니다! 로그인을 진행해주세요.
             </p>
           </div>
@@ -99,7 +99,7 @@ const LoginPage = () => {
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="login-id"
-                className="text-[13px] font-semibold text-tx-default"
+                className="typo-title-sm text-tx-default"
               >
                 <span className="mr-[2px] text-rising">*</span>
                 이메일
@@ -111,14 +111,14 @@ const LoginPage = () => {
                 value={id}
                 onChange={(e) => setId(e.target.value)}
                 placeholder="이메일"
-                className="h-[42px] rounded-[6px] border border-line-alt px-3 text-[14px] outline-none transition placeholder:text-icon-alt focus:border-fill-primary"
+                className="h-[42px] rounded-[6px] border border-line-alt px-3 typo-label-sm outline-none transition placeholder:text-icon-alt focus:border-fill-primary"
               />
             </div>
 
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="login-password"
-                className="text-[13px] font-semibold text-tx-default"
+                className="typo-title-sm text-tx-default"
               >
                 <span className="mr-[2px] text-rising">*</span>
                 비밀번호
@@ -130,12 +130,12 @@ const LoginPage = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="비밀번호"
-                className="h-[42px] rounded-[6px] border border-line-alt px-3 text-[14px] outline-none transition placeholder:text-icon-alt focus:border-fill-primary"
+                className="h-[42px] rounded-[6px] border border-line-alt px-3 typo-label-sm outline-none transition placeholder:text-icon-alt focus:border-fill-primary"
               />
             </div>
 
             {errorMessage && (
-              <p className="-mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-rising">
+              <p className="-mt-[6px] typo-body-sm text-rising">
                 {errorMessage}
               </p>
             )}
@@ -143,7 +143,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={!isFormFilled || isLoading}
-              className={`mt-[2px] h-[42px] rounded-md text-[14px] font-semibold transition ${
+              className={`mt-[2px] h-[42px] rounded-md typo-title-sm transition ${
                 isFormFilled && !isLoading
                   ? "bg-[#111111] text-white hover:bg-black"
                   : "cursor-not-allowed bg-surface-base text-tx-assistive"
@@ -153,7 +153,7 @@ const LoginPage = () => {
             </button>
           </form>
 
-          <div className="mt-4 flex items-center justify-center gap-3 text-[13px] text-tx-default">
+          <div className="mt-4 flex items-center justify-center gap-3 typo-label-sm text-tx-default">
             <button
               type="button"
               onClick={() => navigate("/forgot-password")}
@@ -171,7 +171,7 @@ const LoginPage = () => {
             </button>
           </div>
 
-          <div className="mt-[34px] text-[12px] leading-[1.8] text-tx-alt">
+          <div className="mt-[34px] typo-label-xs text-tx-alt">
             <p className="flex items-center">
               <span className="mr-1">☆</span>
               기업 회원 전용 서비스가 궁금하다면?

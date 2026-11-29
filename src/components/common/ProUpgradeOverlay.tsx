@@ -125,8 +125,8 @@ export default function ProUpgradeOverlay({
                 />
               )}
               <div className="flex flex-col">
-                <h2 className="type-headline text-tx-strong">{config.title ?? featureName}</h2>
-                <p className="type-body-small text-tx-alt">
+                <h2 className="typo-headline text-tx-strong">{config.title ?? featureName}</h2>
+                <p className="typo-body-sm text-tx-alt">
                   {config.kind ?? "분석 기능"} · {config.minPlan === "basic" ? "멤버십 전용" : "Pro 전용"}
                 </p>
               </div>
@@ -143,26 +143,26 @@ export default function ProUpgradeOverlay({
 
           <div className="flex flex-col gap-2">
             {config.heading && (
-              <h3 className="type-title-medium break-keep text-tx-strong">
+              <h3 className="typo-title-md break-keep text-tx-strong">
                 {config.heading}
               </h3>
             )}
-            <p className="type-body-medium break-keep text-tx-alt">
+            <p className="typo-body-md break-keep text-tx-alt">
               {config.description}
             </p>
           </div>
 
           {config.contents && (
             <div className="flex w-full flex-col gap-3">
-              <h4 className="type-title-medium text-tx-strong">{config.contentsTitle ?? "리포트에 담기는 내용"}</h4>
+              <h4 className="typo-title-md text-tx-strong">{config.contentsTitle ?? "리포트에 담기는 내용"}</h4>
               <ul className="grid w-full grid-cols-3 gap-2">
                 {config.contents.map((c) => (
                   <li key={c.title} className="flex flex-col gap-1 rounded-lg bg-surface-base px-3 py-2.5">
                     <span className="flex items-center gap-1.5">
                       <Icon icon={c.icon} className="h-4 w-4 shrink-0 text-tx-neutral" />
-                      <span className="text-[13.5px] font-semibold text-tx-strong">{c.title}</span>
+                      <span className="typo-title-sm text-tx-strong">{c.title}</span>
                     </span>
-                    <span className="text-[12.5px] leading-[1.5] break-keep text-tx-alt">{c.desc}</span>
+                    <span className="typo-label-xs break-keep text-tx-alt">{c.desc}</span>
                   </li>
                 ))}
               </ul>
@@ -172,14 +172,14 @@ export default function ProUpgradeOverlay({
           <div className={compact && (config.checklist.length > 0 || config.howTo) ? "grid w-full grid-cols-2 gap-3" : "contents"}>
           {config.checklist.length > 0 && (
           <div className={`flex flex-col ${compact ? "gap-2 rounded-lg border border-line-alt px-4 py-3" : "gap-3"}`}>
-            <h4 className={compact ? "text-[13px] font-semibold text-tx-strong" : "type-title-medium text-tx-strong"}>
+            <h4 className={compact ? "typo-title-sm text-tx-strong" : "typo-title-md text-tx-strong"}>
               {config.checklistTitle ?? "이런 걸 할 수 있어요"}
             </h4>
             <ul className={`flex flex-col ${compact ? "gap-1.5" : "gap-2"}`}>
               {config.checklist.map((item) => (
                 <li
                   key={item}
-                  className={`flex items-start gap-2 break-keep text-tx-alt ${compact ? "text-[13px] leading-5" : "type-body-medium"}`}
+                  className={`flex items-start gap-2 break-keep text-tx-alt ${compact ? "typo-label-sm" : "typo-body-md"}`}
                 >
                   <Icon
                     icon="ph:check-bold"
@@ -194,9 +194,9 @@ export default function ProUpgradeOverlay({
 
           {config.howTo && (
             <div className="flex w-full flex-col gap-1.5 rounded-lg border border-line-alt px-4 py-3">
-              <p className="text-[13px] font-semibold text-tx-strong">받는 방법</p>
+              <p className="typo-title-sm text-tx-strong">받는 방법</p>
               {config.howTo.map((t) => (
-                <p key={t} className="flex items-start gap-1.5 text-[13px] leading-5 break-keep text-tx-alt">
+                <p key={t} className="flex items-start gap-1.5 typo-label-sm break-keep text-tx-alt">
                   <span aria-hidden>·</span>
                   {t}
                 </p>
@@ -205,14 +205,14 @@ export default function ProUpgradeOverlay({
           )}
           </div>
 
-          {config.note && <p className="w-full text-[12.5px] text-tx-assistive">{config.note}</p>}
+          {config.note && <p className="w-full typo-label-xs text-tx-assistive">{config.note}</p>}
 
           <div className={`flex items-center justify-between w-full ${compact ? "mt-1" : "mt-3"}`}>
             {onShowDemo ? (
               <button
                 type="button"
                 onClick={onShowDemo}
-                className="flex items-center justify-center gap-1.5 rounded-md border border-line-alt bg-white px-3 py-2 type-body-medium text-tx-neutral hover:bg-surface-base"
+                className="flex items-center justify-center gap-1.5 rounded-md border border-line-alt bg-white px-3 py-2 typo-body-md text-tx-neutral hover:bg-surface-base"
               >
                 <Icon icon="ph:eye" className="w-5 h-5" />
                 예시 화면 보기
@@ -221,7 +221,7 @@ export default function ProUpgradeOverlay({
               <button
                 type="button"
                 onClick={() => openSettingsModal("구독")}
-                className="flex items-center gap-1 px-2 h-7 rounded-pill type-body-small text-tx-alt hover:bg-fill-bg-strong"
+                className="flex items-center gap-1 px-2 h-7 rounded-pill typo-body-sm text-tx-alt hover:bg-fill-bg-strong"
               >
                 모든 요금제 비교하기
               </button>
@@ -229,7 +229,7 @@ export default function ProUpgradeOverlay({
             <button
               type="button"
               onClick={() => openSettingsModal("구독")}
-              className="flex items-center justify-center gap-1.5 rounded-md bg-fill-primary px-3 py-2 type-body-medium text-tx-inverse"
+              className="flex items-center justify-center gap-1.5 rounded-md bg-fill-primary px-3 py-2 typo-body-md text-tx-inverse"
             >
               <img src={upgradeArrow} alt="" className="h-6 w-6" />
               {config.minPlan === "basic" ? "Basic 플랜 요금제로" : "Pro 플랜 요금제로"} 업그레이드하기

@@ -32,13 +32,13 @@ export default function Toast({
     >
       <div className="flex items-center gap-[10px] px-2">
         {showIcon && <img src={check24WhiteIcon} alt="" className="size-6 shrink-0" />}
-        <p className="whitespace-nowrap text-base font-semibold leading-[1.5] tracking-[-0.08px] text-white">{children}</p>
+        <p className="whitespace-nowrap typo-title-md text-white">{children}</p>
       </div>
       {buttonText && (
         <button
           type="button"
           onClick={onButtonClick}
-          className="flex shrink-0 items-center justify-center rounded-md bg-white/25 p-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] text-[#CCFCA9] whitespace-nowrap transition-colors hover:bg-white/35"
+          className="flex shrink-0 items-center justify-center rounded-md bg-white/25 p-2 typo-title-md text-[#CCFCA9] whitespace-nowrap transition-colors hover:bg-white/35"
         >
           {buttonText}
         </button>

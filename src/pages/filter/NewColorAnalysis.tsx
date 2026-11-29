@@ -306,8 +306,8 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
       )}
       {/* <div className="flex items-center justify-between w-full px-3 py-2 border rounded-lg cursor-pointer bg-surface-base border-surface-base">
         <div className="flex items-center gap-9">
-          <span className="text-sm font-medium text-tx-alt">시즌선택</span>
-          <span className="text-base font-semibold text-tx-neutral">
+          <span className="typo-body-sm text-tx-alt">시즌선택</span>
+          <span className="typo-title-md text-tx-neutral">
             2025 Spring/Summer
           </span>
         </div>
@@ -317,7 +317,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             {/* Headline — 24px·600·133%·-0.48px, #0B0E0F */}
-            <header className="text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
+            <header className="typo-headline text-[#0B0E0F]">
               색상 비중 비교
             </header>
             <QuestionTooltip
@@ -325,7 +325,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
               infoText="최대 2개 브랜드를 선택해 각 브랜드에서 가장 많이 출시한 상위 5개 색상의 비중과 관련 상품을 비교해 볼 수 있어요."
             />
           </div>
-          <p className="text-base font-medium leading-[1.5] tracking-[-0.08px] text-tx-alt">
+          <p className="typo-body-md text-tx-alt">
             세부 톤까지 확장된 색상 흐름을 브랜드 단위로 확인해보세요.
           </p>
         </div>
@@ -358,7 +358,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         <ColorCompareSkeleton viewMode={viewMode} />
       ) : brandList.length === 0 ? (
         <div className="flex items-center justify-center w-full border h-91 bg-surface-base border-surface-base rounded-xl">
-          <p className="text-base font-medium text-icon-neutral">
+          <p className="typo-body-md text-icon-neutral">
             브랜드를 선택해주세요
           </p>
         </div>
@@ -431,7 +431,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
               </button>
               {isAddHovered && (
                 <div className="pointer-events-none absolute bottom-[calc(50%+20px)] left-1/2 z-50 flex -translate-x-1/2 flex-col items-center drop-shadow-[0_4px_8px_rgba(0,0,0,0.1)]">
-                  <div className="rounded-md bg-black/75 px-2 py-1 text-center text-xs font-medium leading-[1.33] text-white whitespace-nowrap">
+                  <div className="rounded-md bg-black/75 px-2 py-1 text-center typo-body-xs text-white whitespace-nowrap">
                     비교 분석 대상
                     <br />
                     브랜드 추가하기
@@ -445,7 +445,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
       )}
       <div className="flex flex-col gap-2 mt-14 mb-4">
         <div className="flex items-center gap-2">
-          <header className="text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
+          <header className="typo-headline text-[#0B0E0F]">
             신규 주목 색상
           </header>
           <QuestionTooltip
@@ -453,7 +453,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
             infoText="선택한 경쟁사 브랜드의 최근 3개월 출시 증가율과 동시 채택 여부를 분석해 새롭게 주목받는 색상을 보여드려요. 분석 대상이 없으면 전체 브랜드를 기준으로 제공해요."
           />
         </div>
-        <p className="text-base font-medium leading-[1.5] tracking-[-0.08px] text-tx-alt">
+        <p className="typo-body-md text-tx-alt">
           모든 경쟁사가 소량으로 동시 출시 중인 유행 색상입니다.
         </p>
       </div>

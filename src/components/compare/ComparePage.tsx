@@ -42,7 +42,7 @@ const salesCount = (v: string | null | undefined): number => {
 };
 
 const BestBadge = () => (
-  <span className="inline-flex shrink-0 items-center rounded bg-[#FFEDED] px-1.5 py-0.5 text-[12px] font-medium leading-[1.33] text-[#E5484D]">
+  <span className="inline-flex shrink-0 items-center rounded bg-[#FFEDED] px-1.5 py-0.5 typo-body-xs text-[#E5484D]">
     최고
   </span>
 );
@@ -50,7 +50,7 @@ const BestBadge = () => (
 // 왼쪽 항목 칸 — 배경 #F9FAFB, Body(md)/small(14px·500·#3D3F41), 가운데 정렬
 const LabelCell = ({ children, tall }: { children: ReactNode; tall?: boolean }) => (
   <div
-    className={`flex flex-col items-center justify-center bg-[#F9FAFB] text-center text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41] ${
+    className={`flex flex-col items-center justify-center bg-[#F9FAFB] text-center typo-body-sm text-[#3D3F41] ${
       tall ? "min-h-[196px] py-5 pl-5 pr-3" : "min-h-14 px-3 py-2"
     }`}
   >
@@ -174,12 +174,12 @@ export default function ComparePage() {
           )}
 
           {!data && error && !loading && (
-            <div className="flex flex-col items-center justify-center gap-3 py-24 text-[14px] text-[#8A8C8E]">
+            <div className="flex flex-col items-center justify-center gap-3 py-24 typo-label-sm text-[#8A8C8E]">
               비교 정보를 불러오지 못했어요.
               <button
                 type="button"
                 onClick={() => setReloadKey((k) => k + 1)}
-                className="h-[34px] rounded-md border border-[#E4E4E4] px-3 text-[14px] font-medium text-[#3D3F41] hover:bg-surface-base"
+                className="h-[34px] rounded-md border border-[#E4E4E4] px-3 typo-body-sm text-[#3D3F41] hover:bg-surface-base"
               >
                 다시 시도
               </button>
@@ -207,7 +207,7 @@ export default function ComparePage() {
                         onClick={() => remove(item.itemcode)}
                         aria-label="비교에서 빼기"
                         // 삭제 — 높이 34px, 패딩 8px 12px, 완전 둥근 테두리 #E4E4E4, Body(md)/small #3D3F41
-                        className="absolute right-4 top-4 flex h-[34px] items-center justify-center gap-2 rounded-full border border-[#E4E4E4] bg-white px-3 py-2 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41] hover:bg-surface-base"
+                        className="absolute right-4 top-4 flex h-[34px] items-center justify-center gap-2 rounded-full border border-[#E4E4E4] bg-white px-3 py-2 typo-body-sm text-[#3D3F41] hover:bg-surface-base"
                       >
                         삭제
                       </button>
@@ -215,16 +215,16 @@ export default function ComparePage() {
                         {item.thumbnail && <img src={item.thumbnail} alt="" className="object-cover w-full h-full" />}
                       </div>
                       <div className="flex flex-col self-stretch min-w-0 gap-2">
-                        <p className="truncate text-[12px] leading-[1.33] text-[#6F7173]">{item.brand || "-"}</p>
+                        <p className="truncate typo-label-xs text-[#6F7173]">{item.brand || "-"}</p>
                         <button
                           type="button"
                           onClick={() => openDetail(item.itemcode)}
                           title={item.product_name}
-                          className="-mt-1 truncate text-left text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#0B0E0F] hover:underline"
+                          className="-mt-1 truncate text-left typo-title-md text-[#0B0E0F] hover:underline"
                         >
                           {item.product_name}
                         </button>
-                        <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#3D3F41]">
+                        <p className="typo-body-sm text-[#3D3F41]">
                           {price ?? "-"}
                         </p>
                       </div>
@@ -242,7 +242,7 @@ export default function ComparePage() {
                       {/* 디자인 행: 상품끼리 값이 다르면 "차이" */}
                       {/* 카테고리는 차이 표시를 하지 않는다 */}
                       {row.same === false && row.key !== "category" && row.label !== "카테고리" && (
-                        <span className="rounded bg-[#EEF0FF] px-1.5 py-0.5 text-[11px] font-semibold leading-[1.33] text-[#4F46E5]">
+                        <span className="rounded bg-[#EEF0FF] px-1.5 py-0.5 typo-title-xs text-[#4F46E5]">
                           차이
                         </span>
                       )}
@@ -255,7 +255,7 @@ export default function ComparePage() {
                       <div
                         key={item.itemcode}
                         // 값은 모두 Title(sb)/medium(16px·600·#0B0E0F) — 같은 값 행도 흐리게 하지 않는다
-                        className="flex min-h-14 min-w-0 items-center gap-2 border-l border-[#E4E4E4] px-5 py-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#0B0E0F]"
+                        className="flex min-h-14 min-w-0 items-center gap-2 border-l border-[#E4E4E4] px-5 py-2 typo-title-md text-[#0B0E0F]"
                       >
                         <span className="min-w-0 break-keep">
                           {isEmpty(value) ? <span className="font-medium text-[#C4C6C8]">-</span> : value}

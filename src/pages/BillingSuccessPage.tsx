@@ -69,13 +69,13 @@ function BillingSuccessPage() {
         </>
       ) : (
         <>
-          <Icon icon="ph:x-circle" className="text-4xl text-status-error" />
-          <p className="text-base font-medium text-tx-default">
+          <Icon icon="ph:x-circle" className="typo-display text-status-error" />
+          <p className="typo-body-md text-tx-default">
             {errorMessage}
           </p>
           <button
             onClick={() => navigate("/")}
-            className="px-5 py-2 mt-2 text-sm font-semibold text-white transition-colors bg-fill-primary rounded-xl hover:bg-fill-primary-hover"
+            className="px-5 py-2 mt-2 typo-title-sm text-white transition-colors bg-fill-primary rounded-xl hover:bg-fill-primary-hover"
           >
             홈으로 돌아가기
           </button>

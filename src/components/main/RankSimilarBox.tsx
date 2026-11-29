@@ -146,10 +146,10 @@ export default function RankSimilarBox({ tempItemId }: RankSimilarBoxProps) {
                     style={thumbStyle(item.thumbnail)}
                   />
                   <div className="flex flex-col gap-1 pt-0.5 overflow-hidden">
-                    <span className="overflow-hidden text-[13px] font-medium leading-[133%] text-tx-assistive text-ellipsis truncate">
+                    <span className="overflow-hidden typo-body-sm text-tx-assistive text-ellipsis truncate">
                       {item.brand}
                     </span>
-                    <span className="overflow-hidden text-[14px] font-semibold leading-[143%] tracking-[-0.07px] text-[#3D3F41] text-ellipsis line-clamp-2">
+                    <span className="overflow-hidden typo-title-sm text-[#3D3F41] text-ellipsis line-clamp-2">
                       {item.product_name}
                     </span>
                   </div>

@@ -305,7 +305,7 @@ function NewProductAnalysis() {
           >
             <div className="flex items-center flex-1 min-w-0 gap-2">
               <img src={errorIcon} alt="" className="flex-shrink-0 w-5 h-5" />
-              <span className="truncate type-title-small text-tx-neutral">
+              <span className="truncate typo-title-sm text-tx-neutral">
                 아직 관심 브랜드를 고르지 않았어요. 관심 브랜드를 고르면 해당
                 브랜드 상품 목록을 확인할 수 있어요.
               </span>
@@ -313,7 +313,7 @@ function NewProductAnalysis() {
             <button
               type="button"
               onClick={() => openSettingsModal("관심브랜드")}
-              className="flex h-[34px] flex-shrink-0 items-center justify-center gap-1.5 rounded-md bg-fill-primary px-2 py-1 type-body-small text-tx-inverse"
+              className="flex h-[34px] flex-shrink-0 items-center justify-center gap-1.5 rounded-md bg-fill-primary px-2 py-1 typo-body-sm text-tx-inverse"
             >
               브랜드 선택하기
             </button>
@@ -344,10 +344,10 @@ function NewProductAnalysis() {
             {/* 불러왔는데 조건에 맞는 상품이 없을 때 */}
             {hasLoaded && !isFetching && !isResetting && resultLists.length === 0 && (
               <div className="flex w-full flex-col items-center justify-center gap-2 py-24 text-center">
-                <p className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
+                <p className="typo-title-md text-[#3D3F41]">
                   조건에 맞는 상품이 없어요
                 </p>
-                <p className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                <p className="typo-body-sm text-[#6F7173]">
                   왼쪽 필터에서 조건을 줄이거나 바꿔 보세요.
                 </p>
               </div>

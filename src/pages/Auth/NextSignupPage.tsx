@@ -180,17 +180,17 @@ const NextSignupPage = () => {
                 <path d="M5 13l4 4L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <p className="text-[17px] font-semibold tracking-[-0.04em] text-tx-default">
+            <p className="typo-title-lg text-tx-default">
               회원가입이 완료되었어요!
             </p>
             {normalizedPromoCode && (
-              <p className="text-center text-[13px] font-medium leading-[1.5] tracking-[-0.03em] text-tx-alt">
+              <p className="text-center typo-body-sm text-tx-alt">
                 혜택 코드가 적용됐어요.
                 <br />
                 로그인 후 설정 &gt; 요금제에서 무료 체험을 시작해보세요.
               </p>
             )}
-            <p className="text-[13px] font-medium tracking-[-0.03em] text-icon-neutral">
+            <p className="typo-body-sm text-icon-neutral">
               잠시 후 로그인 페이지로 이동합니다.
             </p>
           </div>
@@ -202,13 +202,13 @@ const NextSignupPage = () => {
       <main className="flex flex-1 justify-center px-5 pt-[74px] pb-[60px]">
         <section className="w-full max-w-[392px]">
           <div className="mb-[34px]">
-            <h1 className="text-[24px] font-semibold leading-[1.35] tracking-[-0.04em] text-tx-default">
+            <h1 className="typo-headline text-tx-default">
               회원님의 정보에 맞춰
               <br />
               트렌드와 리포트를 최적화해드려요.
             </h1>
 
-            <p className="mt-[8px] text-[14px] font-medium tracking-[-0.03em] text-tx-alt">
+            <p className="mt-[8px] typo-body-sm text-tx-alt">
               수집된 데이터를 기반으로 정확한 분석 결과를 제공해요.
             </p>
           </div>
@@ -271,7 +271,7 @@ const NextSignupPage = () => {
           </div>
 
           {errorMessage && (
-            <p className="mt-[16px] whitespace-pre-line text-[13px] font-medium tracking-[-0.03em] text-rising">
+            <p className="mt-[16px] whitespace-pre-line typo-body-sm text-rising">
               {errorMessage}
             </p>
           )}
@@ -293,7 +293,7 @@ const NextSignupPage = () => {
                 },
               })
             }
-            className="mt-[28px] flex h-[42px] w-full items-center justify-between rounded-[6px] border border-line-alt bg-fill-bg-strong px-[14px] text-[13px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-surface-base"
+            className="mt-[28px] flex h-[42px] w-full items-center justify-between rounded-[6px] border border-line-alt bg-fill-bg-strong px-[14px] typo-title-sm text-tx-default transition hover:bg-surface-base"
           >
             <span className="flex items-center gap-[10px]">
               <CheckCircle
@@ -313,7 +313,7 @@ const NextSignupPage = () => {
             <button
               type="button"
               onClick={handlePrev}
-              className="h-[42px] rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[42px] rounded-md border border-line-alt bg-white typo-title-sm text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전
             </button>
@@ -322,7 +322,7 @@ const NextSignupPage = () => {
               type="button"
               disabled={!isFormValid || isLoading}
               onClick={handleNext}
-              className={`h-[42px] rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
+              className={`h-[42px] rounded-md typo-title-sm transition ${
                 isFormValid && !isLoading
                   ? "bg-fill-primary text-white hover:bg-[#111111]"
                   : "cursor-not-allowed bg-surface-base text-icon-alt"
@@ -359,9 +359,9 @@ const PromoCodeField = ({ value, onChange, onApply, status }: PromoCodeFieldProp
         : "border-line-alt focus:border-fill-primary";
   return (
     <div>
-      <label className="mb-[8px] block text-[14px] font-semibold tracking-[-0.03em] text-tx-default">
+      <label className="mb-[8px] block typo-title-sm text-tx-default">
         혜택 코드가 있다면 입력해주세요.
-        <span className="ml-[4px] text-[13px] font-medium text-tx-assistive">
+        <span className="ml-[4px] typo-body-sm text-tx-assistive">
           (선택)
         </span>
       </label>
@@ -381,13 +381,13 @@ const PromoCodeField = ({ value, onChange, onApply, status }: PromoCodeFieldProp
           autoComplete="off"
           spellCheck={false}
           maxLength={50}
-          className={`h-[44px] min-w-0 flex-1 rounded-[7px] border px-[12px] text-[14px] font-medium tracking-[-0.03em] text-tx-default outline-none transition placeholder:text-tx-assistive ${borderClass}`}
+          className={`h-[44px] min-w-0 flex-1 rounded-[7px] border px-[12px] typo-body-sm text-tx-default outline-none transition placeholder:text-tx-assistive ${borderClass}`}
         />
         <button
           type="button"
           onClick={onApply}
           disabled={!hasValue || isChecking}
-          className={`h-[44px] w-[76px] shrink-0 rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
+          className={`h-[44px] w-[76px] shrink-0 rounded-md typo-title-sm transition ${
             hasValue && !isChecking
               ? "bg-fill-primary text-white hover:bg-[#111111]"
               : "cursor-not-allowed bg-surface-base text-icon-alt"
@@ -398,17 +398,17 @@ const PromoCodeField = ({ value, onChange, onApply, status }: PromoCodeFieldProp
       </div>
 
       {status.state === "idle" && hasValue && (
-        <p className="mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-tx-assistive">
+        <p className="mt-[6px] typo-body-sm text-tx-assistive">
           적용 버튼을 눌러 코드를 확인해주세요.
         </p>
       )}
       {status.state === "valid" && (
-        <p className="mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-[#1A75FF]">
+        <p className="mt-[6px] typo-body-sm text-[#1A75FF]">
           {status.message}
         </p>
       )}
       {status.state === "invalid" && (
-        <p className="mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-rising">
+        <p className="mt-[6px] typo-body-sm text-rising">
           {status.message}
         </p>
       )}
@@ -431,7 +431,7 @@ const InputField = ({
 }: InputFieldProps) => {
   return (
     <div>
-      <label className="mb-[8px] block text-[14px] font-semibold tracking-[-0.03em] text-tx-default">
+      <label className="mb-[8px] block typo-title-sm text-tx-default">
         <span className="mr-[2px] text-rising">*</span>
         {label}
       </label>
@@ -441,7 +441,7 @@ const InputField = ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="h-[44px] w-full rounded-[7px] border border-line-alt px-[12px] text-[14px] font-medium tracking-[-0.03em] text-tx-default outline-none transition placeholder:text-tx-assistive focus:border-fill-primary"
+        className="h-[44px] w-full rounded-[7px] border border-line-alt px-[12px] typo-body-sm text-tx-default outline-none transition placeholder:text-tx-assistive focus:border-fill-primary"
       />
     </div>
   );
@@ -468,7 +468,7 @@ const SelectField = ({
 }: SelectFieldProps) => {
   return (
     <div className="relative">
-      <label className="mb-[8px] block text-[14px] font-semibold tracking-[-0.03em] text-tx-default">
+      <label className="mb-[8px] block typo-title-sm text-tx-default">
         <span className="mr-[2px] text-rising">*</span>
         {label}
       </label>
@@ -476,7 +476,7 @@ const SelectField = ({
       <button
         type="button"
         onClick={onToggle}
-        className={`flex h-[44px] w-full items-center justify-between rounded-[7px] border border-line-alt bg-white px-[12px] text-left text-[14px] font-medium tracking-[-0.03em] outline-none transition ${
+        className={`flex h-[44px] w-full items-center justify-between rounded-[7px] border border-line-alt bg-white px-[12px] text-left typo-body-sm outline-none transition ${
           value ? "text-tx-default" : "text-tx-assistive"
         } ${isOpen ? "border-line-alt shadow-[0_6px_18px_rgba(0,0,0,0.08)]" : ""}`}
       >
@@ -495,7 +495,7 @@ const SelectField = ({
               key={option}
               type="button"
               onClick={() => onSelect(option)}
-              className={`block h-[40px] w-full rounded-[7px] px-[12px] text-left text-[14px] font-semibold tracking-[-0.03em] transition hover:bg-surface-base ${
+              className={`block h-[40px] w-full rounded-[7px] px-[12px] text-left typo-title-sm transition hover:bg-surface-base ${
                 value === option ? "bg-surface-base text-tx-default" : "text-tx-default"
               }`}
             >

@@ -46,10 +46,10 @@ function AskPage() {
           className="hidden object-fill xl:block"
         />
         <div className="absolute top-0 xl:top-10">
-          <p className="mb-7 text-center text-white font-semibold leading-[65px] text-[50px]">
+          <p className="mb-7 text-center text-white typo-display">
             문의하기
           </p>
-          <p className="text-2xl font-semibold leading-9 text-center text-white mb-13">
+          <p className="typo-headline text-center text-white mb-13">
             함께 성장할 준비가 되셨나요?
             <br /> FEDIT 팀이 빠르게 연락드릴게요.
           </p>
@@ -62,7 +62,7 @@ function AskPage() {
                 <input
                   name="name"
                   required
-                  className="w-full h-12 px-3 py-4 text-sm font-semibold text-black bg-white rounded-lg"
+                  className="w-full h-12 px-3 py-4 typo-title-sm text-black bg-white rounded-lg"
                   placeholder="성함"
                   autoComplete="name"
                 />
@@ -77,7 +77,7 @@ function AskPage() {
                   type="email"
                   name="email"
                   required
-                  className="w-full h-12 px-3 py-4 text-sm font-semibold text-black bg-white rounded-lg"
+                  className="w-full h-12 px-3 py-4 typo-title-sm text-black bg-white rounded-lg"
                   placeholder="example@company.com"
                   autoComplete="email"
                 />
@@ -171,7 +171,7 @@ function AskPage() {
                 <textarea
                   name="details"
                   required
-                  className="px-3 py-4 text-sm font-semibold text-black bg-white rounded-lg h-36"
+                  className="px-3 py-4 typo-title-sm text-black bg-white rounded-lg h-36"
                   placeholder="어떤 부분이 궁금하신가요? 구체적으로 적어주시면 더 빠르게 도와드릴 수 있어요."
                 />
               </div>
@@ -179,7 +179,7 @@ function AskPage() {
 
             <button
               type="submit"
-              className="my-22 w-full flex items-center justify-center h-10 text-base text-tx-default bg-white rounded-md font-semibold"
+              className="my-22 w-full flex items-center justify-center h-10 typo-title-md text-tx-default bg-white rounded-md"
             >
               문의 보내기
             </button>

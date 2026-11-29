@@ -23,7 +23,7 @@ function MainAnalysisPage() {
         }}
       >
         <article className="flex flex-col">
-          <header className="pl-4 mb-2 text-xl font-semibold leading-7">
+          <header className="pl-4 mb-2 typo-title-xl">
             네이버 키워드
           </header>
           <div className="w-125 h-68 bg-surface-base rounded-3xl border border-gray-200 p-3 items-center justify-center flex gap-5">
@@ -38,7 +38,7 @@ function MainAnalysisPage() {
           </div>
         </article>
         <article className="flex flex-col">
-          <header className="pl-4 mb-2 text-xl font-semibold leading-7">
+          <header className="pl-4 mb-2 typo-title-xl">
             플랫폼 키워드
           </header>
           <div className="w-125 h-68 bg-surface-base rounded-3xl border border-gray-200 p-3 items-center justify-center flex gap-5">
@@ -47,7 +47,7 @@ function MainAnalysisPage() {
           </div>
         </article>
         <article className="flex flex-col">
-          <header className="pl-4 mb-2 text-xl font-semibold leading-7">
+          <header className="pl-4 mb-2 typo-title-xl">
             급상승 컬러
           </header>
           <div className="w-125 h-68 bg-surface-base rounded-3xl border border-gray-200 pr-5 items-center justify-center flex">
@@ -67,7 +67,7 @@ function MainAnalysisPage() {
           </div>
         </article>
         <article className="flex flex-col">
-          <header className="pl-4 mb-2 text-xl font-semibold leading-7">
+          <header className="pl-4 mb-2 typo-title-xl">
             급상승 유형
           </header>
           <div className="w-125 h-68 bg-surface-base rounded-3xl border border-gray-200 py-3 items-center justify-center">

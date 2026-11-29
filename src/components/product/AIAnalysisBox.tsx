@@ -1,4 +1,7 @@
 import { useState, useRef, useLayoutEffect, useEffect } from "react";
+import IconButton from "@/components/common/IconButton";
+import thumbUp20Icon from "@/assets/etc/thumbUp20Icon.svg";
+import thumbDown20Icon from "@/assets/etc/thumbDown20Icon.svg";
 import { Icon } from "@iconify/react";
 import FeedbackModal from "./FeedbackModal";
 import { PostJudge } from "@/apis/AnalysisAPI";
@@ -94,10 +97,10 @@ export default function AIAnalysisBox({
     <div className="flex w-full flex-col items-start self-stretch gap-3 rounded-lg border border-data-violet-light bg-data-violet-assistive px-5 py-4 mb-4">
       <div className="flex items-center justify-between w-full">
         <div className="relative flex items-center gap-1.5">
-          <span className="text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-default">
+          <span className="typo-title-sm text-tx-default">
             AI 상품 개요
           </span>
-          <span className="text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+          <span className="typo-body-sm text-tx-neutral">
             by FEDI
           </span>
           <button
@@ -119,7 +122,7 @@ export default function AIAnalysisBox({
                 className="absolute z-50 flex flex-col items-center justify-center gap-2.5 w-[320px] rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
                 style={{ left: 40, top: 27 }}
               >
-                <span className="text-center break-keep type-body-xsmall text-tx-inverse">
+                <span className="text-center break-keep typo-body-xs text-tx-inverse">
                   AI가 상품의 디자인 특징과 트렌드 요소를 분석해 핵심 내용을
                   한눈에 정리하고, 상품 기획에 필요한 인사이트를 제공해요.
                 </span>
@@ -130,7 +133,7 @@ export default function AIAnalysisBox({
         {isRanking && (
           <button
             onClick={onDetailClick}
-            className="flex items-center gap-1 text-sm font-semibold text-gray-700 hover:text-black"
+            className="flex items-center gap-1 typo-title-sm text-gray-700 hover:text-black"
           >
             상품 상세 보기 <Icon icon="ph:caret-right" />
           </button>
@@ -140,7 +143,7 @@ export default function AIAnalysisBox({
       <div className="relative w-full">
         <p
           ref={textRef}
-          className={`text-sm font-medium leading-[1.43] tracking-[-0.07px] ${
+          className={`typo-body-sm ${
             content ? "text-tx-default" : "text-tx-assistive"
           } ${isExpanded ? "" : "line-clamp-3"}`}
         >
@@ -149,7 +152,7 @@ export default function AIAnalysisBox({
         {!isExpanded && isOverflowing && (
           <button
             onClick={() => setIsExpanded(true)}
-            className="absolute bottom-0 right-0 bg-data-violet-assistive pl-4 text-sm text-gray-400 hover:text-gray-600"
+            className="absolute bottom-0 right-0 bg-data-violet-assistive pl-4 typo-label-sm text-gray-400 hover:text-gray-600"
           >
             더보기
           </button>
@@ -158,7 +161,7 @@ export default function AIAnalysisBox({
           <div className="flex justify-end mt-1">
             <button
               onClick={() => setIsExpanded(false)}
-              className="flex items-center gap-0.5 text-xs text-gray-400 hover:text-gray-600 transition-colors"
+              className="flex items-center gap-0.5 typo-label-xs text-gray-400 hover:text-gray-600 transition-colors"
             >
               <Icon icon="ph:caret-up" className="w-4 h-4" />
             </button>
@@ -166,38 +169,31 @@ export default function AIAnalysisBox({
         )}
       </div>
 
-      <div className="inline-flex items-center gap-4 rounded-md bg-fill-hover px-2 py-1">
-        <span className="overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+      {/* 피드백 줄 — 피그마 8565-39933: rgba(11,14,15,0.05)·둥글기 8·좌우 8 위아래 4·간격 16
+          '위의 요약이 도움이 되셨나요?' 14px 500 #3D3F41 / 엄지 Icon Button 28(원, 아이콘 20) 간격 12 */}
+      <div className="inline-flex items-center gap-4 rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1">
+        <span className="overflow-hidden text-ellipsis whitespace-nowrap typo-body-sm text-[#3D3F41]">
           위의 요약이 도움이 되셨나요?
         </span>
-        <div className="flex items-center gap-3">
-          <button
+        <div className="flex items-start gap-3">
+          <IconButton
+            icon={thumbUp20Icon}
+            label="도움이 됐어요"
+            size="sm"
+            shape="circle"
+            pressed={feedback === "like"}
+            iconColor={feedback === "like" ? "#242628" : undefined}
             onClick={handleLike}
-            className={`flex items-center transition-colors ${
-              feedback === "like" ? "text-tx-alt" : "hover:text-gray-600"
-            }`}
-          >
-            <Icon
-              icon={feedback === "like" ? "ph:thumbs-up-fill" : "ph:thumbs-up"}
-              className="w-5 h-5"
-            />
-          </button>
-
-          <button
+          />
+          <IconButton
+            icon={thumbDown20Icon}
+            label="도움이 안 됐어요"
+            size="sm"
+            shape="circle"
+            pressed={feedback === "dislike"}
+            iconColor={feedback === "dislike" ? "#242628" : undefined}
             onClick={handleDislike}
-            className={`flex items-center transition-colors ${
-              feedback === "dislike" ? "text-tx-alt" : "hover:text-gray-600"
-            }`}
-          >
-            <Icon
-              icon={
-                feedback === "dislike"
-                  ? "ph:thumbs-down-fill"
-                  : "ph:thumbs-down"
-              }
-              className="w-5 h-5"
-            />
-          </button>
+          />
         </div>
       </div>
 

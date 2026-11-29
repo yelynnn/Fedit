@@ -434,7 +434,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       }
       // Chips(피그마 9534-76171) — 좌우 16 위아래 8·둥글기 8·16px 500, 글자는 자르지 않는다(줄바꿈·말줄임 없음)
       // 기본 #F9FAFB + 1px #E4E4E4 #3D3F41 / 호버 rgba(11,14,15,0.05) / 누름 0.08 / 선택 #0B0E0F·흰 글자(투명 테두리로 크기 유지)
-      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-4 py-2 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] transition-colors ${
+      className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-4 py-2 typo-body-md transition-colors ${
         checked
           ? "border-transparent bg-[#0B0E0F] text-white"
           : disabled
@@ -457,7 +457,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       shouldCloseOnOverlayClick
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-[20px] font-semibold leading-[1.4] tracking-[-0.24px] text-[#0B0E0F]">{selection?.title ?? "브랜드 필터"}</h2>
+        <h2 className="typo-title-xl text-[#0B0E0F]">{selection?.title ?? "브랜드 필터"}</h2>
         {/* Icon Button lg 40(아이콘 28) — 호버 rgba(11,14,15,0.05) */}
         <IconButton icon={cancel28Icon} label="닫기" shape="box" size="lg" onClick={onClose} className="shrink-0" />
       </div>
@@ -485,10 +485,10 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       {keyword.trim() !== "" && visibleBrands.length === 0 && !selection?.missing && (
         <div className="flex items-center justify-between w-full gap-4 p-3 rounded-lg bg-fill-bg-strong">
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-icon-neutral">
+            <span className="typo-title-xs text-icon-neutral">
               검색 결과
             </span>
-            <span className="text-sm font-medium text-tx-neutral">
+            <span className="typo-body-sm text-tx-neutral">
               해당 브랜드가 없어요.
             </span>
           </div>
@@ -502,7 +502,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
               icon="solar:shop-2-linear"
               className="w-4 h-4 text-tx-neutral"
             />
-            <span className="text-xs font-semibold text-tx-neutral">
+            <span className="typo-title-xs text-tx-neutral">
               {isApplyingBrand ? "신청 중..." : "신규 브랜드 신청하기"}
             </span>
           </button>
@@ -537,7 +537,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                   data-tab={key}
                   onClick={() => setActiveTab(key)}
                   className={[
-                    "shrink-0 border-b-2 pb-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] transition-colors",
+                    "shrink-0 border-b-2 pb-2 typo-title-md transition-colors",
                     active
                       ? "border-[#3D3F41] text-[#0B0E0F]"
                       : "border-transparent text-[#6F7173] hover:text-[#3D3F41]",
@@ -582,7 +582,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       </div>
 
       {(selection?.notice || selection?.noticeAction) && (
-        <div className="-mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px] leading-[1.6] text-tx-alt">
+        <div className="-mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 typo-label-sm text-tx-alt">
           {selection?.notice && <p>{selection.notice}</p>}
           {selection?.noticeAction && (
             <button
@@ -600,7 +600,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       {isRestrictedTab && !selection && (
         trialNotStarted ? (
           <div className="flex items-center justify-between gap-3 rounded-lg bg-[#EAF2FE] px-3 py-2.5">
-            <p className="flex items-center gap-1.5 text-[13px] text-tx-neutral">
+            <p className="flex items-center gap-1.5 typo-label-sm text-tx-neutral">
               <Icon icon="ph:info" className="w-4 h-4 flex-shrink-0" />
               5일 무료체험을 시작하고 관심 브랜드를 고르면 해당 브랜드를 볼 수 있어요.
             </p>
@@ -610,13 +610,13 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 onClose();
                 openTrialModal();
               }}
-              className="shrink-0 rounded-md bg-fill-primary px-3 py-1.5 text-[13px] font-semibold text-tx-inverse hover:opacity-90"
+              className="shrink-0 rounded-md bg-fill-primary px-3 py-1.5 typo-title-sm text-tx-inverse hover:opacity-90"
             >
               무료체험 시작하기
             </button>
           </div>
         ) : (
-          <p className="flex items-center gap-1 text-xs text-icon-alt">
+          <p className="flex items-center gap-1 typo-label-xs text-icon-alt">
             <Icon icon="ph:info" className="w-3.5 h-3.5 flex-shrink-0" />
             {isFree
               ? "멤버십을 시작하고 관심 브랜드를 고르면 해당 브랜드를 볼 수 있어요."
@@ -626,7 +626,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       )}
 
       {/* 개수 줄 — 14px 500 #6F7173, 간격 12 / 전체 선택: 체크박스 24 + 14px 500 #6F7173(간격 8) */}
-      <div className="flex items-center justify-between gap-3 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+      <div className="flex items-center justify-between gap-3 typo-body-sm text-[#6F7173]">
         <div className="min-w-0 flex-1">
           {maxPick ? `${totalSelectedCount} / ${maxPick}개` : `${totalSelectedCount}개`}
           {maxPick && (
@@ -649,11 +649,11 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
 
       <div className="relative flex-1 min-h-0 overflow-hidden">
         {loading ? (
-          <div className="py-8 text-sm text-center text-icon-neutral">
+          <div className="py-8 typo-label-sm text-center text-icon-neutral">
             불러오는 중…
           </div>
         ) : err ? (
-          <div className="py-8 text-sm text-center text-red-500">{err}</div>
+          <div className="py-8 typo-label-sm text-center text-red-500">{err}</div>
         ) : (
           <>
             <div
@@ -671,7 +671,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                       onClick={() =>
                         setPlatformList(platformList.filter((p) => p !== code))
                       }
-                      className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent bg-[#0B0E0F] px-4 py-2 text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-white"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent bg-[#0B0E0F] px-4 py-2 typo-body-md text-white"
                     >
                       {PLATFORM_CODE_TO_LABEL[code] ?? code} 전체
                     </button>
@@ -701,7 +701,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 })}
                 {/* 빈 상태 — 피그마 9534-76157: 위 150 띄우고 가운데, 20px 600 #6F7173 */}
                 {visibleBrands.length === 0 && platformList.length === 0 && (
-                  <div className="flex w-full justify-center pt-[150px] text-center text-[20px] font-semibold leading-[1.4] tracking-[-0.24px] text-[#6F7173]">
+                  <div className="flex w-full justify-center pt-[150px] text-center typo-title-xl text-[#6F7173]">
                     {activeTab === "selected"
                       ? "선택된 브랜드가 없어요"
                       : "검색 결과가 없어요"}
@@ -723,7 +723,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                     onClick={() => jumpToLetter(letter)}
                     disabled={!available}
                     className={[
-                      "pointer-events-auto flex size-6 items-center justify-center rounded-full p-1 text-[12px] font-semibold leading-[1.33] transition-colors",
+                      "pointer-events-auto flex size-6 items-center justify-center rounded-full p-1 typo-title-xs transition-colors",
                       active
                         ? "bg-[rgba(11,14,15,0.08)] text-[#6F7173]"
                         : available
@@ -748,7 +748,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
           type="button"
           onClick={selection ? () => selection.onConfirm(draft) : onSubmit}
           disabled={totalSelectedCount === 0}
-          className={`flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] whitespace-nowrap transition-colors ${
+          className={`flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 typo-title-md whitespace-nowrap transition-colors ${
             totalSelectedCount === 0
               ? "cursor-not-allowed bg-[#F6F8FA] text-[#A1A3A5]"
               : "bg-[#242628] text-white hover:bg-[#0B0E0F]"
@@ -762,7 +762,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
             resetBrand();
             resetPlatform();
           }}
-          className="flex h-[46px] w-full items-center justify-center gap-1 px-3 py-2 text-center text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#56585A]"
+          className="flex h-[46px] w-full items-center justify-center gap-1 px-3 py-2 text-center typo-title-md text-[#56585A]"
         >
           <img src={forwardMedia20Icon} alt="" className="size-5 shrink-0" />
           선택 초기화하기
@@ -778,10 +778,10 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 className="w-5 h-5 text-tx-strong"
               />
             </div>
-            <h2 className="text-center text-[18px] font-semibold leading-[144%] tracking-[-0.09px] text-tx-strong">
+            <h2 className="text-center typo-title-lg text-tx-strong">
               "{keyword.trim()}" 브랜드를 신청할까요?
             </h2>
-            <div className="w-full rounded-xl bg-fill-bg-strong p-4 text-[14px] leading-[150%] text-tx-neutral">
+            <div className="w-full rounded-xl bg-fill-bg-strong p-4 typo-label-sm text-tx-neutral">
               입력하신 브랜드명이 맞는지 다시 한번 확인해주세요. 신청 후에는
               취소할 수 없고, 신청일로부터 3일 내로 반영해드릴게요.
             </div>
@@ -790,7 +790,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 type="button"
                 onClick={() => setShowApplyConfirm(false)}
                 disabled={isApplyingBrand}
-                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] type-title-medium text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
+                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
               >
                 취소
               </button>
@@ -798,7 +798,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 type="button"
                 onClick={handleConfirmApplyBrand}
                 disabled={isApplyingBrand}
-                className="h-[46px] flex-1 rounded-md bg-fill-primary type-title-medium text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isApplyingBrand ? "신청 중..." : "신청하기"}
               </button>
@@ -816,13 +816,13 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 className="w-5 h-5 text-status-error"
               />
             </div>
-            <p className="text-center text-[16px] font-semibold leading-[150%] text-tx-strong">
+            <p className="text-center typo-title-md text-tx-strong">
               {applyErrorMessage}
             </p>
             <button
               type="button"
               onClick={() => setApplyErrorMessage(null)}
-              className="h-[46px] w-full rounded-md bg-fill-primary type-title-medium text-tx-inverse"
+              className="h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse"
             >
               확인
             </button>
@@ -860,13 +860,13 @@ function MissingBrandRow({
   return (
     <div className="flex items-center justify-between w-full gap-4 p-3 rounded-lg bg-fill-bg-strong">
       <div className="flex flex-col min-w-0 gap-1">
-        <span className="text-xs font-semibold text-icon-neutral">검색 결과</span>
-        <span className="text-sm font-medium text-tx-neutral break-keep">
+        <span className="typo-title-xs text-icon-neutral">검색 결과</span>
+        <span className="typo-body-sm text-tx-neutral break-keep">
           찾는 브랜드가 없나요? <b className="font-semibold">{brand}</b>
         </span>
       </div>
       {requested ? (
-        <span className="self-end flex-shrink-0 px-2 py-1 text-xs font-semibold text-tx-assistive">신청함</span>
+        <span className="self-end flex-shrink-0 px-2 py-1 typo-title-xs text-tx-assistive">신청함</span>
       ) : (
         <button
           type="button"
@@ -874,7 +874,7 @@ function MissingBrandRow({
           className="self-end flex-shrink-0 flex items-center gap-1.5 px-2 py-1 bg-white border border-line-divider rounded-lg shadow-sm hover:bg-gray-50 transition-colors"
         >
           <Icon icon="ph:chat-circle-text" className="w-4 h-4 text-tx-neutral" />
-          <span className="text-xs font-semibold text-tx-neutral">{missing.label}</span>
+          <span className="typo-title-xs text-tx-neutral">{missing.label}</span>
         </button>
       )}
     </div>

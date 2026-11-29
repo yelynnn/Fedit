@@ -120,7 +120,7 @@ export default function DoubleChart() {
       </div>
 
       {/* {crawledDate && (
-        <div className="mt-2 ml-4 text-xs text-gray-500">
+        <div className="mt-2 ml-4 typo-label-xs text-gray-500">
           기준: {new Date(crawledDate).toLocaleString()}
         </div>
       )} */}

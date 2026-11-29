@@ -47,7 +47,7 @@ const WeekModal: React.FC<WeekModalProps> = ({
       <div className="relative p-6 bg-white shadow-xl rounded-2xl w-[500px] h-[460px] flex flex-col">
         {/* 헤더 */}
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-tx-default">기간</h2>
+          <h2 className="typo-title-xl text-tx-default">기간</h2>
           <button onClick={onClose} className="p-1 hover:opacity-60">
             <Icon icon="formkit:close" className="h-6 w-8 text-tx-neutral" />
           </button>
@@ -59,7 +59,7 @@ const WeekModal: React.FC<WeekModalProps> = ({
             <button
               key={year}
               onClick={() => setSelectedYear(year)}
-              className={`pb-2 text-base font-semibold transition-all ${
+              className={`pb-2 typo-title-md transition-all ${
                 selectedYear === year
                   ? "text-tx-default border-b-2 border-line-default"
                   : "text-tx-alt"
@@ -75,7 +75,7 @@ const WeekModal: React.FC<WeekModalProps> = ({
           <div className="flex flex-col gap-6 pt-2">
             {monthsInYear.map((month) => (
               <div key={month} className="flex flex-col gap-2">
-                <h3 className="text-base font-semibold text-tx-default">
+                <h3 className="typo-title-md text-tx-default">
                   {month}월
                 </h3>
 
@@ -99,7 +99,7 @@ const WeekModal: React.FC<WeekModalProps> = ({
                             onSelect(selectedYear, month, week);
                             onClose();
                           }}
-                          className={`text-sm font-semibold transition-colors ${
+                          className={`typo-title-sm transition-colors ${
                             isFuture
                               ? "text-line-divider cursor-not-allowed"
                               : "text-tx-alt hover:text-tx-default"

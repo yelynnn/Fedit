@@ -3,16 +3,16 @@ import { renderInline } from "./inlineText";
 
 // 소제목: Title(sb)/medium — #0B0E0F, 16px/600/150%/-0.08px
 const HEADING_CLASS =
-  "mt-2 text-[16px] font-semibold leading-[150%] tracking-[-0.08px] text-[#0B0E0F]";
+  "mt-2 typo-title-md text-[#0B0E0F]";
 
 // 기본 본문: Label(rg)/small — #3D3F41, 14px/400/143%/-0.07px
 const BODY_CLASS =
-  "text-[14px] font-normal leading-[143%] tracking-[-0.07px] text-[#3D3F41]";
+  "typo-label-sm text-[#3D3F41]";
 
 export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
   if (blocks.length === 0) {
     return (
-      <p className="text-sm text-tx-assistive py-8 text-center">
+      <p className="typo-label-sm text-tx-assistive py-8 text-center">
         콘텐츠 준비 중입니다.
       </p>
     );
@@ -67,7 +67,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 key={i}
                 className="overflow-hidden rounded-[8px] border border-line-divider"
               >
-                <table className="w-full border-collapse text-[13px]">
+                <table className="w-full border-collapse typo-label-sm">
                   <thead>
                     <tr className="bg-[#F9FAFB]">
                       {block.headers.map((header) => (
@@ -116,7 +116,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 className="rounded-xl bg-[#F9FAFB] border border-line-divider px-4 py-3"
               >
                 {block.title && (
-                  <p className="mb-1 text-[14px] font-semibold leading-[143%] tracking-[-0.07px] text-[#0B0E0F]">
+                  <p className="mb-1 typo-title-sm text-[#0B0E0F]">
                     {block.title}
                   </p>
                 )}
@@ -128,7 +128,7 @@ export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
             return (
               <p
                 key={i}
-                className="text-[12px] leading-[143%] tracking-[-0.06px] text-tx-assistive"
+                className="typo-label-xs text-tx-assistive"
               >
                 {renderInline(block.text)}
               </p>

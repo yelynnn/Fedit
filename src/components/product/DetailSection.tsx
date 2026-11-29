@@ -6,7 +6,7 @@ function DetailSection({ title, content }: DetailSectionType) {
   const isEmptyArray = isArray && (!items || items.length === 0);
 
   return (
-    <div className="flex flex-col gap-2 text-sm font-semibold">
+    <div className="flex flex-col gap-2 typo-title-sm">
       <span className="text-icon-neutral leading-5">{title}</span>
 
       {isArray ? (

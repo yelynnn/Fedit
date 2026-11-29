@@ -94,7 +94,7 @@ function FilterOption({
               })}
             </ul>
           ) : isTypeCategory ? (
-            <ul className="px-4 py-2 flex flex-col gap-4 text-sm text-tx-neutral">
+            <ul className="px-4 py-2 flex flex-col gap-4 typo-label-sm text-tx-neutral">
               {typeList?.map(({ category, subcategories }) => {
                 const isCategoryInList = filterList.includes(category);
                 const allSubsChecked = isAllSubChecked(subcategories);
@@ -163,7 +163,7 @@ function FilterOption({
               })}
             </ul>
           ) : (
-            <ul className="ml-6 mb-4 mt-2 flex flex-col gap-2 text-sm text-tx-neutral">
+            <ul className="ml-6 mb-4 mt-2 flex flex-col gap-2 typo-label-sm text-tx-neutral">
               {(title === "패턴" || title === "디테일" ? fetchedList : categoryList ?? []).map((category) => {
                 const isChecked = filterList.includes(category);
                 const isLocked = title === "무드";

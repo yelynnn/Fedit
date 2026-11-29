@@ -29,17 +29,17 @@ const PrivacyPolicyPage = () => {
       <main className="flex flex-1 justify-center px-5 py-[56px]">
         <section className="w-full max-w-[720px]">
           <div className="mb-[28px]">
-            <h1 className="mb-[10px] text-[24px] font-semibold tracking-[-0.04em] text-tx-default">
+            <h1 className="mb-[10px] typo-headline text-tx-default">
               fedit 개인정보처리방침
             </h1>
-            <p className="text-[14px] leading-[1.7] tracking-[-0.03em] text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               FEDIT은 회원의 개인정보를 소중히 다루며, 관련 법령을 준수하여
               안전하게 관리합니다.
             </p>
           </div>
 
           {/* 개정 안내 — 공지일 2026.10.16 / 시행일 2026.10.23 */}
-          <div className="mb-[20px] rounded-[8px] border border-line-divider bg-surface-base px-[16px] py-[14px] text-[13px] leading-[1.7] text-tx-alt">
+          <div className="mb-[20px] rounded-[8px] border border-line-divider bg-surface-base px-[16px] py-[14px] typo-label-sm text-tx-alt">
             <p className="mb-[6px] font-semibold text-tx-default">
               개인정보처리방침 변경 안내
             </p>
@@ -376,7 +376,7 @@ const PrivacyPolicyPage = () => {
             <button
               type="button"
               onClick={handleBack}
-              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white typo-title-sm text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전으로
             </button>

@@ -20,7 +20,7 @@ function NewFilterOption({ filterName, filterList, onOpen }: Props) {
         onClick={() => onOpen?.(filterName)}
         className="group flex items-center justify-between w-full text-left"
       >
-        <span className="text-sm font-semibold leading-[1.43] tracking-[-0.07px] text-tx-neutral">
+        <span className="typo-title-sm text-tx-neutral">
           {filterName}
         </span>
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-line-alt bg-white p-1 transition-colors group-hover:bg-surface-base">

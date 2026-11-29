@@ -280,23 +280,23 @@ export default function InterestBrandModal({
         {/* 좌: 헤더 + 선택 현황 + 액션 버튼 */}
         <div className="flex h-full w-[460px] flex-shrink-0 flex-col gap-6">
           <div className="flex flex-col items-start w-full gap-3">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#0B0E0F] px-3 py-1.5 text-[13px] text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0B0E0F] px-3 py-1.5 typo-label-sm text-white">
               {mode === "change" ? (
                 "분석 브랜드 변경"
               ) : (
                 <>
-                  <span className="font-bold">
+                  <span className="font-semibold">
                     {isProPlan ? "PRO" : "BASIC"}
                   </span>{" "}
                   플랜 설정
                 </>
               )}
             </span>
-            <h1 className="text-[24px] font-semibold leading-[133%] tracking-[-0.48px] text-[#0B0E0F]">
+            <h1 className="typo-headline text-[#0B0E0F]">
               관심 브랜드를 최대 {cap}개까지 선택해주세요
             </h1>
             {mode === "change" ? (
-              <p className="text-[15px] leading-[150%] text-[#6F7173]">
+              <p className="typo-label-md text-[#6F7173]">
                 이번 주기에 분석할 브랜드를 최대 {cap}개까지 골라주세요.
                 <br />
                 저장하면 다음 결제일{" "}
@@ -304,7 +304,7 @@ export default function InterestBrandModal({
                 까지 유지돼요.
               </p>
             ) : (
-              <p className="text-[15px] leading-[150%] text-[#6F7173]">
+              <p className="typo-label-md text-[#6F7173]">
                 선택한 브랜드를 기준으로 트렌드와 분석을 보여드려요.
                 <br />
                 선택한 브랜드를 다른 브랜드로 바꾸는 건 다음 결제일(
@@ -317,14 +317,14 @@ export default function InterestBrandModal({
           <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#E4E4E4] p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#0B0E0F] text-[12px] font-semibold text-white">
+                <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#0B0E0F] typo-title-xs text-white">
                   {brandList.length}
                 </span>
-                <span className="text-[14px] font-medium text-[#3D3F41]">
+                <span className="typo-body-sm text-[#3D3F41]">
                   / {cap} 선택
                 </span>
               </div>
-              <span className="text-[12px] text-[#A1A3A5]">
+              <span className="typo-label-xs text-[#A1A3A5]">
                 {isFull
                   ? "모두 선택했어요!"
                   : brandList.length > 0
@@ -352,7 +352,7 @@ export default function InterestBrandModal({
               {brandList.length === 0 ? (
                 <>
                   <img src={pointIcon} alt="" className="h-11 w-11" />
-                  <p className="text-center type-title-small text-tx-alt">
+                  <p className="text-center typo-title-sm text-tx-alt">
                     먼저, 우측패널에서
                     <br />
                     브랜드를 선택해주세요
@@ -370,7 +370,7 @@ export default function InterestBrandModal({
                         disabled={locked}
                         title={locked ? "이미 저장된 브랜드는 변경하기에서만 뺄 수 있어요" : undefined}
                         className={[
-                          "inline-flex h-10 items-center gap-2 rounded-lg px-4 py-2 text-[16px] font-medium leading-[150%] tracking-[-0.08px]",
+                          "inline-flex h-10 items-center gap-2 rounded-lg px-4 py-2 typo-body-md",
                           locked
                             ? "cursor-default bg-[#3D3F41] text-white"
                             : "bg-[#0B0E0F] text-white",
@@ -394,7 +394,7 @@ export default function InterestBrandModal({
               onClick={handleSubmit}
               disabled={!canSubmit}
               className={[
-                "flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 type-title-medium transition-colors",
+                "flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 typo-title-md transition-colors",
                 canSubmit
                   ? "bg-[#0B0E0F] text-tx-inverse hover:bg-black"
                   : "bg-[#F4F4F5] text-[#A1A3A5] cursor-not-allowed",
@@ -407,7 +407,7 @@ export default function InterestBrandModal({
             <button
               type="button"
               onClick={onClose}
-              className="type-title-medium text-center text-[#56585A] hover:text-tx-neutral"
+              className="typo-title-md text-center text-[#56585A] hover:text-tx-neutral"
             >
               나중에 하기
             </button>
@@ -439,7 +439,7 @@ export default function InterestBrandModal({
                   data-tab={c.label}
                   onClick={() => setActiveTab(c.label)}
                   className={[
-                    "pb-2.5 -mb-px shrink-0 text-[15px] font-semibold transition-colors",
+                    "pb-2.5 -mb-px shrink-0 typo-title-md transition-colors",
                     active
                       ? "text-[#0B0E0F] border-b-2 border-[#0B0E0F]"
                       : "text-[#A1A3A5] border-b-2 border-transparent hover:text-[#3D3F41]",
@@ -451,7 +451,7 @@ export default function InterestBrandModal({
             })}
           </div>
 
-          <p className="mt-3 text-[13px] text-[#A1A3A5]">
+          <p className="mt-3 typo-label-sm text-[#A1A3A5]">
             {visibleBrands.length}개
           </p>
 
@@ -462,15 +462,15 @@ export default function InterestBrandModal({
               className="h-full overflow-y-auto pr-10 [&::-webkit-scrollbar-thumb]:bg-white"
             >
               {loading ? (
-                <div className="py-10 text-center text-sm text-[#A1A3A5]">
+                <div className="py-10 text-center typo-label-sm text-[#A1A3A5]">
                   불러오는 중…
                 </div>
               ) : err ? (
-                <div className="py-10 text-sm text-center text-red-500">
+                <div className="py-10 typo-label-sm text-center text-red-500">
                   {err}
                 </div>
               ) : visibleBrands.length === 0 ? (
-                <div className="py-10 text-center text-sm text-[#A1A3A5]">
+                <div className="py-10 text-center typo-label-sm text-[#A1A3A5]">
                   검색 결과가 없어요.
                 </div>
               ) : (
@@ -488,7 +488,7 @@ export default function InterestBrandModal({
                         disabled={(!selected && isFull) || locked}
                         title={locked ? "이미 저장된 브랜드는 변경하기에서만 뺄 수 있어요" : undefined}
                         className={[
-                          "flex items-center justify-center gap-2 rounded-md px-4 py-2 type-body-medium transition-colors",
+                          "flex items-center justify-center gap-2 rounded-md px-4 py-2 typo-body-md transition-colors",
                           selected
                             ? "bg-[#0B0E0F] text-white"
                             : "border border-line-alt bg-fill-bg-strong text-tx-neutral hover:border-[#0B0E0F]",
@@ -521,7 +521,7 @@ export default function InterestBrandModal({
                     onClick={() => jumpToLetter(letter)}
                     disabled={!available}
                     className={[
-                      "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 text-xs transition-colors",
+                      "pointer-events-auto flex h-6 w-6 items-center justify-center rounded-pill p-1 typo-label-xs transition-colors",
                       active
                         ? "bg-[var(--color-fill-normal-interaction-pressed)] font-semibold text-tx-strong"
                         : available
@@ -546,12 +546,12 @@ export default function InterestBrandModal({
                   className="w-5 h-5 text-tx-strong"
                 />
               </div>
-              <h2 className="text-center text-[18px] font-semibold leading-[144%] tracking-[-0.09px] text-tx-strong">
+              <h2 className="text-center typo-title-lg text-tx-strong">
                 {mode === "change"
                   ? `이 ${brandList.length}개 브랜드로 변경할까요?`
                   : `이 ${brandList.length}개 브랜드로 분석을 시작할까요?`}
               </h2>
-              <div className="w-full rounded-xl bg-fill-bg-strong p-4 text-[14px] leading-[150%] text-tx-neutral">
+              <div className="w-full rounded-xl bg-fill-bg-strong p-4 typo-label-sm text-tx-neutral">
                 {isPureAddition && !reachedCap ? (
                   <>
                     기존에 고른 브랜드는 그대로 두고 브랜드만 추가돼요. 남은
@@ -576,7 +576,7 @@ export default function InterestBrandModal({
                   type="button"
                   onClick={() => setShowStartConfirm(false)}
                   disabled={isSaving}
-                  className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] type-title-medium text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
+                  className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
                 >
                   취소
                 </button>
@@ -584,7 +584,7 @@ export default function InterestBrandModal({
                   type="button"
                   onClick={handleConfirmStart}
                   disabled={isSaving}
-                  className="h-[46px] flex-1 rounded-md bg-fill-primary type-title-medium text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-[46px] flex-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSaving
                     ? "저장 중..."

@@ -204,10 +204,10 @@ export default function OnboardingTour() {
           <div className="flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]">
             <img src={sparkleIcon} alt="" className="h-11 w-11" />
             <div className="flex flex-col items-center gap-2">
-              <h3 className="type-title-xlarge text-tx-strong">
+              <h3 className="typo-title-xl text-tx-strong">
                 이제 준비가 끝났어요!
               </h3>
-              <p className="text-center type-body-small break-keep text-tx-neutral">
+              <p className="text-center typo-body-sm break-keep text-tx-neutral">
                 사용법이 헷갈리면 왼쪽 아래 가이드에서
                 <br />
                 투어를 다시 볼 수 있어요.
@@ -216,7 +216,7 @@ export default function OnboardingTour() {
             <button
               type="button"
               onClick={closeOnboardingTour}
-              className="flex h-[46px] w-full items-center justify-center gap-1 rounded-md bg-fill-primary type-title-medium text-tx-inverse"
+              className="flex h-[46px] w-full items-center justify-center gap-1 rounded-md bg-fill-primary typo-title-md text-tx-inverse"
             >
               FEDIT 시작하기
             </button>
@@ -294,15 +294,15 @@ export default function OnboardingTour() {
           style={arrowStyle}
         />
 
-        <span className="type-title-small text-tx-assistive">
+        <span className="typo-title-sm text-tx-assistive">
           STEP {step + 1}/{steps.length}
         </span>
 
         <div className="flex flex-col gap-2">
-          <h3 className="type-title-large break-keep text-data-blue">
+          <h3 className="typo-title-lg break-keep text-data-blue">
             {current.title}
           </h3>
-          <p className="type-body-small break-keep text-tx-neutral">
+          <p className="typo-body-sm break-keep text-tx-neutral">
             {current.description}
           </p>
         </div>
@@ -324,7 +324,7 @@ export default function OnboardingTour() {
           <button
             type="button"
             onClick={closeOnboardingTour}
-            className="flex items-center gap-1 px-2 h-7 rounded-pill type-body-small text-tx-default"
+            className="flex items-center gap-1 px-2 h-7 rounded-pill typo-body-sm text-tx-default"
           >
             건너뛰기
           </button>
@@ -333,7 +333,7 @@ export default function OnboardingTour() {
               <button
                 type="button"
                 onClick={handlePrev}
-                className="type-body-small text-tx-assistive"
+                className="typo-body-sm text-tx-assistive"
               >
                 이전
               </button>
@@ -341,7 +341,7 @@ export default function OnboardingTour() {
             <button
               type="button"
               onClick={handleNext}
-              className="flex h-[34px] w-[50px] items-center justify-center gap-1.5 rounded-md bg-fill-primary type-body-small text-tx-inverse"
+              className="flex h-[34px] w-[50px] items-center justify-center gap-1.5 rounded-md bg-fill-primary typo-body-sm text-tx-inverse"
             >
               {isLast ? "완료" : "다음"}
             </button>

@@ -22,7 +22,7 @@ export default function FilterTabs({ tabs, active, onChange }: Props) {
               key={label}
               onClick={() => onChange(label)}
               className={[
-                "flex shrink-0 items-center justify-center gap-1 pb-2 text-base font-semibold leading-[1.5] tracking-[-0.08px] whitespace-nowrap transition-colors",
+                "flex shrink-0 items-center justify-center gap-1 pb-2 typo-title-md whitespace-nowrap transition-colors",
                 isActive
                   ? "border-b-2 border-tx-neutral text-[#0B0E0F]"
                   : "border-b-2 border-transparent text-tx-alt",
@@ -48,7 +48,7 @@ export default function FilterTabs({ tabs, active, onChange }: Props) {
           onClick={() => resetFilter()}
           className="flex h-[18px] shrink-0 items-center gap-1 rounded-full"
         >
-          <span className="text-xs font-medium leading-[1.33] text-tx-default">초기화</span>
+          <span className="typo-body-xs text-tx-default">초기화</span>
           <img src={forwardMedia18Icon} alt="" className="size-[18px] shrink-0" />
         </button>
       </section>

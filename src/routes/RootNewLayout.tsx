@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import Sidebar from "@/components/common/Sidebar";
 import { AGENT_TAB, useChatStore } from "@/stores/ChatStore";
@@ -42,10 +42,14 @@ import { GetBrandPicks } from "@/apis/AnalysisAPI";
 import { GetMe } from "@/apis/AuthAPI";
 import { useFeatureReleased } from "@/lib/features";
 import { useProductStore } from "@/stores/ProductStore";
+import { useProductDetailHistory } from "@/lib/useDetailHistory";
 
 function RootNewLayout() {
-  const { isAgentOpen, activeConversationId, openAgent, closeAgent } =
+  const { isAgentOpen, activeConversationId, openAgent, closeAgent, pendingConversationId } =
     useChatStore((s) => s);
+  // 패널을 닫아 둔 사이(또는 다른 화면에서) 답변이 도착하면 런처에 배지 — 패널을 열면 지운다
+  const [hasUnreadAnswer, setHasUnreadAnswer] = useState(false);
+  const prevPending = useRef<string | null>(pendingConversationId);
   const {
     settingsModalTab,
     isInterestBrandModalOpen,
@@ -57,6 +61,15 @@ function RootNewLayout() {
   const selectedTab = useFilterStore((s) => s.selectedTab);
   // 사이드바 "FEDI Agent" — 전체화면 챗봇. 이 화면에서는 플로팅 버튼을 숨긴다.
   const isAgentPage = selectedTab === AGENT_TAB;
+  useEffect(() => {
+    const was = prevPending.current;
+    prevPending.current = pendingConversationId;
+    // 응답 대기가 끝났는데(답변 도착) 패널이 닫혀 있고 전체화면 Agent도 아니면 배지
+    if (was && !pendingConversationId && !isAgentOpen && !isAgentPage) setHasUnreadAnswer(true);
+  }, [pendingConversationId, isAgentOpen, isAgentPage]);
+  useEffect(() => {
+    if (isAgentOpen || isAgentPage) setHasUnreadAnswer(false);
+  }, [isAgentOpen, isAgentPage]);
   const isReleased = useFeatureReleased();
   const notice = useUIStore((s) => s.notice);
   // 요금제 미리보기(?simulatePlan=) 중이면 화면 왼쪽 아래에 표시 — 실제 요금제로 착각하지 않게
@@ -95,6 +108,9 @@ function RootNewLayout() {
   useEffect(() => {
     if (!isCurrentTabReleased) useFilterStore.getState().setSelectedTab("실시간 랭킹");
   }, [isCurrentTabReleased]);
+
+  // 상품 상세에서 뒤로 가기(옆으로 밀기)를 하면 상세만 닫히게
+  useProductDetailHistory();
 
   // 공유 링크(/?product=상품코드)로 들어오면 그 상품 상세를 바로 띄우고,
   // 새로고침 때 다시 뜨지 않게 주소에서 파라미터를 지운다
@@ -383,19 +399,26 @@ function RootNewLayout() {
             onClose={closeAgent}
           />
         )}
-        {/* chat/launcher — 48px 원, #242628(호버 #0B0E0F), 그림자 0 2 8 rgba(0,0,0,0.08)(누름 0 2 4),
+        {/* chat/launcher — 48px 원 (Show badge: 패널을 닫아 둔 사이 답변이 도착하면 초록 점), #242628(호버 #0B0E0F), 그림자 0 2 8 rgba(0,0,0,0.08)(누름 0 2 4),
             닫힘: FEDI Agent 아이콘 / 열림: 닫기 아이콘(28px 흰색) */}
         <button
           onClick={() => (isAgentOpen ? closeAgent() : openAgent())}
           title="FEDI Agent (베타 테스트 중)"
           aria-label={isAgentOpen ? "챗봇 닫기" : "챗봇 열기"}
-          className="flex items-center justify-center transition-colors rounded-full size-12 bg-[#242628] shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#0B0E0F] active:bg-[#242628] active:shadow-[0_2px_4px_0_rgba(0,0,0,0.08)]"
+          className="relative flex items-center justify-center transition-colors rounded-full size-12 bg-[#242628] shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#0B0E0F] active:bg-[#242628] active:shadow-[0_2px_4px_0_rgba(0,0,0,0.08)]"
         >
           <img
             src={isAgentOpen ? cancel28WhiteIcon : fediAgentFilledIcon}
             alt=""
             className="size-7"
           />
+          {/* Badge — 피그마 10021-24114: 10px #6BE016 원 + 바깥 2px 흰 테두리, 런처 기준 왼쪽 33·위 3 */}
+          {hasUnreadAnswer && !isAgentOpen && (
+            <span
+              aria-label="확인하지 않은 답변"
+              className="absolute left-[31px] top-px size-[14px] rounded-full border-2 border-white bg-[#6BE016]"
+            />
+          )}
         </button>
       </div>
 
@@ -403,7 +426,7 @@ function RootNewLayout() {
         <div
           role="status"
           // 관심 브랜드 창 등 모달 위에도 보이게(모달 z-[9999]보다 위)
-          className="fixed z-[10001] bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111214] text-white text-[14px] font-medium shadow-[0_6px_18px_0_rgba(0,0,0,0.22)]"
+          className="fixed z-[10001] bottom-24 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111214] text-white typo-body-sm shadow-[0_6px_18px_0_rgba(0,0,0,0.22)]"
         >
           <Icon icon="ph:hourglass-medium" className="w-4 h-4" />
           {notice}
@@ -411,7 +434,7 @@ function RootNewLayout() {
       )}
 
       {simulated && (
-        <div className="fixed bottom-4 left-4 z-[10002] flex items-center gap-2 rounded-full bg-[#FFB020] px-3 py-1.5 text-[12.5px] font-semibold text-[#2A1A00] shadow-[0_4px_12px_rgba(0,0,0,0.18)]">
+        <div className="fixed bottom-4 left-4 z-[10002] flex items-center gap-2 rounded-full bg-[#FFB020] px-3 py-1.5 typo-title-xs text-[#2A1A00] shadow-[0_4px_12px_rgba(0,0,0,0.18)]">
           <Icon icon="ph:eye" className="h-4 w-4" />
           요금제 미리보기 · {SIMULATE_PLAN_PARAM}
           <button type="button" onClick={exitSimulation} className="rounded-full bg-black/10 px-2 py-0.5 hover:bg-black/20">

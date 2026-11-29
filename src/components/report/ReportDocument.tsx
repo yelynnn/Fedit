@@ -19,11 +19,11 @@ const isLight = (hex: string) => {
 function SectionHead({ no, s }: { no: number; s: { eyebrow: string; title: string; desc?: string } }) {
   return (
     <div className="mb-3 flex flex-col gap-1">
-      <p className="text-[10.5px] font-semibold tracking-[0.12em] text-[#8A8C8E]">
+      <p className="typo-title-xs text-[#8A8C8E]">
         {String(no).padStart(2, "0")} · {s.eyebrow}
       </p>
-      <h3 className="text-[16px] font-bold leading-snug text-[#111]">{s.title}</h3>
-      {s.desc && <p className="text-[12.5px] leading-[1.65] break-keep text-[#5A5C5E]">{s.desc}</p>}
+      <h3 className="typo-title-md text-[#111]">{s.title}</h3>
+      {s.desc && <p className="typo-label-xs break-keep text-[#5A5C5E]">{s.desc}</p>}
     </div>
   );
 }
@@ -35,7 +35,7 @@ function Segment({ seg }: { seg: ReportSegment }) {
   const show = seg.pct >= (seg.name ? 12 : 8);
   return (
     <div
-      className={`flex h-full items-center overflow-hidden whitespace-nowrap px-1.5 text-[10.5px] ${light ? "text-[#2A2C2E]" : "text-white"}`}
+      className={`flex h-full items-center overflow-hidden whitespace-nowrap px-1.5 typo-label-xs ${light ? "text-[#2A2C2E]" : "text-white"}`}
       style={{ width: `${seg.pct}%`, background: bg, boxShadow: bg === "#FFFFFF" ? "inset 0 0 0 1px #E3E4E5" : undefined }}
       title={text}
     >
@@ -55,11 +55,11 @@ function StackRows({ rows }: { rows: ReportStackRow[] }) {
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[92px_1fr] items-center gap-3">
           <div className="leading-tight">
-            <p className={`text-[12.5px] ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
+            <p className={`typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
               {r.label}
-              {r.own && <span className="ml-1 text-[10.5px] font-semibold text-[#1F7A4A]">자사</span>}
+              {r.own && <span className="ml-1 typo-title-xs text-[#1F7A4A]">자사</span>}
             </p>
-            {r.sub && <p className="text-[10.5px] text-[#8A8C8E]">{r.sub}</p>}
+            {r.sub && <p className="typo-label-xs text-[#8A8C8E]">{r.sub}</p>}
           </div>
           <div className="flex h-6 overflow-hidden rounded-[4px] border border-[#E3E4E5]">
             {r.segments.map((seg, i) => (
@@ -89,12 +89,12 @@ function BarRows({ rows, swatches, muted }: { rows: ReportBarRow[]; swatches?: b
               </span>
             )}
             <span className="min-w-0 leading-tight">
-              <span className={`block text-[10.5px] ${r.own ? "font-semibold text-[#3566C4]" : "text-[#8A8C8E]"}`}>{r.brand}</span>
-              <span className={`block text-[12px] break-keep ${r.own ? "font-bold text-[#111]" : "text-[#2A2C2E]"}`}>{r.label}</span>
+              <span className={`block typo-label-xs ${r.own ? "font-semibold text-[#3566C4]" : "text-[#8A8C8E]"}`}>{r.brand}</span>
+              <span className={`block typo-label-xs break-keep ${r.own ? "font-bold text-[#111]" : "text-[#2A2C2E]"}`}>{r.label}</span>
             </span>
           </span>
         ) : (
-          <span className={`flex min-w-0 items-center gap-2 text-[12.5px] ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
+          <span className={`flex min-w-0 items-center gap-2 typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
             {swatches && r.hex && (
               <span className="h-3 w-3 shrink-0 rounded-[3px] border border-black/10" style={{ background: r.hex }} />
             )}
@@ -119,7 +119,7 @@ function BarRows({ rows, swatches, muted }: { rows: ReportBarRow[]; swatches?: b
                 style={{ width: `${(r.value / max) * 100}%`, background: r.own ? "#3566C4" : muted ? "#B3B6B8" : "#3566C4" }}
               />
             </span>
-            <span className={`text-right text-[12px] tabular-nums ${r.own ? "font-bold text-[#111]" : "text-[#5A5C5E]"}`}>{r.display}</span>
+            <span className={`text-right typo-label-xs tabular-nums ${r.own ? "font-bold text-[#111]" : "text-[#5A5C5E]"}`}>{r.display}</span>
           </div>
         );
       })}
@@ -134,16 +134,16 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
       {part !== "tail" && (
       <>
       <div className="report-block">
-        <p className="mb-2 text-[13px] font-semibold text-[#111]">{s.brandsTitle}</p>
+        <p className="mb-2 typo-title-sm text-[#111]">{s.brandsTitle}</p>
         <BarRows rows={s.brands} />
-        <p className="mt-3 text-[12.5px] leading-[1.7] break-keep text-[#3D3F41]">{s.paragraph}</p>
+        <p className="mt-3 typo-label-xs break-keep text-[#3D3F41]">{s.paragraph}</p>
       </div>
 
       <div className="report-block">
-        <p className="mb-2 text-[13px] font-semibold text-[#111]">상의 종류별 구매율과 선호 키워드</p>
-        <table className="w-full border-collapse text-[12px]">
+        <p className="mb-2 typo-title-sm text-[#111]">상의 종류별 구매율과 선호 키워드</p>
+        <table className="w-full border-collapse typo-label-xs">
           <thead>
-            <tr className="border-y border-[#DADCDD] text-left text-[11px] text-[#8A8C8E]">
+            <tr className="border-y border-[#DADCDD] text-left typo-label-xs text-[#8A8C8E]">
               <th className="w-[84px] py-1.5 font-medium">종류</th>
               <th className="w-[64px] py-1.5 text-right font-medium">구매자%</th>
               <th className="py-1.5 pl-4 font-medium">상품명에 많이 나온 특징</th>
@@ -166,7 +166,7 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
       {part !== "head" && (
       <>
       <div className="report-block">
-        <p className="mb-2 text-[13px] font-semibold text-[#111]">많이 산 상의 TOP {s.top.length}</p>
+        <p className="mb-2 typo-title-sm text-[#111]">많이 산 상의 TOP {s.top.length}</p>
         {/* 한 줄 5개 작은 카드 — 사진 + 순위·브랜드·상품·종류·별점·가격·구매자 */}
         <div className="grid grid-cols-5 gap-2.5">
           {s.top.map((t) => (
@@ -179,21 +179,21 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
             >
               <div className="relative aspect-[5/6] bg-[#F3F3F3]">
                 {t.img && <img src={t.img} alt={t.name} className="h-full w-full object-cover" loading="lazy" referrerPolicy="no-referrer" />}
-                <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-[#111] px-1.5 py-px text-[10.5px] font-bold text-white">
+                <span className="absolute left-1.5 top-1.5 rounded-[3px] bg-[#111] px-1.5 py-px typo-title-xs text-white">
                   {t.rank}
                 </span>
               </div>
               <div className="flex flex-1 flex-col gap-0.5 px-2 py-1.5">
-                <p className="truncate text-[10.5px] text-[#8A8C8E]">{t.brand}</p>
-                <p className="line-clamp-2 min-h-[30px] text-[11.5px] font-medium leading-[1.3] text-[#111]" title={t.name}>
+                <p className="truncate typo-label-xs text-[#8A8C8E]">{t.brand}</p>
+                <p className="line-clamp-2 min-h-[30px] typo-body-xs text-[#111]" title={t.name}>
                   {t.name}
                 </p>
-                <p className="truncate text-[10.5px] text-[#8A8C8E]">
+                <p className="truncate typo-label-xs text-[#8A8C8E]">
                   {t.type} · ★{t.rating}
                 </p>
                 <p className="flex items-baseline justify-between gap-1 whitespace-nowrap">
-                  <span className="text-[10.5px] tabular-nums text-[#5A5C5E]">{t.price}</span>
-                  <span className="text-[11.5px] font-bold text-[#3566C4]">구매 {t.buyers}명</span>
+                  <span className="typo-label-xs tabular-nums text-[#5A5C5E]">{t.price}</span>
+                  <span className="typo-title-xs text-[#3566C4]">구매 {t.buyers}명</span>
                 </p>
               </div>
             </a>
@@ -202,18 +202,18 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
       </div>
 
       <div className="report-block">
-        <p className="mb-2 text-[13px] font-semibold text-[#111]">리뷰 샘플 — 재구매가 많은 상의의 공통 언어</p>
+        <p className="mb-2 typo-title-sm text-[#111]">리뷰 샘플 — 재구매가 많은 상의의 공통 언어</p>
         <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
           {s.reviews.map((r) => (
             <div
               key={r.product}
               className={`border-l-[3px] bg-[#FAFAFA] px-3 py-2 ${r.tone === "good" ? "border-[#3566C4]" : "border-[#D2691E]"}`}
             >
-              <p className="text-[11.5px]">
+              <p className="typo-label-xs">
                 <b className="font-semibold text-[#111]">{r.product}</b>
                 <span className="ml-1.5 text-[#8A8C8E]">{r.meta}</span>
               </p>
-              <p className="mt-1 text-[12px] leading-[1.6] break-keep text-[#3D3F41]">“{r.quote}”</p>
+              <p className="mt-1 typo-label-xs break-keep text-[#3D3F41]">“{r.quote}”</p>
             </div>
           ))}
         </div>
@@ -230,7 +230,7 @@ function SectionBody({ s }: { s: ReportSection }) {
       return (
         <>
           {s.legend && (
-            <div className="mb-2.5 flex flex-wrap gap-3 text-[11px] text-[#5A5C5E]">
+            <div className="mb-2.5 flex flex-wrap gap-3 typo-label-xs text-[#5A5C5E]">
               {s.legend.map((l) => (
                 <span key={l.label} className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-[2px] border border-black/5" style={{ background: l.hex }} />
@@ -240,7 +240,7 @@ function SectionBody({ s }: { s: ReportSection }) {
             </div>
           )}
           <StackRows rows={s.rows} />
-          {s.note && <p className="mt-2 text-[11px] text-[#8A8C8E]">{s.note}</p>}
+          {s.note && <p className="mt-2 typo-label-xs text-[#8A8C8E]">{s.note}</p>}
         </>
       );
     case "bars":
@@ -252,8 +252,8 @@ function SectionBody({ s }: { s: ReportSection }) {
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {s.columns.map((c) => (
             <div key={c.platform} className="rounded-md border border-[#E3E4E5] px-3 py-2.5">
-              <p className="mb-1.5 text-[11px] font-semibold text-[#8A8C8E]">{c.platform}</p>
-              <ol className="flex flex-col gap-1 text-[12.5px]">
+              <p className="mb-1.5 typo-title-xs text-[#8A8C8E]">{c.platform}</p>
+              <ol className="flex flex-col gap-1 typo-label-xs">
                 {c.items.map((it, i) => (
                   <li key={it.text} className={it.hl ? "font-bold text-[#111]" : "text-[#3D3F41]"}>
                     <span className="mr-1.5 tabular-nums text-[#A1A3A5]">{i + 1}</span>
@@ -279,15 +279,15 @@ function LockedCard({ onUpgrade }: { onUpgrade: () => void }) {
         <Icon icon="ph:lock-simple-fill" className="h-5 w-5 text-[#242628]" />
       </span>
       <div className="flex flex-col gap-1">
-        <p className="text-[16px] font-bold text-[#111]">전체 리포트는 Pro부터 볼 수 있어요</p>
-        <p className="text-[12.5px] leading-[1.6] break-keep text-[#5A5C5E]">
+        <p className="typo-title-md text-[#111]">전체 리포트는 Pro부터 볼 수 있어요</p>
+        <p className="typo-label-xs break-keep text-[#5A5C5E]">
           많이 산 상품 TOP 10, 리뷰, 전년 히트 상품, 시장 검색어까지 모두 열려요.
         </p>
       </div>
       <button
         type="button"
         onClick={onUpgrade}
-        className="h-[40px] w-full rounded-md bg-fill-primary text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+        className="h-[40px] w-full rounded-md bg-fill-primary typo-title-sm text-tx-inverse hover:opacity-90"
       >
         전체 보기
       </button>
@@ -325,14 +325,14 @@ export function ReportDocument({
       className="relative mx-auto w-full max-w-[820px] border border-[#E3E4E5] bg-white px-10 py-9"
     >
       {example && (
-        <span className="absolute right-10 top-9 rounded-[3px] border border-[#DADCDD] px-1.5 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] text-[#8A8C8E]">
+        <span className="absolute right-10 top-9 rounded-[3px] border border-[#DADCDD] px-1.5 py-0.5 typo-title-xs text-[#8A8C8E]">
           예시 리포트
         </span>
       )}
       <header className="report-block border-b-2 border-[#111] pb-4">
-        <p className="text-[10.5px] font-semibold tracking-[0.14em] text-[#1F7A4A]">{report.eyebrow}</p>
-        <h1 className="mt-1.5 text-[24px] font-bold tracking-[-0.01em] text-[#111]">{report.title}</h1>
-        <dl className="mt-3 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1 text-[12px]">
+        <p className="typo-title-xs text-[#1F7A4A]">{report.eyebrow}</p>
+        <h1 className="mt-1.5 typo-headline text-[#111]">{report.title}</h1>
+        <dl className="mt-3 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1 typo-label-xs">
           <dt className="text-[#8A8C8E]">발행</dt>
           <dd className="text-[#3D3F41]">{report.publishedAt}</dd>
           <dt className="text-[#8A8C8E]">대상</dt>
@@ -345,10 +345,10 @@ export function ReportDocument({
       </header>
 
       <section className="report-block mt-5 bg-[#F6F7F7] px-5 py-4">
-        <p className="mb-2 text-[12px] font-bold text-[#111]">핵심 요약</p>
+        <p className="mb-2 typo-title-xs text-[#111]">핵심 요약</p>
         <ol className="flex flex-col gap-1.5">
           {report.summary.map((t, i) => (
-            <li key={t} className="flex gap-2 text-[12.5px] leading-[1.6] break-keep text-[#2A2C2E]">
+            <li key={t} className="flex gap-2 typo-label-xs break-keep text-[#2A2C2E]">
               <span className="w-4 shrink-0 font-semibold tabular-nums text-[#1F7A4A]">{i + 1}</span>
               {t}
             </li>
@@ -375,7 +375,7 @@ export function ReportDocument({
         </div>
       )}
 
-      <footer className="mt-8 flex items-center justify-between border-t border-[#E3E4E5] pt-3 text-[10.5px] text-[#A1A3A5]">
+      <footer className="mt-8 flex items-center justify-between border-t border-[#E3E4E5] pt-3 typo-label-xs text-[#A1A3A5]">
         <span>FEDIT · {example ? "예시 리포트" : `${report.ownBrand} 계정 전용 리포트`}</span>
         <span>{report.publishedAt} 발행</span>
       </footer>

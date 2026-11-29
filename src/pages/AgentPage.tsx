@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { useChatAutoScroll } from "@/lib/useChatAutoScroll";
+import ScrollDownFab from "@/components/agent/ScrollDownFab";
 import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import AgentThread from "@/components/agent/AgentThread";
@@ -138,7 +140,7 @@ function Composer({
         }}
         disabled={disabled}
         placeholder={placeholder}
-        className={`w-full resize-none bg-transparent caret-[#56585A] text-[16px] font-medium leading-[1.5] tracking-[-0.08px] text-[#3D3F41] outline-none placeholder:text-[#A1A3A5] disabled:cursor-not-allowed ${
+        className={`w-full resize-none bg-transparent caret-[#56585A] typo-body-md text-[#3D3F41] outline-none placeholder:text-[#A1A3A5] disabled:cursor-not-allowed ${
           tall ? "min-h-[50px]" : "min-h-[24px]"
         }`}
       />
@@ -183,7 +185,7 @@ function DateDivider({ at }: { at: number }) {
   return (
     <div className="relative flex justify-center my-2">
       <div className="absolute inset-x-0 top-1/2 h-px bg-[#EAEAEA]" />
-      <span className="relative px-6 py-1 text-[13px] text-[#6F7173] bg-white border border-[#E6E6E6] rounded-full">
+      <span className="relative px-6 py-1 typo-label-sm text-[#6F7173] bg-white border border-[#E6E6E6] rounded-full">
         {label}
       </span>
     </div>
@@ -222,6 +224,7 @@ function ConversationView({
     suggestions,
     send,
     stop,
+    retry,
   } = useAgentConversation(conversationId);
 
   const [input, setInput] = useState("");
@@ -229,6 +232,13 @@ function ConversationView({
   const [editingTitle, setEditingTitle] = useState(false);
   const [titleDraft, setTitleDraft] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  // 위로 올려 보고 있으면 '맨 아래로' FAB(피그마 10021-24235)
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [scrolledUp, setScrolledUp] = useState(false);
+  const onThreadScroll = () => {
+    const el = scrollAreaRef.current;
+    if (el) setScrolledUp(el.scrollHeight - el.scrollTop - el.clientHeight > 24);
+  };
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -241,9 +251,15 @@ function ConversationView({
   }, [isLockedPlan]);
   const title = conv?.title ?? "새 대화";
 
+  const scrollThreadToBottom = useCallback((smooth: boolean) => {
+    const el = scrollAreaRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+  }, []);
+  useChatAutoScroll(conversationId, messages.length, isLoading, scrollThreadToBottom);
+  // 답변이 아래에 붙어 화면 밖으로 길어지면 스크롤하지 않아도 FAB를 띄운다
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [conv?.messages, isLoading]);
+    requestAnimationFrame(onThreadScroll);
+  });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -307,7 +323,7 @@ function ConversationView({
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) commitTitle();
                 if (e.key === "Escape") setEditingTitle(false);
               }}
-              className="w-full max-w-[480px] text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41] outline-none border-b border-[#A1A3A5] bg-transparent"
+              className="w-full max-w-[480px] typo-title-sm text-[#3D3F41] outline-none border-b border-[#A1A3A5] bg-transparent"
             />
           ) : (
             <button
@@ -318,7 +334,7 @@ function ConversationView({
                 setEditingTitle(true);
               }}
               title={isEmpty ? undefined : "더블클릭으로 제목 수정"}
-              className="block max-w-full text-left truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#3D3F41]"
+              className="block max-w-full text-left truncate typo-title-sm text-[#3D3F41]"
             >
               {title}
             </button>
@@ -334,7 +350,7 @@ function ConversationView({
             onClick={() => setMenuOpen((v) => !v)}
           />
           {menuOpen && (
-            <div className="absolute right-0 top-11 z-30 w-44 p-1.5 bg-white border border-line-divider rounded-xl shadow-xl text-[14px] text-[#242628]">
+            <div className="absolute right-0 top-11 z-30 w-44 p-1.5 bg-white border border-line-divider rounded-xl shadow-xl typo-label-sm text-[#242628]">
               <button
                 type="button"
                 onClick={() => {
@@ -401,14 +417,14 @@ function ConversationView({
           {/* Hero — 최대 760px, 간격 20px: 3D 로고 · 제목 24px·600 · 입력창 + 안내 문구 */}
           <div className="flex flex-col items-center w-full max-w-[760px] gap-5">
             <AgentHeroLogo />
-            <h1 className="max-w-full truncate text-center text-[24px] font-semibold leading-[1.33] tracking-[-0.48px] text-[#0B0E0F]">
+            <h1 className="max-w-full truncate text-center typo-headline text-[#0B0E0F]">
               어떤 패션 기획을 진행할까요?
             </h1>
             {isLockedPlan && (
               <button
                 type="button"
                 onClick={() => setIntroOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF0FF] px-3 py-1.5 text-[13px] font-semibold text-[#4F46E5] hover:bg-[#E3E5FF]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF0FF] px-3 py-1.5 typo-title-sm text-[#4F46E5] hover:bg-[#E3E5FF]"
               >
                 <SparkIcon size={14} color="currentColor" />
                 FEDI Agent 알아보기 · 예시 답변 보기
@@ -427,7 +443,7 @@ function ConversationView({
                 tall
                 textareaRef={composerRef}
               />
-              <p className="w-full text-center text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+              <p className="w-full text-center typo-body-xs text-[#A1A3A5]">
                 출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을 확인해주세요.
               </p>
             </div>
@@ -437,7 +453,7 @@ function ConversationView({
           <div className="flex flex-col w-full max-w-[760px] gap-4">
             <div className="flex items-center gap-2">
               <img src={sparkle20Icon} alt="" className="size-5 shrink-0" />
-              <span className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+              <span className="typo-body-sm text-[#6F7173]">
                 템플릿으로 시작하기
               </span>
             </div>
@@ -454,10 +470,10 @@ function ConversationView({
                   // 카드 — 흰 배경, 1px #E4E4E4, 둥글기 12px, 여백 20px, 제목·설명 사이 6px
                   className="flex flex-col items-start self-start gap-[6px] p-5 text-left bg-white border border-[#E4E4E4] rounded-lg transition-colors hover:bg-[#F9FAFB] active:bg-[rgba(11,14,15,0.05)] disabled:opacity-50 disabled:pointer-events-none"
                 >
-                  <span className="text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#242628]">
+                  <span className="typo-title-sm text-[#242628]">
                     {t.title}
                   </span>
-                  <span className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">
+                  <span className="typo-body-sm text-[#6F7173]">
                     {t.desc}
                   </span>
                 </button>
@@ -468,8 +484,10 @@ function ConversationView({
       ) : (
         /* 대화 화면 */
         <>
-          <div className="flex-1 overflow-y-auto">
-            <div className="max-w-[860px] mx-auto px-8 py-8 flex flex-col gap-5">
+          <div className="relative flex min-h-0 flex-1 flex-col">
+          <div ref={scrollAreaRef} onScroll={onThreadScroll} className="flex-1 overflow-y-auto">
+            {/* section — RAG 규격의 섹션 측정 폭(서술 본문 560) */}
+            <div className="section max-w-[1148px] mx-auto px-16 pt-10 pb-6 flex flex-col gap-6">
               {isLoadingHistory ? (
                 <LoadingMotion label="대화를 불러오는 중…" className="py-20" />
               ) : (
@@ -481,15 +499,19 @@ function ConversationView({
                     loadingStep={loadingStep}
                     onSend={handleSend}
                     sendDisabled={isBusy || !isEnterprise}
+                    onRetry={retry}
                   />
                 </>
               )}
               <div ref={endRef} />
             </div>
           </div>
+          {scrolledUp && <ScrollDownFab generating={isLoading} onClick={() => scrollThreadToBottom(true)} />}
+          </div>
 
           <div className="flex-shrink-0 bg-white">
-            <div className="max-w-[860px] mx-auto px-8 pb-4">
+            {/* 피그마 9666-79638 Card: 좌우 64, 아래 4 — 입력창 묶음 아래 여백 4px */}
+            <div className="max-w-[1148px] mx-auto px-16 pb-1">
               {/* 연관 질문 */}
               <div className="flex gap-1.5 pt-2 pb-2.5 overflow-x-auto hide-scrollbar">
                 {suggestions.map((s) => (
@@ -498,7 +520,7 @@ function ConversationView({
                     type="button"
                     onClick={() => handleSend(s)}
                     disabled={isBusy || !isEnterprise}
-                    className="flex-none text-[12.5px] px-3 py-[7px] border border-[#E6E6E6] rounded-full bg-white text-[#111] hover:bg-[#F5F5F5] whitespace-nowrap disabled:opacity-50"
+                    className="flex-none typo-label-xs px-3 py-[7px] border border-[#E6E6E6] rounded-full bg-white text-[#111] hover:bg-[#F5F5F5] whitespace-nowrap disabled:opacity-50"
                   >
                     {s}
                   </button>
@@ -514,7 +536,7 @@ function ConversationView({
                 generating={isLoading}
                 onStop={stop}
               />
-              <p className="mt-2 text-center text-[12px] font-medium leading-[1.33] text-[#A1A3A5]">
+              <p className="mt-2 text-center typo-body-xs text-[#A1A3A5]">
                 출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을
                 확인해주세요.
               </p>

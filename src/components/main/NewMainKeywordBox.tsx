@@ -134,7 +134,7 @@ function NewMainKeywordBox({
                   : "w-6"
               }`}
             />
-            <h3 className="text-base font-semibold leading-6">
+            <h3 className="typo-title-md">
               {title} 키워드
             </h3>
           </div>
@@ -159,7 +159,7 @@ function NewMainKeywordBox({
                     className="absolute z-50 flex flex-col items-center justify-center gap-2.5 rounded-lg bg-[rgba(0,0,0,0.75)] px-2 py-1 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
                     style={{ left: 8, top: 27 }}
                   >
-                    <span className="text-center type-body-xsmall whitespace-nowrap text-tx-inverse">
+                    <span className="text-center typo-body-xs whitespace-nowrap text-tx-inverse">
                       네이버는 상승률을 제공하지 않아 키워드만 표시돼요
                     </span>
                   </div>
@@ -171,14 +171,14 @@ function NewMainKeywordBox({
 
         {isMonthly && (
           <div className="flex items-center gap-3">
-            <p className="text-sm font-semibold text-tx-neutral">
+            <p className="typo-title-sm text-tx-neutral">
               {title} 월간 랭킹
             </p>
             <div
               onClick={() => setIsModalOpen(true)}
               className="flex items-center gap-1 cursor-pointer select-none"
             >
-              <span className="text-base font-semibold text-tx-neutral">
+              <span className="typo-title-md text-tx-neutral">
                 {formatMonth(selectedMonth)}
               </span>
               <Icon
@@ -203,7 +203,7 @@ function NewMainKeywordBox({
               <button
                 key={cat.category}
                 onClick={() => setSelectedCategory(cat.category)}
-                className={`relative pb-2 text-base font-semibold transition-colors duration-200 
+                className={`relative pb-2 typo-title-md transition-colors duration-200 
                 ${
                   selectedCategory === cat.category
                     ? "text-tx-alt after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-[#56585A]"
@@ -220,7 +220,7 @@ function NewMainKeywordBox({
             잠시 주석 처리. 남성 탭이 나중에 별도 데이터를 받게 되면 그때 이
             자리에 맞는 배너로 다시 쓸 수 있다. */}
         {/* {audienceType === "kids" && !isMonthly && (
-          <div className="flex items-center justify-center w-full gap-6 py-3 mb-5 text-sm font-semibold border-b text-tx-neutral border-line-alt">
+          <div className="flex items-center justify-center w-full gap-6 py-3 mb-5 typo-title-sm border-b text-tx-neutral border-line-alt">
             출산육아 / 키즈 키워드
           </div>
         )} */}
@@ -250,23 +250,23 @@ function NewMainKeywordBox({
                 >
                   {isMonthly && hoveredIdx === item.idx && (
                     <div className="absolute left-full top-1/2 -translate-y-1/2 ml-3 bg-fill-primary text-white px-3 py-[6px] rounded-lg shadow-lg min-w-max max-w-50 whitespace-normal break-words z-50">
-                      <span className="text-sm leading-5">{keywordText}</span>
+                      <span className="typo-label-sm">{keywordText}</span>
                       <div className="absolute left-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-6 border-b-6 border-r-6 border-t-transparent border-b-transparent border-r-[#2E2E2E]"></div>
                     </div>
                   )}
                   <div className="flex items-center w-full gap-4">
                     <span
-                      className={`w-6 shrink-0 text-center text-base font-semibold leading-[1.5] tracking-[-0.08px] ${item.idx <= 3 ? "text-data-blue" : "text-tx-alt"}`}
+                      className={`w-6 shrink-0 text-center typo-title-md ${item.idx <= 3 ? "text-data-blue" : "text-tx-alt"}`}
                     >
                       {item.idx}
                     </span>
                     <div className="flex flex-col w-full min-w-0">
                       {brand && (
-                        <span className="text-sm text-tx-alt font-semibold mb-[2px]">
+                        <span className="typo-title-sm text-tx-alt mb-[2px]">
                           {brand}
                         </span>
                       )}
-                      <span className="truncate text-sm font-medium leading-[1.43] tracking-[-0.07px] text-tx-default">
+                      <span className="truncate typo-body-sm text-tx-default">
                         {keywordText}
                       </span>
                     </div>
@@ -300,7 +300,7 @@ function NewMainKeywordBox({
                     <button
                       type="button"
                       onClick={() => openSettingsModal("구독")}
-                      className="type-title-small absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-pill text-tx-inverse"
+                      className="typo-title-sm absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-pill text-tx-inverse"
                       style={{
                         display: "flex",
                         padding: "8px 12px",

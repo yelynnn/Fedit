@@ -35,9 +35,9 @@ export default function DetailItem({ title, content, itemcode }: DetailItemProps
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm text-tx-alt font-semibold">{title}</span>
+      <span className="typo-title-sm text-tx-alt">{title}</span>
       <div className="flex items-start justify-between py-3 px-2 bg-fill-bg-strong rounded-lg border border-surface-base">
-        <span className="text-sm font-semibold text-tx-default break-words flex-1 mr-1">
+        <span className="typo-title-sm text-tx-default break-words flex-1 mr-1">
           {displayContent || "-"}
         </span>
         <div className="flex items-center gap-2 flex-shrink-0 pt-0.5">

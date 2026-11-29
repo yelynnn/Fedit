@@ -16,7 +16,7 @@ function TechContainer({ title, content }: SubContainerProps) {
         isAI ? "md:translate-x-12" : "md:-translate-x-5 md:translate-y-9",
       ].join(" ")}
     >
-      <div className="rounded-md sm:text-2xl font-semibold flex items-center justify-center py-2 text-white px-16 md:px-7 w-fit bg-[rgba(255,255,255,0.15)]">
+      <div className="rounded-md sm:typo-headline font-semibold flex items-center justify-center py-2 text-white px-16 md:px-7 w-fit bg-[rgba(255,255,255,0.15)]">
         {title}
       </div>
 
@@ -28,7 +28,7 @@ function TechContainer({ title, content }: SubContainerProps) {
 
       <div className="w-83 sm:w-95 p-[1px] text-center box-border rounded-[12px] bg-gradient-to-r from-[#FFFFFF] to-[#3C40C1] sm:w-95 md:translate-x-15 md:-translate-y-3">
         <div
-          className="flex justify-center items-center px-4 py-4 sm:py-6 rounded-xl bg-[#151515] text-white sm:text-2xl font-semibold leading-6 sm:leading-[36px]"
+          className="flex justify-center items-center px-4 py-4 sm:py-6 rounded-xl bg-[#151515] text-white sm:typo-headline font-semibold leading-6"
           dangerouslySetInnerHTML={{ __html: content }}
         />
       </div>

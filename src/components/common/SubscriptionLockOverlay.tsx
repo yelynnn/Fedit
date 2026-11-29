@@ -50,12 +50,12 @@ export default function SubscriptionLockOverlay() {
             </svg>
           </div>
 
-          <h2 className="text-center type-title-xlarge text-tx-strong">
+          <h2 className="text-center typo-title-xl text-tx-strong">
             전체 분석이 잠겼어요
           </h2>
 
           <div className="flex flex-col justify-center w-full h-10">
-            <p className="text-center type-body-small text-tx-neutral">
+            <p className="text-center typo-body-sm text-tx-neutral">
               {notStarted ? "5일 무료체험을 시작하면" : "멤버십을 시작하면"} 브랜드 지수 · AI 상품 분석 · 전체 랭킹을 <br />
               {notStarted ? "바로 볼 수 있어요." : "다시 볼 수 있어요."}
             </p>
@@ -67,7 +67,7 @@ export default function SubscriptionLockOverlay() {
             type="button"
             onClick={() => (notStarted ? startTrial() : openSettingsModal("구독"))}
             disabled={starting}
-            className="type-title-medium flex h-[46px] w-full items-center justify-center gap-1 rounded-md bg-fill-primary text-tx-inverse disabled:opacity-60"
+            className="typo-title-md flex h-[46px] w-full items-center justify-center gap-1 rounded-md bg-fill-primary text-tx-inverse disabled:opacity-60"
           >
             {notStarted ? (starting ? "시작하는 중…" : "무료체험 시작하기") : "플랜 업그레이드하기"}
           </button>
@@ -75,7 +75,7 @@ export default function SubscriptionLockOverlay() {
           <button
             type="button"
             onClick={() => openSettingsModal("구독")}
-            className="type-title-medium flex h-[46px] w-full items-center justify-center gap-1 text-center text-[#56585A]"
+            className="typo-title-md flex h-[46px] w-full items-center justify-center gap-1 text-center text-[#56585A]"
           >
             자세히 알아보기
           </button>

@@ -49,7 +49,7 @@ function ChartContainer({
       <div
         data-slot="chart"
         data-chart={chartId}
-        className={cn("flex aspect-video justify-center text-xs", className)}
+        className={cn("flex aspect-video justify-center typo-label-xs", className)}
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
@@ -148,7 +148,7 @@ function ChartTooltipContent(props: any) {
   return (
     <div
       className={cn(
-        "border bg-background grid min-w-[8rem] rounded-lg px-2.5 py-1.5 text-xs shadow-xl",
+        "border bg-background grid min-w-[8rem] rounded-lg px-2.5 py-1.5 typo-label-xs shadow-xl",
         className
       )}
     >

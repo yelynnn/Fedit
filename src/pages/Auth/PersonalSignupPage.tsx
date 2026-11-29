@@ -115,13 +115,13 @@ const PersonalSignupPage = () => {
       <main className="flex flex-1 justify-center px-5 pt-[74px] pb-[60px]">
         <section className="w-full max-w-[458px]">
           <div className="mb-[38px]">
-            <h1 className="text-[24px] font-semibold leading-[1.35] tracking-[-0.04em] text-tx-default">
+            <h1 className="typo-headline text-tx-default">
               회원님의 정보에 맞춰
               <br />
               트렌드와 리포트를 최적화해드려요.
             </h1>
 
-            <p className="mt-[8px] text-[15px] font-medium tracking-[-0.03em] text-tx-alt">
+            <p className="mt-[8px] typo-body-md text-tx-alt">
               수집된 데이터를 기반으로 정확한 분석 결과를 제공해요.
             </p>
           </div>
@@ -168,7 +168,7 @@ const PersonalSignupPage = () => {
             <button
               type="button"
               onClick={handlePrev}
-              className="h-[42px] rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[42px] rounded-md border border-line-alt bg-white typo-title-sm text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전
             </button>
@@ -177,7 +177,7 @@ const PersonalSignupPage = () => {
               type="button"
               disabled={!isFormValid}
               onClick={handleNext}
-              className={`h-[42px] rounded-md text-[14px] font-semibold tracking-[-0.03em] transition ${
+              className={`h-[42px] rounded-md typo-title-sm transition ${
                 isFormValid
                   ? "bg-fill-primary text-white hover:bg-[#111111]"
                   : "cursor-not-allowed bg-surface-base text-icon-alt"
@@ -215,7 +215,7 @@ const InputField = ({
 }: InputFieldProps) => {
   return (
     <div>
-      <label className="mb-[8px] block text-[14px] font-semibold tracking-[-0.03em] text-tx-default">
+      <label className="mb-[8px] block typo-title-sm text-tx-default">
         <span className="mr-[2px] text-rising">*</span>
         {label}
       </label>
@@ -226,7 +226,7 @@ const InputField = ({
         onChange={onChange}
         onBlur={onBlur}
         placeholder={placeholder}
-        className={`h-[44px] w-full rounded-[7px] border px-[12px] text-[15px] font-medium tracking-[-0.03em] text-tx-default outline-none transition placeholder:text-tx-assistive ${
+        className={`h-[44px] w-full rounded-[7px] border px-[12px] typo-body-md text-tx-default outline-none transition placeholder:text-tx-assistive ${
           error
             ? "border-rising focus:border-rising"
             : "border-line-alt focus:border-fill-primary"
@@ -234,7 +234,7 @@ const InputField = ({
       />
 
       {error && (
-        <p className="mt-[6px] text-[13px] font-medium tracking-[-0.03em] text-rising">
+        <p className="mt-[6px] typo-body-sm text-rising">
           {error}
         </p>
       )}

@@ -39,8 +39,8 @@ export default function RunwaySeasonSelect() {
         className="flex items-center justify-between w-[300px] min-w-[111px] h-9 px-3 py-[5px] bg-white border border-[#E4E4E4] rounded-md transition-colors hover:bg-[#F9FAFB]"
       >
         <span className="flex items-center gap-9 whitespace-nowrap">
-          <span className="text-[14px] font-medium leading-[1.43] tracking-[-0.07px] text-[#6F7173]">시즌 선택</span>
-          <span className="text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#3D3F41]">
+          <span className="typo-body-sm text-[#6F7173]">시즌 선택</span>
+          <span className="typo-title-md text-[#3D3F41]">
             {selected.label}
           </span>
         </span>
@@ -73,7 +73,7 @@ export default function RunwaySeasonSelect() {
                   setSearchParams(next);
                   showToast(`${season.label} 시즌으로 바꿨어요`);
                 }}
-                className={`flex items-center w-full h-9 p-2 text-left rounded-md text-[14px] leading-[1.43] tracking-[-0.07px] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] ${
+                className={`flex items-center w-full h-9 p-2 text-left rounded-md typo-label-sm transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] ${
                   active ? "font-semibold text-[#242628]" : "font-medium text-[#6F7173]"
                 }`}
               >

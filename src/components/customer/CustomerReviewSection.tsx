@@ -51,19 +51,19 @@ function ReviewRow({ review }: { review: CustomerReview }) {
       <ProductThumb src={review.productImage} className="w-12 h-12" />
       <div className="flex flex-col flex-1 min-w-0 gap-1">
         <div className="flex items-center min-w-0 gap-2">
-          <span className="truncate text-[13px] font-medium text-tx-neutral" title={review.product}>
+          <span className="truncate typo-body-sm text-tx-neutral" title={review.product}>
             {review.product}
           </span>
           {review.grade <= 3 && <NegTag />}
         </div>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-tx-alt">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 typo-label-xs text-tx-alt">
           <Stars grade={review.grade} />
           <span className="font-semibold text-tx-neutral">{review.grade}</span>
         </div>
-        <p className="text-[14px] leading-[1.6] text-tx-default whitespace-pre-line break-words">
+        <p className="typo-label-sm text-tx-default whitespace-pre-line break-words">
           {review.body}
         </p>
-        <p className="text-[12px] text-tx-assistive">{meta}</p>
+        <p className="typo-label-xs text-tx-assistive">{meta}</p>
       </div>
     </li>
   );
@@ -152,7 +152,7 @@ function ReviewListCard({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(o.value)}
-                className={`h-8 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors ${
+                className={`h-8 rounded-full border px-3 typo-body-sm whitespace-nowrap transition-colors ${
                   active
                     ? "border-fill-primary bg-fill-primary text-tx-inverse"
                     : "border-line-alt bg-white text-tx-neutral hover:bg-surface-base"
@@ -179,7 +179,7 @@ function ReviewListCard({
           >
             <SelectTrigger
               aria-label="상품"
-              className="h-8 w-[180px] max-w-full rounded-lg border-line-alt bg-white text-[13px] font-medium text-tx-neutral shadow-none focus:ring-0"
+              className="h-8 w-[180px] max-w-full rounded-lg border-line-alt bg-white typo-body-sm text-tx-neutral shadow-none focus:ring-0"
             >
               <SelectValue />
             </SelectTrigger>
@@ -216,10 +216,10 @@ function ReviewListCard({
                 <ReviewRow key={`${r.date}-${r.product}-${i}`} review={r} />
               ))}
             </ul>
-            {loading && <p className="py-3 text-center text-[12px] text-tx-assistive">불러오는 중…</p>}
+            {loading && <p className="py-3 text-center typo-label-xs text-tx-assistive">불러오는 중…</p>}
           </div>
           {error && items.length > 0 && (
-            <p className="mt-2 text-center text-[12px] text-rising">{error}</p>
+            <p className="mt-2 text-center typo-label-xs text-rising">{error}</p>
           )}
         </>
       )}
@@ -237,7 +237,7 @@ function RatingDistCard({ summary }: { summary: CustomerSummary }) {
           const v = pct(summary.dist[k] ?? 0, sum);
           const warn = k === "1" || k === "2";
           return (
-            <li key={k} className="flex items-center gap-3 text-[13px]">
+            <li key={k} className="flex items-center gap-3 typo-label-sm">
               <span className="w-7 shrink-0 text-tx-neutral">{k}점</span>
               <span className="relative flex-1 h-2 overflow-hidden rounded-full bg-surface-base">
                 <span
@@ -264,7 +264,7 @@ function KeywordCard({ summary }: { summary: CustomerSummary }) {
         {summary.keywords.map((k) => (
           <span
             key={k.name}
-            className="rounded-full px-2.5 py-1 text-[12px] font-medium bg-[var(--palette-green-95)] text-[var(--palette-green-30)]"
+            className="rounded-full px-2.5 py-1 typo-body-xs bg-[var(--palette-green-95)] text-[var(--palette-green-30)]"
           >
             {k.name} {fmtNum(k.count)}
           </span>
@@ -272,14 +272,14 @@ function KeywordCard({ summary }: { summary: CustomerSummary }) {
         {complaints.map((k) => (
           <span
             key={`neg-${k.name}`}
-            className="rounded-full px-2.5 py-1 text-[12px] font-medium bg-rising-bg text-rising"
+            className="rounded-full px-2.5 py-1 typo-body-xs bg-rising-bg text-rising"
           >
             {k.name} {fmtNum(k.count)}
           </span>
         ))}
       </div>
       {complaints.length > 0 && (
-        <p className="mt-3 text-[12px] text-tx-assistive">빨간색은 자주 나온 불만 상위 3개예요.</p>
+        <p className="mt-3 typo-label-xs text-tx-assistive">빨간색은 자주 나온 불만 상위 3개예요.</p>
       )}
     </Card>
   );
@@ -305,7 +305,7 @@ function SurveyCard({ summary }: { summary: CustomerSummary }) {
       ) : (
         <ul className="flex flex-col gap-2.5">
           {rows.map((r) => (
-            <li key={r.attr} className="flex items-center gap-3 text-[13px]">
+            <li key={r.attr} className="flex items-center gap-3 typo-label-sm">
               <span className="w-12 shrink-0 text-tx-neutral">{r.attr}</span>
               <span className="relative flex-1 h-2 min-w-[40px] overflow-hidden rounded-full bg-surface-base">
                 <span
@@ -332,7 +332,7 @@ export function CustomerReviewSection(props: {
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="text-[18px] font-semibold text-tx-default">리뷰</h3>
+      <h3 className="typo-title-lg text-tx-default">리뷰</h3>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <ReviewListCard {...props} />
         <div className="flex flex-col min-w-0 gap-4">

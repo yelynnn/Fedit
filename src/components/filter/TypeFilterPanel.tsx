@@ -92,7 +92,7 @@ export default function TypeFilterPanel() {
   };
 
   if (loading) {
-    return <p className="ml-2 text-sm text-tx-alt">불러오는 중…</p>;
+    return <p className="ml-2 typo-label-sm text-tx-alt">불러오는 중…</p>;
   }
 
   return (
@@ -108,7 +108,7 @@ export default function TypeFilterPanel() {
               type="button"
               onClick={() => setActiveTab(c.label)}
               className={[
-                "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
+                "shrink-0 rounded-full px-3 py-1.5 typo-title-xs transition-colors",
                 active
                   ? "bg-tx-neutral text-white"
                   : "bg-fill-bg-strong text-tx-alt hover:text-tx-neutral",
@@ -120,7 +120,7 @@ export default function TypeFilterPanel() {
         })}
       </div>
 
-      <div className="flex items-center justify-between text-xs text-tx-alt">
+      <div className="flex items-center justify-between typo-label-xs text-tx-alt">
         <span>{orderedItems.length}개</span>
         <label className="inline-flex cursor-pointer select-none items-center gap-1.5">
           <input
@@ -135,7 +135,7 @@ export default function TypeFilterPanel() {
       </div>
 
       {orderedItems.length === 0 ? (
-        <p className="w-full py-6 text-center text-sm text-tx-alt">
+        <p className="w-full py-6 text-center typo-label-sm text-tx-alt">
           표시할 항목이 없어요.
         </p>
       ) : (
@@ -168,7 +168,7 @@ function TypeChip({
       type="button"
       onClick={() => onToggle(item)}
       className={[
-        "rounded-md px-3 py-1.5 text-sm transition-colors",
+        "rounded-md px-3 py-1.5 typo-label-sm transition-colors",
         checked
           ? "bg-tx-neutral text-white"
           : "border border-line-alt bg-fill-bg-strong text-tx-neutral hover:border-tx-neutral",

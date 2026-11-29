@@ -15,10 +15,10 @@ export default function RouteErrorPage() {
     <div className="flex items-center justify-center min-h-screen px-4 bg-surface-base">
       <div className="flex w-full max-w-[400px] flex-col items-center gap-6 rounded-2xl bg-white p-8 text-center shadow-[0_8px_32px_0_rgba(0,0,0,0.08)]">
         <div className="flex flex-col gap-2">
-          <h1 className="type-title-xlarge text-tx-strong">
+          <h1 className="typo-title-xl text-tx-strong">
             화면을 불러오지 못했어요
           </h1>
-          <p className="type-body-small break-keep text-tx-alt">
+          <p className="typo-body-sm break-keep text-tx-alt">
             일시적인 문제일 수 있어요. 새로고침해 주세요.
             <br />
             번역 확장 프로그램을 쓰고 있다면 이 사이트에서는 꺼 주세요.
@@ -28,14 +28,14 @@ export default function RouteErrorPage() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="flex items-center justify-center w-full h-12 rounded-md bg-fill-primary type-title-small text-tx-inverse hover:bg-fill-primary-hover"
+            className="flex items-center justify-center w-full h-12 rounded-md bg-fill-primary typo-title-sm text-tx-inverse hover:bg-fill-primary-hover"
           >
             새로고침
           </button>
           <button
             type="button"
             onClick={() => window.location.assign("/")}
-            className="flex items-center justify-center w-full h-12 bg-white border rounded-md border-line-alt type-title-small text-tx-neutral hover:bg-surface-base"
+            className="flex items-center justify-center w-full h-12 bg-white border rounded-md border-line-alt typo-title-sm text-tx-neutral hover:bg-surface-base"
           >
             처음 화면으로
           </button>

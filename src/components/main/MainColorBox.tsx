@@ -44,7 +44,7 @@ function MainColorBox() {
             className="w-6 h-6"
           />
         </div>
-        <span className="text-base font-semibold text-tx-neutral">
+        <span className="typo-title-md text-tx-neutral">
           급상승 컬러
         </span>
       </div>
@@ -56,7 +56,7 @@ function MainColorBox() {
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: item.color_code }}
             />
-            <span className="text-sm text-tx-alt">{item.color_name}</span>
+            <span className="typo-label-sm text-tx-alt">{item.color_name}</span>
           </div>
         ))}
       </div>
@@ -84,7 +84,7 @@ function MainColorBox() {
             color="#3D3F41"
             className="w-4 h-4"
           />
-          <p className="text-sm font-semibold text-tx-alt">
+          <p className="typo-title-sm text-tx-alt">
             현장에서 포착된 컬러 트렌드
           </p>
         </div>
@@ -105,7 +105,7 @@ function MainColorBox() {
             </a>
           ))}
           {products.length === 0 && (
-            <span className="text-sm text-gray-400">준비중...</span>
+            <span className="typo-label-sm text-gray-400">준비중...</span>
           )}
         </div>
       </div>

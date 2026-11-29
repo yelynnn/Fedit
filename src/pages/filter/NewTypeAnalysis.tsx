@@ -69,7 +69,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
       )}
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-3">
-          <header className="text-2xl font-semibold leading-9 text-tx-neutral">
+          <header className="typo-headline text-tx-neutral">
             유형 분석
           </header>
           <QuestionTooltip
@@ -82,7 +82,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
           // 좁은 화면에서는 연도·시즌이 설명 아래 줄로 내려간다
           className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3"
         >
-          <p className="text-base font-semibold leading-6 text-icon-neutral">
+          <p className="typo-title-md text-icon-neutral">
             최근 주목받는 상품 유형과 연관 키워드를 탐색해보세요.
           </p>
           {periodEnabled && (
@@ -104,7 +104,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
         {/* 불러오는 동안 — 유형 표(NewTypeBox) 모양 스켈레톤 3개 */}
         {loading && [0, 1, 2].map((i) => <TypeBoxSkeleton key={i} />)}
         {!loading && blocks.length === 0 && (
-          <div className="px-1 text-sm text-gray-500">
+          <div className="px-1 typo-label-sm text-gray-500">
             표시할 데이터가 없어요.
           </div>
         )}

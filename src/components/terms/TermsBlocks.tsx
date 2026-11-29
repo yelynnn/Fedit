@@ -6,7 +6,7 @@ export const Chapter = ({
   children: React.ReactNode;
 }) => (
   <section className="mt-[44px]">
-    <h2 className="mb-[20px] border-b border-line-divider pb-[10px] text-[18px] font-semibold tracking-[-0.03em] text-tx-default">
+    <h2 className="mb-[20px] border-b border-line-divider pb-[10px] typo-title-lg text-tx-default">
       {title}
     </h2>
     <div className="flex flex-col gap-[28px]">{children}</div>
@@ -22,11 +22,11 @@ export const Article = ({
 }) => (
   <article>
     {title && (
-      <h3 className="mb-[10px] text-[15px] font-semibold tracking-[-0.03em] text-tx-default">
+      <h3 className="mb-[10px] typo-title-md text-tx-default">
         {title}
       </h3>
     )}
-    <div className="flex flex-col gap-[8px] text-[13px] leading-[1.7] tracking-[-0.02em] text-tx-alt">
+    <div className="flex flex-col gap-[8px] typo-label-sm text-tx-alt">
       {children}
     </div>
   </article>
@@ -59,7 +59,7 @@ export const Quote = ({
   title?: string;
   children: React.ReactNode;
 }) => (
-  <div className="rounded-[8px] bg-surface-base px-[16px] py-[12px] text-[12px] leading-[1.7] text-icon-neutral">
+  <div className="rounded-[8px] bg-surface-base px-[16px] py-[12px] typo-label-xs text-icon-neutral">
     {title && <p className="mb-[4px] font-semibold text-tx-alt">{title}</p>}
     {children}
   </div>
@@ -67,7 +67,7 @@ export const Quote = ({
 
 export const InfoTable = ({ rows }: { rows: string[][] }) => (
   <div className="mb-[28px] overflow-hidden rounded-[8px] border border-line-divider">
-    <table className="w-full border-collapse text-[13px]">
+    <table className="w-full border-collapse typo-label-sm">
       <tbody>
         {rows.map((row, i) => (
           <tr

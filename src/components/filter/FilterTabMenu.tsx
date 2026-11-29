@@ -21,7 +21,7 @@ function FilterTabMenu() {
           <button
             key={label}
             onClick={() => setSelectedTab(label)}
-            className={`h-8 w-25 text-base font-semibold flex items-center justify-center mx-0.5 rounded-t
+            className={`h-8 w-25 typo-title-md flex items-center justify-center mx-0.5 rounded-t
               ${
                 selectedTab === label
                   ? "bg-[#E5E2EA] text-tx-strong"

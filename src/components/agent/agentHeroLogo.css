@@ -72,3 +72,10 @@
     animation: none;
   }
 }
+
+/* still — 모션 없이 제자리(챗봇 패널 새 대화, 피그마 9999-30124) */
+.agent-logo-still .agent-logo-piece {
+  animation: none;
+  transform: none;
+  opacity: 1;
+}

@@ -202,7 +202,7 @@ const CustomContent = (props: any) => {
             x={tx + 6}
             y={ty + 16}
             fill="#3D3F41"
-            fontSize="11"
+            fontSize="12"
             fontWeight="600"
           >
             {size}%
@@ -231,9 +231,9 @@ const SmallTileTooltip = (props: any) => {
       <div className="flex w-full items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: node.fill }} />
-          <span className="truncate text-[12px] font-medium leading-[1.33] text-white">{node.name}</span>
+          <span className="truncate typo-body-xs text-white">{node.name}</span>
         </div>
-        <span className="shrink-0 text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">{node.size}%</span>
+        <span className="shrink-0 typo-title-sm text-white">{node.size}%</span>
       </div>
     </div>
   );
@@ -249,10 +249,10 @@ export default function ColorTreeMap({
     // 카드 — 테두리 #E4E4E4, 둥글기 12px, 여백 16px, 그림자 없음
     <div className="flex h-[366px] w-full flex-col gap-4 overflow-hidden rounded-lg border border-line-alt bg-white p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="min-w-0 truncate text-base font-semibold leading-[1.5] tracking-[-0.08px] text-tx-default">
+        <h2 className="min-w-0 truncate typo-title-md text-tx-default">
           {title}
           {subtitle && (
-            <span className="ml-2 text-sm font-medium tracking-[-0.07px] text-tx-assistive">
+            <span className="ml-2 typo-body-sm text-tx-assistive">
               {subtitle}
             </span>
           )}

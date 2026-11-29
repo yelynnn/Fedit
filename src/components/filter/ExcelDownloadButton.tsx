@@ -552,7 +552,7 @@ function ExcelDownloadButton() {
         // 다운로드 중 — 피그마 헤더 정의서(9999-37523): #242628 배경, 20px 스피너 + "다운로드 중"(14px·500 흰색)
         // + 흰 25% 배경 칸(여백 2px, 둥글기 8px) 안 20px 빨간 정지 아이콘
         className={[
-          "flex h-[34px] shrink-0 select-none items-center justify-center gap-[6px] overflow-hidden rounded-md px-2 py-1 text-[14px] font-medium leading-[1.43] tracking-[-0.07px] transition-colors",
+          "flex h-[34px] shrink-0 select-none items-center justify-center gap-[6px] overflow-hidden rounded-md px-2 py-1 typo-body-sm transition-colors",
           isDownloading
             ? "border border-fill-primary bg-fill-primary text-white cursor-pointer"
             : "border border-[#E4E4E4] bg-white text-[#3D3F41]",

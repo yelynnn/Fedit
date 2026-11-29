@@ -24,10 +24,10 @@ const CancellationTermsPage = () => {
       <main className="flex flex-1 justify-center px-5 py-[56px]">
         <section className="w-full max-w-[720px]">
           <div className="mb-[28px]">
-            <h1 className="mb-[10px] text-[24px] font-semibold tracking-[-0.04em] text-tx-default">
+            <h1 className="mb-[10px] typo-headline text-tx-default">
               fedit 정기구독 해지 및 환불 안내
             </h1>
-            <p className="text-[14px] leading-[1.7] tracking-[-0.03em] text-tx-alt">
+            <p className="typo-label-sm text-tx-alt">
               정기구독 결제 전 반드시 확인해주세요. 회원탈퇴·정기구독 해지·환불에
               관한 세부 조항을 안내합니다.
             </p>
@@ -155,7 +155,7 @@ const CancellationTermsPage = () => {
             <button
               type="button"
               onClick={handleBack}
-              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white text-[14px] font-semibold tracking-[-0.03em] text-tx-default transition hover:bg-fill-bg-strong"
+              className="h-[46px] flex-1 rounded-md border border-line-alt bg-white typo-title-sm text-tx-default transition hover:bg-fill-bg-strong"
             >
               이전으로
             </button>

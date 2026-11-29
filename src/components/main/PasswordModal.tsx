@@ -35,7 +35,7 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
 
   const helperClass = useMemo(
     () =>
-      ["mt-1 text-sm", isError ? "text-rising" : "text-icon-neutral"].join(" "),
+      ["mt-1 typo-label-sm", isError ? "text-rising" : "text-icon-neutral"].join(" "),
     [isError]
   );
 
@@ -76,9 +76,9 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
 
       <div className="relative flex flex-col p-6 bg-white shadow-xl outline-none h-96 w-125 rounded-xl">
         <form onSubmit={handleSubmit} className="flex flex-col h-full">
-          <h2 className="text-xl font-semibold text-tx-neutral mb-6">로그인</h2>
+          <h2 className="typo-title-xl text-tx-neutral mb-6">로그인</h2>
 
-          <label className="flex items-center gap-1 text-base font-semibold text-tx-neutral mb-1">
+          <label className="flex items-center gap-1 typo-title-md text-tx-neutral mb-1">
             <span className={isError ? "text-status-error" : "text-status-error"}>
               •
             </span>
@@ -102,14 +102,14 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
 
           <div className="mt-auto">
             {expired ? (
-              <div className="w-full h-12 rounded-xl bg-surface-base text-tx-assistive text-base font-semibold flex items-center justify-center">
+              <div className="w-full h-12 rounded-xl bg-surface-base text-tx-assistive typo-title-md flex items-center justify-center">
                 데모 이용 기간이 만료되었습니다.
               </div>
             ) : (
               <button
                 type="submit"
                 disabled={isSubmitting || !password.trim()}
-                className="w-full h-12 rounded-md bg-fill-primary text-white text-base font-semibold disabled:cursor-not-allowed"
+                className="w-full h-12 rounded-md bg-fill-primary text-white typo-title-md disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "로그인 중..." : "로그인"}
               </button>

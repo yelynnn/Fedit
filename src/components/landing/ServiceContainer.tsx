@@ -38,9 +38,9 @@ function ServiceContainer({ category, title, content }: ContainerProps) {
       )}
       <div className="flex flex-col justify-center gap-2 text-white md:gap-7">
         <CategoryBox category={category} />
-        <p className="text-xl font-semibold md:text-4xl">{title}</p>
+        <p className="typo-title-xl md:typo-display">{title}</p>
         <p
-          className="md:text-2xl font-semibold leading-6 md:leading-[1.5]"
+          className="md:typo-headline font-semibold leading-6"
           dangerouslySetInnerHTML={{ __html: content }}
         />
       </div>

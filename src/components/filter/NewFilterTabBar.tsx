@@ -59,7 +59,7 @@ export function NewFilterTabBar() {
               aria-selected={active}
               className={[
                 "h-11 w-fit mx-0.5 rounded-t flex items-center justify-center gap-1",
-                "text-base font-semibold px-1",
+                "typo-title-md px-1",
                 active
                   ? "text-tx-strong border-b-[3px] border-[var(--Line-Primary-Normal,#56585A)]"
                   : "text-tx-alt border-b-[3px] border-transparent",

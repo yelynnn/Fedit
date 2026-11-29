@@ -17,7 +17,7 @@ const PERIOD_OPTIONS: { value: CustomerPeriod; label: string }[] = [
 
 
 const TRIGGER =
-  "h-[34px] w-auto min-w-[120px] gap-2 rounded-lg border-line-alt bg-white text-[14px] font-medium text-tx-neutral shadow-none focus:ring-0";
+  "h-[34px] w-auto min-w-[120px] gap-2 rounded-lg border-line-alt bg-white typo-body-sm text-tx-neutral shadow-none focus:ring-0";
 
 export function CustomerAnalysisHeader({
   period,
@@ -41,14 +41,14 @@ export function CustomerAnalysisHeader({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-2">
-        <h2 className="text-2xl font-semibold leading-9 text-tx-neutral">고객 분석</h2>
+        <h2 className="typo-headline text-tx-neutral">고객 분석</h2>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {onOpenReport && (
           <button
             type="button"
             onClick={onOpenReport}
-            className="inline-flex h-[34px] items-center gap-1.5 rounded-md bg-fill-primary px-3 text-[14px] font-semibold text-tx-inverse hover:opacity-90"
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-md bg-fill-primary px-3 typo-title-sm text-tx-inverse hover:opacity-90"
           >
             <Icon icon="ph:file-text" className="h-4 w-4" aria-hidden />
             맞춤 리포트
@@ -58,7 +58,7 @@ export function CustomerAnalysisHeader({
           <button
             type="button"
             onClick={onOpenGuide}
-            className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+            className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 typo-body-sm text-tx-neutral hover:bg-surface-base"
           >
             <Icon icon="ph:question" className="h-4 w-4" aria-hidden />
             사용법
@@ -67,7 +67,7 @@ export function CustomerAnalysisHeader({
         <button
           type="button"
           onClick={onRequestAnalysis}
-          className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+          className="inline-flex h-[34px] items-center gap-1.5 rounded-md border border-line-alt bg-white px-3 typo-body-sm text-tx-neutral hover:bg-surface-base"
         >
           <Icon icon={demo ? "ph:lock-simple" : "ph:plus-circle"} className="h-4 w-4" aria-hidden />
           리뷰 분석 신청
@@ -91,7 +91,7 @@ export function CustomerAnalysisHeader({
 }
 
 export const ProBadge = () => (
-  <span className="rounded-full bg-fill-primary px-1.5 py-px text-[11px] font-semibold leading-4 text-tx-inverse">
+  <span className="rounded-full bg-fill-primary px-1.5 py-px typo-title-xs text-tx-inverse">
     Pro
   </span>
 );
@@ -124,7 +124,7 @@ export function BrandChips({
           return (
             <span
               key={b.brandId}
-              className={`inline-flex h-[34px] items-center rounded-full border text-[14px] font-medium whitespace-nowrap transition-colors ${
+              className={`inline-flex h-[34px] items-center rounded-full border typo-body-sm whitespace-nowrap transition-colors ${
                 active
                   ? "border-fill-primary bg-fill-primary text-tx-inverse"
                   : "border-line-alt bg-white text-tx-neutral hover:bg-surface-base"
@@ -156,7 +156,7 @@ export function BrandChips({
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex h-[34px] items-center gap-1 rounded-full border border-dashed border-line-neutral bg-white px-3 text-[14px] font-medium whitespace-nowrap text-tx-alt transition-colors hover:bg-surface-base hover:text-tx-neutral"
+          className="inline-flex h-[34px] items-center gap-1 rounded-full border border-dashed border-line-neutral bg-white px-3 typo-body-sm whitespace-nowrap text-tx-alt transition-colors hover:bg-surface-base hover:text-tx-neutral"
         >
           <Icon icon="ph:plus" className="w-3.5 h-3.5" />
           {demo ? "우리 브랜드" : "브랜드"}

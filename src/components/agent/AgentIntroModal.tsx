@@ -91,13 +91,13 @@ function ExampleAnswer({ ex }: { ex: Example }) {
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-line-alt bg-white p-4">
       <div className="flex justify-end">
-        <span className="rounded-2xl rounded-br-md bg-[#F2F3F5] px-3 py-2 text-[13px] text-tx-neutral">{ex.q}</span>
+        <span className="rounded-2xl rounded-br-md bg-[#F2F3F5] px-3 py-2 typo-label-sm text-tx-neutral">{ex.q}</span>
       </div>
-      <p className="text-[14px] font-semibold leading-6 break-keep text-tx-strong">{ex.summary}</p>
+      <p className="typo-title-sm break-keep text-tx-strong">{ex.summary}</p>
       {ex.rows && (
         <ul className="flex flex-col gap-2">
           {ex.rows.map((r) => (
-            <li key={r.label} className="grid grid-cols-[88px_1fr_56px] items-center gap-2 text-[12px]">
+            <li key={r.label} className="grid grid-cols-[88px_1fr_56px] items-center gap-2 typo-label-xs">
               <span className="truncate text-tx-neutral">{r.label}</span>
               <span className="relative h-2 rounded-full bg-surface-base">
                 <span className="absolute inset-y-0 left-0 rounded-full bg-[#C7CCD6]" style={{ width: `${Math.min(100, r.all * 2)}%` }} />
@@ -112,21 +112,21 @@ function ExampleAnswer({ ex }: { ex: Example }) {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {ex.tiles.map((t) => (
             <div key={t.k} className="rounded-lg bg-surface-base px-3 py-2">
-              <p className="text-[11px] text-tx-alt">{t.k}</p>
-              <p className="text-[12.5px] font-semibold text-tx-strong">{t.v}</p>
+              <p className="typo-label-xs text-tx-alt">{t.k}</p>
+              <p className="typo-title-xs text-tx-strong">{t.v}</p>
             </div>
           ))}
         </div>
       )}
       <ul className="flex flex-col gap-1">
         {ex.points.map((p) => (
-          <li key={p} className="flex gap-1.5 text-[13px] leading-5 break-keep text-tx-alt">
+          <li key={p} className="flex gap-1.5 typo-label-sm break-keep text-tx-alt">
             <span aria-hidden>·</span>
             {p}
           </li>
         ))}
       </ul>
-      <p className="rounded-lg bg-[#F5F8FF] px-3 py-2 text-[13px] leading-5 break-keep text-tx-neutral">
+      <p className="rounded-lg bg-[#F5F8FF] px-3 py-2 typo-label-sm break-keep text-tx-neutral">
         <b className="font-semibold">제안</b> {ex.action}
       </p>
     </div>
@@ -149,10 +149,10 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
         <div className="flex items-start justify-between gap-4 border-b border-line-divider px-6 py-5">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-[20px] font-bold text-tx-strong">FEDI Agent</h2>
-              <span className="rounded-full bg-[#EEF0FF] px-2 py-0.5 text-[11px] font-bold text-[#4F46E5]">Enterprise</span>
+              <h2 className="typo-title-xl text-tx-strong">FEDI Agent</h2>
+              <span className="rounded-full bg-[#EEF0FF] px-2 py-0.5 typo-title-xs text-[#4F46E5]">Enterprise</span>
             </div>
-            <p className="text-[14px] break-keep text-tx-alt">
+            <p className="typo-label-sm break-keep text-tx-alt">
               패션 기획에 특화된 AI예요. 지금 분석 중인 경쟁사의 실제 상품 데이터를 근거로 정확하게 답해요.
             </p>
           </div>
@@ -168,28 +168,28 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
 
         <div className="flex flex-col gap-7 overflow-y-auto px-6 py-6">
           <section className="flex flex-col gap-3">
-            <h3 className="text-[15px] font-semibold text-tx-strong">이렇게 활용해요</h3>
+            <h3 className="typo-title-md text-tx-strong">이렇게 활용해요</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               {USES.map((u) => (
                 <div key={u.title} className="flex flex-col gap-1.5 rounded-lg bg-surface-base p-4">
                   <Icon icon={u.icon} className="h-5 w-5 text-tx-neutral" aria-hidden />
-                  <p className="text-[14px] font-semibold text-tx-strong">{u.title}</p>
-                  <p className="text-[13px] leading-5 break-keep text-tx-alt">{u.desc}</p>
+                  <p className="typo-title-sm text-tx-strong">{u.title}</p>
+                  <p className="typo-label-sm break-keep text-tx-alt">{u.desc}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section className="flex flex-col gap-3">
-            <h3 className="text-[15px] font-semibold text-tx-strong">일반 AI 챗봇(GPT·Claude)과 무엇이 다른가요?</h3>
+            <h3 className="typo-title-md text-tx-strong">일반 AI 챗봇(GPT·Claude)과 무엇이 다른가요?</h3>
             <div className="overflow-hidden rounded-lg border border-line-alt">
-              <div className="grid grid-cols-[84px_1fr_1fr] bg-surface-base text-[12px] font-semibold text-tx-alt">
+              <div className="grid grid-cols-[84px_1fr_1fr] bg-surface-base typo-title-xs text-tx-alt">
                 <span className="px-3 py-2" />
                 <span className="px-3 py-2">일반 AI 챗봇</span>
                 <span className="px-3 py-2 text-[#4F46E5]">FEDI Agent</span>
               </div>
               {DIFFS.map((d) => (
-                <div key={d.label} className="grid grid-cols-[84px_1fr_1fr] border-t border-line-alt text-[13px] leading-5">
+                <div key={d.label} className="grid grid-cols-[84px_1fr_1fr] border-t border-line-alt typo-label-sm">
                   <span className="px-3 py-2.5 font-semibold text-tx-neutral">{d.label}</span>
                   <span className="px-3 py-2.5 break-keep text-tx-alt">{d.general}</span>
                   <span className="bg-[#FAFAFF] px-3 py-2.5 break-keep text-tx-neutral">{d.fedi}</span>
@@ -200,8 +200,8 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
 
           <section className="flex flex-col gap-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[15px] font-semibold text-tx-strong">이런 답을 받아 볼 수 있어요</h3>
-              <span className="text-[12px] text-tx-assistive">예시 답변 · 실제 답변엔 상품 이미지와 링크가 함께 나와요</span>
+              <h3 className="typo-title-md text-tx-strong">이런 답을 받아 볼 수 있어요</h3>
+              <span className="typo-label-xs text-tx-assistive">예시 답변 · 실제 답변엔 상품 이미지와 링크가 함께 나와요</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {EXAMPLES.map((ex, i) => (
@@ -209,7 +209,7 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
                   key={ex.q}
                   type="button"
                   onClick={() => setTab(i)}
-                  className={`rounded-full border px-3 py-1.5 text-[12.5px] ${
+                  className={`rounded-full border px-3 py-1.5 typo-label-xs ${
                     tab === i
                       ? "border-fill-primary bg-fill-primary text-tx-inverse"
                       : "border-line-alt bg-white text-tx-neutral hover:bg-surface-base"
@@ -230,14 +230,14 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
               onClose();
               openSettingsModal("구독");
             }}
-            className="text-[13px] text-tx-alt underline-offset-2 hover:underline"
+            className="typo-label-sm text-tx-alt underline-offset-2 hover:underline"
           >
             모든 요금제 비교하기
           </button>
           <button
             type="button"
             onClick={() => window.open(CONTACT_URL, "_blank", "noopener,noreferrer")}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-fill-primary px-4 py-2.5 text-[14px] font-semibold text-tx-inverse"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-fill-primary px-4 py-2.5 typo-title-sm text-tx-inverse"
           >
             Enterprise 도입 문의하기
             <Icon icon="ph:arrow-right" className="h-4 w-4" aria-hidden />

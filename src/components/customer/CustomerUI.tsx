@@ -19,7 +19,7 @@ export function Card({
     <section className={`min-w-0 rounded-xl border border-line-alt bg-surface-card p-5 ${className}`}>
       {(title || right) && (
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          {title && <h3 className="text-[15px] font-semibold leading-[1.5] text-tx-default">{title}</h3>}
+          {title && <h3 className="typo-title-md text-tx-default">{title}</h3>}
           {right}
         </div>
       )}
@@ -30,7 +30,7 @@ export function Card({
 
 export function NegTag() {
   return (
-    <span className="inline-flex shrink-0 items-center rounded px-1.5 py-[1px] text-[11px] font-semibold leading-[1.4] bg-rising-bg text-rising">
+    <span className="inline-flex shrink-0 items-center rounded px-1.5 py-[1px] typo-title-xs bg-rising-bg text-rising">
       불만
     </span>
   );
@@ -59,7 +59,7 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(o.value)}
             className={`whitespace-nowrap rounded-md font-medium transition-colors ${
-              size === "sm" ? "h-7 px-2 text-[12px]" : "h-8 px-3 text-[13px]"
+              size === "sm" ? "h-7 px-2 typo-label-xs" : "h-8 px-3 typo-label-sm"
             } ${
               active
                 ? "bg-white text-tx-strong shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
@@ -82,13 +82,13 @@ export function LoadingBox({ label = "불러오는 중…" }: { label?: string }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-[14px] text-tx-alt">
+    <div className="flex flex-col items-center justify-center gap-3 py-16 typo-label-sm text-tx-alt">
       {message}
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="h-[34px] rounded-md border border-line-alt px-3 text-[14px] font-medium text-tx-neutral hover:bg-surface-base"
+          className="h-[34px] rounded-md border border-line-alt px-3 typo-body-sm text-tx-neutral hover:bg-surface-base"
         >
           다시 시도
         </button>
@@ -98,7 +98,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 export function EmptyText({ children }: { children: ReactNode }) {
-  return <p className="py-6 text-center text-[13px] text-tx-assistive">{children}</p>;
+  return <p className="py-6 text-center typo-label-sm text-tx-assistive">{children}</p>;
 }
 
 /** 상품 썸네일 — 주소가 없거나 깨지면 상품 박스(ProductBox)와 같은 기본 이미지를 썸네일 크기로 보여준다 */
