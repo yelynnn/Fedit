@@ -222,7 +222,7 @@ export default function RankBox() {
     setIsMonthModalOpen(false);
   };
 
-  // "이번달" 버튼 — 어느 달을 보고 있든 오늘 날짜(이번 달)로 바로 복귀한다.
+  // "이번 달" 버튼 — 어느 달을 보고 있든 오늘 날짜(이번 달)로 바로 복귀한다.
   const goToCurrentMonth = () => {
     setCurrentDate(dayjs());
   };
@@ -280,7 +280,7 @@ export default function RankBox() {
               isCurrentMonth ? "cursor-default" : "hover:bg-fill-bg-strong"
             }`}
           >
-            이번달
+            이번 달
           </button>
 
           <div className="relative">

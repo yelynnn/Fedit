@@ -223,12 +223,6 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
       <div className="flex items-start justify-between mt-8 mb-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center rounded-lg w-7 h-7 bg-surface-base">
-              <Icon
-                icon="mdi:shopping-outline"
-                className="w-4 h-4 text-tx-neutral"
-              />
-            </div>
             <header className="text-xl font-semibold tracking-tight text-tx-neutral">
               색상 비중 비교
             </header>
