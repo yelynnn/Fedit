@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { GetSeasonList } from "@/apis/AnalysisAPI";
+import { showToast } from "@/stores/ToastStore";
 import {
   Select,
   SelectContent,
@@ -109,6 +110,15 @@ function AnalysisSeasonSelect({
     ? "bg-surface-base shadow-none !border !border-solid !border-line-alt hover:bg-line-alt/60"
     : "bg-surface-base shadow-none hover:bg-line-alt/60";
   const [years, setYears] = useState<string[]>([]);
+  // 바꾸면 하단 토스트로 어떤 기간으로 바뀌었는지 알려 준다(피그마 Toast 7966-51286)
+  const change = (next: AnalysisPeriod) => {
+    if (next.year === value.year && next.season === value.season) return;
+    onChange(next);
+    const y = !next.year ? "" : next.year === ALL ? "전체 연도" : `${next.year}년`;
+    const s = !next.season ? "" : next.season === ALL ? "전체 시즌" : next.season;
+    const label = [y, s].filter(Boolean).join(" ");
+    showToast(`${label} 기준으로 바꿨어요`);
+  };
   useEffect(() => {
     let ignore = false;
     GetSeasonList().then((seasons) => {
@@ -128,7 +138,7 @@ function AnalysisSeasonSelect({
   return (
     // 제목 줄 오른쪽에 붙인다 — 바깥 박스 없이 회색으로 채운 선택 칸 두 개
     <div className="flex gap-2 shrink-0">
-      <Select value={value.year || undefined} onValueChange={(v) => onChange({ ...value, year: v })}>
+      <Select value={value.year || undefined} onValueChange={(v) => change({ ...value, year: v })}>
         <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none text-sm font-semibold text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
           <span className="flex-1 text-left">
             <SelectValue placeholder="연도" />
@@ -144,7 +154,7 @@ function AnalysisSeasonSelect({
         </SelectContent>
       </Select>
 
-      <Select value={value.season || undefined} onValueChange={(v) => onChange({ ...value, season: v })}>
+      <Select value={value.season || undefined} onValueChange={(v) => change({ ...value, season: v })}>
         <SelectTrigger className={`w-32 h-10 gap-2 px-3 ${fill} rounded-lg border-none text-sm font-semibold text-tx-neutral transition-all focus:ring-0 [&>span]:font-semibold`}>
           <span className="flex-1 text-left">
             <SelectValue placeholder="시즌" />

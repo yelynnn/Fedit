@@ -1,4 +1,5 @@
 import { Icon } from "@iconify/react";
+import Toast from "@/components/common/Toast";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GetBrandList, PostBrandApply } from "@/apis/AnalysisAPI";
 import { findTabForKeyword, useScrollActiveTabIntoView } from "@/lib/brandTabSearch";
@@ -355,14 +356,7 @@ export default function BrandApplyPanel() {
         </div>
       )}
 
-      {showToast && (
-        <div className="fixed bottom-6 left-1/2 z-[300] flex -translate-x-1/2 items-center gap-2 rounded-2xl bg-tx-neutral px-4 py-3 text-white shadow-xl">
-          <Icon icon="ph:check-circle-fill" className="flex-shrink-0 w-4 h-4" />
-          <span className="text-sm font-semibold whitespace-nowrap">
-            신규 브랜드 신청이 완료됐어요. 신청 후 3일 내로 반영해드릴게요.
-          </span>
-        </div>
-      )}
+      {showToast && <Toast>신규 브랜드 신청이 완료됐어요. 신청 후 3일 내로 반영해드릴게요.</Toast>}
     </div>
   );
 }

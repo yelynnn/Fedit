@@ -1,5 +1,5 @@
 import { useState } from "react";
-import helpSmall from "@/assets/etc/helpSmall.png";
+import helpSmall20WhiteIcon from "@/assets/etc/helpSmall20WhiteIcon.svg";
 
 interface QuestionTooltipProps {
   label: string;
@@ -20,18 +20,17 @@ function QuestionTooltip({ label, infoText }: QuestionTooltipProps) {
         <span className="text-tx-alt text-xs font-semibold leading-[1.33] whitespace-nowrap">{label}</span>
       </div>
 
+      {/* Tooltip · helper — 피그마 1038-14938: #242628·둥글기 8·좌우 20 위아래 12·간격 4, 그림자 0 4 16 rgba(0,0,0,0.1), 폭 최대 376
+          머리: help_small 20 + '도움말' 14px 600 흰색(간격 8) / 본문 14px 600 흰색 */}
       {showTooltip && (
-        <div className="absolute left-0 top-[calc(100%+12px)] w-max max-w-[300px] bg-fill-primary text-white rounded-2xl text-sm py-3 px-5 shadow-lg z-50">
-          <div className="flex items-center gap-2 mb-2">
-            <img src={helpSmall} alt="info" className="w-4 h-4" />
-            <span className="text-sm font-semibold">도움말</span>
+        <div className="absolute left-0 top-[calc(100%+8px)] z-50 flex w-max max-w-[376px] flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
+          <div className="flex items-center gap-2">
+            <img src={helpSmall20WhiteIcon} alt="" className="size-5 shrink-0" />
+            <span className="truncate text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">도움말</span>
           </div>
-
-          <p className="text-sm font-semibold text-white whitespace-pre-line">
+          <p className="whitespace-pre-line text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white [word-break:keep-all]">
             {infoText}
           </p>
-
-          <div className="absolute -top-1 left-6 w-2.5 h-2.5 bg-fill-primary rotate-45" />
         </div>
       )}
     </div>

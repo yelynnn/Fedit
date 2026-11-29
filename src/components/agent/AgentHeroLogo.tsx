@@ -6,11 +6,12 @@ import "./agentHeroLogo.css";
 // FEDI Agent 첫 화면·챗봇 새 대화의 3D 로고(피그마 9666-81964 Gray 3D artwork)
 // 50 × 70.241 칸에 세 조각을 겹쳐 두고, 조각마다 모션을 준다(agentHeroLogo.css).
 // 그림자: 0 1px 2px #E8FFD8, 0 6px 40px #F4FFEE
-export default function AgentHeroLogo() {
+// loop: 로딩 중에는 같은 모션을 계속 반복한다(LoadingMotion)
+export default function AgentHeroLogo({ loop = false }: { loop?: boolean } = {}) {
   return (
     <div
       aria-hidden
-      className="relative h-[70.241px] w-[50px] shrink-0 [filter:drop-shadow(0_1px_2px_#E8FFD8)_drop-shadow(0_6px_40px_#F4FFEE)]"
+      className={`relative h-[70.241px] w-[50px] shrink-0 ${loop ? "agent-logo-loop" : ""} [filter:drop-shadow(0_1px_2px_#E8FFD8)_drop-shadow(0_6px_40px_#F4FFEE)]`}
     >
       <img src={upperForm} alt="" className="agent-logo-piece agent-logo-upper left-0 top-0 h-[28.861px] w-[50px]" />
       <img

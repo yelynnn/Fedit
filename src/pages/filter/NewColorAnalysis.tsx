@@ -84,6 +84,48 @@ const toTreeMapEntry = (brandData: BrandColorData): TreeMapEntry => ({
   })),
 });
 
+// 색상 비중 비교 스켈레톤 — 카드 2개(전체·내 브랜드) 자리. 블록형은 366px 카드, 리스트형은 행 5개
+function ColorCompareSkeleton({ viewMode }: { viewMode: "grid" | "list" }) {
+  const bar = "animate-pulse rounded-md bg-[rgba(11,14,15,0.06)]";
+  return (
+    <div className="flex w-full items-start gap-5" aria-busy="true" aria-label="색상 비중 불러오는 중">
+      {[0, 1].map((i) =>
+        viewMode === "grid" ? (
+          <div key={i} className="flex h-[366px] min-w-0 flex-1 flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
+            <div className={`${bar} h-6 w-32`} />
+            <div className="grid min-h-0 flex-1 grid-cols-[3fr_2fr_2fr] gap-1">
+              <div className={`${bar} rounded-none rounded-l-lg`} />
+              <div className="flex flex-col gap-1">
+                <div className={`${bar} flex-[3] rounded-none`} />
+                <div className={`${bar} flex-[2] rounded-none`} />
+              </div>
+              <div className="flex flex-col gap-1">
+                <div className={`${bar} flex-[2] rounded-none rounded-tr-lg`} />
+                <div className={`${bar} flex-[3] rounded-none rounded-br-lg`} />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 rounded-lg border border-[#F6F8FA] bg-[#F9FAFB] p-4">
+            <div className={`${bar} h-6 w-32`} />
+            <div className="flex flex-col gap-2">
+              {[0, 1, 2, 3, 4].map((r) => (
+                <div key={r} className="flex h-12 items-center justify-between rounded-lg border border-[#E4E4E4] bg-white px-3">
+                  <div className="flex items-center gap-3">
+                    <div className="size-5 animate-pulse rounded-full bg-[rgba(11,14,15,0.06)]" />
+                    <div className={`${bar} h-4 w-16`} />
+                  </div>
+                  <div className={`${bar} h-7 w-[120px]`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ),
+      )}
+    </div>
+  );
+}
+
 // demo: 멤버십 전 고객의 예시 화면 — 필터 대신 예시 브랜드(ANALYSIS_DEMO_BRANDS)로 조회하고 브랜드 추가는 숨긴다
 function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
   const { brandList: filterBrands } = useFilterStore();
@@ -103,6 +145,8 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
     TreeMapEntry[]
   >([]);
   const [trendColors, setTrendColors] = useState<TrendColorData[]>([]);
+  // 색상 비중 그래프 첫 조회 중 — 카드가 아직 없을 때 스켈레톤을 보여준다
+  const [graphLoading, setGraphLoading] = useState(true);
   // 기본 화면 = 전체 브랜드 색상 + 내 브랜드(설정에서 고른 자사 브랜드). 예시 화면에는 없다
   const { ownBrand, loaded: ownBrandLoaded, load: loadOwnBrand } = useOwnBrandStore();
   const [ownEntry, setOwnEntry] = useState<TreeMapEntry | null>(null);
@@ -122,6 +166,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
   useEffect(() => {
     if (!isFilterHydrated && !demo) return;
     const load = async () => {
+      setGraphLoading(true);
       try {
         const res = await GetColorGraph(
           demo ? ANALYSIS_DEMO_BRANDS : undefined,
@@ -165,6 +210,8 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         });
       } catch {
         // 색상 그래프 로드 실패 시 빈 배열 유지
+      } finally {
+        setGraphLoading(false);
       }
     };
     load();
@@ -266,7 +313,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         </div>
         <Icon icon="ph:caret-down-bold" className="w-4 h-4 text-icon-neutral" />
       </div> */}
-      <div className="flex items-end justify-between gap-2 mt-8 mb-5">
+      <div className="flex items-end justify-between gap-2 mt-2 mb-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             {/* Headline — 24px·600·133%·-0.48px, #0B0E0F */}
@@ -307,16 +354,26 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         </div>
       </div>
       {/* 그래프 영역: viewMode에 따라 TreeMap 또는 ColorBar를 보여줌 */}
-      {brandList.length === 0 ? (
+      {(graphLoading || (!isFilterHydrated && !demo)) && displayTreeMapBrands.length === 0 ? (
+        <ColorCompareSkeleton viewMode={viewMode} />
+      ) : brandList.length === 0 ? (
         <div className="flex items-center justify-center w-full border h-91 bg-surface-base border-surface-base rounded-xl">
           <p className="text-base font-medium text-icon-neutral">
             브랜드를 선택해주세요
           </p>
         </div>
       ) : (
-        <div className="flex items-start w-full gap-5 transition-all duration-500">
+        // 피그마 5643-30571 — 블록이 3개 이상이면 2열로 줄바꿈(가로·세로 간격 20), 추가(+) 버튼은 마지막 블록 옆(폭 40)
+        <div
+          className={`w-full gap-5 transition-all duration-500 ${
+            shownBlocks.length >= 3 ? "grid grid-cols-2" : "flex items-start"
+          }`}
+        >
           {shownBlocks.map(({ entry: block, isOwn }) => (
-            <div key={`${isOwn ? "own" : "cmp"}-${block.brand}`} className="flex-1 min-w-0">
+            <div
+              key={`${isOwn ? "own" : "cmp"}-${block.brand}`}
+              className={shownBlocks.length >= 3 ? "min-w-0" : "flex-1 min-w-0"}
+            >
               {viewMode === "grid" ? (
                 <ColorTreeMap
                   title={blockTitle(block.brand, isOwn)}
@@ -330,7 +387,13 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
                 />
               ) : (
                 <ColorBar
-                  title={isOwn ? `내 브랜드 · ${block.brand}` : block.brand}
+                  title={
+                    isOwn
+                      ? "내 브랜드"
+                      : block.brand === "전체"
+                        ? "전체 브랜드 색상 분석"
+                        : block.brand
+                  }
                   // "전체" 블록은 브랜드명이 없으니, 사용자가 선택한 모든
                   // 브랜드(brandList)를 brand=A&brand=B... 로 반복 전송한다.
                   brand={block.brand === "전체" ? brandList : block.brand}
@@ -348,13 +411,21 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
 
           {/* 브랜드 추가 버튼 — 너비 40px, #F9FAFB, 테두리 #E4E4E4, 둥글기 8px. 호버 시 툴팁 */}
           {!demo && displayTreeMapBrands.length < 3 && (
-            <div className="relative shrink-0">
+            <div
+              className={`relative shrink-0 ${
+                shownBlocks.length >= 3
+                  ? "w-10 justify-self-start self-stretch"
+                  : viewMode === "list"
+                    ? "self-stretch"
+                    : ""
+              }`}
+            >
               <button
                 onClick={() => setCompareModalOpen(true)}
                 onMouseEnter={() => setIsAddHovered(true)}
                 onMouseLeave={() => setIsAddHovered(false)}
                 aria-label="비교 분석 대상 브랜드 추가하기"
-                className="flex h-[366px] w-10 flex-col items-center justify-center rounded-md border border-line-alt bg-fill-bg-strong transition-colors hover:bg-surface-base"
+                className={`flex ${viewMode === "list" || shownBlocks.length >= 3 ? "h-full" : "h-[366px]"} w-10 flex-col items-center justify-center rounded-md border border-line-alt bg-fill-bg-strong transition-colors hover:bg-surface-base`}
               >
                 <img src={add24Icon} alt="" className="size-6 shrink-0" />
               </button>

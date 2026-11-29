@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "@iconify/react";
+import Toast from "@/components/common/Toast";
 import { COMPARE_MAX, useCompareStore } from "@/stores/CompareStore";
 import { useUIStore } from "@/stores/UIStore";
 import { useProductStore } from "@/stores/ProductStore";
@@ -152,23 +152,16 @@ export default function CompareBar() {
     <div className="relative flex-shrink-0 w-full">
       {addedToast && (
         // 바 바로 위 13px 가운데. Overlay/Dim-Strong 배경, Title(sb)/medium
-        <div
-          role="status"
-          className="absolute bottom-full left-1/2 z-30 mb-[13px] flex min-h-14 -translate-x-1/2 items-center justify-center gap-3 whitespace-nowrap rounded-xl bg-dim-strong p-2 pl-4 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-tx-inverse"
+        <Toast
+          position="absolute bottom-full left-1/2 z-30 mb-[13px] -translate-x-1/2"
+          buttonText="삭제하기"
+          onButtonClick={() => {
+            remove(addedToast);
+            setAddedToast(null);
+          }}
         >
-          <Icon icon="ph:check-bold" className="w-6 h-6 shrink-0" />
           비교에 추가되었습니다
-          <button
-            type="button"
-            onClick={() => {
-              remove(addedToast);
-              setAddedToast(null);
-            }}
-            className="flex items-center justify-center rounded-lg bg-white/25 p-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#CCFCA9] hover:bg-white/35"
-          >
-            삭제하기
-          </button>
-        </div>
+        </Toast>
       )}
       {isThin ? (
         // 접힘 — 피그마 '비교 트레이 / 접힘': 왼쪽 아래 떠 있는 카드. 여백 16px, 둥글기 12px, 테두리 #E4E4E4,

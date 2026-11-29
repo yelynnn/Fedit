@@ -623,7 +623,8 @@ export default function AgentV2Answer({ v2, onSend, sendDisabled, question }: Pr
 
       {/* ansHtml() — 답변이 없으면 headline(.hl) */}
       {a?.summary ? (
-        <div className="bg-white border border-[#E6E6E6] rounded-[14px] px-3.5 py-3 flex flex-col gap-1.5">
+        <div className="bg-white rounded-[14px] px-3.5 py-3 flex flex-col gap-1.5">
+          {/* 답변 텍스트 — 스트로크 없음(표는 그대로) */}
           <div className="text-[14px] font-bold leading-[1.5] [word-break:keep-all]">{richText(a.summary)}</div>
           {a.points && a.points.length > 0 && (
             <ul className="m-0 pl-[18px] list-disc text-[13px] leading-[1.6] [word-break:keep-all]">

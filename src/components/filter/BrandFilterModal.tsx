@@ -1,4 +1,6 @@
 import { Icon } from "@iconify/react";
+import forwardMedia20Icon from "@/assets/etc/forwardMedia20Icon.svg";
+import Toast from "@/components/common/Toast";
 import Modal from "react-modal";
 import { useMemo, useState, useCallback, useEffect, useRef } from "react";
 import { useFilterStore } from "@/stores/FilterStore";
@@ -730,27 +732,34 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
         )}
       </div>
 
-      <button
-        onClick={selection ? () => selection.onConfirm(draft) : onSubmit}
-        disabled={totalSelectedCount === 0}
-        className={
-          totalSelectedCount === 0
-            ? "h-[46px] w-full rounded-md border border-line-alt bg-white type-title-medium text-[#A1A3A5] cursor-not-allowed"
-            : "h-[46px] w-full rounded-md bg-fill-primary type-title-medium text-tx-inverse hover:opacity-90"
-        }
-      >
-        {totalSelectedCount}개의 브랜드 확인
-      </button>
-      <button
-        onClick={() => {
-          resetBrand();
-          resetPlatform();
-        }}
-        className="flex h-[46px] w-full items-center justify-center gap-1 px-3 py-2 type-title-medium text-center text-[#56585A] hover:text-tx-neutral"
-      >
-        <Icon icon="ph:arrow-counter-clockwise" />
-        선택 초기화하기
-      </button>
+      {/* Modal button/2/Vertical — 피그마 9534-76156: 간격 4
+          주 버튼 높이 46·좌우 12 위아래 8·둥글기 8, #242628 + 16px 600 흰색(비활성 #F6F8FA / #A1A3A5)
+          '선택 초기화하기' 높이 46·forward_media 20 + 16px 600 #56585A(간격 4) */}
+      <div className="flex w-full shrink-0 flex-col items-center gap-1 bg-white">
+        <button
+          type="button"
+          onClick={selection ? () => selection.onConfirm(draft) : onSubmit}
+          disabled={totalSelectedCount === 0}
+          className={`flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] whitespace-nowrap transition-colors ${
+            totalSelectedCount === 0
+              ? "cursor-not-allowed bg-[#F6F8FA] text-[#A1A3A5]"
+              : "bg-[#242628] text-white hover:bg-[#0B0E0F]"
+          }`}
+        >
+          {totalSelectedCount}개의 브랜드 확인
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            resetBrand();
+            resetPlatform();
+          }}
+          className="flex h-[46px] w-full items-center justify-center gap-1 px-3 py-2 text-center text-[16px] font-semibold leading-[1.5] tracking-[-0.08px] text-[#56585A]"
+        >
+          <img src={forwardMedia20Icon} alt="" className="size-5 shrink-0" />
+          선택 초기화하기
+        </button>
+      </div>
 
       {showApplyConfirm && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
@@ -814,12 +823,9 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       )}
 
       {showApplyToast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[10000] flex items-center gap-2 rounded-2xl bg-tx-neutral px-4 py-3 text-white shadow-xl">
-          <Icon icon="ph:check-circle-fill" className="flex-shrink-0 w-4 h-4" />
-          <span className="text-sm font-semibold whitespace-nowrap">
-            입점 신청이 완료됐어요. 신청 후 3일 내로 반영해드릴게요.
-          </span>
-        </div>
+        <Toast position="fixed bottom-6 left-1/2 -translate-x-1/2 z-[10000]">
+          입점 신청이 완료됐어요. 신청 후 3일 내로 반영해드릴게요.
+        </Toast>
       )}
     </Modal>
   );

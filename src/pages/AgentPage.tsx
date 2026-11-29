@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import AgentThread from "@/components/agent/AgentThread";
-import { Spin } from "@/components/agent/AgentV2Answer";
 import { useAgentConversation } from "@/components/agent/useAgentConversation";
 import { useChatStore } from "@/stores/ChatStore";
 import AgentHistoryPanel from "@/components/agent/AgentHistoryPanel";
@@ -471,10 +471,7 @@ function ConversationView({
           <div className="flex-1 overflow-y-auto">
             <div className="max-w-[860px] mx-auto px-8 py-8 flex flex-col gap-5">
               {isLoadingHistory ? (
-                <div className="flex items-center justify-center gap-2 py-20 text-[13px] text-[#8A8A8A]">
-                  <Spin />
-                  대화를 불러오는 중…
-                </div>
+                <LoadingMotion label="대화를 불러오는 중…" className="py-20" />
               ) : (
                 <>
                   <DateDivider at={conv?.createdAt ?? Date.now()} />

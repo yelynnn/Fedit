@@ -6,6 +6,7 @@ import { useUIStore } from "@/stores/UIStore";
 import NewHeader from "@/components/common/NewHeader";
 import { NewFilterTabPanels } from "@/components/filter/NewFilterTabBar";
 import SessionExpiredModal from "@/components/common/SessionExpiredModal";
+import ToastHost from "@/components/common/ToastHost";
 import AgentChat from "@/components/agent/AgentChat";
 import SettingsPage from "@/pages/SettingsPage";
 import AgentPage from "@/pages/AgentPage";
@@ -422,6 +423,7 @@ function RootNewLayout() {
       <div id="modal-root" />
 
       <SessionExpiredModal />
+      <ToastHost />
     </div>
   );
 }

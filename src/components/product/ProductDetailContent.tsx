@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import Toast from "@/components/common/Toast";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import dayjs from "dayjs";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useProductStore } from "@/stores/ProductStore";
@@ -525,9 +527,7 @@ export default function ProductDetailContent({
   return (
     <div className="relative bg-white rounded-2xl">
       {loading ? (
-        <div className="p-10 text-center text-gray-500">
-          상세 정보를 불러오는 중…
-        </div>
+        <LoadingMotion label="상세 정보를 불러오는 중…" className="p-10" />
       ) : !detailData && detailError ? (
         <div className="flex flex-col items-center gap-3 p-10 text-center">
           <Icon
@@ -901,24 +901,9 @@ export default function ProductDetailContent({
         )
       )}
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[300] flex items-center gap-3 bg-tx-neutral text-white px-4 py-3 rounded-2xl shadow-xl">
-          {toast.imageUrl && (
-            <img
-              src={toast.imageUrl}
-              className="flex-shrink-0 object-cover w-10 h-10 rounded-lg"
-              alt=""
-            />
-          )}
-          <span className="text-sm font-semibold whitespace-nowrap">
-            <span className="font-semibold">{toast.boardName}</span>에 저장됨
-          </span>
-          <button
-            onClick={handleUndoSave}
-            className="bg-white text-tx-neutral text-sm font-semibold px-3 py-1.5 rounded-md hover:bg-gray-100 transition-colors flex-shrink-0"
-          >
-            실행 취소
-          </button>
-        </div>
+        <Toast buttonText="실행 취소" onButtonClick={handleUndoSave}>
+          {toast.boardName}에 저장됨
+        </Toast>
       )}
 
       {createBoardOpen && (

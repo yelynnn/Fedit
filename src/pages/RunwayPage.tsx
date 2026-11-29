@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { useSearchParams } from "react-router-dom";
 import RunwayContainer from "@/components/runway/RunwayContainer";
 import RunwayBox from "@/components/runway/RunwayBox";
@@ -148,9 +149,7 @@ function RunwayPage() {
       <div className="w-full h-[1px] bg-line-alt my-6" />
 
       {loading && (
-        <div className="flex items-center justify-center py-20">
-          <span className="text-tx-alt text-sm">불러오는 중...</span>
-        </div>
+        <LoadingMotion className="py-20" />
       )}
 
       {error && (
@@ -162,12 +161,12 @@ function RunwayPage() {
       {!loading && !error && (
         <>
           {overall && (
-            <section className="mb-20">
+            <section className="mb-20 last:mb-0">
               <RunwayContainer data={overall} />
             </section>
           )}
           {brands.length > 0 && (
-            <section className="mb-20">
+            <section className="mb-20 last:mb-0">
               <RunwayBox brands={brands} season={seasonValue} />
             </section>
           )}

@@ -1,5 +1,7 @@
 import { useRef, useState, useMemo } from "react";
 import RunwayContainer from "./RunwayContainer";
+import { HScrollFabs } from "@/components/common/HScrollFab";
+import { useHScroll } from "@/lib/useHScroll";
 
 interface RunwayBoxProps {
   brands: any[];
@@ -20,6 +22,9 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const scrollRef = useRef<HTMLDivElement>(null);
+  // 룩 이미지 목록 가로 스크롤 FAB
+  const lookScroll = useHScroll([activeTab, isDetailOpen]);
+  const paletteScroll = useHScroll([activeTab, isDetailOpen]);
 
   const currentBrandData = useMemo(() => {
     return brands.find((b) => b.id === activeTab) || brands[0];
@@ -92,10 +97,16 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                     {formatSeason(season)}
                   </span>
                 </div>
-                {/* 설명 — 14px·400 #3D3F41, 남는 높이만큼 보이고 넘치면 말줄임 */}
-                <p className="flex-1 min-h-0 overflow-hidden text-[14px] font-normal leading-[1.43] tracking-[-0.07px] text-[#3D3F41] line-clamp-5">
-                  {currentBrandData.description}
-                </p>
+                {/* 설명 — 피그마 5908-77502: 14px·400 #3D3F41, 5줄까지 보이고 넘치면 끝에 말줄임(…)
+                    전역 p 스타일이 display 를 덮어써 line-clamp 가 안 먹어서 직접 -webkit-box 를 지정한다 */}
+                <div className="flex-1 min-h-0">
+                  <p
+                    className="overflow-hidden text-ellipsis text-[14px] font-normal leading-[1.43] tracking-[-0.07px] text-[#3D3F41] [word-break:break-word]"
+                    style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 5 }}
+                  >
+                    {currentBrandData.description}
+                  </p>
+                </div>
                 {/* capsule button — 높이 38px, 여백 8px 12px, 1px #E4E4E4, 알약 모양, 16px·500 #3D3F41 */}
                 <button
                   type="button"
@@ -106,9 +117,9 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                 </button>
               </div>
 
-              {/* 룩 이미지 — 160px 칸, 간격 20px, 오른쪽 끝 흰색 페이드(148px) */}
-              <div className="relative flex-1 min-w-0 h-full">
-                <div className="flex items-start h-full gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {/* 룩 이미지 — 160px 칸, 간격 20px. 넘치면 좌우 FAB(흰색 페이드 없음) */}
+              <div className="group/hscroll relative flex-1 min-w-0 h-full">
+                <div ref={lookScroll.ref} className="flex items-start h-full gap-5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {currentBrandData.items?.map((item: any, i: number) => (
                     <div
                       key={i}
@@ -119,7 +130,8 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                       {/* Image Button — 높이 168px, 1px #E4E4E4, 둥글기 12px, 호버 시 rgba(0,0,0,0.1) 덮개 */}
                       <div className="relative w-full overflow-hidden border border-[#E4E4E4] h-[168px] rounded-lg bg-[#F9FAFB]">
                         <img src={item.image_url} alt={item.name} className="object-cover w-full h-full" />
-                        {hoveredIdx === i && <div className="absolute inset-0 bg-[rgba(0,0,0,0.1)]" />}
+                        {/* 툴팁(상세 설명)이 있는 이미지만 호버 시 어둡게 */}
+                        {hoveredIdx === i && String(item.detail ?? "").trim() !== "" && <div className="absolute inset-0 bg-[rgba(0,0,0,0.1)]" />}
 
                         {/* 설명(detail)이 비어 있으면 빈 말풍선을 띄우지 않는다 */}
                         {hoveredIdx === i && String(item.detail ?? "").trim() !== "" && (
@@ -140,7 +152,8 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                     </div>
                   ))}
                 </div>
-                <div className="absolute top-0 right-0 h-full pointer-events-none w-[148px] bg-gradient-to-r from-white/0 to-white" />
+                {/* FAB — 이미지 박스(168px) 가운데 높이 */}
+                <HScrollFabs canLeft={lookScroll.canLeft} canRight={lookScroll.canRight} onScroll={lookScroll.scroll} top="84px" label="룩" />
               </div>
             </div>
 
@@ -151,7 +164,8 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                 <p className="text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-[#242628]">
                   Color Palette
                 </p>
-                <div className="flex items-center gap-3 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="group/hscroll relative w-full">
+                <div ref={paletteScroll.ref} className="flex items-center gap-3 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {currentBrandData.point_color.map((color: any, i: number) => (
                     <div key={i} className="flex flex-col items-center justify-center gap-1 min-w-[55px] shrink-0">
                       <div className="rounded-full size-11 shrink-0" style={{ backgroundColor: color.hex }} />
@@ -160,6 +174,9 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                       </span>
                     </div>
                   ))}
+                </div>
+                {/* 가로 스크롤 FAB — 동그라미(44px) 가운데 높이 */}
+                <HScrollFabs canLeft={paletteScroll.canLeft} canRight={paletteScroll.canRight} onScroll={paletteScroll.scroll} top="22px" label="색상" />
                 </div>
               </div>
               {/* 핵심 포인트 — 제목·태그 간격 16px, Tag · blue · lg(#EAF2FE, 여백 2px 6px, 둥글기 4px, 4px 점 + 14px·600 #1A75FF), 간격 20px */}

@@ -276,7 +276,8 @@ export default function NewHeader() {
       {/* 상품 상세 줄 — 상품 정보 + 통합 지수 + 내 보드에 저장 · 비교 추가 · 공유 */}
       {isProductDetail && productMeta?.itemcode === selectedProductId && (
         // Item bar / 상품(2단) — 높이 56px, 위아래 8px, 간격 12px, 좌우는 위 줄과 같은 상품 그룹 폭·여백
-        <div className="flex items-center self-stretch gap-3 py-2 overflow-hidden content-frame h-14" data-width="product">
+        // overflow 를 자르지 않는다 — 내 보드에 저장 드롭다운이 줄 아래로 펼쳐져야 해서
+        <div className="flex items-center self-stretch gap-3 py-2 content-frame h-14" data-width="product">
           {/* 첫 글자 배지 — 폭 32px, 여백 6px, #242628 바탕·1px #E4E4E4, 둥글기 8px, 14px·600 흰색 */}
           <span className="flex flex-col items-center justify-center shrink-0 w-8 p-[6px] overflow-hidden rounded-md bg-[#242628] border border-[#E4E4E4] text-center text-[14px] font-semibold leading-[1.43] tracking-[-0.07px] text-white">
             {(productMeta.name || productMeta.brand || "").slice(0, 1)}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import LoadingMotion from "@/components/common/LoadingMotion";
 import { Icon } from "@iconify/react";
 import {
   GetExtensionItem,
@@ -98,7 +99,7 @@ export default function ExtensionItemDetail({ itemcode, onClose, onItemClick }: 
 
   if (!item) {
     return (
-      <div className="flex items-center justify-center py-24 text-tx-assistive">불러오는 중...</div>
+      <LoadingMotion className="py-24" />
     );
   }
 

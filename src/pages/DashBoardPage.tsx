@@ -263,7 +263,8 @@ function DashBoardPage() {
     // 좌우 64px 여백, 섹션 사이 56px. 위아래 24px는 바깥 공통 래퍼(NewFilterTabBar의 py-6)가 이미 준다
     <div className="flex flex-col items-center self-stretch w-full h-full gap-14">
       <section className="w-full">
-        <div className="flex items-end gap-2 mb-3">
+        {/* 피그마 9855-22987 — 제목 줄과 날짜 줄 사이 4px */}
+        <div className="flex items-end gap-2 mb-1">
           <SubTitleBox
             title="플랫폼 내 인기 키워드"
             label="플랫폼 검색어"
@@ -271,7 +272,7 @@ function DashBoardPage() {
           />
         </div>
 
-        <div className="flex items-center justify-between w-full pl-1 mb-4">
+        <div className="flex items-center justify-between w-full mb-4">
           <div className="relative">
             <button
               onClick={() => {
@@ -306,7 +307,7 @@ function DashBoardPage() {
             )}
           </div>
 
-          <div className="flex items-center gap-2 pr-2">
+          <div className="flex items-center gap-2">
             <div className="relative">
               <button
                 type="button"
@@ -381,7 +382,8 @@ function DashBoardPage() {
       </section>
 
       <section className="w-full">
-        <div className="flex items-end gap-2 mb-3">
+        {/* 피그마 9855-22987 — 제목 줄과 날짜 줄 사이 4px */}
+        <div className="flex items-end gap-2 mb-1">
           <SubTitleBox
             title="플랫폼 내 인기 랭킹"
             label="플랫폼 랭킹"
