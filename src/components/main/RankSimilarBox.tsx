@@ -3,6 +3,8 @@ import { Icon } from "@iconify/react";
 import { GetTrendSimilar, GetTrendSnapshot } from "@/apis/DashBoardAPI";
 import type { TrendSimilarItemDto } from "@/types/Main";
 import { useProductStore } from "@/stores/ProductStore";
+import defaultImg from "@/assets/logo/defaultImg.svg";
+import similarItems22Icon from "@/assets/etc/similarItems22Icon.svg";
 
 interface RankSimilarBoxProps {
   // /trend/{id}에 넣는 값과 동일(temp_item_id). null이면 아직 선택된 항목이 없다.
@@ -14,18 +16,22 @@ const SIMILAR_LIMIT = 10;
 // 한 페이지에 2열 x 3행.
 const PAGE_SIZE = 6;
 
-// 시안 스펙 — 이미지 박스 90x90, 라운드 8, 얇은 회색 테두리, cover.
-// 썸네일이 없거나 깨지면 lightgray 배경만 남는다(스펙 그대로).
-const thumbStyle = (thumbnail: string | null): React.CSSProperties => ({
-  width: 90,
-  height: 90,
-  aspectRatio: "1 / 1",
-  borderRadius: 8,
-  border: "1px solid #F6F8FA",
-  background: thumbnail
-    ? `url(${thumbnail}) lightgray 50% / cover no-repeat`
-    : "lightgray",
-});
+// 시안 스펙 — 이미지 박스 90x90, 라운드 8, 1px #F6F8FA 테두리, cover.
+// 썸네일이 없거나 깨지면 피그마 '이미지 비어있을 때'(10233-46157) — FEDIT 로고 기본 이미지.
+function SimilarThumb({ src }: { src: string | null }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [src]);
+  return (
+    <div className="relative size-[90px] shrink-0 overflow-hidden rounded-md border border-[#F6F8FA] bg-[#FAFAFA]">
+      <img
+        src={src && !failed ? src : defaultImg}
+        alt=""
+        className="absolute inset-0 size-full object-cover"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+}
 
 // "디테일 유사 아이템" 문구 스펙 — Title(sb)/small.
 const headingStyle: React.CSSProperties = {
@@ -101,8 +107,9 @@ export default function RankSimilarBox({ tempItemId }: RankSimilarBoxProps) {
     <div className="mb-4">
       <div className="w-full h-px my-5 bg-line-alt" />
 
-      <div className="flex items-center gap-1.5 mb-4" style={headingStyle}>
-        <Icon icon="ph:scan" className="w-4 h-4" />
+      {/* 피그마 5318-23014: Similar items 아이콘 22 + Title(sb)/small #3D3F41, 간격 4 */}
+      <div className="flex items-center gap-1 mb-4" style={headingStyle}>
+        <img src={similarItems22Icon} alt="" className="size-[22px] shrink-0" />
         디테일 유사 아이템
       </div>
 
@@ -141,10 +148,7 @@ export default function RankSimilarBox({ tempItemId }: RankSimilarBoxProps) {
                     isNavigating ? "opacity-60 pointer-events-none" : ""
                   }`}
                 >
-                  <div
-                    className="flex-shrink-0"
-                    style={thumbStyle(item.thumbnail)}
-                  />
+                  <SimilarThumb src={item.thumbnail} />
                   <div className="flex flex-col gap-1 pt-0.5 overflow-hidden">
                     <span className="overflow-hidden typo-body-sm text-tx-assistive text-ellipsis truncate">
                       {item.brand}
