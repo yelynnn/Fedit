@@ -5,6 +5,7 @@ import RankSimilarBox from "./RankSimilarBox";
 import dayjs from "dayjs";
 import MonthModal from "./modal/MonthModal";
 import DateNavNotice from "./DateNavNotice";
+import defaultImg from "@/assets/logo/defaultImg.svg";
 
 // assets/etc/arrow_left·right.svg의 path만 그대로 가져오되 fill을 고정값
 // (#3D3F41) 대신 currentColor로 바꿔 인라인 렌더한다 — <img>나 mask-image로
@@ -381,9 +382,17 @@ export default function RankBox() {
                     {/* Image Box 62 — 1px #F6F8FA·둥글기 2, 왼쪽 위 순위 칸 19×19 #242628(모서리 없음)·12px 500 흰색 */}
                     <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[2px] border border-[#F6F8FA]">
                       <img
-                        src={item.thumbnail}
+                        src={item.thumbnail || defaultImg}
                         alt={item.product_name}
                         className="size-full object-cover"
+                        // 플랫폼이 상품 이미지를 바꾸면 예전 썸네일 주소가 404가 된다(2026-11-30 무신사 4건) —
+                        // 깨진 이미지 대신 상품명(alt)이 썸네일 칸에 크게 찍히지 않게 기본 이미지로 바꾼다(ProductBox 와 같은 방식)
+                        onError={(e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.fallback) return;
+                          img.dataset.fallback = "1";
+                          img.src = defaultImg;
+                        }}
                       />
                       <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-[#242628] typo-body-xs text-white">
                         {item.position}
