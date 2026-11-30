@@ -1766,7 +1766,7 @@ export default function SettingsPage() {
           />
 
           {withdrawStep === "stats" && (
-            <div className="relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <span className="typo-body-sm text-tx-alt">지난 3개월</span>
                 <button
@@ -1827,7 +1827,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "reason" && (
-            <div className="relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <h2 className="typo-title-lg text-tx-strong">
                   떠나시려는 이유를 알려주세요
@@ -1902,7 +1902,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "interview" && (
-            <div className="relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <span className="typo-body-sm text-tx-alt">
                   화상 인터뷰 제안
@@ -1971,7 +1971,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "interview-confirmed" && (
-            <div className="relative flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-center rounded-full h-11 w-11 bg-fill-primary">
                 <Icon icon="ph:check-bold" className="w-5 h-5 text-white" />
               </div>
@@ -2012,7 +2012,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "complete" && (
-            <div className="relative flex w-[420px] flex-col items-start gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-start gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex flex-col gap-1">
                 <span className="typo-body-sm text-tx-assistive">
                   탈퇴 완료

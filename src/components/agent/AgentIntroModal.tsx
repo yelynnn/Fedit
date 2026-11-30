@@ -144,7 +144,7 @@ export default function AgentIntroModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="FEDI Agent 소개"
-        className="relative z-10 flex max-h-[90vh] w-full max-w-[760px] flex-col overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
+        className="border border-[#E4E4E4] relative z-10 flex max-h-[90vh] w-full max-w-[760px] flex-col overflow-hidden rounded-xl bg-white shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line-divider px-6 py-5">
           <div className="flex flex-col gap-1">

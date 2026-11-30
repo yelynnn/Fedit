@@ -126,7 +126,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: Props) {
       <div className="absolute inset-0 bg-scrim" onClick={handleClose} />
 
       <div
-        className="relative flex w-[420px] flex-col items-center gap-4 rounded-xl bg-surface-modal p-6"
+        className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-center gap-4 rounded-xl bg-surface-modal p-6"
         style={{ boxShadow: "0 12px 32px 0 rgba(0, 0, 0, 0.18)" }}
       >
         <button

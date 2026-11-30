@@ -591,7 +591,7 @@ export default function InterestBrandModal({
           <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
             {/* 피그마 9743-56993: 흰 바탕·둥글기 16·여백 24·간격 24, 그림자 Shadow/Modal(0 8 32 16%)
                 아이콘 store 28 + #F4FFEE 상자(여백 8·둥글기 8), 제목 Title(sb)/xlarge #0B0E0F, 묶음 간격 12 */}
-            <div className="flex w-[420px] flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-[#E4E4E4] flex w-[420px] flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex w-full flex-col items-center gap-3">
                 <span className="flex rounded-md bg-[#F4FFEE] p-2">
                   <img src={store28Icon} alt="" className="size-7 shrink-0" />

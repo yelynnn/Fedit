@@ -60,7 +60,7 @@ export default function TrialStartModal() {
         role="dialog"
         aria-modal="true"
         aria-label="무료체험 시작"
-        className="relative z-10 flex w-full max-w-[420px] flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
+        className="border border-[#E4E4E4] relative z-10 flex w-full max-w-[420px] flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">

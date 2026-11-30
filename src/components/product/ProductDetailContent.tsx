@@ -912,7 +912,7 @@ export default function ProductDetailContent({
             className="absolute inset-0 bg-scrim"
             onClick={closeCreateBoard}
           />
-          <div className="relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
+          <div className="border border-[#E4E4E4] relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
               <h2 className="typo-title-xl text-tx-default">
                 보드 만들기
