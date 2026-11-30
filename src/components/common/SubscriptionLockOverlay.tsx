@@ -33,7 +33,7 @@ export default function SubscriptionLockOverlay() {
 
   return (
     <div className="absolute inset-0 z-20 flex items-center justify-center">
-      <div className="flex w-[420px] flex-col items-end gap-6 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+      <div className="border border-[#E4E4E4] flex w-[420px] flex-col items-end gap-6 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
         <div className="flex flex-col items-center w-full gap-3">
           <div className="flex items-center justify-center gap-2.5 rounded-md bg-brand-subtle p-2">
             <svg

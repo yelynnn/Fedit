@@ -33,7 +33,7 @@ const MonthModal: React.FC<MonthModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-scrim" onClick={onClose}></div>
 
-      <div className="relative p-4 bg-white shadow-xl rounded-xl w-125 h-110">
+      <div className="border border-[#E4E4E4] relative p-4 bg-white shadow-xl rounded-xl w-125 h-110">
         <div className="flex items-center justify-between mb-4">
           <h2 className="typo-title-xl text-tx-default">기간</h2>
 

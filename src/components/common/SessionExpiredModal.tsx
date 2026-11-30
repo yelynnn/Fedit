@@ -25,7 +25,7 @@ function SessionExpiredModal() {
     >
       <div className="absolute inset-0 bg-scrim" />
 
-      <div className="relative flex flex-col items-center p-6 bg-white shadow-xl outline-none w-100 rounded-xl">
+      <div className="border border-[#E4E4E4] relative flex flex-col items-center p-6 bg-white shadow-xl outline-none w-100 rounded-xl">
         <h2 className="typo-title-lg text-tx-default mb-2">
           로그인이 만료되었습니다
         </h2>

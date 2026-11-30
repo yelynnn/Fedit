@@ -74,7 +74,7 @@ export default function PasswordModal({ isOpen, onClose }: Props) {
     >
       <div className="absolute inset-0 bg-scrim" />
 
-      <div className="relative flex flex-col p-6 bg-white shadow-xl outline-none h-96 w-125 rounded-xl">
+      <div className="border border-[#E4E4E4] relative flex flex-col p-6 bg-white shadow-xl outline-none h-96 w-125 rounded-xl">
         <form onSubmit={handleSubmit} className="flex flex-col h-full">
           <h2 className="typo-title-xl text-tx-neutral mb-6">로그인</h2>
 

@@ -86,7 +86,7 @@ export function AnalysisRequestDialog({ brand, onClose, onRequested }: Props) {
       ariaHideApp={false}
       parentSelector={parentSelector}
       overlayClassName={MODAL_OVERLAY}
-      className="box-border flex w-[420px] max-w-full flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)] outline-none"
+      className="border border-[#E4E4E4] box-border flex w-[420px] max-w-full flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)] outline-none"
       shouldCloseOnOverlayClick
     >
       {step === "done" ? (

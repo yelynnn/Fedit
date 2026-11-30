@@ -97,7 +97,7 @@ export default function ProUpgradeOverlay({
 
       {!dismissed && config && (
         <div
-          className={`relative z-10 flex max-h-[94vh] flex-col items-start overflow-y-auto rounded-xl bg-surface-modal p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)] ${
+          className={`border border-[#E4E4E4] relative z-10 flex max-h-[94vh] flex-col items-start overflow-y-auto rounded-xl bg-surface-modal p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)] ${
             compact ? "w-[800px] max-w-[94vw] gap-4" : "w-[600px] gap-6"
           }`}
         >
