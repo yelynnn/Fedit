@@ -32,7 +32,7 @@ const TABS_CONFIG: {
   iconClassName?: string;
 }[] = [
   { label: "실시간 랭킹", icon: dashboardIcon },
-  // 플랫폼 잡화(가방·신발·액세서리) 판매 랭킹 트렌드 — 출시 전엔 관리자·로컬에서만(lib/features ADMIN_ONLY_FEATURES)
+  // 플랫폼 잡화(가방·신발·액세서리) 판매 랭킹 트렌드(GET /commerce-trend)
   {
     label: "잡화 트렌드",
     iconify: "ph:handbag-fill",

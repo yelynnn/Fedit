@@ -3,10 +3,9 @@ import { Icon } from "@iconify/react";
 import SubTitleBox from "@/components/main/SubTitleBox";
 import FilterDropdown from "@/components/commerce/FilterDropdown";
 import defaultImg from "@/assets/logo/defaultImg.svg";
-// 백엔드 API 전 임시 데이터 — 서버 수집(/home/fedit/commerce_trend/collect.py)의 최신 스냅샷.
-// 29CM·W컨셉 판매 랭킹(가방·신발·액세서리 × 최근 7일·30일 × 상위 100). 유형·색은 상품명·플랫폼 소분류·
-// W컨셉 색 코드로 자동 분류했다(분류가 안 되면 type null, colors []).
-import latest from "@/data/commerceTrendLatest.json";
+// 데이터 — 백엔드 GET /commerce-trend(서버 수집기 /home/fedit/commerce_trend 의 최신 스냅샷).
+// 플랫폼 판매 랭킹(가방·신발·액세서리 × 최근 7일·30일). 유형·색·소재는 수집기에서 분류해 온다.
+import { GetCommerceTrend } from "@/apis/CommerceTrendAPI";
 
 type Period = "7" | "30";
 type Category = "가방" | "신발" | "잡화";
@@ -35,12 +34,12 @@ interface RankItem {
   url: string | null;
 }
 
-const RAW = latest as unknown as {
+interface Snapshot {
   asOf: string;
   topN: number;
   items: RankItem[];
   searchVolume?: { asOf: string; byDetail: Record<string, number> };
-};
+}
 
 // ── 같은 모델 묶기 ──────────────────────────────────────────────
 // 'NOA MEDIUM 3COLORS'·'NOA LARGE 3COLORS', 색만 다른 같은 상품이 랭킹에 여러 줄로 올라오면 그 유형 점수가 부풀려진다.
@@ -86,16 +85,22 @@ function collapse(items: RankItem[]): ModelItem[] {
     };
   });
 }
-const DATA = { ...RAW, items: (() => {
+// API 로 받은 스냅샷을 화면에서 쓰는 모양으로 한 번 정리해 둔다(같은 모델 묶기·플랫폼 준비 여부·검색량).
+// 아래 계산 함수들이 모듈 값으로 참조하므로, 화면(CommerceTrendView)은 initData 이후에만 그린다.
+let DATA: Omit<Snapshot, "items"> & { items: ModelItem[] } = { asOf: "", topN: 100, items: [] };
+// 세부 유형별 네이버 월간 검색량(트렌드지수와 같은 마피아넷 출처)
+let SEARCH: Record<string, number> = {};
+function initData(raw: Snapshot) {
   const g = new Map<string, RankItem[]>();
-  for (const it of RAW.items) {
+  for (const it of raw.items ?? []) {
     const k = `${it.platform}|${it.category}|${it.period}`;
     g.set(k, [...(g.get(k) ?? []), it]);
   }
-  return [...g.values()].flatMap((vs) => collapse(vs));
-})() };
-// 세부 유형별 네이버 월간 검색량(트렌드지수와 같은 마피아넷 출처)
-const SEARCH = DATA.searchVolume?.byDetail ?? {};
+  DATA = { ...raw, items: [...g.values()].flatMap((vs) => collapse(vs)) };
+  SEARCH = DATA.searchVolume?.byDetail ?? {};
+  const has = new Set(DATA.items.map((it) => it.platform));
+  PLATFORMS = PLATFORM_KEYS.map((key) => ({ key, ready: has.has(key) }));
+}
 
 const CATEGORIES: { key: Category; label: string }[] = [
   { key: "가방", label: "가방" },
@@ -104,11 +109,8 @@ const CATEGORIES: { key: Category; label: string }[] = [
 ];
 // 무신사는 서버 IP 차단으로 수집을 멈춰 둔 상태 — 자리만 두고 비활성
 // 데이터에 그 플랫폼 상품이 있으면 '준비 완료'. 무신사(다른 수집)·지그재그·에이블리(수동 내보내기)는 들어오면 자동으로 켜진다
-const HAS_DATA = new Set(DATA.items.map((it) => it.platform));
-const PLATFORMS: { key: string; ready: boolean }[] = ["29CM", "W컨셉", "무신사", "지그재그", "에이블리"].map((key) => ({
-  key,
-  ready: HAS_DATA.has(key),
-}));
+const PLATFORM_KEYS = ["29CM", "W컨셉", "무신사", "지그재그", "에이블리"];
+let PLATFORMS: { key: string; ready: boolean }[] = PLATFORM_KEYS.map((key) => ({ key, ready: false }));
 const PERIODS: { key: Period; label: string }[] = [
   { key: "7", label: "최근 7일" },
   { key: "30", label: "최근 30일" },
@@ -1014,7 +1016,31 @@ function CommerceTrendView() {
 // 잡화 트렌드 — 지금은 커머스 트렌드(플랫폼 판매 랭킹) 화면만 보여 준다.
 // 아이템 피드(런웨이·SPA 신상) 디자인은 components/commerce/ItemFeedView.tsx 에 남겨 두었다 — 수집이 붙으면 탭으로 다시 연결.
 function CommerceTrendPage() {
-  return <CommerceTrendView />;
+  const [state, setState] = useState<"loading" | "ready" | "empty" | "error">("loading");
+  useEffect(() => {
+    let alive = true;
+    GetCommerceTrend()
+      .then((raw: Snapshot) => {
+        if (!alive) return;
+        if (!raw?.items?.length) return setState("empty");
+        initData(raw);
+        setState("ready");
+      })
+      .catch((e) => alive && setState(e?.response?.status === 404 ? "empty" : "error"));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (state === "ready") return <CommerceTrendView />;
+  return (
+    <div className="py-24 text-center typo-body-sm text-tx-assistive">
+      {state === "loading"
+        ? "잡화 트렌드를 불러오는 중이에요…"
+        : state === "empty"
+          ? "아직 잡화 트렌드 데이터가 없어요."
+          : "잡화 트렌드를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."}
+    </div>
+  );
 }
 
 export default CommerceTrendPage;

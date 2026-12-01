@@ -6,7 +6,7 @@ import NewColorAnalysis from "@/pages/filter/NewColorAnalysis";
 import NewTypeAnalysis from "@/pages/filter/NewTypeAnalysis";
 import { useProductStore } from "@/stores/ProductStore";
 import { lazy, Suspense, useEffect } from "react";
-// 잡화 트렌드는 수집 데이터(JSON 약 1MB)를 같이 싣고 있어서, 탭을 열 때만 따로 불러온다(첫 화면 번들에 넣지 않음)
+// 잡화 트렌드는 계산 코드가 커서 탭을 열 때만 따로 불러온다(첫 화면 번들에 넣지 않음)
 const CommerceTrendPage = lazy(() => import("@/pages/CommerceTrendPage"));
 import RunwayPage from "@/pages/RunwayPage";
 import BoardsPage from "@/pages/BoardsPage";
