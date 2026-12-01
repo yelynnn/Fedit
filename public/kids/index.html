@@ -650,6 +650,45 @@ body{font-size:14px}
 .evt{font-size:12px;background:var(--surface-2);border-radius:99px;padding:4px 10px;color:var(--text-neutral)}
 .evt em{font-style:normal;font-weight:700;color:var(--info);margin-right:5px}
 
+/* 이벤트 캘린더 v2 */
+.evtl{min-width:900px}
+.evm,.evr{grid-template-columns:110px minmax(0,1fr)}
+.evm>div span.cur{color:var(--text-strong);font-weight:700}
+.evr .yl{display:flex;align-items:center;gap:6px;font-size:12px}
+.evb{background:var(--c);height:26px;top:6px}
+.evb.est{background:color-mix(in srgb,var(--c) 18%,var(--bg));color:var(--c);border:1.5px dashed var(--c)}
+.evb.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text-strong);z-index:2}
+.lgb{display:inline-block;width:18px;height:10px;border-radius:3px;background:var(--text-neutral);margin-right:6px;vertical-align:middle}
+.lgb.est{background:transparent;border:1.5px dashed var(--text-neutral)}
+.lgt{display:inline-block;width:2px;height:12px;background:var(--up);margin-right:6px;vertical-align:middle}
+.evcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:12px;background:var(--surface)}
+.pchip{color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px}
+.evmeta{display:grid;gap:6px;font-size:13px;color:var(--text-neutral);line-height:1.6}
+.evmeta em,.evsame em{font-style:normal;font-size:11px;background:var(--surface-2);color:var(--text-alt);border-radius:4px;padding:2px 6px;margin-right:8px}
+.evsame{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.evs{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--text-neutral);display:inline-flex;gap:6px;align-items:center}
+
+.evflt{display:flex;gap:6px;flex-wrap:wrap}
+.evfc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--text-assist)}
+.evfc i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.evfc.on{color:var(--text-strong);font-weight:600;border-color:var(--text-assist)}.evfc.on i{background:var(--c)}
+.esttag,.mev em{font-style:normal;font-size:10px;font-weight:600;color:var(--text-alt);border:1px dashed var(--text-assist);border-radius:3px;padding:0 4px;margin-left:4px}
+.mgrid2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start;background:var(--bg);min-height:170px}
+.mcard.cur{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.mh{display:flex;align-items:center;gap:6px}.mh b{font-size:16px;color:var(--text-strong)}.mh small{margin-left:auto;font-size:11px;color:var(--text-assist)}
+.mlist2{display:grid;gap:5px}
+.mev{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:8px;align-items:center;border:0;background:var(--surface);border-radius:6px;padding:6px 8px 6px 6px;text-align:left;font-size:12px;color:var(--text)}
+.mev:hover{background:var(--surface-2)}
+.mev i{align-self:stretch;border-radius:2px;background:var(--c)}
+.mev.est i{background:repeating-linear-gradient(180deg,var(--c) 0 3px,transparent 3px 5px)}
+.mev .t{line-height:1.35;min-width:0}.mev .t small{display:block;font-size:10px;color:var(--text-alt)}
+.mev .dt{font-size:11px;color:var(--text-alt);white-space:nowrap;text-align:right;display:grid;justify-items:end;gap:2px}
+.mev.on{background:var(--brand-subtle);box-shadow:inset 0 0 0 1.5px var(--brand-ink)}
+.none{font-size:12px;color:var(--text-assist)}
+@media (max-width:1180px){.mgrid2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.mgrid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mgrid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -885,7 +924,7 @@ const mul=(...arrs)=>arrs[0].map((_,i)=>arrs.reduce((p,a)=>p*a[i],1));
 /* ================= state ================= */
 const state={view:'trend',day:'11.21 (토)',plat:'29CM 키즈',cat:'all',week:0,
   brand:{brand:'드타미',fam:'all',season:'all'},
-  an:{view:'list',cols:['드타미','아프리콧스튜디오'],rel:null},ty:{brand:'드타미',open:{'전체 시장':0}},age:'all',sex:'all',ev:'children'};
+  an:{view:'list',cols:['드타미','아프리콧스튜디오'],rel:null},ty:{brand:'드타미',open:{'전체 시장':0}},age:'all',sex:'all',ev:null,evp:null};
 const TITLES={event:['이벤트 캘린더','<path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0121 5.5v14a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 19.5v-14A1.5 1.5 0 014.5 4H7zM5 9v10h14V9zm2 2.5h3v3H7z"/>'],trend:['실시간 랭킹','<path d="M3 19.5h18V21H3zM4.5 17h3.5V9.5H4.5zm5.75 0h3.5V4h-3.5zM16 17h3.5v-5.5H16z"/>'],color:['색상 분석','<path fill-rule="evenodd" d="M12 3a9 9 0 000 18c1.4 0 2.1-.9 2.1-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.6 17 3 12 3zM7.2 12.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.9-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.6 3.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>'],type:['유형 분석','<path d="M11 3.05A9 9 0 1020.95 13H11z"/><path d="M13 3.05V11h7.95A9 9 0 0013 3.05z"/>'],brand:['브랜드 판매 현황','<path d="M4.2 4h15.6l1.2 5.2A3 3 0 0116 11.3a3 3 0 01-4 .5 3 3 0 01-4-.5 3 3 0 01-5-2.1zM5 13.4V20h5v-4.2h4V20h5v-6.6a4.6 4.6 0 01-3-.3 4.8 4.8 0 01-4 .4 4.8 4.8 0 01-4-.4 4.6 4.6 0 01-3 .3z"/>']};
 
 /* ================= 트렌드 ================= */
@@ -1352,80 +1391,86 @@ function priceDist(b){
     <div class="pdh"><span></span><div class="pdb lab">${PBANDS.map(x=>`<span>${x}</span>`).join('')}</div><span></span></div>${rows}</section>`;
 }
 
-/* ================= 키즈 이벤트 캘린더 ================= */
-const EVENTS=[
- {id:'seol',n:'설 연휴',c:'#ff8f8f',y26:['02.13','02.18'],y25:['01.25','01.30'],tag:'선물·한복',types:[2,3,1]},
- {id:'school',n:'신학기',c:'#6aa5ff',y26:['02.16','03.15'],y25:['02.17','03.16'],tag:'등원·등교룩',types:[3,4,0]},
- {id:'children',n:'어린이날',c:'#5aa832',y26:['04.20','05.05'],y25:['04.21','05.05'],tag:'선물 시즌',types:[2,3,1]},
- {id:'summer',n:'여름 시즌오프',c:'#f0a94a',y26:['06.22','07.12'],y25:['06.23','07.13'],tag:'SS 재고 할인',types:[3,4,2]},
- {id:'padding',n:'패딩 역시즌',c:'#8fc7f2',y26:['08.03','09.13'],y25:['08.04','09.14'],tag:'아우터 선판매',types:[0,5,1]},
- {id:'chuseok',n:'추석 연휴',c:'#ff8f8f',y26:['09.23','09.27'],y25:['10.03','10.09'],tag:'선물·한복',types:[2,3,0]},
- {id:'bf',n:'블랙프라이데이',c:'#3d3f41',y26:['11.20','11.30'],y25:['11.21','11.30'],tag:'연중 최대 할인',types:[0,1,5]},
- {id:'xmas',n:'크리스마스·연말',c:'#c9474a',y26:['12.01','12.25'],y25:['12.01','12.25'],tag:'홀리데이 선물',types:[3,2,5]}];
-const EV_PROMO={seol:['설 선물 기획전','한복 단독 컬러','쿠폰 10%','선물 포장 무료'],school:['등원룩 기획전','신학기 쿠폰 15%','2벌 구매 10% 추가','얼리 신상 드롭'],children:['어린이날 기획전','선물세트 단독 구성','쿠폰 20%','사은품 증정'],
- summer:['시즌오프 최대 40%','1+1 이벤트','타임딜','적립금 10%'],padding:['패딩 얼리버드 25%','선판매 사전예약','무이자 할부','신상 아우터 드롭'],chuseok:['추석 선물 기획전','한복·외출복 기획전','쿠폰 10%','선물 포장 무료'],
- bf:['최대 50% 세일','타임딜','쿠폰 20%','패딩 특가'],xmas:['홀리데이 컬렉션 드롭','선물 포장 무료','쿠폰 15%','연말 기획전']};
-const EV_BR=['드타미','아프리콧스튜디오','로토토베베','베베드피노','베베쥬'];
-const EV_CH=['29CM 키즈','무신사 키즈','키디키디','공식몰','쿠팡','CJ온스타일'];
+/* ================= 키즈 이벤트 캘린더 (리서치 기반 가안) ================= */
+const EV_PLAT=[['키디키디','#ff8a00'],['보리보리','#ff6f61'],['무신사 키즈','#242628'],['29CM 키즈','#6f7173'],['롯데온·SSG','#d4002a'],['업계 공통','#9aa1aa']];
+/* [플랫폼, 행사명, 시작, 종료, 확인여부(1=보도 확인, 0=추정), 내용, 상품군 우선순위] */
+const EV26=[
+ ['키디키디','키디런 SS (봄·여름 신상 릴레이)','02.23','03.08',1,'약 30개 브랜드가 매일 오전 10시 신상품을 단독 공개하는 신상 릴레이. 라이브 방송·단독 상품 중심.',['top','set','bottom']],
+ ['키디키디','키디런 팝업 (부산 신세계 센텀)','04.24','04.30',1,'오프라인 팝업 · 14개 브랜드',['set','top']],
+ ['키디키디','어린이날 기획전','04.27','05.05',0,'2024년 디즈니 기획전(4.29~5.5) 기준 추정. 선물·캐릭터 상품 중심.',['set','onesie','top']],
+ ['키디키디','여름 브랜드 시즌오프','07.20','08.02',0,'플랫폼 단위가 아닌 브랜드별 시즌오프(예: 최대 70%) 기준 추정',['top','bottom','set']],
+ ['키디키디','레드위크','08.17','08.30',0,'스파오키즈 협업 행사(2024년 9월, 2025년 8월) 기준 추정',['outer','top']],
+ ['키디키디','키디런 FW (가을·겨울 신상 릴레이)','10.12','10.25',1,'약 30개 브랜드 FW 신상 릴레이',['outer','top','bottom']],
+ ['키디키디','블랙프라이데이','11.16','11.29',0,'최대 60~80% 할인, 사전 행사 포함 (연도별 일정 추정)',['outer','acc','top']],
+ ['키디키디','키디위크 클리어런스','12.07','12.20',0,'2025년 12월 최대 90%(연합전 95%) 기준 추정',['outer','set','acc']],
+ ['보리보리','겨울 시즌오프 & 봄 선오픈','01.19','01.23',1,'겨울 상품 최대 92%, 봄 신상 최대 89%',['outer','top','set']],
+ ['보리보리','신학기 애프터 세일','01.26','01.28',1,'최대 92% · 베베쥬·모이몰른 등, 아동 한복 포함',['top','bottom','set']],
+ ['보리보리','어린이날 울트라 세일 페스타','04.27','05.05',0,'2025년 약 460개 상품, 최대 81% · 7만 원 이상 10% 쿠폰 기준 추정',['set','onesie','top']],
+ ['보리보리','여름 울트라 세일 페스타','07.01','07.11',0,'2025년 약 100개 브랜드, 최대 88% 기준 추정',['top','bottom','set']],
+ ['보리보리','보리위크 · 가을 첫 세일','09.07','09.13',0,'2025년 9월부터 월 단위 보리위크로 개편 · 하루 한 브랜드 특가',['top','bottom','outer']],
+ ['보리보리','보리위크 · 가을맞이 빅세일','10.12','10.18',0,'2025년 최대 91% 기준 추정',['outer','top']],
+ ['보리보리','보리위크 블랙프라이데이','11.02','11.11',1,'연중 최대 행사 · 브랜드데이(닥스키즈·바브키즈·헤지스키즈) 최대 50%, 적립금 잭팟',['outer','acc','onesie']],
+ ['보리보리','보리 원더랜드','12.01','12.14',0,'2024년 12.2~15, 최대 80% · 장바구니 쿠폰 기준 추정',['set','outer','acc']],
+ ['무신사 키즈','신학기 책가방 페스티벌','01.14','01.24',1,'약 200개 브랜드, 최대 80% · 전 고객 15% 쿠폰',['acc','top','bottom']],
+ ['무신사 키즈','키즈 어린이날 페스티벌','04.21','05.05',0,'2025년 4.21~5.5, 210개 브랜드 기준 추정',['set','top','acc']],
+ ['무신사 키즈','무진장 여름 블프','06.14','06.24',1,'무신사 전체 행사 · 키즈 참여 여부 미확인',['top','bottom','set']],
+ ['무신사 키즈','키즈 아우터 페스티벌','10.27','11.06',0,'2025년 85개 브랜드, 약 7,300개 상품, 10·20% 쿠폰 기준 추정',['outer','acc']],
+ ['무신사 키즈','무진장 겨울 블프 (키즈 데이)','11.22','12.02',1,'2025년 키즈·잡화 12% 쿠폰, 별도 키즈 데이 진행 · 종료일 추정',['outer','acc','top']],
+ ['무신사 키즈','키즈 홀리데이','12.10','12.25',0,'2024년 무신사 스탠다드 키즈 홀리데이(최대 35%) 기준 추정',['set','top','acc']],
+ ['29CM 키즈','이구위크 여름','06.05','06.14',0,'29CM 전체 행사 · 키즈 참여 여부 미확인',['top','set']],
+ ['29CM 키즈','이구키즈 성수 1주년 팝업','08.28','09.13',1,'오프라인 키즈 편집숍 1주년 팝업',['top','set','bottom']],
+ ['29CM 키즈','이구위크 겨울 (이구키즈 쿠폰)','11.02','11.12',1,'이구키즈 15만 원 이상 10% (최대 2만 원)',['outer','top']],
+ ['롯데온·SSG','SSG 유아동 GIFT 3 DAYS','04.20','04.22',1,'최대 12% 쿠폰 + 카드 최대 8% · 라이브 방송',['set','onesie']],
+ ['롯데온·SSG','롯데온 토이페스타','04.27','04.30',1,'어린이날 완구 중심 · 10% 쿠폰, 완구 최대 50%',['set','acc']],
+ ['롯데온·SSG','롯데온 키즈런 1주년','08.25','09.07',0,'하루 한 키즈 브랜드 특가 · 최대 20% 쿠폰 (연도 추정)',['top','outer']],
+ ['롯데온·SSG','롯데온 키즈런 (블루독패밀리)','10.23','10.31',0,'블루독패밀리 25% 쿠폰 + 7% 중복 쿠폰 (연도 추정)',['outer','top']],
+ ['업계 공통','설 연휴','02.14','02.18',1,'공휴일 기준',['set','top']],
+ ['업계 공통','백화점 봄 정기세일','03.27','04.12',0,'3월 말~4월 중순 (커뮤니티 자료 기준 추정)',['top','bottom']],
+ ['업계 공통','백화점 여름 정기세일','06.26','07.12',0,'6월 말~7월 (추정)',['top','bottom','set']],
+ ['업계 공통','아우터 선판매 · 역시즌','08.01','08.31',0,'아동복 대상 보도는 미확인 · 업계 관행 추정',['outer']],
+ ['업계 공통','추석 연휴','09.24','09.27',1,'공휴일 기준',['set','top']],
+ ['업계 공통','백화점 겨울 시즌오프','11.16','12.30',0,'2025년 롯데·신세계·현대 키즈 브랜드 최대 30% 기준 추정',['outer','acc']]
+].map((r,i)=>({id:'e'+i,p:r[0],n:r[1],s:r[2],e:r[3],ok:r[4],d:r[5],g:r[6]}));
 const TODAY='11.23';
 const doy=d=>{const[m,dd]=d.split('.').map(Number);return (new Date(2026,m-1,dd)-new Date(2026,0,1))/864e5};
-function evStatus(e){const t=doy(TODAY),a=doy(e.y26[0]),b=doy(e.y26[1]);return t<a?['soon',`D-${a-t}`]:t>b?['end','종료']:['live','진행중']}
-function evPromo(e,b,y){const h=hash(`p|${y}|${b}|${e.id}|x`);const pool=EV_PROMO[e.id];const p=pool[h%pool.length];const m=p.match(/(\d+)%/);const d=m?+m[1]:(p.includes('드롭')||p.includes('구성')||p.includes('컬러')||p.includes('포장')||p.includes('증정')||p.includes('사전예약')||p.includes('할부'))?0:5+h%20;
-  return {p,d,ch:EV_CH[(h>>>4)%EV_CH.length]}}
-function evRank(e,b,y){const h=hash(`r|${y}|${b}|${e.id}`);const before=25+h%60,best=Math.max(1,Math.round(before*(0.12+((h>>>6)%45)/100)));return [before,best]}
-function evCurve(e,y){const pts=[];for(let i=-21;i<=7;i++){const inside=i>=0?1:0;const pre=i>-8&&i<0?(i+8)/8:0;const base=100+((hash(e.id+y+i)%14)-7);pts.push(Math.round(base+(y==='26'?1.12:1)*(pre*40+inside*(70-i*6))))}return pts}
-function evChart(e,st){const a=evCurve(e,'25'),b=evCurve(e,'26');const all=a.concat(b),mn=Math.min(...all)-10,mx=Math.max(...all)+10;const W=640,H=200,L=36,R=12,T=14,B=28;
-  const x=i=>L+i*(W-L-R)/(a.length-1),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));const lim=st[0]==='soon'?0:st[0]==='live'?Math.min(a.length,21+doy(TODAY)-doy(e.y26[0])+1):a.length;
-  const line=(arr,n)=>arr.slice(0,n).map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const ticks=[mn+10,Math.round((mn+mx)/2),mx-10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line-soft)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--text-assist)">${Math.round(v)}</text>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" class="evc" role="img" aria-label="${e.n} 기간 키즈 카테고리 거래 지수, 올해와 작년 비교">
-    <rect x="${x(21)}" y="${T}" width="${W-R-x(21)}" height="${H-T-B}" fill="${e.c}" opacity=".1"/>${ticks}
-    <text x="${x(21)+6}" y="${T+12}" font-size="10" fill="var(--text-alt)">이벤트 기간</text>
-    <polyline points="${line(a,a.length)}" fill="none" stroke="var(--text-assist)" stroke-width="2" stroke-dasharray="5 4"/>
-    ${lim>1?`<polyline points="${line(b,lim)}" fill="none" stroke="var(--up)" stroke-width="2.4"/><circle cx="${x(lim-1)}" cy="${y(b[lim-1])}" r="4" fill="var(--up)"/>`:''}
-    ${['D-21','D-14','D-7','시작','D+7'].map((l,k)=>{const i=[0,7,14,21,28][k];return `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--text-assist)">${l}</text>`}).join('')}
-  </svg>`}
+const evColor=p=>EV_PLAT.find(x=>x[0]===p)[1];
+function evStatus(e){const t=doy(TODAY),a=doy(e.s),b=doy(e.e);return t<a?['soon','예정']:t>b?['end','종료']:['live','진행중']}
+const BEST_PLATS=['키디키디','보리보리','무신사 키즈','29CM 키즈'];
+function evBest(e,pl){
+  const pool=Object.values(ITEMS).filter(o=>!o.id.startsWith('a:')&&(o.id.startsWith('t:')||o.fam.f.h[o.fam.f.h.length-1].s===o.season));
+  const seen=new Set();
+  return pool.map(o=>{const gi=e.g.indexOf(spec(o.k).grp);return {o,score:(gi<0?9:gi)*1000+hash(e.id+pl+o.id)%1000}})
+    .sort((a,b)=>a.score-b.score).map(x=>x.o).filter(o=>{const k=o.brand+o.name;if(seen.has(k))return false;seen.add(k);return true}).slice(0,5);
+}
 function vEvent(){
-  const e=EVENTS.find(x=>x.id===state.ev)||EVENTS[2],st=evStatus(e);
-  const next=EVENTS.find(x=>evStatus(x)[0]!=='end');
-  const months=Array.from({length:12},(_,i)=>`<span>${i+1}월</span>`).join('');
-  const lane=y=>EVENTS.map(v=>{const[s,t]=v['y'+y];const a=doy(s),b=doy(t)+1;return `<button type="button" class="evb ${v.id===e.id?'on':''}" data-ev="${v.id}" style="left:${a/365*100}%;width:${Math.max(b-a,11)/365*100}%;background:${v.c}" title="${v.n} ${s}–${t}">${v.n}</button>`}).join('');
-  const promos=EV_BR.map(b=>{const p5=evPromo(e,b,'25'),p6=evPromo(e,b,'26');const r5=evRank(e,b,'25'),r6=evRank(e,b,'26');const up=st[0]!=='soon';
-    return `<tr><td class="l"><b>${b}</b></td><td>${p5.ch}</td><td class="l">${p5.p}${p5.d?` <span class="dp">${p5.d}%</span>`:''}</td><td class="l">${up?`${p6.p}${p6.d?` <span class="dp">${p6.d}%</span>`:''}`:'<span class="st soon">예정</span>'}</td>
-      <td class="num">${r5[0]}위 → <b>${r5[1]}위</b></td><td class="num">${up?`${r6[0]}위 → <b class="${r6[1]<r5[1]?'dp':''}">${r6[1]}위</b>`:'—'}</td></tr>`}).join('');
-  const peak=(arr)=>Math.max(...arr);const pk5=peak(evCurve(e,'25')),pk6=peak(evCurve(e,'26'));
-  const nb5=3+hash(e.id+'n5')%3,nb6=nb5+hash(e.id+'n6')%2,ad5=12+hash(e.id+'d5')%10,ad6=ad5+(hash(e.id+'d6')%7)-2;
-  const typeChips=(arr)=>arr.map((ti,i)=>`<span class="evt"><em>${i+1}</em>${TYPES[ti][0]}</span>`).join('');
-  const t26=st[0]==='soon'?null:e.types.slice().sort((a,b)=>hash(e.id+a)-hash(e.id+b));
+  const sel=EV26.find(x=>x.id===state.ev)||EV26.find(x=>evStatus(x)[0]!=='end')||EV26[0];
+  const on=p=>!state.evoff||!state.evoff.includes(p);
+  const flt=`<div class="evflt">${EV_PLAT.map(([pl,col])=>`<button type="button" class="evfc ${on(pl)?'on':''}" data-evf="${pl}" style="--c:${col}"><i></i>${pl}</button>`).join('')}</div>`;
+  const mdays=[31,28,31,30,31,30,31,31,30,31,30,31];
+  const cards=mdays.map((n,mi)=>{const ms=doy(`${mi+1}.01`),me=ms+n-1;
+    const evs=EV26.filter(x=>on(x.p)&&doy(x.s)<=me&&doy(x.e)>=ms).sort((a,b)=>doy(a.s)-doy(b.s));
+    return `<div class="mcard ${mi===10?'cur':''}"><div class="mh"><b>${mi+1}월</b>${mi===10?'<span class="pill">이번 달</span>':''}<small>${evs.length}개</small></div>
+      <div class="mlist2">${evs.map(x=>`<button type="button" class="mev ${x.id===sel.id?'on':''} ${x.ok?'':'est'}" data-ev="${x.id}" style="--c:${evColor(x.p)}"><i></i><span class="t"><small>${x.p}</small>${x.n}</span><span class="dt num">${x.s.replace(/^0/,'')}–${x.e.replace(/^0/,'')}${x.ok?'':'<em>추정</em>'}</span></button>`).join('')||'<span class="none">행사 없음</span>'}</div></div>`}).join('');
+  const st=evStatus(sel);const tab=state.evp&&BEST_PLATS.includes(state.evp)?state.evp:(BEST_PLATS.includes(sel.p)?sel.p:BEST_PLATS[0]);
+  const best=evBest(sel,tab).map((o,i)=>`<article class="pcard" data-item="${o.id}" tabindex="0" role="button"><div class="thumb">${img(o.k,o.color,{...(o.pat?{pat:o.pat}:{}),label:o.name})}<span class="rank num">${i+1}</span></div><div class="pbrand"><span>${o.brand}</span><span class="chip">${spec(o.k).cat.split(' / ').pop()}</span></div><div class="pname">${o.name}</div><div class="pprice num">${won(o.price)}원</div></article>`).join('');
+  const same=EV26.filter(x=>x.id!==sel.id&&doy(x.s)<=doy(sel.e)&&doy(x.e)>=doy(sel.s));
   return `${SAMPLE}
-  <section><div class="sec-h"><h2>키즈 이벤트 캘린더</h2><span class="pill blue">ⓘ 시즌 이벤트</span></div>
-    <div class="sub"><span style="font-size:14px">키즈 매출에 영향이 큰 시즌 이벤트를 한눈에 보고, 경쟁 브랜드의 프로모션과 랭킹 변화를 작년과 비교해 보세요.</span></div>
-    ${next?`<button type="button" class="evnext" data-ev="${next.id}"><span class="dot2" style="background:${next.c}"></span><b>${evStatus(next)[0]==='live'?'진행 중인 이벤트':'다가오는 이벤트'} · ${next.n}</b><span>${next.y26[0]}–${next.y26[1]} · ${evStatus(next)[1]}</span><span class="go">작년 이 시기 경쟁사 움직임 보기 ›</span></button>`:''}
-    <div class="scroll"><div class="evtl"><div class="evm"><span></span><div>${months}</div></div>
-      <div class="evr"><span class="yl">2026</span><div class="evlane">${lane('26')}<i class="evtoday" style="left:${doy(TODAY)/365*100}%"></i></div></div>
-      <div class="evr"><span class="yl">2025</span><div class="evlane last">${lane('25')}</div></div></div></div>
+  <section><div class="sec-h"><h2>키즈 이벤트 캘린더</h2><span class="pill blue">ⓘ 2026 연간 행사 · 가안</span></div>
+    <div class="sub"><span style="font-size:14px">키디키디·보리보리·무신사 키즈·29CM 키즈 등 플랫폼의 연간 행사를 한눈에 보고, 행사를 누르면 그 기간 플랫폼별로 잘 나간 상품을 볼 수 있어요.</span></div>
+    ${flt}
+    <div class="legend" style="margin:8px 0 12px"><span>플랫폼을 눌러 켜고 끌 수 있어요</span><span><em class="esttag">추정</em> 지난해 일정 기준으로 추정한 행사</span></div>
+    <div class="mgrid2">${cards}</div>
   </section>
   <section class="evd">
-    <div class="evh"><span class="dot2" style="background:${e.c}"></span><h2>${e.n}</h2><span class="pill">${e.tag}</span><span class="st ${st[0]==='live'?'on':st[0]==='soon'?'soon':'end'}">${st[1]}</span>
-      <span class="evp">2026 <b class="num">${e.y26[0]}–${e.y26[1]}</b> · 2025 <b class="num">${e.y25[0]}–${e.y25[1]}</b></span></div>
-    <div class="kpis">
-      <div class="kpi"><span class="k">거래 지수 최고점</span><span class="v num">${st[0]==='soon'?pk5:pk6}</span><span class="d">${st[0]==='soon'?'2025 기준 · 올해 예정':`작년 ${pk5} 대비 <span class="${pk6>=pk5?'dp':'dm'}">${dtxt(pct(pk6,pk5))}</span>`}</span></div>
-      <div class="kpi"><span class="k">프로모션 진행 브랜드</span><span class="v num">${st[0]==='soon'?nb5:nb6}곳</span><span class="d">관심 브랜드 5곳 중 · 작년 ${nb5}곳</span></div>
-      <div class="kpi"><span class="k">평균 할인율</span><span class="v num">${st[0]==='soon'?ad5:ad6}%</span><span class="d">작년 ${ad5}%</span></div>
-      <div class="kpi"><span class="k">많이 팔린 유형</span><span class="v" style="font-size:18px">${TYPES[(t26||e.types)[0]][0]}</span><span class="d">${st[0]==='soon'?'2025 기준':'2026 기준'}</span></div>
+    <div class="evcard" id="evsel" style="scroll-margin-top:72px">
+      <div class="evh"><span class="pchip" style="background:${evColor(sel.p)}">${sel.p}</span><h2>${sel.n}</h2>
+        <span class="st ${st[0]==='live'?'on':st[0]==='soon'?'soon':'end'}">${st[1]}</span><span class="st ${sel.ok?'on':'end'}">${sel.ok?'보도 확인':'추정'}</span></div>
+      <div class="evmeta"><span><em>기간</em><b class="num">2026.${sel.s} – ${sel.e}</b></span><span><em>내용</em>${sel.d}</span></div>
+      ${same.length?`<div class="evsame"><em>같은 기간 다른 행사</em>${same.map(x=>`<button type="button" class="evs" data-ev="${x.id}"><i class="dot2" style="background:${evColor(x.p)}"></i>${x.p} · ${x.n}</button>`).join('')}</div>`:''}
     </div>
-    <div class="card"><h3>키즈 카테고리 거래 지수 <span class="pill">이벤트 시작일 기준 D-21 ~ D+7</span></h3>
-      <div class="legend" style="margin:4px 0 8px"><span><i class="lgl" style="background:var(--up)"></i>2026</span><span><i class="lgl dash"></i>2025</span></div>
-      <div class="scroll">${evChart(e,st)}</div></div>
-    <div class="card"><h3>경쟁 브랜드 프로모션 · 랭킹 변화 <span class="pill">관심 브랜드 대표 상품 · 플랫폼 키즈 랭킹</span></h3>
-      <p class="desc">같은 이벤트에서 브랜드마다 어떤 프로모션을 했고, 대표 상품 순위가 얼마나 올랐는지 작년과 비교해요.</p>
-      <div class="scroll"><table><thead><tr><th>브랜드</th><th>주요 채널</th><th>2025 프로모션</th><th>2026 프로모션</th><th>2025 순위 변화</th><th>2026 순위 변화</th></tr></thead><tbody>${promos}</tbody></table></div></div>
-    <div class="two">
-      <div class="card"><h3>이벤트 기간 많이 팔린 유형</h3><div class="evtypes"><div><small>2025</small>${typeChips(e.types)}</div><div><small>2026</small>${t26?typeChips(t26):'<span class="st soon">이벤트 시작 후 집계</span>'}</div></div></div>
-      <div class="card"><h3>AI 요약 <span style="font-weight:400;color:var(--text-alt);font-size:13px">by FEDI</span></h3><p class="desc" style="margin:0;font-size:13px;color:var(--text-neutral)">${st[0]==='soon'
-        ?`작년 ${e.n}에는 ${nb5}개 브랜드가 평균 ${ad5}% 할인을 진행했고, 시작 1주 전부터 거래가 늘기 시작했어요. 올해는 ${e.y26[0]} 시작이니 그 전에 프로모션과 재고를 준비해 두는 게 좋아요.`
-        :`올해 ${e.n} 거래 지수 최고점은 작년보다 ${dtxt(pct(pk6,pk5))}이고, 프로모션 진행 브랜드는 ${nb5}곳에서 ${nb6}곳으로 늘었어요. ${TYPES[(t26||e.types)[0]][0]} 수요가 가장 컸어요.`}</p></div>
-    </div>
+    <div><div class="sec-h"><h2>이 기간 플랫폼별 잘 나간 상품</h2><span class="pill">${sel.s}–${sel.e} · 판매 랭킹 기준 · 가안</span></div>
+      <div class="toolbar"><div class="ptabs">${BEST_PLATS.map(p=>`<button type="button" class="ptab ${p===tab?'on':''}" data-evp="${p}">${p}</button>`).join('')}</div></div>
+      <div class="pgrid">${best}</div></div>
   </section>`;
 }
 
@@ -1452,7 +1497,9 @@ document.getElementById('view').addEventListener('click',e=>{
   if(d.rel!==undefined){state.an.rel=d.rel||null;render();if(d.rel)document.getElementById('relp')?.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.age){state.age=d.age;render();return}
   if(d.sex){state.sex=d.sex;render();return}
-  if(d.ev){state.ev=d.ev;render();return}
+  if(d.ev){state.ev=d.ev;state.evp=null;render();document.getElementById('evsel')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.evp){state.evp=d.evp;render();return}
+  if(d.evf){const o=state.evoff||[];state.evoff=o.includes(d.evf)?o.filter(x=>x!==d.evf):[...o,d.evf];render();return}
   if(d.cview){state.an.view=d.cview;render();return}
   if(d.addcol){state.an.cols.push(d.addcol);render();return}
   if(d.rmcol){state.an.cols=state.an.cols.filter(x=>x!==d.rmcol);render();return}
