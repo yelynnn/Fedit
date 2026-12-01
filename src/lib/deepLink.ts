@@ -11,6 +11,7 @@ import { useUIStore } from "@/stores/UIStore";
 const TAB_ALIASES: Record<string, string> = {
   board: "내 보드",
   "customer-analysis": "고객 분석",
+  "commerce-trend": "잡화 트렌드",
 };
 
 export function useDeepLink() {

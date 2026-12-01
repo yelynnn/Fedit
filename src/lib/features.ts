@@ -6,6 +6,7 @@ import { useUserStore } from "@/stores/UserStore";
 // 새 메뉴를 추가하면 그 화면이 부르는 API 접두사를 여기에도 적어 주세요.
 export const FEATURE_API_PREFIXES: Record<string, string[]> = {
   "실시간 랭킹": ["/dashboard", "/trend"],
+  "잡화 트렌드": ["/commerce-trend"],
   "상품 분석": ["/products", "/detail", "/trendIndex"],
   "색상 분석": ["/color"],
   "유형 분석": ["/category"],
@@ -24,7 +25,7 @@ const matchesPrefix = (apiPrefix: string, betaPath: string) => {
 
 // 출시 전이라 배포 화면에서는 관리자에게만 보이는 메뉴(로컬 개발 화면은 모두) — 공개할 때 여기서 뺀다
 // (고객 분석은 2026-11-04 공개)
-export const ADMIN_ONLY_FEATURES = new Set<string>();
+export const ADMIN_ONLY_FEATURES = new Set<string>(["잡화 트렌드"]);
 
 export const isFeatureReleased = (feature: string, betaPaths: string[], admin: boolean) => {
   if (admin) return true;
