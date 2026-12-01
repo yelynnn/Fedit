@@ -338,7 +338,7 @@ td.min{color:var(--brand-ink);font-weight:700;background:var(--brand-subtle)}
 .cdot{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px #0000002a;flex:none}
 .cdot.lg{width:22px;height:22px}
 .cdot.sm{width:10px;height:10px;margin-right:8px;vertical-align:middle}
-.crow .n{font-weight:600;color:var(--text-strong)}
+.crow .n{font-weight:600;color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .crow .p{font-weight:700;color:var(--text-strong)}
 .relbtn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--text-neutral);white-space:nowrap}
 .relbtn:hover{background:var(--surface-2)}
@@ -594,6 +594,62 @@ body{font-size:14px}
 .cpager button:disabled{opacity:.4;cursor:default}
 .cpager .lbl{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--text-neutral);background:var(--bg)}
 
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--text-alt);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border-radius:12px;padding:16px 18px;display:grid;gap:4px;min-width:0}
+.kpi .k{font-size:12px;color:var(--text-alt)}
+.kpi .v{font-size:22px;font-weight:700;color:var(--text-strong);letter-spacing:-.8px}
+.kpi .d{font-size:12px;color:var(--text-alt)}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.content>*,.evd>*{min-width:0}
+/* 연령대 필터 */
+.agebar{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--bg)}
+.agebar .ag{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.agechips{display:flex;gap:6px;flex-wrap:wrap}
+.agec{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--text-neutral);display:inline-flex;gap:5px;align-items:baseline}
+.agec small{font-size:11px;color:var(--text-assist)}
+.agec.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:600}
+.agec.on small{color:var(--on-primary);opacity:.75}
+.flt{font-size:12px;color:var(--info);background:var(--info-bg);border-radius:4px;padding:2px 7px;font-weight:600}
+/* 가격대 분포 */
+.pdh,.pdr{display:grid;grid-template-columns:90px minmax(0,1fr) 170px;gap:14px;align-items:end}
+.pdr{padding:12px 0;border-top:1px solid var(--line-soft)}
+.pdr.on{background:var(--brand-subtle);border-radius:8px;padding-left:8px;padding-right:8px}
+.pdl b{display:block;font-size:14px;color:var(--text-strong)}.pdl small{font-size:11px;color:var(--text-alt)}
+.pdb{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
+.pdb div{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--text-neutral)}
+.pdb i{display:block;width:100%;max-width:40px;background:#9ec5ff;border-radius:3px 3px 0 0}
+.pdb.lab span{font-size:11px;color:var(--text-alt);text-align:center}
+.pdm{display:grid;gap:4px;font-size:12px;color:var(--text-alt)}
+.pdm b{color:var(--text-strong)}
+@media (max-width:700px){.pdh,.pdr{grid-template-columns:64px minmax(0,1fr)}.pdm{grid-column:1/-1;display:flex;gap:16px}}
+/* 이벤트 캘린더 */
+.evnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 16px;margin-bottom:14px;font-size:13px;color:var(--text-neutral);text-align:left}
+.evnext b{color:var(--text-strong)}.evnext .go{margin-left:auto;color:var(--info);font-weight:600}
+.dot2{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.evtl{min-width:760px}
+.evm,.evr{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center}
+.evm>div{display:grid;grid-template-columns:repeat(12,1fr);font-size:11px;color:var(--text-assist);border-bottom:1px solid var(--line)}
+.evm>div span{padding:6px 4px;border-left:1px solid var(--line-soft)}
+.evr .yl{font-size:12px;font-weight:600;color:var(--text-neutral)}
+.evlane{position:relative;height:48px;border-bottom:1px solid var(--line-soft);background-image:linear-gradient(to right,var(--line-soft) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.evlane.last .evb{opacity:.55}
+.evb{position:absolute;top:9px;height:30px;border:0;border-radius:6px;color:#fff;font-size:11px;font-weight:600;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;letter-spacing:-.4px}
+.evb.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text-strong);opacity:1!important;z-index:1}
+.evtoday{position:absolute;top:0;bottom:0;width:2px;background:var(--up)}
+.evd{display:grid;gap:16px}
+.evh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.evh h2{margin:0;font-size:20px;color:var(--text-strong)}
+.evp{margin-left:auto;font-size:13px;color:var(--text-alt)}.evp b{color:var(--text-strong)}
+.evc{width:100%;min-width:520px;height:auto;display:block}
+.lgl{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.lgl.dash{background:repeating-linear-gradient(90deg,var(--text-assist) 0 5px,transparent 5px 8px)}
+.evtypes{display:grid;gap:10px}
+.evtypes>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.evtypes small{width:36px;font-size:12px;color:var(--text-alt);font-weight:600}
+.evt{font-size:12px;background:var(--surface-2);border-radius:99px;padding:4px 10px;color:var(--text-neutral)}
+.evt em{font-style:normal;font-weight:700;color:var(--info);margin-right:5px}
+
 </style>
 </head>
 <body>
@@ -608,6 +664,7 @@ body{font-size:14px}
     <span class="nav" aria-disabled="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H9.5L5 20.5V17H4a1 1 0 01-1-1V5a1 1 0 011-1zm4 7.2a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zm4 0a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6zm4 0a1.3 1.3 0 100-2.6 1.3 1.3 0 000 2.6z"/></svg>FEDI Agent<span class="soon">준비중</span></span>
     <div class="snb-label">트렌드 탐색</div>
     <a class="nav" href="#trend" data-view="trend"><svg viewBox="0 0 24 24"><path d="M3 19.5h18V21H3zM4.5 17h3.5V9.5H4.5zm5.75 0h3.5V4h-3.5zM16 17h3.5v-5.5H16z"/></svg>실시간 랭킹</a>
+    <a class="nav" href="#event" data-view="event"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0121 5.5v14a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 19.5v-14A1.5 1.5 0 014.5 4H7zM5 9v10h14V9zm2 2.5h3v3H7z"/></svg>이벤트 캘린더</a>
     <a class="nav" href="#color" data-view="color"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 000 18c1.4 0 2.1-.9 2.1-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.6 17 3 12 3zM7.2 12.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.9-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.6 3.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>색상 분석</a>
     <a class="nav" href="#type" data-view="type"><svg viewBox="0 0 24 24"><path d="M11 3.05A9 9 0 1020.95 13H11z"/><path d="M13 3.05V11h7.95A9 9 0 0013 3.05z"/></svg>유형 분석</a>
     <div class="snb-label">브랜드 모니터링</div>
@@ -693,11 +750,11 @@ const NAVER_KW={
  '11.20 (금)':['키즈패딩','키즈롱패딩','노스페이스키즈패딩','뉴발란스키즈패딩','네파키즈패딩','블랙야크키즈패딩','아기패딩','주니어패딩','디스커버리키즈패딩','나이키키즈패딩'],
  '11.21 (토)':['키즈패딩','키즈롱패딩','노스페이스키즈패딩','뉴발란스키즈패딩','네파키즈패딩','레고','블랙야크키즈패딩','포켓몬카드','디스커버리키즈패딩','mlb키즈패딩']};
 const CAT={
- p1:['드타미프로젝트','무지개떡 셋업','64000','rainbowset','아이보리','D','set'],
+ p1:['드타미','무지개떡 셋업','64000','rainbowset','아이보리','D','set'],
  p2:['노스페이스키즈','키즈 눕시 숏 다운 자켓',239000,'puffer','블랙','R','outer'],
  p3:['뉴발란스키즈','경량 구스 다운 점퍼',149000,'puffer','스카이블루','R','outer'],
  p4:['베베드피노','기모 밴딩 조거 팬츠',39000,'jogger','그레이','R','bottom'],
- p5:['드타미프로젝트','알라딘 팬츠 (버터)',45000,'aladdin','버터옐로','D','bottom'],
+ p5:['드타미','알라딘 팬츠 (버터)',45000,'aladdin','버터옐로','D','bottom'],
  p6:['로토토베베','퀼팅 누빔 우주복',89000,'onesie','베이지','R','set'],
  p7:['MLB키즈','베이직 빅로고 맨투맨',79000,'sweat','네이비','R','top'],
  p8:['블랙야크키즈','키즈 구스 롱패딩',199000,'longpuffer','차콜','R','outer'],
@@ -706,6 +763,8 @@ const CAT={
  p11:['디스커버리키즈','버킷 숏 다운 패딩',219000,'puffer','세이지','R','outer'],
  p12:['베베드피노','극세사 수면조끼',32000,'vest','라벤더','R','outer'],
  p13:['로토토베베','기모 내복 상하 세트',42000,'stripeset','스카이블루','R','set'],
+ p15:['아프리콧스튜디오','플리스 후드 집업',65000,'fleece','아이보리','R','outer'],
+ p16:['아프리콧스튜디오','캐릭터 맨투맨',42000,'sweat','아이보리','R','top'],
  p14:['베베쥬','골지 기모 레깅스',19000,'leggings','브라운','R','bottom']};
 const CATN={outer:'아우터',top:'상의',bottom:'하의',set:'세트·우주복',acc:'잡화'};
 const RANK={
@@ -713,6 +772,7 @@ const RANK={
  '무신사 키즈':[['p2',0,5],['p3',1,15],['p11',-1,10],['p7',2,0],['p8','new',25],['p10',3,0],['p4',-2,20],['p12',1,10],['p14',-1,30],['p9',2,15]],
  '보리보리':[['p13',1,20],['p6',0,15],['p12',2,25],['p4',-1,20],['p9',3,15],['p14',0,35],['p2','new',5],['p8',-2,30],['p3',1,20],['p10',-1,10]],
  '키디키디':[['p12',0,10],['p8',3,25],['p2',-1,5],['p13',2,20],['p5',-1,0],['p10','new',0],['p6',1,15],['p11',-2,10],['p1',-6,0],['p4',1,20]]};
+RANK['29CM 키즈'].splice(5,0,['p16',3,10]);RANK['29CM 키즈'].pop();RANK['무신사 키즈'].splice(2,0,['p15','new',10]);RANK['무신사 키즈'].pop();RANK['키디키디'].splice(4,0,['p15',2,10]);RANK['키디키디'].pop();
 const PLAT_COLOR={'29CM 키즈':'#111','무신사 키즈':'#000','보리보리':'#ff6f61','키디키디':'#ff8a00'};
 
 /* ================= 브랜드 데이터 (시즌 누적 · 채널별 리스팅) =================
@@ -722,7 +782,7 @@ const CHR=['쿠팡','네이버쇼핑','11번가','G마켓','CJ온스타일','공
 function R(p,m,extra=[]){return CHR.map((c,i)=>m[i]===null?null:m[i]==='out'?[c,'상시','상시',null,'out']:[c,'상시','상시',Math.round(p*m[i]/100)*100,'on']).filter(Boolean).concat(extra)}
 const OLD=[['쿠팡','상시','시즌 종료'],['네이버쇼핑','상시','시즌 종료'],['공식몰','상시','시즌 종료']];
 const BRANDS={
- '드타미프로젝트':{av:'DT',desc:'공식몰 선발매 → 플랫폼 순차 드롭, 일부 상품은 상시판매',fams:[
+ '드타미':{av:'DT',desc:'공식몰 선발매 → 플랫폼 순차 드롭, 일부 상품은 상시판매',fams:[
    {id:'aladdin',n:'알라딘 팬츠',rep:1,k:'aladdin',note:'매 시즌 컬러만 바꿔 리런하는 시그니처 하의',h:[
      {s:'24FW',p:39000,c:['베이지','차콜','블랙'],ch:[['공식몰','드롭','09.30–10.06'],['키디키디','드롭','10.07–10.13']]},
      {s:'25SS',p:39000,c:['버터옐로*','세이지*','베이지','스카이블루*'],ch:[['공식몰','드롭','03.10–03.16'],['29CM 키즈','드롭','03.17–03.23']]},
@@ -745,6 +805,20 @@ const BRANDS={
      {s:'26SS',p:49000,c:['핑크','스카이블루'],ch:[['공식몰','드롭','04.07–04.13'],['29CM 키즈','드롭','04.14–04.20']]}]},
    {id:'knit',n:'홀리데이 니트 가디건',rep:0,k:'cardigan',h:[
      {s:'26FW',p:59000,c:['레드*','아이보리*'],ch:[['공식몰','드롭','12.01–12.07',59000,'soon'],['키디키디','드롭','12.08–12.14',56000,'soon']]}]}]},
+ '아프리콧스튜디오':{av:'AP',desc:'공식몰·플랫폼 상시판매 중심, 시즌 홀리데이 컬렉션은 한정 발매',fams:[
+   {id:'ap1',n:'플리스 후드 집업',rep:1,k:'fleece',note:'매 FW 컬러를 바꿔 나오는 대표 아우터',h:[
+     {s:'24FW',p:59000,c:['아이보리','브라운'],ch:[['공식몰','상시','시즌 종료'],['무신사 키즈','상시','시즌 종료']]},
+     {s:'25FW',p:62000,c:['아이보리','브라운','세이지*'],ch:[['공식몰','상시','시즌 종료'],['무신사 키즈','상시','시즌 종료'],['키디키디','상시','시즌 종료']]},
+     {s:'26FW',p:65000,c:['아이보리','세이지','버터옐로*'],ch:[['공식몰','상시','상시',65000,'on'],['무신사 키즈','상시','상시',58500,'on'],['29CM 키즈','상시','상시',61700,'on'],['키디키디','상시','상시',58500,'on'],['네이버쇼핑','상시','상시',61700,'on']]}]},
+   {id:'ap2',n:'캐릭터 맨투맨',rep:1,k:'sweat',note:'시즌 캐릭터 프린트를 바꿔 계속 나오는 상의',h:[
+     {s:'25SS',p:36000,c:['아이보리','스카이블루'],ch:[['공식몰','상시','시즌 종료'],['무신사 키즈','상시','시즌 종료']]},
+     {s:'25FW',p:39000,c:['아이보리','네이비'],ch:[['공식몰','상시','시즌 종료'],['무신사 키즈','상시','시즌 종료']]},
+     {s:'26FW',p:42000,c:['아이보리','네이비','핑크*'],ch:[['공식몰','상시','상시',42000,'on'],['무신사 키즈','상시','상시',37800,'on'],['키디키디','상시','상시',39900,'on'],['29CM 키즈','드롭','11.17–11.23',37800,'live']]}]},
+   {id:'ap3',n:'코듀로이 밴딩 팬츠',rep:1,k:'jogger',h:[
+     {s:'25FW',p:35000,c:['베이지','브라운'],ch:[['공식몰','상시','시즌 종료'],['무신사 키즈','상시','시즌 종료']]},
+     {s:'26FW',p:37000,c:['베이지','브라운','차콜*'],ch:[['공식몰','상시','상시',37000,'on'],['무신사 키즈','상시','상시',33300,'on'],['네이버쇼핑','상시','상시',35200,'on'],['키디키디','상시','상시','out','out']].map(x=>x[3]==='out'?[x[0],x[1],x[2],null,'out']:x)}]},
+   {id:'ap4',n:'홀리데이 니트 가디건',rep:0,k:'cardigan',h:[
+     {s:'26FW',p:69000,c:['레드*','아이보리'],ch:[['공식몰','드롭','12.01–12.07',69000,'soon'],['29CM 키즈','드롭','12.08–12.14',65500,'soon']]}]}]},
  '로토토베베':{av:'로토',desc:'영유아 내의·우주복 · 오픈마켓 상시판매 중심, 플랫폼 단독 드롭 병행',fams:[
    {id:'r1',n:'퀼팅 누빔 우주복',rep:1,k:'onesie',note:'매 FW 컬러를 바꿔 나오는 대표 우주복',h:[
      {s:'24FW',p:85000,c:['베이지','아이보리'],ch:OLD},{s:'25FW',p:87000,c:['베이지','아이보리','세이지*'],ch:OLD},
@@ -804,15 +878,15 @@ const C_TW=[[2,1.6,.6,.8,.5,.8,.3,.7,.8,1.5,.4],[.2,.4,2,1.6,1.4,1.2,1.3,1.1,.8,
 const C_PREV=[1.05,1,.95,1,.9,1.1,.8,.95,1,1,1.05];
 const T_NAME=['숏 다운 패딩','누빔 우주복','맨투맨 셋업','니트 가디건','기모 조거 팬츠','니트 바라클라바'];
 const T_IMG=['puffer','onesie','stripeset','cardigan','jogger','balaclava'];
-const SAMPLE_BRANDS=['노스페이스키즈','로토토베베','드타미프로젝트','베베쥬','베베드피노','뉴발란스키즈','네파키즈'];
+const SAMPLE_BRANDS=['노스페이스키즈','로토토베베','드타미','아프리콧스튜디오','베베쥬','베베드피노','뉴발란스키즈','네파키즈'];
 const norm=a=>{const s=a.reduce((x,y)=>x+y,0);return a.map(v=>v/s*100)};
 const mul=(...arrs)=>arrs[0].map((_,i)=>arrs.reduce((p,a)=>p*a[i],1));
 
 /* ================= state ================= */
 const state={view:'trend',day:'11.21 (토)',plat:'29CM 키즈',cat:'all',week:0,
-  brand:{brand:'드타미프로젝트',fam:'all',season:'all'},
-  an:{view:'list',cols:['드타미프로젝트','로토토베베'],rel:null},ty:{brand:'로토토베베',open:{'전체 시장':0}}};
-const TITLES={trend:['실시간 랭킹','<path d="M3 19.5h18V21H3zM4.5 17h3.5V9.5H4.5zm5.75 0h3.5V4h-3.5zM16 17h3.5v-5.5H16z"/>'],color:['색상 분석','<path fill-rule="evenodd" d="M12 3a9 9 0 000 18c1.4 0 2.1-.9 2.1-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.6 17 3 12 3zM7.2 12.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.9-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.6 3.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>'],type:['유형 분석','<path d="M11 3.05A9 9 0 1020.95 13H11z"/><path d="M13 3.05V11h7.95A9 9 0 0013 3.05z"/>'],brand:['브랜드 판매 현황','<path d="M4.2 4h15.6l1.2 5.2A3 3 0 0116 11.3a3 3 0 01-4 .5 3 3 0 01-4-.5 3 3 0 01-5-2.1zM5 13.4V20h5v-4.2h4V20h5v-6.6a4.6 4.6 0 01-3-.3 4.8 4.8 0 01-4 .4 4.8 4.8 0 01-4-.4 4.6 4.6 0 01-3 .3z"/>']};
+  brand:{brand:'드타미',fam:'all',season:'all'},
+  an:{view:'list',cols:['드타미','아프리콧스튜디오'],rel:null},ty:{brand:'드타미',open:{'전체 시장':0}},age:'all',sex:'all',ev:'children'};
+const TITLES={event:['이벤트 캘린더','<path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0121 5.5v14a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 19.5v-14A1.5 1.5 0 014.5 4H7zM5 9v10h14V9zm2 2.5h3v3H7z"/>'],trend:['실시간 랭킹','<path d="M3 19.5h18V21H3zM4.5 17h3.5V9.5H4.5zm5.75 0h3.5V4h-3.5zM16 17h3.5v-5.5H16z"/>'],color:['색상 분석','<path fill-rule="evenodd" d="M12 3a9 9 0 000 18c1.4 0 2.1-.9 2.1-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4C21 6.6 17 3 12 3zM7.2 12.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.9-4a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm4.6 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm2.6 3.6a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>'],type:['유형 분석','<path d="M11 3.05A9 9 0 1020.95 13H11z"/><path d="M13 3.05V11h7.95A9 9 0 0013 3.05z"/>'],brand:['브랜드 판매 현황','<path d="M4.2 4h15.6l1.2 5.2A3 3 0 0116 11.3a3 3 0 01-4 .5 3 3 0 01-4-.5 3 3 0 01-5-2.1zM5 13.4V20h5v-4.2h4V20h5v-6.6a4.6 4.6 0 01-3-.3 4.8 4.8 0 01-4 .4 4.8 4.8 0 01-4-.4 4.6 4.6 0 01-3 .3z"/>']};
 
 /* ================= 트렌드 ================= */
 
@@ -1058,7 +1132,8 @@ function vDetail(){
 const MARKET='전체 시장';
 const BR_COLORS={
  '전체 시장':[['블랙',16],['아이보리',15],['베이지',13],['차콜',11],['핑크',9],['스카이블루',7],['버터옐로',6],['그레이',6],['세이지',5],['브라운',5],['라벤더',4],['네이비',3]],
- '드타미프로젝트':[['아이보리',24],['버터옐로',18],['베이지',16],['핑크',14],['라벤더',10],['차콜',8],['세이지',6],['브라운',4]],
+ '드타미':[['아이보리',24],['버터옐로',18],['베이지',16],['핑크',14],['라벤더',10],['차콜',8],['세이지',6],['브라운',4]],
+ '아프리콧스튜디오':[['아이보리',22],['베이지',16],['세이지',14],['브라운',12],['버터옐로',10],['핑크',10],['네이비',8],['차콜',8]],
  '로토토베베':[['아이보리',28],['베이지',22],['스카이블루',16],['핑크',12],['세이지',10],['라벤더',6],['브라운',6]],
  '베베드피노':[['그레이',22],['네이비',20],['베이지',16],['아이보리',14],['브라운',10],['핑크',8],['라벤더',6],['블랙',4]],
  '베베쥬':[['핑크',24],['아이보리',20],['브라운',14],['베이지',14],['차콜',12],['세이지',8],['버터옐로',8]]};
@@ -1066,13 +1141,13 @@ const ALL_BR=Object.keys(BR_COLORS).filter(b=>b!==MARKET);
 const cpct=(b,c)=>{const r=BR_COLORS[b].find(x=>x[0]===c);return r?r[1]:0};
 const cdelta=(b,c)=>((hash(b+c)%56)-18);
 const TREND_C=[
- {c:'버터옐로',score:91,acc:42,avg:6.2,items:33,br:[['드타미프로젝트',18,9],['베베쥬',8,4],['로토토베베',3,2]]},
- {c:'라벤더',score:86,acc:35,avg:5.1,items:27,br:[['드타미프로젝트',10,5],['로토토베베',6,3],['베베드피노',6,4]]},
- {c:'세이지',score:82,acc:28,avg:4.8,items:24,br:[['로토토베베',10,6],['베베쥬',8,3],['드타미프로젝트',6,3]]},
- {c:'스카이블루',score:79,acc:21,avg:7.0,items:41,ai:1,br:[['로토토베베',16,9],['베베드피노',4,3],['드타미프로젝트',3,1]]}];
+ {c:'버터옐로',score:91,acc:42,avg:6.2,items:33,br:[['드타미',18,9],['베베쥬',8,4],['로토토베베',3,2]]},
+ {c:'라벤더',score:86,acc:35,avg:5.1,items:27,br:[['드타미',10,5],['로토토베베',6,3],['베베드피노',6,4]]},
+ {c:'세이지',score:82,acc:28,avg:4.8,items:24,br:[['로토토베베',10,6],['베베쥬',8,3],['드타미',6,3]]},
+ {c:'스카이블루',score:79,acc:21,avg:7.0,items:41,ai:1,br:[['로토토베베',16,9],['베베드피노',4,3],['드타미',3,1]]}];
 function textOn(hex){return lum(hex)>.6?'#242628':'#ffffff'}
 function treemap(b){
-  const top=BR_COLORS[b].slice(0,5),tot=top.reduce((a,c)=>a+c[1],0);const w=top.map(x=>x[1]/tot*100);
+  const top=colorsFor(b).slice(0,5),tot=top.reduce((a,c)=>a+c[1],0);const w=top.map(x=>x[1]/tot*100);
   const blk=(x,h)=>{const hex=COL[x[0]];return `<button type="button" class="tm-b" data-rel="${b}|${x[0]}" style="background:${hex};color:${textOn(hex)};flex:${h} 1 0"><b>${x[0]} ${x[1]}%</b><span>전 시즌 대비 <em>${cdelta(b,x[0])>0?'+':''}${cdelta(b,x[0])}%</em></span></button>`};
   return `<div class="tm"><div class="tm-c" style="flex:${w[0]} 1 0">${blk(top[0],1)}</div><div class="tm-c" style="flex:${w[1]+w[2]} 1 0">${blk(top[1],w[1])}${blk(top[2],w[2])}</div><div class="tm-c" style="flex:${w[3]+w[4]} 1 0">${blk(top[3],w[3])}${blk(top[4],w[4])}</div></div>`;
 }
@@ -1088,7 +1163,7 @@ function relatedPanel(){
 function seasonBar(){return `<div class="sbar"><span class="k">시즌 선택</span><b>26FW</b><span class="k" style="margin-left:auto">4개 플랫폼 · 관심 브랜드 4곳 · 11.23 기준</span><span aria-hidden="true">▾</span></div>`}
 function vColor(){
   const a=state.an,cols=[MARKET,...a.cols];
-  const colHtml=cols.map(b=>{const rows=BR_COLORS[b].slice(0,6),mx=rows[0][1];
+  const colHtml=cols.map(b=>{const rows=colorsFor(b).slice(0,6),mx=rows[0][1];
     const body=a.view==='grid'?treemap(b):rows.map(([c,p])=>`<div class="crow"><span class="fill" style="width:${p/mx*100}%"></span><i class="cdot" style="background:${COL[c]}"></i><span class="n">${c}</span><span class="p num">${p}%</span><button type="button" class="relbtn" data-rel="${b}|${c}">관련 아이템</button></div>`).join('');
     return `<div class="ccol"><div class="ch"><b>${b===MARKET?'전체 시장 색상 분석':b}</b>${b===MARKET?'':`<button type="button" class="x" data-rmcol="${b}" aria-label="${b} 빼기">✕</button>`}</div>${body}</div>`}).join('');
   const canAdd=ALL_BR.filter(b=>!a.cols.includes(b));
@@ -1096,8 +1171,8 @@ function vColor(){
       <div class="stat">성장 가속도 <span class="dp" style="font-weight:600">+${t.acc}%</span></div><div><span class="tag-i">${t.br.length}개 브랜드에서 동시 출시</span></div>
       <div class="tavg"><b>평균 비중 ${t.avg}%</b><b>${t.score} 점</b></div><div class="stat">총 ${t.items}개의 아이템 출시</div>
       <div class="tbr">${t.br.map(([b,p,n])=>`<div class="tbrr"><div><b>${b}</b> <span class="num">${p}%</span><br><small>${n}개 아이템</small></div><button type="button" class="relbtn" data-rel="${b}|${t.c}">관련 아이템</button></div>`).join('')}</div></div>`).join('');
-  return `${SAMPLE}${seasonBar()}
-  <section><div class="sec-h"><h2>색상비중 비교</h2><span class="pill info">브랜드별 인기 색상</span></div>
+  return `${SAMPLE}${seasonBar()}${ageBar()}
+  <section><div class="sec-h"><h2>색상비중 비교</h2><span class="pill info">브랜드별 인기 색상</span><span class="flt">${ageName()}</span></div>
     <div class="sub"><span style="font-size:14px">시장 전체와 관심 브랜드가 이번 시즌 어떤 색을 많이 냈는지 나란히 비교해보세요.</span>
       <div class="vtog"><button type="button" class="${a.view==='grid'?'on':''}" data-cview="grid" aria-label="블록형">▦</button><button type="button" class="${a.view==='list'?'on':''}" data-cview="list" aria-label="리스트형">☰</button></div></div>
     <div class="ccols">${colHtml}${canAdd.length&&a.cols.length<3?`<button type="button" class="addcol" data-addcol="${canAdd[0]}" title="${canAdd[0]} 추가">＋<small>${canAdd[0]}</small></button>`:''}</div></section>
@@ -1108,19 +1183,19 @@ function vColor(){
 }
 /* 유형 분석 */
 const TCAT=[['아우터','#6aa5ff','outer'],['우주복·바디수트','#ff8f8f','onesie'],['세트·셋업','#8fe0f2','set'],['상의','#c3b2ff','top'],['하의','#ffd08f','bottom'],['방한잡화','#b9ec8f','acc']];
-const SKU={'전체 시장':[7240,[34,12,14,18,15,7]],'드타미프로젝트':[48,[12,0,30,26,26,6]],'로토토베베':[86,[16,44,26,6,4,4]],'베베드피노':[112,[22,4,10,34,28,2]],'베베쥬':[64,[6,0,8,44,30,12]]};
+const SKU={'전체 시장':[7240,[34,12,14,18,15,7]],'드타미':[48,[12,0,30,26,26,6]],'아프리콧스튜디오':[72,[22,6,18,30,18,6]],'로토토베베':[86,[16,44,26,6,4,4]],'베베드피노':[112,[22,4,10,34,28,2]],'베베쥬':[64,[6,0,8,44,30,12]]};
 const SUB=[{세부:['숏패딩','롱패딩','경량패딩'],소재:['구스다운','덕다운','폴리 충전재'],디테일:['후드','투웨이 지퍼','퍼 트리밍']},
  {세부:['누빔 우주복','바디수트','점프슈트'],소재:['면 100%','오가닉 면','플리스'],디테일:['곰돌이 귀 후드','앞 똑딱이','발싸개']},
  {세부:['내복 상하','맨투맨 셋업','파자마'],소재:['면 쭈리','기모','골지'],디테일:['스트라이프','무지개 배색','캐릭터 프린트']},
  {세부:['맨투맨','니트 가디건','긴팔 티'],소재:['면 기모','아크릴 니트','면 30수'],디테일:['로고 프린트','꽈배기','어깨 트임']},
  {세부:['조거 팬츠','레깅스','배기 팬츠'],소재:['면 기모','골지','쭈리'],디테일:['밴딩 허리','시보리 밑단','무릎 패치']},
  {세부:['바라클라바','넥워머','방한 모자'],소재:['아크릴 니트','플리스','극세사'],디테일:['귀 덮개','방울 장식','골지 밑단']}];
-const KW_BR={'수면조끼':['로토토베베','베베드피노'],'바라클라바':['베베쥬'],'롱패딩':[],'기모바지':['베베드피노','베베쥬'],'우주복':['로토토베베'],'경량패딩':['베베드피노'],'내복':['로토토베베'],'조끼':['드타미프로젝트','로토토베베'],'레깅스':['베베쥬','드타미프로젝트'],'스노우부츠':[],'장갑':[],'넥워머':['베베쥬'],'셋업':['드타미프로젝트'],'니트 가디건':['베베쥬','드타미프로젝트']};
+const KW_BR={'수면조끼':['로토토베베','베베드피노'],'바라클라바':['베베쥬'],'롱패딩':[],'기모바지':['베베드피노','베베쥬'],'우주복':['로토토베베'],'경량패딩':['베베드피노'],'내복':['로토토베베'],'조끼':['드타미','로토토베베'],'레깅스':['베베쥬','드타미'],'스노우부츠':[],'장갑':[],'넥워머':['베베쥬'],'셋업':['드타미'],'니트 가디건':['베베쥬','드타미']};
 const MPRICE=[[29000,98000,239000],[32000,62000,129000],[29000,48000,89000],[19000,39000,79000],[15000,32000,59000],[12000,22000,39000]];
 function skuTable(b,openIdx,expandable){
-  const[tot,sh]=SKU[b];const rows=TCAT.map((t,i)=>[i,sh[i]]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
+  const[tot,sh]=skuFor(b);if(!tot)return `<div class="empty">이 연령대·성별에는 ${b} 상품이 없어요.</div>`;const rows=TCAT.map((t,i)=>[i,sh[i]]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);
   const bar=`<div class="sbarc">${rows.map(([i,p])=>`<i style="flex:${p} 1 0;background:${TCAT[i][1]}" title="${TCAT[i][0]} ${p}%"></i>`).join('')}</div>`;
-  const body=rows.map(([i,p])=>{const open=expandable&&openIdx===i;const sub=SUB[i];const rot=b===MARKET?0:hash(b+i)%3;const ord=a=>a.map((_,k)=>a[(k+rot)%3]);
+  const body=rows.filter(([i,p])=>Math.round(tot*p/100)>0).map(([i,p])=>{const open=expandable&&openIdx===i;const sub=SUB[i];const rot=b===MARKET?0:hash(b+i)%3;const ord=a=>a.map((_,k)=>a[(k+rot)%3]);
     return `<tr class="${expandable?'xrow':''}" ${expandable?`data-xopen="${b}|${i}"`:''}><td><i class="cdot sm" style="background:${TCAT[i][1]}"></i>${TCAT[i][0]}</td><td class="num">${won(Math.round(tot*p/100))}</td><td class="num">${p}%</td><td class="caret">${expandable?(open?'▴':'▾'):''}</td></tr>
     ${open?`<tr class="subr"><td colspan="4"><div class="sub3">${Object.entries(sub).map(([k,v])=>`<div><b>${k}</b>${ord(v).map((x,r)=>`<span><em>${r+1}위</em>${x}</span>`).join('')}</div>`).join('')}</div></td></tr>`:''}`}).join('');
   return `${bar}<div class="scroll"><table class="skut"><thead><tr><th>유형</th><th>합계(SKU)</th><th>비중</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
@@ -1135,18 +1210,19 @@ function vType(){
   const price=TCAT.map((t,i)=>{if(!bp[i].length)return '';const avg=Math.round(bp[i].reduce((x,y)=>x+y,0)/bp[i].length/100)*100;const[mn,ma,mx]=MPRICE[i];const pos=Math.max(0,Math.min(100,(avg-mn)/(mx-mn)*100));
     return `<div class="pp"><span>${t[0].split('·')[0]}</span><span class="pt"><i class="avgm" style="left:${(ma-mn)/(mx-mn)*100}%" title="시장 평균 ${won(ma)}원"></i><i class="me" style="left:${pos}%"></i></span><span class="num">₩${won(avg)}</span></div>`}).join('');
   const brChips=ALL_BR.map(x=>`<button type="button" class="ptab ${x===b?'on':''}" data-tybrand="${x}">${x}</button>`).join('');
-  const[tb,sb]=SKU[b];const topI=sb.indexOf(Math.max(...sb)),mI=SKU[MARKET][1];const gapI=sb.map((v,i)=>v-mI[i]);const over=gapI.indexOf(Math.max(...gapI)),under=gapI.indexOf(Math.min(...gapI));
-  const grid=ALL_BR.map(x=>`<div class="bcard"><div class="bh2"><b>${x}</b> | <span class="num">${SKU[x][0]}</span> <small>전체 합계</small></div>${skuTable(x,-1,false)}</div>`).join('');
-  return `${SAMPLE}${seasonBar()}
-  <section><div class="sec-h" style="margin-bottom:2px"><h2 style="font-size:22px">유형 분석</h2></div><div class="sub"><span style="font-size:14px">이번 시즌 많이 나오는 아동복 유형과 브랜드별 구성을 비교해보세요.</span></div>
+  const[tb,sb]=skuFor(b);const topI=sb.indexOf(Math.max(...sb)),mI=skuFor(MARKET)[1];const[mt,ms]=skuFor(MARKET);const mtop=ms.indexOf(Math.max(...ms));const gapI=sb.map((v,i)=>v-mI[i]);const over=gapI.indexOf(Math.max(...gapI)),under=gapI.indexOf(Math.min(...gapI));
+  const grid=ALL_BR.map(x=>`<div class="bcard"><div class="bh2"><b>${x}</b> | <span class="num">${skuFor(x)[0]}</span> <small>전체 합계</small></div>${skuTable(x,-1,false)}</div>`).join('');
+  return `${SAMPLE}${seasonBar()}${ageBar()}
+  <section><div class="sec-h" style="margin-bottom:2px"><h2 style="font-size:22px">유형 분석</h2><span class="flt">${ageName()}</span></div><div class="sub"><span style="font-size:14px">이번 시즌 많이 나오는 아동복 유형과 브랜드별 구성을 비교해보세요.</span></div>
     <div class="frow"><span class="flabel">비교 브랜드</span><div class="ptabs">${brChips}</div></div>
   </section>
   <section class="cmp">
-    <div><div class="bh2"><b>전체 시장</b> | <span class="num">${won(SKU[MARKET][0])}</span> <small>전체 합계 · 4개 플랫폼</small></div>${skuTable(MARKET,ty.open[MARKET],true)}
-      <div class="ainote"><b>AI 요약</b> <span style="color:var(--text-assist)">by FEDI</span><p>시장에서는 <b>아우터(34%)</b>가 가장 많고, 그중 숏패딩·롱패딩이 상위예요. 키워드 흐름과 같이 <b>방한잡화</b>도 늘고 있어요.</p></div></div>
+    <div><div class="bh2"><b>전체 시장</b> | <span class="num">${won(mt)}</span> <small>전체 합계 · 4개 플랫폼</small></div>${skuTable(MARKET,ty.open[MARKET],true)}
+      <div class="ainote"><b>AI 요약</b> <span style="color:var(--text-assist)">by FEDI</span><p>${ageName()} 기준 시장에서는 <b>${TCAT[mtop][0]}(${ms[mtop]}%)</b>가 가장 많고, 그중 ${SUB[mtop].세부.slice(0,2).join('·')}이 상위예요.</p></div></div>
     <div><div class="bh2"><b>${b}</b> | <span class="num">${tb}</span> <small>전체 합계</small></div>${skuTable(b,ty.open[b]??topI,true)}
-      <div class="ainote"><b>AI 요약</b> <span style="color:var(--text-assist)">by FEDI</span><p>${b}는 <b>${TCAT[topI][0]}(${sb[topI]}%)</b> 비중이 가장 높아요. 시장보다 <b>${TCAT[over][0]}</b>는 ${gapI[over]}%p 많이, <b>${TCAT[under][0]}</b>는 ${-gapI[under]}%p 적게 내고 있어요.</p></div></div>
+      <div class="ainote"><b>AI 요약</b> <span style="color:var(--text-assist)">by FEDI</span><p>${tb?`${b}는 <b>${TCAT[topI][0]}(${sb[topI]}%)</b> 비중이 가장 높아요.`:`이 연령대에는 ${b} 상품이 없어요.`} 시장보다 <b>${TCAT[over][0]}</b>는 ${gapI[over]}%p 많이, <b>${TCAT[under][0]}</b>는 ${-gapI[under]}%p 적게 내고 있어요.</p></div></div>
   </section>
+  ${priceDist(b)}
   <section><div class="sec-h"><h2>브랜드별 유형 구성</h2><span class="pill">26FW SKU 기준</span></div><div class="bgrid">${grid}</div></section>`;
 }
 
@@ -1175,7 +1251,7 @@ function vTrend(){
   const nRows=cur.map((k,i)=>{let c=0;if(prev){const p=prev.indexOf(k);c=p<0?'new':p-i}
     return `<div class="kw-row"><span class="r ${i<3?'hi':''} num">${i+1}</span><span class="t">${k}</span>${prev?chg(c):'<span></span>'}</div>`}).join('');
   const kRows=KIDDY_KW.map(([k,c],i)=>`<div class="kw-row"><span class="r ${i<3?'hi':''} num">${i+1}</span><span class="t">${k}</span>${chg(c)}</div>`).join('');
-  const list=RANK[state.plat].filter(([id])=>state.cat==='all'||CAT[id][6]===state.cat);
+  const list=RANK[state.plat].filter(([id])=>(state.cat==='all'||CAT[id][6]===state.cat)&&ageOk(CAT[id][3]));
   if(!list.find(x=>x[0]===state.sel))state.sel=list[0]?.[0];
   const rows=list.map(([id,c,disc])=>{const[b,n,p,k,col]=CAT[id];const rk=RANK[state.plat].findIndex(x=>x[0]===id)+1;const sale=Math.round(+p*(1-disc/100)/100)*100;
     return `<button type="button" class="mrow ${id===state.sel?'on':''}" data-sel="${id}"><span class="rk num">${rk}</span><span class="im">${img(k,col,{label:n})}</span><span><small><span>${b}</span>${chg(c)}</small><b>${n}</b><span class="pr num">${disc?`<em>${disc}%</em>`:''}${won(sale)}원</span></span></button>`}).join('');
@@ -1196,11 +1272,12 @@ function vTrend(){
     <div class="sec-h"><h2>플랫폼 내 인기 랭킹</h2><span class="pill blue">ⓘ 주간 베스트</span></div>
     <div class="sub"><button class="datebtn" type="button">이번 주(2026.11.16–11.22) ▾</button>
       <div class="cpager"><button type="button" id="wPrev" ${state.week>=2?'disabled':''} aria-label="이전 주">‹</button><span class="lbl num">${weeks[state.week]}</span><button type="button" id="wNext" ${state.week===0?'disabled':''} aria-label="다음 주">›</button></div></div>
+    <div style="margin-bottom:14px">${ageBar()}</div>
     <div class="toolbar">
       <div class="ptabs">${Object.keys(RANK).map(p=>`<button type="button" class="ptab ${p===state.plat?'on':''}" data-plat="${p}">${p}</button>`).join('')}</div>
       <div class="seg">${[['all','전체'],...Object.entries(CATN)].map(([k,v])=>`<button type="button" class="${k===state.cat?'on':''}" data-cat="${k}">${v}</button>`).join('')}</div>
     </div>
-    ${list.length?`<div class="md"><div class="mlist"><div class="lh">트렌드 항목</div>${rows}</div><div class="mpanel">${trendPanel(state.sel)}</div></div>`:'<p style="color:var(--text-alt)">이 카테고리에는 주간 베스트 상품이 없어요.</p>'}
+    ${list.length?`<div class="md"><div class="mlist"><div class="lh">트렌드 항목</div>${rows}</div><div class="mpanel">${trendPanel(state.sel)}</div></div>`:'<div class="empty">이 조건에 맞는 주간 베스트 상품이 없어요. 카테고리나 연령대를 바꿔 보세요.</div>'}
   </section>`;
 }
 
@@ -1242,12 +1319,122 @@ function indexBlock(it){
   </div>`;
 }
 
+/* ================= 연령대·성별 필터 ================= */
+const AGES=[['all','전체',''],['baby','베이비','0~24M'],['toddler','토들러','2~4세'],['kids','키즈','5~7세'],['junior','주니어','8세~']];
+const SEXES=[['all','전체'],['boy','남아'],['girl','여아']];
+const ageName=()=>{const a=AGES.find(x=>x[0]===state.age);const s=SEXES.find(x=>x[0]===state.sex);return [state.sex!=='all'?s[1]:'',state.age!=='all'?`${a[1]}(${a[2]})`:''].filter(Boolean).join(' · ')||'전체 연령·성별'};
+function ageBar(){return `<div class="agebar"><div class="ag"><span class="flabel">성별</span><div class="seg">${SEXES.map(([k,n])=>`<button type="button" class="${state.sex===k?'on':''}" data-sex="${k}">${n}</button>`).join('')}</div></div>
+  <div class="ag"><span class="flabel">연령대</span><div class="agechips">${AGES.map(([k,n,r])=>`<button type="button" class="agec ${state.age===k?'on':''}" data-age="${k}">${n}${r?`<small>${r}</small>`:''}</button>`).join('')}</div></div></div>`}
+function ageGroups(str){const m=str.match(/(\d+)\s*~\s*(\d+)\s*(개월|세)/);if(!m)return ['baby','toddler','kids','junior'];let a=+m[1],b=+m[2];if(m[3]==='개월'){a/=12;b/=12}
+  const g=[];if(a<2)g.push('baby');if(a<=4&&b>=2)g.push('toddler');if(a<=7&&b>=5)g.push('kids');if(b>=8)g.push('junior');return g}
+function ageOk(k){const s=spec(k);if(state.age!=='all'&&!ageGroups(s.age).includes(state.age))return false;if(state.sex==='boy'&&s.sex==='여아')return false;if(state.sex==='girl'&&s.sex==='남아')return false;return true}
+const AGE_CW={all:{},baby:{'블랙':.3,'차콜':.5,'네이비':.6,'그레이':.8,'아이보리':1.5,'베이지':1.3,'스카이블루':1.3,'핑크':1.2,'버터옐로':1.3,'라벤더':1.2,'세이지':1.2,'브라운':.8},
+ toddler:{'블랙':.6,'차콜':.8,'아이보리':1.2,'버터옐로':1.2,'핑크':1.1,'스카이블루':1.1,'라벤더':1.1},kids:{},junior:{'블랙':1.6,'차콜':1.4,'네이비':1.4,'그레이':1.2,'아이보리':.8,'버터옐로':.6,'라벤더':.6,'스카이블루':.8,'핑크':.8}};
+const SEX_CW={all:{},boy:{'네이비':1.5,'차콜':1.3,'스카이블루':1.3,'그레이':1.2,'블랙':1.2,'핑크':.35,'라벤더':.45,'버터옐로':.9},girl:{'핑크':1.7,'라벤더':1.5,'버터옐로':1.2,'아이보리':1.1,'블랙':.8,'네이비':.6,'차콜':.7,'그레이':.8}};
+function colorsFor(b){const base=BR_COLORS[b];const w=base.map(([c,p])=>[c,p*(AGE_CW[state.age][c]||1)*(SEX_CW[state.sex][c]||1)]);const t=w.reduce((x,y)=>x+y[1],0);
+  return w.map(([c,v])=>[c,Math.round(v/t*100)]).sort((x,y)=>y[1]-x[1])}
+const AGE_TW={all:[1,1,1,1,1,1],baby:[.6,4,1.4,.6,.5,.8],toddler:[1,.6,1.5,1,1,1.1],kids:[1.2,.05,.9,1.15,1.1,1],junior:[1.35,0,.6,1.2,1.25,.9]};
+const SEX_TW={all:[1,1,1,1,1,1],boy:[1.1,1,.9,1,1.1,1],girl:[.9,1,1.15,1.05,.95,1]};
+const AGE_SHARE={'전체 시장':[.2,.32,.28,.2],'드타미':[.15,.45,.3,.1],'아프리콧스튜디오':[.1,.4,.35,.15],'로토토베베':[.7,.25,.05,0],'베베드피노':[.25,.45,.25,.05],'베베쥬':[.2,.4,.3,.1]};
+function skuFor(b){const[tot,sh]=SKU[b];const w=mul(sh,AGE_TW[state.age],SEX_TW[state.sex]);const t=w.reduce((x,y)=>x+y,0);
+  const ai=['baby','toddler','kids','junior'].indexOf(state.age);let n=tot*(ai<0?1:AGE_SHARE[b][ai]);if(state.sex!=='all')n*=.55;
+  return [Math.round(n),t?w.map(v=>Math.round(v/t*100)):sh.map(()=>0)]}
+/* 연령대별 가격대 분포 */
+const PBANDS=['~2만','2~4만','4~6만','6~10만','10~20만','20만~'];
+const PDIST={baby:[8,30,32,20,8,2],toddler:[6,24,30,24,12,4],kids:[4,18,26,26,18,8],junior:[3,14,22,26,22,13]};
+const PMED={baby:42000,toddler:49000,kids:59000,junior:72000};
+function priceDist(b){
+  const rows=AGES.slice(1).map(([k,n,r])=>{const d=PDIST[k],mx=Math.max(...d);const bm=Math.round(PMED[k]*(0.85+(hash(b+k)%30)/100)/1000)*1000;const has=(AGE_SHARE[b]||[1,1,1,1])[['baby','toddler','kids','junior'].indexOf(k)]>0;
+    return `<div class="pdr ${state.age===k?'on':''}"><div class="pdl"><b>${n}</b><small>${r}</small></div><div class="pdb">${d.map((v,i)=>`<div><span class="num">${v}%</span><i style="height:${v/mx*56}px"></i></div>`).join('')}</div>
+      <div class="pdm"><span>시장 중위가 <b class="num">${won(PMED[k])}원</b></span><span>${b} <b class="num" style="color:var(--info)">${has?won(bm)+'원':'—'}</b></span></div></div>`}).join('');
+  return `<section class="card"><h3>연령대별 상품 가격대 분포 <span class="pill">26FW · 4개 플랫폼 · 판매가 기준</span></h3>
+    <p class="desc">연령대가 올라갈수록 가격대가 어떻게 달라지는지 보여줘요. 오른쪽에서 시장 중위가와 ${b}의 중위가를 비교할 수 있어요.</p>
+    <div class="pdh"><span></span><div class="pdb lab">${PBANDS.map(x=>`<span>${x}</span>`).join('')}</div><span></span></div>${rows}</section>`;
+}
+
+/* ================= 키즈 이벤트 캘린더 ================= */
+const EVENTS=[
+ {id:'seol',n:'설 연휴',c:'#ff8f8f',y26:['02.13','02.18'],y25:['01.25','01.30'],tag:'선물·한복',types:[2,3,1]},
+ {id:'school',n:'신학기',c:'#6aa5ff',y26:['02.16','03.15'],y25:['02.17','03.16'],tag:'등원·등교룩',types:[3,4,0]},
+ {id:'children',n:'어린이날',c:'#5aa832',y26:['04.20','05.05'],y25:['04.21','05.05'],tag:'선물 시즌',types:[2,3,1]},
+ {id:'summer',n:'여름 시즌오프',c:'#f0a94a',y26:['06.22','07.12'],y25:['06.23','07.13'],tag:'SS 재고 할인',types:[3,4,2]},
+ {id:'padding',n:'패딩 역시즌',c:'#8fc7f2',y26:['08.03','09.13'],y25:['08.04','09.14'],tag:'아우터 선판매',types:[0,5,1]},
+ {id:'chuseok',n:'추석 연휴',c:'#ff8f8f',y26:['09.23','09.27'],y25:['10.03','10.09'],tag:'선물·한복',types:[2,3,0]},
+ {id:'bf',n:'블랙프라이데이',c:'#3d3f41',y26:['11.20','11.30'],y25:['11.21','11.30'],tag:'연중 최대 할인',types:[0,1,5]},
+ {id:'xmas',n:'크리스마스·연말',c:'#c9474a',y26:['12.01','12.25'],y25:['12.01','12.25'],tag:'홀리데이 선물',types:[3,2,5]}];
+const EV_PROMO={seol:['설 선물 기획전','한복 단독 컬러','쿠폰 10%','선물 포장 무료'],school:['등원룩 기획전','신학기 쿠폰 15%','2벌 구매 10% 추가','얼리 신상 드롭'],children:['어린이날 기획전','선물세트 단독 구성','쿠폰 20%','사은품 증정'],
+ summer:['시즌오프 최대 40%','1+1 이벤트','타임딜','적립금 10%'],padding:['패딩 얼리버드 25%','선판매 사전예약','무이자 할부','신상 아우터 드롭'],chuseok:['추석 선물 기획전','한복·외출복 기획전','쿠폰 10%','선물 포장 무료'],
+ bf:['최대 50% 세일','타임딜','쿠폰 20%','패딩 특가'],xmas:['홀리데이 컬렉션 드롭','선물 포장 무료','쿠폰 15%','연말 기획전']};
+const EV_BR=['드타미','아프리콧스튜디오','로토토베베','베베드피노','베베쥬'];
+const EV_CH=['29CM 키즈','무신사 키즈','키디키디','공식몰','쿠팡','CJ온스타일'];
+const TODAY='11.23';
+const doy=d=>{const[m,dd]=d.split('.').map(Number);return (new Date(2026,m-1,dd)-new Date(2026,0,1))/864e5};
+function evStatus(e){const t=doy(TODAY),a=doy(e.y26[0]),b=doy(e.y26[1]);return t<a?['soon',`D-${a-t}`]:t>b?['end','종료']:['live','진행중']}
+function evPromo(e,b,y){const h=hash(`p|${y}|${b}|${e.id}|x`);const pool=EV_PROMO[e.id];const p=pool[h%pool.length];const m=p.match(/(\d+)%/);const d=m?+m[1]:(p.includes('드롭')||p.includes('구성')||p.includes('컬러')||p.includes('포장')||p.includes('증정')||p.includes('사전예약')||p.includes('할부'))?0:5+h%20;
+  return {p,d,ch:EV_CH[(h>>>4)%EV_CH.length]}}
+function evRank(e,b,y){const h=hash(`r|${y}|${b}|${e.id}`);const before=25+h%60,best=Math.max(1,Math.round(before*(0.12+((h>>>6)%45)/100)));return [before,best]}
+function evCurve(e,y){const pts=[];for(let i=-21;i<=7;i++){const inside=i>=0?1:0;const pre=i>-8&&i<0?(i+8)/8:0;const base=100+((hash(e.id+y+i)%14)-7);pts.push(Math.round(base+(y==='26'?1.12:1)*(pre*40+inside*(70-i*6))))}return pts}
+function evChart(e,st){const a=evCurve(e,'25'),b=evCurve(e,'26');const all=a.concat(b),mn=Math.min(...all)-10,mx=Math.max(...all)+10;const W=640,H=200,L=36,R=12,T=14,B=28;
+  const x=i=>L+i*(W-L-R)/(a.length-1),y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));const lim=st[0]==='soon'?0:st[0]==='live'?Math.min(a.length,21+doy(TODAY)-doy(e.y26[0])+1):a.length;
+  const line=(arr,n)=>arr.slice(0,n).map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const ticks=[mn+10,Math.round((mn+mx)/2),mx-10].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line-soft)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--text-assist)">${Math.round(v)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="evc" role="img" aria-label="${e.n} 기간 키즈 카테고리 거래 지수, 올해와 작년 비교">
+    <rect x="${x(21)}" y="${T}" width="${W-R-x(21)}" height="${H-T-B}" fill="${e.c}" opacity=".1"/>${ticks}
+    <text x="${x(21)+6}" y="${T+12}" font-size="10" fill="var(--text-alt)">이벤트 기간</text>
+    <polyline points="${line(a,a.length)}" fill="none" stroke="var(--text-assist)" stroke-width="2" stroke-dasharray="5 4"/>
+    ${lim>1?`<polyline points="${line(b,lim)}" fill="none" stroke="var(--up)" stroke-width="2.4"/><circle cx="${x(lim-1)}" cy="${y(b[lim-1])}" r="4" fill="var(--up)"/>`:''}
+    ${['D-21','D-14','D-7','시작','D+7'].map((l,k)=>{const i=[0,7,14,21,28][k];return `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--text-assist)">${l}</text>`}).join('')}
+  </svg>`}
+function vEvent(){
+  const e=EVENTS.find(x=>x.id===state.ev)||EVENTS[2],st=evStatus(e);
+  const next=EVENTS.find(x=>evStatus(x)[0]!=='end');
+  const months=Array.from({length:12},(_,i)=>`<span>${i+1}월</span>`).join('');
+  const lane=y=>EVENTS.map(v=>{const[s,t]=v['y'+y];const a=doy(s),b=doy(t)+1;return `<button type="button" class="evb ${v.id===e.id?'on':''}" data-ev="${v.id}" style="left:${a/365*100}%;width:${Math.max(b-a,11)/365*100}%;background:${v.c}" title="${v.n} ${s}–${t}">${v.n}</button>`}).join('');
+  const promos=EV_BR.map(b=>{const p5=evPromo(e,b,'25'),p6=evPromo(e,b,'26');const r5=evRank(e,b,'25'),r6=evRank(e,b,'26');const up=st[0]!=='soon';
+    return `<tr><td class="l"><b>${b}</b></td><td>${p5.ch}</td><td class="l">${p5.p}${p5.d?` <span class="dp">${p5.d}%</span>`:''}</td><td class="l">${up?`${p6.p}${p6.d?` <span class="dp">${p6.d}%</span>`:''}`:'<span class="st soon">예정</span>'}</td>
+      <td class="num">${r5[0]}위 → <b>${r5[1]}위</b></td><td class="num">${up?`${r6[0]}위 → <b class="${r6[1]<r5[1]?'dp':''}">${r6[1]}위</b>`:'—'}</td></tr>`}).join('');
+  const peak=(arr)=>Math.max(...arr);const pk5=peak(evCurve(e,'25')),pk6=peak(evCurve(e,'26'));
+  const nb5=3+hash(e.id+'n5')%3,nb6=nb5+hash(e.id+'n6')%2,ad5=12+hash(e.id+'d5')%10,ad6=ad5+(hash(e.id+'d6')%7)-2;
+  const typeChips=(arr)=>arr.map((ti,i)=>`<span class="evt"><em>${i+1}</em>${TYPES[ti][0]}</span>`).join('');
+  const t26=st[0]==='soon'?null:e.types.slice().sort((a,b)=>hash(e.id+a)-hash(e.id+b));
+  return `${SAMPLE}
+  <section><div class="sec-h"><h2>키즈 이벤트 캘린더</h2><span class="pill blue">ⓘ 시즌 이벤트</span></div>
+    <div class="sub"><span style="font-size:14px">키즈 매출에 영향이 큰 시즌 이벤트를 한눈에 보고, 경쟁 브랜드의 프로모션과 랭킹 변화를 작년과 비교해 보세요.</span></div>
+    ${next?`<button type="button" class="evnext" data-ev="${next.id}"><span class="dot2" style="background:${next.c}"></span><b>${evStatus(next)[0]==='live'?'진행 중인 이벤트':'다가오는 이벤트'} · ${next.n}</b><span>${next.y26[0]}–${next.y26[1]} · ${evStatus(next)[1]}</span><span class="go">작년 이 시기 경쟁사 움직임 보기 ›</span></button>`:''}
+    <div class="scroll"><div class="evtl"><div class="evm"><span></span><div>${months}</div></div>
+      <div class="evr"><span class="yl">2026</span><div class="evlane">${lane('26')}<i class="evtoday" style="left:${doy(TODAY)/365*100}%"></i></div></div>
+      <div class="evr"><span class="yl">2025</span><div class="evlane last">${lane('25')}</div></div></div></div>
+  </section>
+  <section class="evd">
+    <div class="evh"><span class="dot2" style="background:${e.c}"></span><h2>${e.n}</h2><span class="pill">${e.tag}</span><span class="st ${st[0]==='live'?'on':st[0]==='soon'?'soon':'end'}">${st[1]}</span>
+      <span class="evp">2026 <b class="num">${e.y26[0]}–${e.y26[1]}</b> · 2025 <b class="num">${e.y25[0]}–${e.y25[1]}</b></span></div>
+    <div class="kpis">
+      <div class="kpi"><span class="k">거래 지수 최고점</span><span class="v num">${st[0]==='soon'?pk5:pk6}</span><span class="d">${st[0]==='soon'?'2025 기준 · 올해 예정':`작년 ${pk5} 대비 <span class="${pk6>=pk5?'dp':'dm'}">${dtxt(pct(pk6,pk5))}</span>`}</span></div>
+      <div class="kpi"><span class="k">프로모션 진행 브랜드</span><span class="v num">${st[0]==='soon'?nb5:nb6}곳</span><span class="d">관심 브랜드 5곳 중 · 작년 ${nb5}곳</span></div>
+      <div class="kpi"><span class="k">평균 할인율</span><span class="v num">${st[0]==='soon'?ad5:ad6}%</span><span class="d">작년 ${ad5}%</span></div>
+      <div class="kpi"><span class="k">많이 팔린 유형</span><span class="v" style="font-size:18px">${TYPES[(t26||e.types)[0]][0]}</span><span class="d">${st[0]==='soon'?'2025 기준':'2026 기준'}</span></div>
+    </div>
+    <div class="card"><h3>키즈 카테고리 거래 지수 <span class="pill">이벤트 시작일 기준 D-21 ~ D+7</span></h3>
+      <div class="legend" style="margin:4px 0 8px"><span><i class="lgl" style="background:var(--up)"></i>2026</span><span><i class="lgl dash"></i>2025</span></div>
+      <div class="scroll">${evChart(e,st)}</div></div>
+    <div class="card"><h3>경쟁 브랜드 프로모션 · 랭킹 변화 <span class="pill">관심 브랜드 대표 상품 · 플랫폼 키즈 랭킹</span></h3>
+      <p class="desc">같은 이벤트에서 브랜드마다 어떤 프로모션을 했고, 대표 상품 순위가 얼마나 올랐는지 작년과 비교해요.</p>
+      <div class="scroll"><table><thead><tr><th>브랜드</th><th>주요 채널</th><th>2025 프로모션</th><th>2026 프로모션</th><th>2025 순위 변화</th><th>2026 순위 변화</th></tr></thead><tbody>${promos}</tbody></table></div></div>
+    <div class="two">
+      <div class="card"><h3>이벤트 기간 많이 팔린 유형</h3><div class="evtypes"><div><small>2025</small>${typeChips(e.types)}</div><div><small>2026</small>${t26?typeChips(t26):'<span class="st soon">이벤트 시작 후 집계</span>'}</div></div></div>
+      <div class="card"><h3>AI 요약 <span style="font-weight:400;color:var(--text-alt);font-size:13px">by FEDI</span></h3><p class="desc" style="margin:0;font-size:13px;color:var(--text-neutral)">${st[0]==='soon'
+        ?`작년 ${e.n}에는 ${nb5}개 브랜드가 평균 ${ad5}% 할인을 진행했고, 시작 1주 전부터 거래가 늘기 시작했어요. 올해는 ${e.y26[0]} 시작이니 그 전에 프로모션과 재고를 준비해 두는 게 좋아요.`
+        :`올해 ${e.n} 거래 지수 최고점은 작년보다 ${dtxt(pct(pk6,pk5))}이고, 프로모션 진행 브랜드는 ${nb5}곳에서 ${nb6}곳으로 늘었어요. ${TYPES[(t26||e.types)[0]][0]} 수요가 가장 컸어요.`}</p></div>
+    </div>
+  </section>`;
+}
+
 /* ================= render / routing ================= */
-state.sel='p1';state.recent=['t:p6','b:드타미프로젝트:aladdin:26FW','t:p2'];
+state.sel='p1';state.recent=['t:p6','b:드타미:aladdin:26FW','t:p2'];
 function pushRecent(id){state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,4)}
 function renderRecent(){const el=document.getElementById('recent');if(!el)return;el.innerHTML=state.recent.map(id=>ITEMS[id]).filter(Boolean).map(o=>`<button type="button" class="rc" data-recent="${o.id}"><span class="im">${img(o.k,o.color,{...(o.pat?{pat:o.pat}:{}),label:o.name})}</span><span><small>${o.brand}</small><b>${o.name}</b></span></button>`).join('')}
 document.getElementById('recent').addEventListener('click',e=>{const b=e.target.closest('[data-recent]');if(!b)return;state.detail={id:b.dataset.recent,color:null};pushRecent(b.dataset.recent);render();scrollTo(0,0)});
-const V={trend:vTrend,color:vColor,type:vType,brand:vBrand};
+const V={trend:vTrend,event:vEvent,color:vColor,type:vType,brand:vBrand};
 function render(){
   const[t,ic]=state.detail?['상품 상세','<path fill-rule="evenodd" d="M8 7V6a4 4 0 018 0v1h3l1 14H4L5 7zm2 0h4V6a2 2 0 00-4 0z"/>']:TITLES[state.view];
   document.getElementById('pageTitle').innerHTML=`<svg viewBox="0 0 24 24">${ic}</svg>${t}`;
@@ -1263,6 +1450,9 @@ document.getElementById('view').addEventListener('click',e=>{
   if(card&&!e.target.closest('.fb')){state.detail={id:card.dataset.item,color:card.dataset.icolor||null};pushRecent(card.dataset.item);render();scrollTo(0,0);return}
   const t=e.target.closest('button');if(!t)return;const d=t.dataset,bs=state[state.view];
   if(d.rel!==undefined){state.an.rel=d.rel||null;render();if(d.rel)document.getElementById('relp')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(d.age){state.age=d.age;render();return}
+  if(d.sex){state.sex=d.sex;render();return}
+  if(d.ev){state.ev=d.ev;render();return}
   if(d.cview){state.an.view=d.cview;render();return}
   if(d.addcol){state.an.cols.push(d.addcol);render();return}
   if(d.rmcol){state.an.cols=state.an.cols.filter(x=>x!==d.rmcol);render();return}
