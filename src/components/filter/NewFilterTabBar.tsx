@@ -5,7 +5,9 @@ import NewProductAnalysis from "@/pages/filter/NewProductAnalysis";
 import NewColorAnalysis from "@/pages/filter/NewColorAnalysis";
 import NewTypeAnalysis from "@/pages/filter/NewTypeAnalysis";
 import { useProductStore } from "@/stores/ProductStore";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
+// 잡화 트렌드는 계산 코드가 커서 탭을 열 때만 따로 불러온다(첫 화면 번들에 넣지 않음)
+const CommerceTrendPage = lazy(() => import("@/pages/CommerceTrendPage"));
 import RunwayPage from "@/pages/RunwayPage";
 import BoardsPage from "@/pages/BoardsPage";
 import CustomerAnalysisPage from "@/pages/CustomerAnalysisPage";
@@ -228,6 +230,11 @@ export function NewFilterTabPanels() {
       ) : (
         <div className="py-6 content-frame" data-width={contentWidthFor(selectedTab)}>
           {selectedTab === "실시간 랭킹" && <DashBoardPage />}
+          {selectedTab === "잡화 트렌드" && isReleased("잡화 트렌드") && (
+            <Suspense fallback={<div className="py-20 text-center typo-body-sm text-tx-assistive">불러오는 중…</div>}>
+              <CommerceTrendPage />
+            </Suspense>
+          )}
           {selectedTab === "패션쇼 분석" && <RunwayPage />}
           {selectedTab === "색상 분석" && <NewColorAnalysis demo={isDemo} />}
           {selectedTab === "유형 분석" && <NewTypeAnalysis demo={isDemo} />}

@@ -31,6 +31,7 @@ import { contentWidthFor } from "@/lib/contentWidth";
 // 헤더 왼쪽 제목 아이콘 — 사이드바 메뉴 아이콘과 같은 이미지를 쓴다
 const TAB_ICONS: Record<string, { src?: string; iconify?: string }> = {
   "실시간 랭킹": { src: dashboardIcon },
+  "잡화 트렌드": { iconify: "ph:handbag-fill" },
   "상품 분석": { src: analysisIcon },
   "색상 분석": { src: colorIcon },
   "유형 분석": { src: categoryIcon },

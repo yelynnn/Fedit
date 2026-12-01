@@ -96,6 +96,7 @@ export function resetUser() {
 // 부르면 나중에 리포트에서 어느 화면인지 못 알아본다.
 const FEATURE_NAME_BY_TAB: Record<string, string> = {
   "실시간 랭킹": "realtime_ranking",
+  "잡화 트렌드": "commerce_trend",
   "상품 분석": "product_analysis",
   "색상 분석": "color_analysis",
   "유형 분석": "type_analysis",

@@ -6,6 +6,7 @@ import { useUserStore } from "@/stores/UserStore";
 // 새 메뉴를 추가하면 그 화면이 부르는 API 접두사를 여기에도 적어 주세요.
 export const FEATURE_API_PREFIXES: Record<string, string[]> = {
   "실시간 랭킹": ["/dashboard", "/trend"],
+  "잡화 트렌드": ["/commerce-trend"],
   "상품 분석": ["/products", "/detail", "/trendIndex"],
   "색상 분석": ["/color"],
   "유형 분석": ["/category"],

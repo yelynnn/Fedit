@@ -32,6 +32,12 @@ const TABS_CONFIG: {
   iconClassName?: string;
 }[] = [
   { label: "실시간 랭킹", icon: dashboardIcon },
+  // 플랫폼 잡화(가방·신발·액세서리) 판매 랭킹 트렌드(GET /commerce-trend)
+  {
+    label: "잡화 트렌드",
+    iconify: "ph:handbag-fill",
+    iconClassName: "text-[#3D3F41]",
+  },
   { label: "상품 분석", icon: analysisIcon },
   { label: "색상 분석", icon: colorIcon },
   { label: "유형 분석", icon: categoryIcon },
