@@ -441,7 +441,7 @@ function PlatformColumn({
                       {row("랭킹 상품", `${its.length}개 · 최고 ${st.bestRank}위 · 평균 ${st.avgRank}위`)}
                       {row("평균 찜 수", st.avgLikes == null ? "제공 안 됨" : `${st.avgLikes.toLocaleString("ko-KR")}`)}
                       {st.avgReviews != null && row("평균 리뷰 수", `${st.avgReviews.toLocaleString("ko-KR")}`)}
-                      {row("네이버 월간 검색량", `${(SEARCH[t.name] ?? 0).toLocaleString("ko-KR")}회`)}
+                      {row("월간 검색량", `${(SEARCH[t.name] ?? 0).toLocaleString("ko-KR")}회`)}
                       {row("중위가 · 평균 할인", `${manwon(st.median)} · ${st.discount}%`)}
                       <div className="pt-1.5 mt-0.5 border-t border-line-alt">
                         {row("상위 브랜드", st.topBrands.map((x) => `${x.name} ${x.pct}%`).join(", ") || "-")}
@@ -874,7 +874,7 @@ function CommerceTrendView() {
           <SubTitleBox
             title={`플랫폼 ${catLabel} 트렌드`}
             label="플랫폼 랭킹"
-            infoText="플랫폼 판매 랭킹·찜·네이버 검색량으로 유형별 관심도를 계산했어요."
+            infoText="플랫폼 판매 랭킹·찜·검색량으로 유형별 관심도를 계산했어요."
           />
           <Segmented options={PERIODS} value={period} onChange={(v) => setPeriod(v)} />
         </div>

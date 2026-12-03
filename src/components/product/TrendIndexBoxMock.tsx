@@ -1081,7 +1081,7 @@ function TrendIndexBoxMock({ data, isLoading }: TrendIndexBoxMockProps) {
             <PercentileSlider pct={brand_index.awareness_pct} />
             <div className="grid w-full grid-cols-2 gap-3 mt-[34px]">
               <ChipStat
-                label="네이버 검색량"
+                label="검색량"
                 value={fmtNum(brand_index.search_volume)}
               />
               <ChipStat
