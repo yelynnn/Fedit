@@ -1229,7 +1229,7 @@ function indexBlock(it){
     <div class="ixc"><div class="ixh">브랜드 인지도 <span class="ixtag">실측</span></div>
       <div class="ixrow"><span class="ixv">상위 ${b1}%</span><span class="ixd">전날보다 <em>+${Math.round(5+r(30)*40)}%</em></span></div>
       ${slider('인지도 순위',`찜 ${won(bz0)} → ${won(bz1)}`,bpos)}
-      <div class="ix2">${stat('스토어 찜 수',Math.round(200+r(31)*3000),Math.round(5+r(32)*40))}${stat('네이버 검색량',Math.round(1200+r(33)*4000),Math.round(5+r(34)*40))}</div></div>
+      <div class="ix2">${stat('스토어 찜 수',Math.round(200+r(31)*3000),Math.round(5+r(32)*40))}${stat('검색량',Math.round(1200+r(33)*4000),Math.round(5+r(34)*40))}</div></div>
     <div class="ixc"><div class="ixh">아이템 관심도 <span class="ixtag">예측</span></div>
       <div class="ixrow"><span class="ixv">상위 ${pct(r(40))}%</span><span class="ixd">전날보다 <em>+${Math.round((td/yd-1)*100)}%</em></span></div>
       <div class="ixint"><div class="ixyd"><div><span class="num">${won(yd)}</span><i style="height:${yd/td*56}px"></i><small>어제</small></div><div><span class="num">${won(td)}</span><i class="t" style="height:56px"></i><small>오늘</small></div></div>
