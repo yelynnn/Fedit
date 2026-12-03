@@ -25,17 +25,9 @@ const COLORS = TYPE_COLORS;
 const HEIGHT = 39;
 const RADIUS = 8;
 
+// 막대 칸 너비 = 보이는 카테고리끼리의 상품 수 비율 → 가로는 항상 꽉 찬다.
+// 표의 '비중'(전체 상품 대비, 상위 5개 합이 100% 미만일 수 있음)과 달리 막대는 구성만 보여 준다(2026-12-03).
 function normalize(rows: RawRow[]) {
-  const hasAllRatio = rows.every((r) => r.ratio !== undefined);
-  if (hasAllRatio) {
-    return rows.map((r) => ({
-      ...r,
-      ratioNum:
-        typeof r.ratio === "string"
-          ? parseFloat(r.ratio.replace("%", "")) / 100
-          : Number(r.ratio ?? 0),
-    }));
-  }
   const total = rows.reduce((s, r) => s + (r.count || 0), 0) || 1;
   return rows.map((r) => ({
     ...r,
