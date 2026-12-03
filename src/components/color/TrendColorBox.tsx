@@ -71,7 +71,7 @@ const TrendColorBox = ({ data, period }: Props) => {
 
   return (
     <>
-    {/* 카드 — #F9FAFB, 테두리 #E4E4E4, 둥글기 12px. AI 추천(isTotal) 카드는 보라 테두리 */}
+    {/* 카드 — #F9FAFB, 테두리 #E4E4E4, 둥글기 12px. 전체 브랜드 기준(isTotal) 카드는 보라 테두리 — 선택한 브랜드에서 4개를 못 채워 전체 브랜드에서 찾은 색 */}
     <div
       className={`flex w-full flex-col overflow-hidden rounded-lg border ${
         data.isTotal ? "border-[#9E86FC] bg-[#FBFAFF]" : "border-line-alt bg-fill-bg-strong"
@@ -90,7 +90,7 @@ const TrendColorBox = ({ data, period }: Props) => {
             <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F0ECFE] px-2 py-1">
               <img src={starFilledIcon} alt="" className="size-[18px] shrink-0" />
               <span className="typo-title-xs text-[#9E86FC] whitespace-nowrap">
-                AI 추천
+                전체 브랜드 기준
               </span>
             </span>
           )}
