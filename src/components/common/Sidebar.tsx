@@ -15,6 +15,7 @@ const PROFILE_ROW =
 import { useFeatureReleased } from "@/lib/features";
 import { useUserStore } from "@/stores/UserStore";
 import { resetUser } from "@/lib/analytics";
+import { PostLogout } from "@/apis/AuthAPI";
 import feditLogo from "@/assets/logo/feditLogo.svg";
 import snbLogoButton from "@/assets/logo/SNB_Logo button.svg";
 import profileIcon from "@/assets/etc/profileIcon.svg";
@@ -130,7 +131,13 @@ export default function Sidebar() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    // 서버에도 알려야 이 접속이 바로 풀려 다른 곳에서 로그인할 수 있다(동시접속 차단).
+    try {
+      await PostLogout();
+    } catch {
+      // 서버 로그아웃 실패와 무관하게 로컬 세션은 정리한다.
+    }
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("userName");

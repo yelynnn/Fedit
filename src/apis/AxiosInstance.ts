@@ -26,6 +26,15 @@ axiosInstance.interceptors.request.use((config) => {
 // accessToken/refreshToken을 매번 함께 새로 내려준다(탈취 대비 로테이션).
 const REFRESH_URL = "/auth/refresh";
 
+// 동시접속 차단 — 다른 곳에서 로그인되어 이 접속이 끊겼다는 서버 응답
+const SESSION_REPLACED = "SESSION_REPLACED";
+let sessionReplaced = false;
+
+function expireSession() {
+  useAuthStore.getState().setSessionExpired(true, sessionReplaced);
+  sessionReplaced = false;
+}
+
 let isRefreshing = false;
 let waiters: ((token: string | null) => void)[] = [];
 
@@ -41,7 +50,8 @@ async function refreshAccessToken(): Promise<string | null> {
     localStorage.setItem("accessToken", accessToken);
     if (newRefreshToken) localStorage.setItem("refreshToken", newRefreshToken);
     return accessToken;
-  } catch {
+  } catch (e: any) {
+    if (e?.response?.data?.code === SESSION_REPLACED) sessionReplaced = true;
     return null;
   }
 }
@@ -53,6 +63,7 @@ axiosInstance.interceptors.response.use(
     const status = error?.response?.status;
 
     const isRefreshCall = typeof config?.url === "string" && config.url.includes(REFRESH_URL);
+    if (status === 401 && error?.response?.data?.code === SESSION_REPLACED) sessionReplaced = true;
 
     // 미공개 기능 — 화면에 안내를 띄우고, 각 API가 에러 메시지를 그대로
     // 보여주는 곳에서도 같은 문구가 나오도록 message를 채워서 넘긴다.
@@ -66,7 +77,7 @@ axiosInstance.interceptors.response.use(
     // 더 이상 시도하지 않고 바로 세션 만료 처리한다.
     if (status !== 401 || !config || isRefreshCall || config._retriedAfterRefresh) {
       if (status === 401) {
-        useAuthStore.getState().setSessionExpired(true);
+        expireSession();
       }
       return Promise.reject(error);
     }
@@ -96,7 +107,7 @@ axiosInstance.interceptors.response.use(
     pending.forEach((notify) => notify(newToken));
 
     if (!newToken) {
-      useAuthStore.getState().setSessionExpired(true);
+      expireSession();
       return Promise.reject(error);
     }
 
