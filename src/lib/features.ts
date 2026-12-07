@@ -1,4 +1,5 @@
 import { useUserStore } from "@/stores/UserStore";
+import { isTenantTab } from "@/lib/tenant";
 
 // 미공개 기능(betaPaths) 숨김 — 백엔드는 미공개 기능을 API 경로 접두사로
 // 알려준다(GET /auth/me의 betaPaths, 예: ["/fashionshow"]). 메뉴·화면이 쓰는
@@ -35,9 +36,10 @@ export const isFeatureReleased = (feature: string, betaPaths: string[], admin: b
   return !prefixes.some((p) => betaPaths.some((b) => matchesPrefix(p, b)));
 };
 
-// 컴포넌트용 — 관리자는 미공개 기능도 모두 본다
+// 컴포넌트용 — 관리자는 미공개 기능도 모두 본다.
+// 고객사 맞춤 화면(lib/tenant.ts)에서 빠진 메뉴는 관리자에게도 숨긴다
 export function useFeatureReleased() {
   const admin = useUserStore((s) => s.admin);
   const betaPaths = useUserStore((s) => s.betaPaths);
-  return (feature: string) => isFeatureReleased(feature, betaPaths, admin);
+  return (feature: string) => isTenantTab(feature) && isFeatureReleased(feature, betaPaths, admin);
 }

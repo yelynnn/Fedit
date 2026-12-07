@@ -11,6 +11,7 @@ const CommerceTrendPage = lazy(() => import("@/pages/CommerceTrendPage"));
 import RunwayPage from "@/pages/RunwayPage";
 import BoardsPage from "@/pages/BoardsPage";
 import CustomerAnalysisPage from "@/pages/CustomerAnalysisPage";
+import ContentMonitoringPage from "@/pages/ContentMonitoringPage";
 import {
   useSubscriptionStore,
   isBasicPlan,
@@ -240,6 +241,7 @@ export function NewFilterTabPanels() {
           {selectedTab === "유형 분석" && <NewTypeAnalysis demo={isDemo} />}
           {selectedTab === "내 보드" && <BoardsPage />}
           {selectedTab === "고객 분석" && isReleased("고객 분석") && <CustomerAnalysisPage />}
+          {selectedTab === "콘텐츠 모니터링" && isReleased("콘텐츠 모니터링") && <ContentMonitoringPage />}
         </div>
       )}
 

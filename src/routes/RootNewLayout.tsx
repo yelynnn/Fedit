@@ -42,6 +42,7 @@ import {
 import { GetBrandPicks } from "@/apis/AnalysisAPI";
 import { GetMe } from "@/apis/AuthAPI";
 import { useFeatureReleased } from "@/lib/features";
+import { tenant } from "@/lib/tenant";
 import { useProductStore } from "@/stores/ProductStore";
 import { useProductDetailHistory } from "@/lib/useDetailHistory";
 
@@ -107,7 +108,7 @@ function RootNewLayout() {
           ? "thin"
           : "full";
   useEffect(() => {
-    if (!isCurrentTabReleased) useFilterStore.getState().setSelectedTab("실시간 랭킹");
+    if (!isCurrentTabReleased) useFilterStore.getState().setSelectedTab(tenant.defaultTab);
   }, [isCurrentTabReleased]);
 
   // 상품 상세에서 뒤로 가기(옆으로 밀기)를 하면 상세만 닫히게

@@ -9,6 +9,7 @@ import BrandFilterModal from "../filter/BrandFilterModal";
 import ExcelDownloadButton from "../filter/ExcelDownloadButton";
 import { getPlatformBrandCounts } from "@/lib/platformBrandCounts";
 import { useFeatureReleased } from "@/lib/features";
+import { tabLabel } from "@/lib/tenant";
 import { useProductStore } from "@/stores/ProductStore";
 import SaveToBoardButton from "../product/SaveToBoardButton";
 import { COMPARE_MAX, useCompareStore } from "@/stores/CompareStore";
@@ -37,6 +38,7 @@ const TAB_ICONS: Record<string, { src?: string; iconify?: string }> = {
   "유형 분석": { src: categoryIcon },
   "패션쇼 분석": { src: runwayIcon },
   "고객 분석": { iconify: "ph:users-three-fill" },
+  "콘텐츠 모니터링": { iconify: "ph:play-circle-fill" },
   "내 보드": { iconify: "lucide:layout-panel-left" },
 };
 
@@ -171,7 +173,7 @@ export default function NewHeader() {
                     onClick={() => setSelectedProductId(null)}
                     className={`${CRUMB} shrink-0 text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]`}
                   >
-                    상품 분석
+                    {tabLabel("상품 분석")}
                   </button>
                   {hidden.length > 0 && (
                     <>
@@ -215,7 +217,7 @@ export default function NewHeader() {
         </span>
         {/* Title(sb)/medium — 16px·600·150%·-0.08px, #242628 */}
         <span className="typo-title-md text-[#242628]">
-          {selectedTab || "실시간 랭킹"}
+          {tabLabel(selectedTab || "실시간 랭킹")}
         </span>
       </div>
       )}

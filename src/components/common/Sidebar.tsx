@@ -13,6 +13,7 @@ import profileLogoutIcon from "@/assets/etc/profileLogoutIcon.svg";
 const PROFILE_ROW =
   "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left typo-body-sm text-[#242628] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
 import { useFeatureReleased } from "@/lib/features";
+import { tabLabel } from "@/lib/tenant";
 import { useUserStore } from "@/stores/UserStore";
 import { resetUser } from "@/lib/analytics";
 import { PostLogout } from "@/apis/AuthAPI";
@@ -40,6 +41,12 @@ const TABS_CONFIG: {
     iconClassName: "text-[#3D3F41]",
   },
   { label: "상품 분석", icon: analysisIcon },
+  // 고객사 맞춤 메뉴(lib/tenant.ts TENANT_ONLY_TABS) — 기본 FEDIT에서는 안 보인다
+  {
+    label: "콘텐츠 모니터링",
+    iconify: "ph:play-circle-fill",
+    iconClassName: "text-[#3D3F41]",
+  },
   { label: "색상 분석", icon: colorIcon },
   { label: "유형 분석", icon: categoryIcon },
   { label: "패션쇼 분석", icon: runwayIcon },
@@ -241,7 +248,7 @@ export default function Sidebar() {
                 ) : (
                   <img
                     src={tab.icon}
-                    alt={tab.label}
+                    alt={tabLabel(tab.label)}
                     className="w-[18px] h-[18px]"
                   />
                 )}
@@ -253,7 +260,7 @@ export default function Sidebar() {
           ${active ? "text-tx-strong" : ""}
         `}
               >
-                {tab.label}
+                {tabLabel(tab.label)}
               </span>
             </button>
           );

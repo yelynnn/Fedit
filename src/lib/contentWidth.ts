@@ -4,6 +4,6 @@ export type ContentWidth = "read" | "card" | "product";
 
 export function contentWidthFor(tab: string): ContentWidth {
   if (tab === "상품 분석") return "product"; // 상품 상세·상품 비교 포함
-  if (tab === "유형 분석" || tab === "내 보드") return "card";
+  if (tab === "유형 분석" || tab === "내 보드" || tab === "콘텐츠 모니터링") return "card";
   return "read"; // 실시간 랭킹·색상 분석·패션쇼 분석·고객 분석
 }
