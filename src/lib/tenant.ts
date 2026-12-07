@@ -27,11 +27,11 @@ const TENANTS: Record<TenantId, TenantConfig> = {
     labels: {},
     defaultTab: "실시간 랭킹",
   },
-  // 케어라벨링 고객사 — crbl.mify.im. 브랜드 모니터링(=상품 분석) + 콘텐츠 모니터링 2개 화면
+  // 케어라벨링 고객사 — crbl.mify.im. 상품 분석 + 콘텐츠 모니터링 2개 화면
   crbl: {
     id: "crbl",
     tabs: ["상품 분석", "콘텐츠 모니터링"],
-    labels: { "상품 분석": "브랜드 모니터링" },
+    labels: {},
     defaultTab: "상품 분석",
   },
 };
