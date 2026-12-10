@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import helpSmall20WhiteIcon from "@/assets/etc/helpSmall20WhiteIcon.svg";
+import info22GrayIcon from "@/assets/etc/info22GrayIcon.svg";
+import bubbleTailPinkIcon from "@/assets/etc/bubbleTailPinkIcon.svg";
 import { useOwnBrandStore } from "@/stores/OwnBrandStore";
 import { useUIStore } from "@/stores/UIStore";
 import { useUserStore } from "@/stores/UserStore";
@@ -18,45 +21,140 @@ type Period = { year?: string; season?: string };
 
 const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
-// 카드: padding 20 · 세로 정렬 · 항목 간격 16 · 모서리 12 · 테두리 #E4E4E4 · 바탕 #FFF (디자인 값)
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
+// 피그마 9261-45239 (유형 분석 · 자사 맞춤 분석 카드 두 장)
+// 카드: 흰 바탕·1px #E4E4E4·둥글기 12·여백 20·간격 16. 제목 Title(sb)/medium #3D3F41 + Info 22(간격 4, 호버 시 도움말)
+function Card({ title, info, children }: { title: string; info: { title: string; text: string }; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="flex flex-col items-start shrink-0 gap-4 p-5 bg-white border rounded-[12px] border-[#E4E4E4]">
-      <h3 className="typo-title-md text-[#6F7173]">{title}</h3>
+    <div className="flex flex-col items-start min-w-0 gap-4 p-5 bg-white border rounded-lg border-[#E4E4E4]">
+      <div className="flex items-center gap-1">
+        <h3 className="typo-title-md text-[#3D3F41]">{title}</h3>
+        <span className="relative flex" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+          <img src={info22GrayIcon} alt="도움말" className="size-[22px] shrink-0 cursor-default" />
+          {/* Tooltip(피그마 10352-32505): #242628·둥글기 8·여백 20/12·간격 4·그림자 0 4 16 10%, 폭 376
+              머리 help_small 20 + 제목(간격 8), 본문 — 모두 Title(sb)/small 흰색 */}
+          {open && (
+            <span className="absolute left-0 top-[calc(100%+8px)] z-50 flex w-[376px] max-w-[calc(100vw-48px)] flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
+              <span className="flex items-center gap-2">
+                <img src={helpSmall20WhiteIcon} alt="" className="size-5 shrink-0" />
+                <span className="truncate typo-title-sm text-white">{info.title}</span>
+              </span>
+              <span className="typo-title-sm text-white [word-break:keep-all]">{info.text}</span>
+            </span>
+          )}
+        </span>
+      </div>
       {children}
+    </div>
+  );
+}
+
+// 진행 막대: 높이 12·#E4E4E4 위에 #9EC5FF, 양 끝 둥글게
+function Bar({ pct }: { pct: number }) {
+  return (
+    <div className="h-3 w-full min-w-0 overflow-hidden rounded-full bg-[#E4E4E4]">
+      <div className="h-full rounded-full bg-[#9EC5FF]" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
+    </div>
+  );
+}
+
+// 키워드 칩: 한 줄이 넘치면 한 줄에 들어가는 만큼만 보이고 나머지는 '+N'으로 접는다.
+// '+N'을 누르면 아래로 늘어나며 전부 보이고 끝에 '접기'(피그마 10444-26029).
+const CHIP = "flex items-center justify-center px-2 py-1 rounded-[4px] bg-[#F0ECFE] typo-title-xs text-[#6541F2] whitespace-nowrap";
+const GAP = 8;
+
+function KeywordChips({ keywords }: { keywords: string[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const [fit, setFit] = useState(keywords.length);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const measure = measureRef.current;
+    if (!wrap || !measure) return;
+    const calc = () => {
+      const width = wrap.clientWidth;
+      const els = Array.from(measure.children) as HTMLElement[];
+      const chipW = els.slice(0, keywords.length).map((e) => e.offsetWidth);
+      const plusW = els[keywords.length]?.offsetWidth ?? 32;
+      const total = chipW.reduce((sum, w, i) => sum + w + (i ? GAP : 0), 0);
+      if (total <= width) return setFit(keywords.length);
+      // '+N' 칩 자리를 남기고 한 줄에 들어가는 개수
+      let used = plusW;
+      let n = 0;
+      for (const w of chipW) {
+        if (used + GAP + w > width) break;
+        used += GAP + w;
+        n += 1;
+      }
+      setFit(Math.max(1, n));
+    };
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [keywords]);
+
+  const collapsed = !expanded && fit < keywords.length;
+  const shown = collapsed ? keywords.slice(0, fit) : keywords;
+  return (
+    <div ref={wrapRef} className="relative w-full">
+      {/* 폭 계산용(보이지 않음) */}
+      <div ref={measureRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 flex gap-2">
+        {keywords.map((k) => (
+          <span key={k} className={CHIP}>{k}</span>
+        ))}
+        <span className={CHIP}>+{keywords.length}</span>
+      </div>
+      <div className="flex flex-wrap content-start gap-2">
+        {shown.map((k) => (
+          <span key={k} className={CHIP}>{k}</span>
+        ))}
+        {collapsed && (
+          <button type="button" className={`${CHIP} hover:bg-[#E4DCFD]`} onClick={() => setExpanded(true)} aria-label="키워드 모두 보기">
+            +{keywords.length - fit}
+          </button>
+        )}
+        {expanded && fit < keywords.length && (
+          <button type="button" className={`${CHIP} hover:bg-[#E4DCFD]`} onClick={() => setExpanded(false)}>
+            접기
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 function KeywordCoverageCard({ data }: { data: NonNullable<Insights["keyword"]> }) {
   const pct = data.total > 0 ? Math.round((data.covered / data.total) * 100) : 0;
-  const missing = data.total - data.covered;
   return (
-    <Card title="요즘 뜨는 키워드 중 우리가 취급하는 비율">
-      {/* 카드 항목 간격(16)은 Card 가 주고, 묶음 안쪽만 좁게 */}
-      <div className="flex flex-col w-full gap-2">
-        <p className="typo-display text-[#0B0E0F]">{pct}%</p>
-        <div className="w-full h-2 overflow-hidden rounded-full bg-line-alt">
-          <div className="h-full rounded-full bg-[#9DBBF5]" style={{ width: `${pct}%` }} />
+    <Card
+      title="트렌드 키워드 반영률"
+      info={{
+        title: "트렌드 키워드 반영률이란?",
+        text: "관심 브랜드의 상품에서 분석 기간 동안 뽑은 트렌드 키워드 중, 내 브랜드의 상품에서도 확인되는 키워드의 비율입니다. (반영 키워드 수 ÷ 관심 브랜드 키워드 수 × 100)",
+      }}
+    >
+      {/* 숫자 줄(Display + 설명 Body(md)/small #6F7173, 간격 12) → 12 → 진행 막대 */}
+      <div className="flex flex-col w-full gap-3">
+        <div className="flex items-center w-full gap-3">
+          <p className="flex-1 min-w-0 typo-display text-[#0B0E0F]">{pct}%</p>
+          <p className="shrink-0 typo-body-sm text-[#6F7173]">
+            관심 브랜드 키워드 {data.total}개 중 {data.covered}개 반영
+          </p>
         </div>
-        <p className="typo-label-xs text-[#A1A3A5]">
-          뜨는 키워드 {data.total}개 중 {data.covered}개 취급 중 · {missing}개는 아직 없음
-        </p>
+        <Bar pct={pct} />
       </div>
+      {/* 말풍선(#FFF4F8·둥글기 8·여백 12·간격 8) + 위쪽 꼬리 */}
       {data.missingKeywords.length > 0 && (
-      <div className="flex flex-col w-full gap-2">
-        <p className="typo-body-xs text-[#6F7173]">아직 취급 안 하는 키워드</p>
-        <div className="flex flex-wrap gap-1.5">
-          {data.missingKeywords.map((k) => (
-            <span
-              key={k}
-              className="flex items-center justify-center gap-1 px-2 py-1 rounded-[4px] bg-[#F0ECFE] typo-title-xs text-[#6541F2]"
-            >
-              {k}
-            </span>
-          ))}
+        <div className="flex flex-col w-full">
+          <img src={bubbleTailPinkIcon} alt="" className="-mb-2.5 h-[22px] w-[68px] shrink-0" />
+          <div className="flex flex-col w-full gap-2 p-3 rounded-md bg-[#FFF4F8]">
+            <p className="typo-body-xs text-[#6F7173]">관심 브랜드에만 있는 키워드</p>
+            <KeywordChips keywords={data.missingKeywords} />
+          </div>
         </div>
-      </div>
       )}
     </Card>
   );
@@ -64,21 +162,44 @@ function KeywordCoverageCard({ data }: { data: NonNullable<Insights["keyword"]> 
 
 function PricePositionCard({ prices }: { prices: Insights["prices"] }) {
   return (
-    <Card title="종류별 우리 판매가가 시장 어디쯤">
-      {prices.length === 0 && (
+    <Card
+      title="카테고리별 가격 포지션"
+      info={{
+        title: "카테고리별 가격 포지션이란?",
+        text: "카테고리별 내 브랜드 판매가가 시장 전체 상품 가격 중 어디쯤인지 보여줍니다. 막대가 오른쪽(고가)으로 길수록 시장에서 비싼 편이에요.",
+      }}
+    >
+      {prices.length === 0 ? (
         <p className="typo-body-xs text-[#A1A3A5]">이 기간에 비교할 우리 상품이 없어요.</p>
-      )}
-      <div className="flex flex-col w-full gap-3.5">
-        {prices.map((p) => (
-          <div key={p.type} className="flex items-center gap-4">
-            <span className="w-12 typo-body-xs text-[#6F7173] shrink-0">{p.type}</span>
-            <div className="relative flex-1 h-2 rounded-full bg-line-alt">
-              <div className="absolute inset-y-0 left-0 rounded-full bg-[#9DBBF5]" style={{ width: `${p.percentile}%` }} />
+      ) : (
+        // 피그마 10618-47616: 왼쪽(빈칸 48 · 24 · 저가/중가/고가 막대) → 12 → 오른쪽 '내 브랜드 평균 판매가' 104 왼쪽 정렬. 머리줄 → 8 → 행들(간격 12)
+        <div className="flex flex-col w-full gap-2">
+          <div className="flex items-center w-full gap-3 typo-body-xs text-[#6F7173]">
+            <div className="flex flex-1 min-w-0 gap-6">
+              <span className="w-12 shrink-0" />
+              <div className="flex flex-1 min-w-0">
+                <span className="flex-1">저가</span>
+                <span className="flex-1 text-center">중가</span>
+                <span className="flex-1 text-right">고가</span>
+              </div>
             </div>
-            <span className="w-16 typo-body-xs text-right text-[#3D3F41] shrink-0">{won(p.price)}</span>
+            <span className="w-[104px] shrink-0">내 브랜드 평균 판매가</span>
           </div>
-        ))}
-      </div>
+          <div className="flex flex-col w-full gap-3">
+            {prices.map((p) => (
+              <div key={p.type} className="flex items-center w-full gap-3">
+                <div className="flex items-center flex-1 min-w-0 gap-6">
+                  <span className="w-12 truncate shrink-0 typo-body-xs text-[#6F7173]">{p.type}</span>
+                  <div className="flex-1 min-w-0">
+                    <Bar pct={p.percentile} />
+                  </div>
+                </div>
+                <span className="w-[104px] shrink-0 typo-body-xs text-[#3D3F41]">{won(p.price)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </Card>
   );
 }
@@ -143,7 +264,7 @@ export default function OwnBrandInsights({ period }: { period: Period }) {
         <div className="h-40 rounded-[12px] bg-surface-base animate-pulse" />
       ) : (
         // 화면 폭을 채운다 — 넓으면 두 카드를 나란히(같은 폭), 좁아서 340px 아래로 내려가면 한 줄에 하나
-        <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
+        <div className="grid items-stretch gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(340px, 100%), 1fr))" }}>
           {data.keyword && <KeywordCoverageCard data={data.keyword} />}
           <PricePositionCard prices={data.prices} />
         </div>

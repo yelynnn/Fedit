@@ -83,7 +83,7 @@ function NewTypeAnalysis({ demo = false }: { demo?: boolean }) {
           className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3"
         >
           <p className="typo-title-md text-icon-neutral">
-            최근 주목받는 상품 유형과 연관 키워드를 탐색해보세요.
+            관심 브랜드와 내 브랜드의 상품 구성, 가격대, 트렌드 키워드를 비교해 보세요.
           </p>
           {periodEnabled && (
             <AnalysisSeasonSelect value={period} onChange={setPeriod} strong />
