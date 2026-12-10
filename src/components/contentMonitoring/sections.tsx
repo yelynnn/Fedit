@@ -158,7 +158,7 @@ export function PipelineStrip() {
 // ── 요약 숫자 4개 ──
 export function KpiRow({ items }: { items: { label: string; value: number; unit: string; note: ReactNode }[] }) {
   return (
-    <div className="grid grid-cols-4 gap-3 max-[1100px]:grid-cols-2">
+    <div className={`grid gap-3 ${items.length <= 2 ? "grid-cols-2" : "grid-cols-4 max-[1100px]:grid-cols-2"}`}>
       {items.map((k) => (
         <div key={k.label} className="flex flex-col gap-1 p-5 bg-white border border-line-alt rounded-xl">
           <span className="typo-body-xs text-tx-alt">{k.label}</span>
