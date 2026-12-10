@@ -9,17 +9,21 @@ const COLS: { key: "fit" | "material" | "etc"; label: string }[] = [
   { key: "etc", label: "기타" },
 ];
 
+// 펼친 칸의 핏·소재·기타는 위 표의 카테고리·합계(SKU)·비중 열과 같은 위치에서 시작한다(NewTypeBox 머리줄과 같은 칸 나누기).
+// 비중 열(56 + 화살표 22)은 좁아서, 기타 칸은 오른쪽 여백까지 써서 글자가 잘리지 않게 한다.
+const COL_CLASS = ["min-w-0 flex-1", "min-w-0 flex-1", "-mr-5 w-[98px] shrink-0"];
+
 const KeyWordBox: React.FC<KeyWordProps> = (props) => {
   return (
     <div className="flex w-full flex-col border-b border-[#E4E4E4] bg-[#EAF2FE] py-1">
-      <div className="grid grid-cols-3 gap-4 px-5 py-1 typo-title-sm text-[#1A75FF]">
-        {COLS.map((c) => (
-          <span key={c.key}>{c.label}</span>
+      <div className="flex px-5 py-1 typo-title-sm text-[#1A75FF]">
+        {COLS.map((c, ci) => (
+          <span key={c.key} className={COL_CLASS[ci]}>{c.label}</span>
         ))}
       </div>
-      <div className="grid grid-cols-3 gap-4 px-5 py-2 typo-title-xs">
-        {COLS.map((c) => (
-          <div key={c.key} className="flex min-w-0 flex-col items-start gap-3">
+      <div className="flex px-5 py-2 typo-title-xs">
+        {COLS.map((c, ci) => (
+          <div key={c.key} className={`flex flex-col items-start gap-3 pr-2 ${COL_CLASS[ci]}`}>
             {(props[c.key] ?? []).slice(0, 3).map((v, i) => (
               <div key={i} className="flex min-w-0 max-w-full items-center gap-2">
                 <span className="shrink-0 text-[#1A75FF]">{i + 1}위</span>
