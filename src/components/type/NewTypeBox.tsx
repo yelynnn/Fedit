@@ -95,8 +95,9 @@ function NewTypeBox({ block }: Props) {
                   <div className="min-w-0 flex-1 text-[#242628]">
                     {row.count?.toLocaleString?.() ?? row.count}
                   </div>
-                  <div className="flex shrink-0 items-center justify-end gap-3">
-                    <span className="whitespace-nowrap text-center text-[#3D3F41]">
+                  {/* 머리줄과 같은 칸 — 비중 56(왼쪽 정렬) + 화살표 22. 숫자 길이(9% / 24%)와 상관없이 열이 맞는다 */}
+                  <div className="flex shrink-0 items-center">
+                    <span className="w-[56px] shrink-0 whitespace-nowrap text-left text-[#3D3F41]">
                       {formatRatio(row.ratio)}
                     </span>
                     {expandable ? (
