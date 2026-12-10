@@ -115,7 +115,7 @@ function NewMainKeywordBox({
       className={`${
         isMonthly
           ? "w-[880px]"
-          : "w-full min-w-0"
+          : "w-full min-w-0 flex flex-col"
       } box-border`}
     >
       <header className="flex items-center justify-between px-1 pb-3">
@@ -196,7 +196,8 @@ function NewMainKeywordBox({
         )}
       </header>
 
-      <div className={`bg-fill-bg-strong ${isMonthly ? "rounded-xl pt-4 pb-2" : "rounded-lg p-3"}`}>
+      {/* 항목이 적은 리스트(예: 남성 핀터레스트)도 옆 리스트와 같은 높이로 — 회색 바탕이 남은 높이를 채운다 */}
+      <div className={`bg-fill-bg-strong ${isMonthly ? "rounded-xl pt-4 pb-2" : "flex-1 rounded-lg p-3"}`}>
         {isMonthly && (
           <div className="flex items-center w-full gap-6 px-5 pt-2 mb-5 border-b border-line-alt">
             {categories.map((cat) => (
