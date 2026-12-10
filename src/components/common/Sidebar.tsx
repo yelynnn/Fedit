@@ -29,6 +29,8 @@ import runwayIcon from "@/assets/etc/runwayIcon.svg";
 
 const TABS_CONFIG: {
   label: string;
+  // 사이드바를 접었을 때 아이콘 아래에 쓰는 짧은 이름(없으면 label)
+  shortLabel?: string;
   icon?: string;
   iconify?: string;
   iconClassName?: string;
@@ -44,6 +46,7 @@ const TABS_CONFIG: {
   // 고객사 맞춤 메뉴(lib/tenant.ts TENANT_ONLY_TABS) — 기본 FEDIT에서는 안 보인다
   {
     label: "콘텐츠 모니터링",
+    shortLabel: "콘텐츠",
     iconify: "ph:play-circle-fill",
     iconClassName: "text-[#3D3F41]",
   },
@@ -260,7 +263,7 @@ export default function Sidebar() {
           ${active ? "text-tx-strong" : ""}
         `}
               >
-                {tabLabel(tab.label)}
+                {isCollapsed ? (tab.shortLabel ?? tabLabel(tab.label)) : tabLabel(tab.label)}
               </span>
             </button>
           );

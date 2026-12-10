@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useAuthStore } from "@/stores/AuthStore";
 import { useUIStore } from "@/stores/UIStore";
+import { tenant } from "@/lib/tenant";
 
 // 관리자가 아닌 사용자가 미공개 기능 API를 부르면 403 FEATURE_NOT_RELEASED가 온다
 export const FEATURE_NOT_RELEASED_MESSAGE = "준비 중인 기능입니다.";
@@ -18,6 +19,9 @@ axiosInstance.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  // 고객사 화면(로컬·미리보기의 ?tenant=crbl 포함)을 서버에 알린다 — 관리자는 이 사이트의 상품 범위로 본다.
+  // 서버는 localhost·*.vercel.app 에서 온 요청에서만 이 값을 쓰고, 실제 도메인은 Origin 으로 판단한다.
+  if (tenant.id !== "fedit") config.headers["X-Fedit-Tenant"] = tenant.id;
   return config;
 });
 

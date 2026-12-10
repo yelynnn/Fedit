@@ -1,0 +1,298 @@
+// 콘텐츠 모니터링 실데이터(인스타 매거진 수집분).
+// 서버: GET /content-monitoring/overview (관리자·crbl 계정) — 수집기 스냅샷 JSON, 응답 헤더 X-Image-Token 으로 이미지 서명 토큰.
+// 로컬 개발: scripts/sync-cm-dev.sh 로 받아 둔 public/cm-dev 가 있으면 그걸 먼저 쓴다(없으면 서버 API).
+import { useEffect, useState } from "react";
+import { axiosInstance } from "@/apis/AxiosInstance";
+
+export type LiveMagazine = {
+  username: string;
+  name: string;
+  followers: number | null;
+  lastPostedAt: string | null;
+  displayName?: string; // 인스타 프로필 이름 정리본
+  picture?: string | null; // 프로필 사진(이미지 루트 기준 상대경로)
+};
+
+export type LiveAccount = { name: string; en: string }; // 언급 계정 → 브랜드 표시 이름
+
+export type LivePost = {
+  id: string;
+  mag: string; // username
+  postedAt: string; // KST ISO (분 단위)
+  permalink: string;
+  caption: string;
+  hashtags: string[];
+  mentions: string[];
+  /** 언급 브랜드 이름 — @멘션 + 해시태그 + 캡션 본문 (서버 brands.py) */
+  brands?: string[];
+  /** 스타일링 목록 줄("Outer : stussy")에서 읽은 {브랜드: [품목]} */
+  brandSlots?: Record<string, string[]>;
+  /** 같은 줄·문장에 나온 브랜드별 속성 {브랜드: [[item|color|detail|material|slot, 이름]]} */
+  brandAttrs?: Record<string, [string, string][]>;
+  /** 이미지 글자(OCR)에서 찾은 상품 줄 */
+  ocrProducts?: OcrProduct[];
+  /** 캡션 속 원화 가격 */
+  prices?: number[];
+  images: string[]; // 이미지 루트 기준 상대경로
+  keywords?: [string, string][]; // [group, name] — 캡션에서 찾은 유형·색상·디테일 (서버 keywords.json 사전)
+};
+
+export type LiveOverview = {
+  generatedAt: string;
+  keywordGroups?: Record<string, string>; // { item: "유형", color: "색상", detail: "디테일" }
+  magazines: LiveMagazine[];
+  accounts?: Record<string, LiveAccount>;
+  posts: LivePost[];
+};
+
+// 이미지 주소 — 로컬 스냅샷이면 /cm-dev/images, 서버 데이터면 API 이미지 경로 + 서명 토큰
+let imageSource: { base: string; token: string | null } = { base: "/cm-dev/images/", token: null };
+
+export const liveImg = (path: string | null | undefined) =>
+  path
+    ? imageSource.base + path.split("/").map(encodeURIComponent).join("/") + (imageSource.token ? `?t=${encodeURIComponent(imageSource.token)}` : "")
+    : "";
+
+const isOverview = (d: unknown): d is LiveOverview => !!d && Array.isArray((d as LiveOverview).posts);
+
+async function loadDevSnapshot(): Promise<LiveOverview | null> {
+  if (!import.meta.env.DEV) return null;
+  try {
+    const r = await fetch("/cm-dev/overview.json", { cache: "no-store" });
+    const d: unknown = r.ok ? await r.json() : null;
+    return isOverview(d) ? d : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadFromApi(): Promise<LiveOverview | null> {
+  try {
+    const res = await axiosInstance.get<LiveOverview>("/content-monitoring/overview");
+    if (!isOverview(res.data)) return null;
+    imageSource = {
+      base: `${String(import.meta.env.VITE_API_BASE_URL ?? "").trim().replace(/\/+$/, "")}/content-monitoring/images/`,
+      token: (res.headers["x-image-token"] as string | undefined) ?? null,
+    };
+    return res.data;
+  } catch {
+    return null;
+  }
+}
+
+export function useLiveOverview(): { data: LiveOverview | null; loading: boolean } {
+  const [data, setData] = useState<LiveOverview | null>(null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const d = (await loadDevSnapshot()) ?? (await loadFromApi());
+      if (!alive) return;
+      setData(d);
+      setLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return { data, loading };
+}
+
+// ── 집계 ──
+// 광고 표기 해시태그 — 키워드 순위에서는 빼고 따로 센다
+export const AD_TAGS = new Set(["광고", "제작지원", "협찬", "제품제공", "유료광고", "ad", "AD", "sponsored", "paidpartnership"]);
+
+const DAY = 24 * 60 * 60 * 1000;
+
+export type Window = { from: Date; to: Date; prevFrom: Date };
+
+export function makeWindow(days: number, now = new Date()): Window {
+  const to = now;
+  const from = new Date(to.getTime() - days * DAY);
+  const prevFrom = new Date(from.getTime() - days * DAY);
+  return { from, to, prevFrom };
+}
+
+const ts = (p: LivePost) => new Date(p.postedAt + "+09:00").getTime();
+
+export function splitPosts(posts: LivePost[], w: Window, on: Set<string>) {
+  const cur: LivePost[] = [];
+  const prev: LivePost[] = [];
+  for (const p of posts) {
+    if (!on.has(p.mag)) continue;
+    const t = ts(p);
+    if (t >= w.from.getTime() && t <= w.to.getTime()) cur.push(p);
+    else if (t >= w.prevFrom.getTime() && t < w.from.getTime()) prev.push(p);
+  }
+  return { cur, prev };
+}
+
+export type CountRow = { name: string; count: number; prev: number; byMag: Record<string, number>; posts: LivePost[] };
+
+function countBy(cur: LivePost[], prev: LivePost[], pick: (p: LivePost) => string[]): CountRow[] {
+  const rows = new Map<string, CountRow>();
+  for (const p of cur) {
+    for (const name of new Set(pick(p))) {
+      const r = rows.get(name) ?? { name, count: 0, prev: 0, byMag: {}, posts: [] };
+      r.count += 1;
+      r.byMag[p.mag] = (r.byMag[p.mag] ?? 0) + 1;
+      r.posts.push(p);
+      rows.set(name, r);
+    }
+  }
+  const prevCount = new Map<string, number>();
+  for (const p of prev) for (const name of new Set(pick(p))) prevCount.set(name, (prevCount.get(name) ?? 0) + 1);
+  for (const r of rows.values()) r.prev = prevCount.get(r.name) ?? 0;
+  return [...rows.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+// 직전 기간 순위(1부터). 없으면 0
+export function prevRanks(prev: LivePost[], pick: (p: LivePost) => string[]): Map<string, number> {
+  const rows = countBy(prev, [], pick);
+  return new Map(rows.map((r, i) => [r.name, i + 1]));
+}
+
+// 언급 브랜드 — 매거진 계정끼리의 언급은 빼고, 같은 브랜드 이름의 계정(예: SUBU 한국·일본)은 하나로 합친다
+export const brandKey = (handle: string, accounts: Record<string, LiveAccount>) => accounts[handle]?.name || handle;
+
+export function brandHandles(posts: LivePost[], accounts: Record<string, LiveAccount>): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const p of posts)
+    for (const m of p.mentions) {
+      const k = brandKey(m, accounts);
+      const hs = out.get(k) ?? [];
+      if (!hs.includes(m)) out.set(k, [...hs, m]);
+    }
+  return out;
+}
+
+export const mentionRows = (cur: LivePost[], prev: LivePost[], magNames: Set<string>, accounts: Record<string, LiveAccount> = {}) =>
+  countBy(cur, prev, (p) => p.brands ?? p.mentions.filter((m) => !magNames.has(m)).map((m) => brandKey(m, accounts)));
+
+// 해시태그 — 대소문자 차이는 합친다(첫 표기 유지), 광고 표기는 뺀다
+export const hashtagRows = (cur: LivePost[], prev: LivePost[]) =>
+  countBy(cur, prev, (p) => p.hashtags.filter((h) => !AD_TAGS.has(h)).map((h) => h.toLowerCase()));
+
+// 유형·색상·디테일 키워드 — 게시물 수 기준
+export const keywordPick = (group: string) => (p: LivePost) => (p.keywords ?? []).filter(([g]) => g === group).map(([, n]) => n);
+// 인기 키워드(topic)는 자동 추출이라, 한 매거진의 반복 문구가 올라오지 않게 2곳 이상에서 나온 것만
+export const keywordRows = (cur: LivePost[], prev: LivePost[], group: string) => {
+  const rows = countBy(cur, prev, keywordPick(group));
+  return group === "topic" ? rows.filter((r) => Object.keys(r.byMag).length >= 2) : rows;
+};
+
+// 요즘 뜨는 키워드 — 직전 기간보다 늘어난 것만, 증가율 순. 너무 흔한 말(블랙·화이트)은 뺀다.
+// 적은 수로 증가율이 튀지 않게 (이번+1)/(직전+1) 로 비교하고, 이번 기간 MIN_RISING 회 이상만.
+export const RISING_SKIP = new Set(["블랙", "화이트"]);
+export const MIN_RISING = 3;
+export const risingScore = (r: CountRow) => (r.count + 1) / (r.prev + 1);
+export const isRising = (r: CountRow) => r.count >= MIN_RISING && r.count > r.prev && !RISING_SKIP.has(r.name);
+// 오른 키워드를 증가율 순으로 먼저, 칸이 남으면 많이 언급된 순으로 채운다 (rows 는 이미 언급 수 순)
+export const risingRows = (rows: CountRow[], top = 10) => {
+  const up = rows.filter(isRising).sort((a, b) => risingScore(b) - risingScore(a) || b.count - a.count);
+  const fill = rows.filter((r) => !isRising(r) && !RISING_SKIP.has(r.name)).slice(0, Math.max(0, top - up.length));
+  return up.concat(fill);
+};
+
+export const adRows = (cur: LivePost[], prev: LivePost[]) => countBy(cur, prev, (p) => p.hashtags.filter((h) => AD_TAGS.has(h)));
+
+export const fmtDate = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+
+// 캡션 첫 줄(해시태그·멘션 줄 제외)을 제목처럼
+export function captionTitle(caption: string): string {
+  const line = caption
+    .split("\n")
+    .map((s) => s.trim())
+    .find((s) => s && !s.startsWith("#") && !s.startsWith("@"));
+  if (!line) return "(캡션 없음)";
+  return line.length > 60 ? line.slice(0, 60) + "…" : line;
+}
+
+const MAG_COLORS = [
+  "var(--color-data-blue-default)",
+  "var(--color-data-violet-default)",
+  "var(--color-data-orange-default)",
+  "var(--color-data-cyan-default)",
+  "var(--color-data-pink-default)",
+  "var(--color-data-red-default)",
+];
+export const magColor = (i: number) => MAG_COLORS[i % MAG_COLORS.length];
+
+// ── 브랜드 프로필(언급 게시물 기반 추정) ──
+// 여러 브랜드가 함께 나온 게시물은 브랜드 수로 나눠 센다(3개 넘으면 키워드는 안 셈). 스타일링 줄 품목은 그대로 1.
+export const MENTION_CONTEXTS: [string, RegExp][] = [
+  ["협업", /협업|콜라보|컬래버|collab/i],
+  ["발매·출시", /발매|출시|런칭|론칭|드롭|release|launch/i],
+  ["팝업·매장", /팝업|플래그십|스토어|매장|오픈/i],
+  ["세일", /세일|할인|블프|블랙\s?프라이데이|쿠폰|\bsale\b/i],
+  ["스타일링", /코디|스타일링|착용|룩북|lookbook/i],
+  ["광고·협찬", /광고|협찬|제작지원|제품제공|유료/i],
+];
+export type OcrProduct = {
+  image?: string;
+  brand?: string | null;
+  brand_raw?: string | null;
+  name?: string | null;
+  price?: string | null;
+  price_krw?: number | null;
+  keywords?: [string, string][];
+  materials?: string[];
+  sizes?: string[];
+};
+export type BrandProfile = {
+  allItems: [string, number][];
+  allColors: [string, number][];
+  category?: string;
+  material?: string;
+  items: [string, number][];
+  colors: [string, number][];
+  materials: [string, number][];
+  details: [string, number][];
+  contexts: [string, number][];
+  coBrands: [string, number][];
+  people: [string, number][];
+  lastAt?: string;
+};
+const ranked = (m: Map<string, number>, min = 1, n = 5): [string, number][] =>
+  [...m.entries()]
+    .filter(([, v]) => v >= min)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n);
+const bump = (m: Map<string, number>, k: string, v = 1) => m.set(k, (m.get(k) ?? 0) + v);
+
+// 속성은 서버가 같은 줄·문장에서 브랜드와 묶은 것(brandAttrs)만 쓴다 — 게시물 전체 키워드를 나눠 갖지 않음
+export function brandProfile(name: string, posts: LivePost[]): BrandProfile {
+  const g: Record<string, Map<string, number>> = {
+    item: new Map(), color: new Map(), detail: new Map(), material: new Map(), slot: new Map(),
+  };
+  const ctx = new Map<string, number>();
+  const co = new Map<string, number>();
+  const ppl = new Map<string, number>();
+  let lastAt: string | undefined;
+  for (const p of posts) {
+    if (!lastAt || p.postedAt > lastAt) lastAt = p.postedAt;
+    for (const [grp, k] of p.brandAttrs?.[name] ?? []) if (g[grp]) bump(g[grp], k);
+    const text = `${p.caption ?? ""} ${p.hashtags.join(" ")}`;
+    for (const [label, re] of MENTION_CONTEXTS)
+      if (re.test(text) || (label === "스타일링" && p.brandSlots?.[name]?.length)) bump(ctx, label);
+    for (const b of p.brands ?? []) if (b !== name) bump(co, b);
+    for (const [grp, k] of p.keywords ?? []) if (grp === "topic" && k.startsWith("@")) bump(ppl, k);
+  }
+  const items = ranked(g.item, 1, 3);
+  const materials = ranked(g.material, 1, 3);
+  return {
+    allItems: ranked(g.item, 1, 50),
+    allColors: ranked(g.color, 1, 10),
+    category: items[0]?.[0] ?? ranked(g.slot, 1, 1)[0]?.[0],
+    material: materials[0]?.[0],
+    items,
+    colors: ranked(g.color, 1, 3),
+    materials,
+    details: ranked(g.detail, 1, 3),
+    contexts: ranked(ctx, 1, 6),
+    coBrands: ranked(co, 1, 5),
+    people: ranked(ppl, 1, 5),
+    lastAt,
+  };
+}
