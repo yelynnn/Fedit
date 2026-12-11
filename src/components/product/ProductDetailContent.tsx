@@ -31,6 +31,7 @@ import DetailItem from "./DetailItem";
 import defaultImg from "@/assets/logo/defaultImg.svg";
 import AIAnalysisBox from "./AIAnalysisBox";
 import TrendIndexBoxMock from "./TrendIndexBoxMock";
+import SizeChartBox from "./SizeChartBox";
 import { formatSalesCount } from "@/lib/utils";
 import { getDisplayPrices } from "@/lib/price";
 import { trackFolderSave, trackProductDetailViewed } from "@/lib/analytics";
@@ -822,6 +823,7 @@ export default function ProductDetailContent({
               itemcode={effectiveId ?? ""}
               isRanking={false}
             />
+            <SizeChartBox itemcode={effectiveId ?? ""} />
             <TrendIndexBoxMock
               data={trendSnapshot}
               isLoading={isTrendLoading}
