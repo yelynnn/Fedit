@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { tenant, DEFAULT_MIN_FILTER_YEAR } from "@/lib/tenant";
 import { GetSeasonList } from "@/apis/AnalysisAPI";
 import { showToast } from "@/stores/ToastStore";
 import {
@@ -14,8 +15,8 @@ import {
 // 흰 화면에서 잘 보이도록 칸은 회색으로 채운다.
 // 시즌은 상품 계절감(봄·여름·가을·겨울, VLM·규칙 판단)을 쓴다. SS/FW 시즌 코드는 플랫폼마다 붙이는 기준이
 // 달라 26SS 에 코트·패딩이 섞이는 등 실제 옷과 안 맞아서 쓰지 않는다. 계절감이 여러 개인 상품은 각 시즌에 다 들어간다.
-// 연도는 상품 모니터링 필터와 같은 규칙: /menu/season 시즌 코드 연도 중 2020년~올해.
-const MIN_YEAR = 2020;
+// 연도 필터에 보여 줄 가장 이른 연도 — 고객사 설정이 있으면 그 값
+const MIN_YEAR = tenant.minFilterYear ?? DEFAULT_MIN_FILTER_YEAR;
 const ALL = "all";
 
 export const SEASON_OPTIONS = ["봄", "여름", "가을", "겨울"] as const;
