@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Toast from "@/components/common/Toast";
 import LoadingMotion from "@/components/common/LoadingMotion";
-import dayjs from "dayjs";
 import { Icon } from "@iconify/react/dist/iconify.js";
 import { useProductStore } from "@/stores/ProductStore";
 import {
@@ -481,13 +480,6 @@ export default function ProductDetailContent({
 
   const displayPrices = getDisplayPrices(detailData ?? {});
 
-  // 신상 업데이트 — 쇼핑몰 출시일, 없으면 크롤링한 날
-  const releaseText = useMemo(() => {
-    const date = detailData?.release_date || detailData?.crawled_date;
-    if (!date) return "-";
-    return dayjs(date).isValid() ? dayjs(date).format("YYYY.MM.DD") : date;
-  }, [detailData]);
-
   // "유사한 스타일 아이템" 섹션은 정식 상품(itemcode)이든 랭킹 상품
   // (previewSnapshot)이든 이미지만 나열하는 동일한 UI를 쓴다. 데이터 소스와
   // 클릭 동작만 갈린다.
@@ -709,16 +701,6 @@ export default function ProductDetailContent({
                     </span>
                   </div>
 
-                  <div className="w-[1px] h-4 bg-line-alt" />
-
-                  <div className="flex items-center gap-2">
-                    <span className="bg-line-divider px-2 py-1 rounded typo-title-xs text-tx-alt">
-                      신상 업데이트
-                    </span>
-                    <span className="typo-body-xs text-tx-default">
-                      {releaseText}
-                    </span>
-                  </div>
                 </div>
 
                 <div className="flex gap-2 mt-2 mb-6">
