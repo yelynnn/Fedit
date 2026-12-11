@@ -14,6 +14,19 @@ const GetDetailInfo = async ({ itemcode }: { itemcode: string }) => {
   return response.data;
 };
 
+// 상품 실측표 — sizes = 사이즈, rows[].values 는 sizes 순서(cm, 없으면 null). 실측 없으면 빈 배열
+export type SizeChart = {
+  itemCode: string;
+  unit: string;
+  sizes: string[];
+  rows: { part: string; label: string; measureType: string; values: (string | null)[] }[];
+};
+
+const GetSizeChart = async ({ itemcode }: { itemcode: string }): Promise<SizeChart> => {
+  const response = await axiosInstance.get(`/detail/${itemcode}/size-chart`);
+  return response.data;
+};
+
 const GetRelatedItemInfo = async ({ itemcode }: { itemcode: string }) => {
   const response = await axiosInstance.get(`/products/detail/${itemcode}`);
   return response.data;
@@ -372,6 +385,7 @@ const PostExcelDownload = async (): Promise<ExcelDownloadUsage> => {
 export {
   GetProductByItemCode,
   GetDetailInfo,
+  GetSizeChart,
   GetColorGraph,
   GetColorProduct,
   GetCategoryGraph,

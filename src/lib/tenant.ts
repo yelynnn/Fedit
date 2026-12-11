@@ -15,7 +15,13 @@ type TenantConfig = {
   labels: Record<string, string>;
   // 처음 들어왔을 때·허용되지 않은 메뉴가 저장돼 있을 때 열 메뉴
   defaultTab: string;
+  // 상품 분석 연도 필터에 보여 줄 가장 이른 연도 — 없으면 기본값(2020).
+  // 고객사 데이터에 없는 오래된 연도를 감추는 데 쓴다.
+  minFilterYear?: number;
 };
+
+// 연도 필터 기본 최소 연도
+export const DEFAULT_MIN_FILTER_YEAR = 2020;
 
 // 특정 고객사에서만 켜는 메뉴 — 기본 FEDIT(fedit.mify.im)에는 안 보인다
 export const TENANT_ONLY_TABS = new Set<string>(["콘텐츠 모니터링"]);
@@ -33,6 +39,8 @@ const TENANTS: Record<TenantId, TenantConfig> = {
     tabs: ["상품 분석", "콘텐츠 모니터링"],
     labels: {},
     defaultTab: "상품 분석",
+    // 케어라벨링 레퍼런스 상품은 2025·2026 시즌뿐이라(2026-12-11 기준) 그 이전 연도는 숨긴다
+    minFilterYear: 2025,
   },
 };
 

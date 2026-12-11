@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { tenant, DEFAULT_MIN_FILTER_YEAR } from "@/lib/tenant";
 import { useFilterStore } from "@/stores/FilterStore";
 import arrowDown24Icon from "@/assets/etc/arrowDown24Icon.svg";
 import resetIcon from "@/assets/etc/resetIcon.svg";
@@ -18,8 +19,8 @@ import {
 const SELECT_TRIGGER =
   "flex-1 min-w-0 h-[34px] justify-center gap-1 rounded-none bg-white border-none p-2 typo-title-sm text-tx-neutral shadow-none focus:ring-0 data-[placeholder]:text-tx-neutral [&>svg]:hidden [&>span]:line-clamp-1";
 
-// 연도 필터에 보여 줄 가장 이른 연도
-const MIN_FILTER_YEAR = 2020;
+// 연도 필터에 보여 줄 가장 이른 연도 — 고객사 설정이 있으면 그 값
+const MIN_FILTER_YEAR = tenant.minFilterYear ?? DEFAULT_MIN_FILTER_YEAR;
 
 function FilterSideBar({ onOpenFilter }: { onOpenFilter?: (tab: string) => void }) {
   const {
