@@ -800,12 +800,12 @@ export default function ProductDetailContent({
               </div>
             </section>
 
+            <SizeChartBox itemcode={effectiveId ?? ""} />
             <AIAnalysisBox
               content={detailData.ai_description || ""}
               itemcode={effectiveId ?? ""}
               isRanking={false}
             />
-            <SizeChartBox itemcode={effectiveId ?? ""} />
             <TrendIndexBoxMock
               data={trendSnapshot}
               isLoading={isTrendLoading}
