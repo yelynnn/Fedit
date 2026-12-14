@@ -257,7 +257,8 @@ function CompareCard({ card }: { card: TrendCardDto }) {
           value={card.price != null ? won(card.price) : "—"}
           sub={pos ? `비교 브랜드 ${rankPct(pos.top_pct)}` : "비교 데이터 없음"}
         />
-        <LikesTile card={card} unit="개" />
+        {/* 자사몰은 찜 데이터가 거의 없어(3%) 칸을 뺀다 */}
+        {!own && <LikesTile card={card} unit="개" />}
         <ReviewsTile card={card} />
       </div>
 
@@ -278,7 +279,7 @@ function CompareCard({ card }: { card: TrendCardDto }) {
         </div>
         <p className="typo-body-sm w-full text-tx-alt">
           {own
-            ? "자사몰 상품은 랭킹 대신 가격 비교와 브랜드의 최근 랭킹 반응을 보여드려요."
+            ? "자사몰 상품은 랭킹 대신 비슷한 유형 브랜드와의 가격 비교를 보여드려요."
             : "랭킹 진입 이력이 없어 가격 비교와 브랜드의 최근 랭킹 반응을 보여드려요."}
         </p>
       </ChartBox>
