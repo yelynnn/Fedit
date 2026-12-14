@@ -29,7 +29,7 @@ import type {
 import DetailItem from "./DetailItem";
 import defaultImg from "@/assets/logo/defaultImg.svg";
 import AIAnalysisBox from "./AIAnalysisBox";
-import TrendIndexBoxMock from "./TrendIndexBoxMock";
+import TrendIndexCard from "./trendCard/TrendIndexCard";
 import SizeChartBox from "./SizeChartBox";
 import { formatSalesCount } from "@/lib/utils";
 import { getDisplayPrices } from "@/lib/price";
@@ -806,9 +806,10 @@ export default function ProductDetailContent({
               itemcode={effectiveId ?? ""}
               isRanking={false}
             />
-            <TrendIndexBoxMock
-              data={trendSnapshot}
-              isLoading={isTrendLoading}
+            <TrendIndexCard
+              itemCode={previewSnapshot ? previewSnapshot.itemcode : effectiveId}
+              fallback={trendSnapshot}
+              fallbackLoading={isTrendLoading}
             />
             {showSimilarSection && (
               <>
