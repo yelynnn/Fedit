@@ -313,6 +313,17 @@ export type TrendCardPoint = {
   reviews: number | null;
 };
 
+export type TrendCardMarket = {
+  brand_ranked_count: number;
+  brand_best_rank: number | null;
+  /** 예: "무신사 상의" */
+  brand_best_list: string | null;
+  ranked_count: number;
+  ranked_price_median: number | null;
+  /** 이 상품 가격 ±20% 안의 랭킹 상품 비율(%) */
+  similar_price_pct: number | null;
+};
+
 export type TrendCardPricePosition = {
   /** 비교한 브랜드군 이름(예: "SPA 브랜드", "유사 브랜드") */
   basis: string;
@@ -352,5 +363,6 @@ export type TrendCardDto = {
   search_volume: number | null;
   /** 검색량이 잡힌 브랜드 중 상위 % */
   search_top_pct: number | null;
-  keywords: string[];
+  /** 랭킹이 없는 카드의 시장 반응(최근 4주 랭킹 기준). ranked 면 null */
+  market: TrendCardMarket | null;
 };

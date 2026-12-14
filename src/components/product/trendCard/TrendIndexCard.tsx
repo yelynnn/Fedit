@@ -266,37 +266,53 @@ function CompareCard({ card }: { card: TrendCardDto }) {
       >
         <div className="flex w-full flex-col items-start gap-3">
           <div className="flex w-full items-center gap-3">
-            <span className="typo-title-sm w-12 shrink-0 text-tx-default">가격</span>
+            <span className="typo-title-sm w-16 shrink-0 text-tx-default">가격</span>
             {pos && card.price != null ? (
               <PriceRail price={card.price} pos={pos} dot={!own} />
             ) : (
               <span className="typo-body-sm text-tx-alt">비교할 가격 데이터가 없어요</span>
             )}
           </div>
-          {own && (
-            <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
-              <span className="typo-title-sm w-12 shrink-0 text-tx-default">찜</span>
-              <span className="whitespace-nowrap text-tx-alt">
-                {card.likes ? `찜 ${fmt(card.likes)}개` : "등록된 찜이 없어요"}
-              </span>
-            </div>
-          )}
-          <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
-            <span className="typo-title-sm w-12 shrink-0 text-tx-default">리뷰</span>
-            <span className="whitespace-nowrap text-tx-alt">
-              {card.reviews
-                ? `리뷰 ${fmt(card.reviews)}개${card.rating != null ? ` · 평점 ${card.rating.toFixed(1)}` : ""}`
-                : "등록된 리뷰가 없어요"}
-            </span>
-          </div>
+          <MarketRows market={card.market} />
         </div>
         <p className="typo-body-sm w-full text-tx-alt">
           {own
-            ? "자사몰 상품은 랭킹 대신 비슷한 유형 브랜드와의 가격 비교를 제공해요."
-            : "랭킹 진입 이력이 없어 비슷한 유형 브랜드와의 가격 비교를 제공해요."}
+            ? "자사몰 상품은 랭킹 대신 가격 비교와 최근 4주 랭킹 시장 반응을 보여드려요."
+            : "랭킹 진입 이력이 없어 가격 비교와 최근 4주 랭킹 시장 반응을 보여드려요."}
         </p>
       </ChartBox>
     </div>
+  );
+}
+
+/** 상품 비교의 시장 반응 줄: 같은 브랜드의 최근 랭킹 성과, 같은 카테고리 랭킹 상품의 가격대 */
+function MarketRows({ market }: { market: TrendCardDto["market"] }) {
+  if (!market) return null;
+  const brand =
+    market.brand_ranked_count > 0
+      ? `최근 4주 랭킹 상품 ${fmt(market.brand_ranked_count)}개${
+          market.brand_best_rank != null
+            ? ` · 최고 ${market.brand_best_rank}위${market.brand_best_list ? `(${market.brand_best_list})` : ""}`
+            : ""
+        }`
+      : "최근 4주 랭킹에 오른 상품이 없어요";
+  const price =
+    market.ranked_price_median != null
+      ? `랭킹 상품 중간 가격 ${won(market.ranked_price_median)}${
+          market.similar_price_pct != null ? ` · 비슷한 가격대(±20%) ${market.similar_price_pct}%` : ""
+        }`
+      : "랭킹 상품 가격 데이터가 없어요";
+  return (
+    <>
+      <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
+        <span className="typo-title-sm w-16 shrink-0 text-tx-default">브랜드</span>
+        <span className="whitespace-nowrap text-tx-alt">{brand}</span>
+      </div>
+      <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
+        <span className="typo-title-sm w-16 shrink-0 text-tx-default">랭킹 가격</span>
+        <span className="whitespace-nowrap text-tx-alt">{price}</span>
+      </div>
+    </>
   );
 }
 
