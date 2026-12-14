@@ -8,7 +8,8 @@ import { axiosInstance } from "./AxiosInstance";
 
 export type OwnBrandInsights = {
   brand: string | null;
-  keyword: { total: number; covered: number; missingKeywords: string[] } | null;
+  // 관심 브랜드(분석 기간) 상품에서 뽑은 키워드 중 자사 상품에도 있는 것. pickBrands 0 = 관심 브랜드 미선택
+  keyword: { total: number; covered: number; missingKeywords: string[]; pickBrands?: number } | null;
   prices: { type: string; price: number; percentile: number; ownCount: number }[];
 };
 
