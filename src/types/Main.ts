@@ -347,5 +347,9 @@ export type TrendCardDto = {
   reviews: number | null;
   rating: number | null;
   price_position: TrendCardPricePosition | null;
+  /** 브랜드 네이버 주간 검색량(상품 단위 검색량은 없다) */
+  search_volume: number | null;
+  /** 검색량이 잡힌 브랜드 중 상위 % */
+  search_top_pct: number | null;
   keywords: string[];
 };

@@ -246,10 +246,11 @@ function CompareCard({ card }: { card: TrendCardDto }) {
       </div>
 
       <div className="flex w-full items-start gap-3 overflow-clip">
+        {/* 랭킹이 없는 카드는 랭킹 칸 대신 검색량(브랜드 네이버 주간 검색량) */}
         <Tile
-          label="랭킹"
-          value={own ? "미제공" : "미진입"}
-          sub={own ? "자사몰 랭킹 미제공" : "최근 8주 랭킹에 없었어요"}
+          label="검색량"
+          value={card.search_volume != null ? fmt(card.search_volume) : "—"}
+          sub={card.search_top_pct != null ? `브랜드 상위 ${card.search_top_pct}%` : "검색량 집계 전"}
         />
         <Tile
           label="가격"
