@@ -24,6 +24,7 @@ import {
   pctTone,
   pointsIn,
   priceSegments,
+  rankPct,
   rankStat,
   signed,
   signedPct,
@@ -195,7 +196,7 @@ function LikesTile({ card, delta: d, unit }: { card: TrendCardDto; delta?: numbe
       value={`${fmt(card.likes)}${unit ?? ""}`}
       delta={d != null && d !== 0 ? signed(d) : null}
       deltaClass={deltaClassOf(d)}
-      sub={card.likes_top_pct != null ? `카테고리 상위 ${card.likes_top_pct}%` : "—"}
+      sub={card.likes_top_pct != null ? `카테고리 ${rankPct(card.likes_top_pct)}` : "—"}
     />
   );
 }
@@ -249,12 +250,12 @@ function CompareCard({ card }: { card: TrendCardDto }) {
         <Tile
           label="검색량"
           value={card.search_volume != null ? fmt(card.search_volume) : "—"}
-          sub={card.search_top_pct != null ? `브랜드 상위 ${card.search_top_pct}%` : "검색량 집계 전"}
+          sub={card.search_top_pct != null ? `브랜드 ${rankPct(card.search_top_pct)}` : "검색량 집계 전"}
         />
         <Tile
           label="가격"
           value={card.price != null ? won(card.price) : "—"}
-          sub={pos ? `비교 브랜드 상위 ${pos.top_pct}%` : "비교 데이터 없음"}
+          sub={pos ? `비교 브랜드 ${rankPct(pos.top_pct)}` : "비교 데이터 없음"}
         />
         <LikesTile card={card} unit="개" />
         <ReviewsTile card={card} />
@@ -343,7 +344,7 @@ function PriceRail({
       >
         <span className="typo-title-sm text-tx-strong">{won(price)}</span>
         {dot && <span className="size-[6px] shrink-0 rounded-full bg-fill-pressed" />}
-        <span className="typo-body-sm text-tx-default">상위 {pos.top_pct}%</span>
+        <span className="typo-body-sm text-tx-default">{rankPct(pos.top_pct)}</span>
       </div>
     </div>
   );

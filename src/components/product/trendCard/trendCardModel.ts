@@ -181,3 +181,9 @@ export function deltaClassOf(n: number | null | undefined, invert = false): stri
   return up ? TONE_TEXT.rising : TONE_TEXT.falling;
 }
 
+
+/** "상위 N%"가 50%를 넘으면 "하위 M%"로 바꿔 읽기 쉽게 한다 (상위 83% → 하위 17%) */
+export function rankPct(topPct: number): string {
+  if (topPct <= 50) return `상위 ${topPct}%`;
+  return `하위 ${Math.max(1, 100 - topPct)}%`;
+}
