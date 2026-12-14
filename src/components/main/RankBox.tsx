@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo, Fragment } from "react";
-import TrendIndexBoxMock from "../product/TrendIndexBoxMock";
+import TrendIndexCard from "../product/trendCard/TrendIndexCard";
 import AIAnalysisBox from "../product/AIAnalysisBox";
 import RankSimilarBox from "./RankSimilarBox";
 import dayjs from "dayjs";
@@ -437,9 +437,10 @@ export default function RankBox() {
             style={isLocked ? { opacity: 0.5, filter: "blur(3px)" } : undefined}
           >
             <div className="px-8 mb-4 -mx-8">
-              <TrendIndexBoxMock
-                data={snapshotDetail}
-                isLoading={isSnapshotLoading}
+              <TrendIndexCard
+                itemCode={isSnapshotLoading ? undefined : snapshotDetail?.itemcode}
+                fallback={snapshotDetail}
+                fallbackLoading={isSnapshotLoading}
               />
             </div>
 

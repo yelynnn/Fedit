@@ -293,3 +293,71 @@ export type TrendSimilarItemDto = {
   // 코사인 유사도 0~1(bge-m3). 현재 UI에는 노출하지 않는다.
   score: number;
 };
+
+// 트렌드 지수 카드(피그마 '트렌드 지수 케이스_1022') — GET /trendIndex/{itemCode}/card
+export type TrendCardMode = "ranked" | "unranked" | "own_mall";
+export type TrendCardZone =
+  | "falling_fast"
+  | "falling"
+  | "steady"
+  | "rising"
+  | "rising_fast";
+
+export type TrendCardPoint = {
+  /** 이번 주=0, N주 전=N */
+  week: number;
+  date: string | null;
+  rank: number | null;
+  price: number | null;
+  likes: number | null;
+  reviews: number | null;
+};
+
+export type TrendCardMarket = {
+  brand_ranked_count: number;
+  brand_best_rank: number | null;
+  /** 예: "무신사 상의" */
+  brand_best_list: string | null;
+};
+
+export type TrendCardPricePosition = {
+  /** 비교한 브랜드군 이름(예: "SPA 브랜드", "유사 브랜드") */
+  basis: string;
+  count: number;
+  /** 비교 상품 평균 가격(양 끝 2% 제외) — 레일 가운데 눈금 */
+  mean: number;
+  min: number;
+  max: number;
+  /** 이 상품 가격 "상위 N%" */
+  top_pct: number;
+};
+
+export type TrendCardDto = {
+  mode: TrendCardMode;
+  platform: string | null;
+  category: string | null;
+  as_of: string;
+  updated_at: string | null;
+  first_ranked_date: string | null;
+  score: number | null;
+  zone: TrendCardZone | null;
+  vs_avg_pct: number | null;
+  zone_thresholds: number[];
+  list_size: number | null;
+  /** 오래된 주 → 이번 주 */
+  series: TrendCardPoint[];
+  price: number | null;
+  regular_price: number | null;
+  currency: string | null;
+  likes: number | null;
+  likes_top_pct: number | null;
+  reviews: number | null;
+  rating: number | null;
+  price_position: TrendCardPricePosition | null;
+  /** 브랜드 네이버 주간 검색량(상품 단위 검색량은 없다) */
+  search_volume: number | null;
+  /** 검색량이 잡힌 브랜드 중 상위 % */
+  search_top_pct: number | null;
+  /** 랭킹이 없는 카드의 시장 반응(브랜드 최근 4주 랭킹). ranked 면 null */
+  market: TrendCardMarket | null;
+};

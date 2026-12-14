@@ -1,4 +1,5 @@
 import type {
+  TrendCardDto,
   GetTrendKeywordParams,
   MainItemTrendBoxProps,
   RankingItemDetailResponse,
@@ -171,7 +172,13 @@ const GetTrendSimilar = async (
   }
 };
 
+const GetTrendCard = async (itemCode: string): Promise<TrendCardDto> => {
+  const res = await axiosInstance.get(`/trendIndex/${itemCode}/card`);
+  return res.data;
+};
+
 export {
+  GetTrendCard,
   GetTrendKeyword,
   GetTrendGraph,
   GetItemTrend,
