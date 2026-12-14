@@ -21,28 +21,48 @@ type Period = { year?: string; season?: string };
 
 const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 
+// 툴팁(피그마 10352-32505 / 10352-32535): #242628·둥글기 8·여백 20/12·간격 4·그림자 0 4 16 10%, 폭 376.
+// 머리 help_small 20 + 제목(간격 8), 본문 — 모두 Title(sb)/small 흰색. 피그마처럼 아이콘 위쪽에 뜬다.
+const TOOLTIP_BOX =
+  "z-50 flex flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]";
+
+function InfoTooltip({ title, text }: { title: string; text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span
+      className="relative flex"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      tabIndex={0}
+      aria-label={title}
+    >
+      <img src={info22GrayIcon} alt="도움말" className="size-[22px] shrink-0 cursor-default" />
+      {open && (
+        <span
+          role="tooltip"
+          className={`${TOOLTIP_BOX} absolute bottom-[calc(100%+8px)] left-[-62px] w-[376px] max-w-[calc(100vw-48px)]`}
+        >
+          <span className="flex items-center gap-2">
+            <img src={helpSmall20WhiteIcon} alt="" className="size-5 shrink-0" />
+            <span className="truncate typo-title-sm text-white">{title}</span>
+          </span>
+          <span className="typo-title-sm text-white [word-break:keep-all]">{text}</span>
+        </span>
+      )}
+    </span>
+  );
+}
+
 // 피그마 9261-45239 (유형 분석 · 자사 맞춤 분석 카드 두 장)
 // 카드: 흰 바탕·1px #E4E4E4·둥글기 12·여백 20·간격 16. 제목 Title(sb)/medium #3D3F41 + Info 22(간격 4, 호버 시 도움말)
 function Card({ title, info, children }: { title: string; info: { title: string; text: string }; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
   return (
     <div className="flex flex-col items-start min-w-0 gap-4 p-5 bg-white border rounded-lg border-[#E4E4E4]">
       <div className="flex items-center gap-1">
         <h3 className="typo-title-md text-[#3D3F41]">{title}</h3>
-        <span className="relative flex" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-          <img src={info22GrayIcon} alt="도움말" className="size-[22px] shrink-0 cursor-default" />
-          {/* Tooltip(피그마 10352-32505): #242628·둥글기 8·여백 20/12·간격 4·그림자 0 4 16 10%, 폭 376
-              머리 help_small 20 + 제목(간격 8), 본문 — 모두 Title(sb)/small 흰색 */}
-          {open && (
-            <span className="absolute left-0 top-[calc(100%+8px)] z-50 flex w-[376px] max-w-[calc(100vw-48px)] flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
-              <span className="flex items-center gap-2">
-                <img src={helpSmall20WhiteIcon} alt="" className="size-5 shrink-0" />
-                <span className="truncate typo-title-sm text-white">{info.title}</span>
-              </span>
-              <span className="typo-title-sm text-white [word-break:keep-all]">{info.text}</span>
-            </span>
-          )}
-        </span>
+        <InfoTooltip title={info.title} text={info.text} />
       </div>
       {children}
     </div>
@@ -58,16 +78,17 @@ function Bar({ pct }: { pct: number }) {
   );
 }
 
-// 키워드 칩: 한 줄이 넘치면 한 줄에 들어가는 만큼만 보이고 나머지는 '+N'으로 접는다.
-// '+N'을 누르면 아래로 늘어나며 전부 보이고 끝에 '접기'(피그마 10444-26029).
+// 키워드 칩(피그마 9261-45246, Tag violet sm): 한 줄에 들어가는 만큼만 보이고 나머지는 '+N'.
+// '+N'을 누르면 툴팁으로 나머지 키워드를 보여 준다(바깥 클릭·Esc로 닫힘).
 const CHIP = "flex items-center justify-center px-2 py-1 rounded-[4px] bg-[#F0ECFE] typo-title-xs text-[#6541F2] whitespace-nowrap";
 const GAP = 8;
 
 function KeywordChips({ keywords }: { keywords: string[] }) {
-  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
   const [fit, setFit] = useState(keywords.length);
   const wrapRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
@@ -96,8 +117,21 @@ function KeywordChips({ keywords }: { keywords: string[] }) {
     return () => ro.disconnect();
   }, [keywords]);
 
-  const collapsed = !expanded && fit < keywords.length;
-  const shown = collapsed ? keywords.slice(0, fit) : keywords;
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const hidden = keywords.slice(fit);
   return (
     <div ref={wrapRef} className="relative w-full">
       {/* 폭 계산용(보이지 않음) */}
@@ -107,19 +141,35 @@ function KeywordChips({ keywords }: { keywords: string[] }) {
         ))}
         <span className={CHIP}>+{keywords.length}</span>
       </div>
-      <div className="flex flex-wrap content-start gap-2">
-        {shown.map((k) => (
+      <div className="flex items-start w-full gap-2">
+        {keywords.slice(0, fit).map((k) => (
           <span key={k} className={CHIP}>{k}</span>
         ))}
-        {collapsed && (
-          <button type="button" className={`${CHIP} hover:bg-[#E4DCFD]`} onClick={() => setExpanded(true)} aria-label="키워드 모두 보기">
-            +{keywords.length - fit}
-          </button>
-        )}
-        {expanded && fit < keywords.length && (
-          <button type="button" className={`${CHIP} hover:bg-[#E4DCFD]`} onClick={() => setExpanded(false)}>
-            접기
-          </button>
+        {hidden.length > 0 && (
+          <span ref={moreRef} className="relative flex">
+            <button
+              type="button"
+              className={`${CHIP} hover:bg-[#E4DCFD]`}
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label={`나머지 키워드 ${hidden.length}개 보기`}
+            >
+              +{hidden.length}
+            </button>
+            {open && (
+              <span
+                role="tooltip"
+                className={`${TOOLTIP_BOX} absolute right-0 top-[calc(100%+8px)] w-max max-w-[320px]`}
+              >
+                <span className="typo-title-sm text-white">관심 브랜드에만 있는 키워드 {hidden.length}개 더</span>
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
+                  {hidden.map((k) => (
+                    <span key={k} className="typo-body-sm text-white/80 whitespace-nowrap">{k}</span>
+                  ))}
+                </span>
+              </span>
+            )}
+          </span>
         )}
       </div>
     </div>
@@ -166,7 +216,7 @@ function PricePositionCard({ prices }: { prices: Insights["prices"] }) {
       title="카테고리별 가격 포지션"
       info={{
         title: "카테고리별 가격 포지션이란?",
-        text: "카테고리별 내 브랜드 판매가가 시장 전체 상품 가격 중 어디쯤인지 보여줍니다. 막대가 오른쪽(고가)으로 길수록 시장에서 비싼 편이에요.",
+        text: "동일 카테고리에서 시장 전체 상품의 가격 분포를 기준으로, 내 브랜드의 평균 판매가가 어느 수준에 위치하는지 보여줍니다.",
       }}
     >
       {prices.length === 0 ? (
