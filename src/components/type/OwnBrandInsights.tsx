@@ -195,7 +195,7 @@ function KeywordChips({ keywords }: { keywords: string[] }) {
                 className={`${TOOLTIP_BOX} absolute right-0 top-[calc(100%+8px)] w-max max-w-[320px]`}
               >
                 <span className="typo-title-sm text-white">
-                  관심 브랜드에만 있는 키워드 {hidden.length}개 더
+                  나머지 키워드 {hidden.length}개
                 </span>
                 <span className="flex flex-wrap gap-x-3 gap-y-1">
                   {hidden.map((k) => (
@@ -277,7 +277,7 @@ function KeywordCoverageCard({
               />
               <div className="flex flex-col w-full gap-2 p-3 rounded-md bg-[#FFF4F8]">
                 <p className="typo-body-xs text-[#6F7173]">
-                  관심 브랜드에만 있는 키워드
+                  관심 브랜드엔 있고 내 브랜드엔 없는 키워드
                 </p>
                 <KeywordChips keywords={data.missingKeywords} />
               </div>
