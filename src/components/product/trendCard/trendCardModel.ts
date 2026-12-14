@@ -187,3 +187,11 @@ export function rankPct(topPct: number): string {
   if (topPct <= 50) return `상위 ${topPct}%`;
   return `하위 ${Math.max(1, 100 - topPct)}%`;
 }
+
+/** 가격 레일 위치(0~100): 평균이 50, 최저(min)~평균은 0~50, 평균~최고(max)는 50~100 */
+export function railPct(price: number, min: number, mean: number, max: number): number {
+  let pct: number;
+  if (price <= mean) pct = mean > min ? (50 * (price - min)) / (mean - min) : 50;
+  else pct = max > mean ? 50 + (50 * (price - mean)) / (max - mean) : 50;
+  return Math.min(100, Math.max(0, Math.round(pct * 10) / 10));
+}

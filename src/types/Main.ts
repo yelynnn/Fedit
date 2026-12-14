@@ -324,8 +324,8 @@ export type TrendCardPricePosition = {
   /** 비교한 브랜드군 이름(예: "SPA 브랜드", "유사 브랜드") */
   basis: string;
   count: number;
-  /** 비교 상품 가격 중앙값 — 레일 가운데 눈금 */
-  median: number;
+  /** 비교 상품 평균 가격(양 끝 2% 제외) — 레일 가운데 눈금 */
+  mean: number;
   min: number;
   max: number;
   /** 이 상품 가격 "상위 N%" */

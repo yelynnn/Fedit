@@ -24,6 +24,7 @@ import {
   pctTone,
   pointsIn,
   priceSegments,
+  railPct,
   rankPct,
   rankStat,
   signed,
@@ -319,11 +320,10 @@ function PriceRail({
   pos: NonNullable<TrendCardDto["price_position"]>;
   dot: boolean;
 }) {
-  const at = (topPct: number) => `${Math.min(100, Math.max(0, 100 - topPct))}%`;
-  // 레일은 순위 비율 축이라 중앙값이 늘 가운데다
+  // 평균을 가운데에 두고 왼쪽 절반 = 최저~평균, 오른쪽 절반 = 평균~최고를 가격 비율로 놓는다
   const midLeft = "50%";
-  const myLeft = at(pos.top_pct);
-  const myPct = 100 - pos.top_pct;
+  const myPct = railPct(price, pos.min, pos.mean, pos.max);
+  const myLeft = `${myPct}%`;
   // 양 끝에서는 말풍선이 레일 밖으로 나가지 않게 한쪽에 붙인다
   const calloutShift = myPct < 15 ? "translateX(-12px)" : myPct > 85 ? "translateX(calc(-100% + 12px))" : "translateX(-50%)";
   return (
@@ -334,7 +334,7 @@ function PriceRail({
         className="typo-label-xs absolute top-0 -translate-x-1/2 whitespace-nowrap text-tx-alt"
         style={{ left: midLeft }}
       >
-        중간 가격 {won(pos.median)}
+        평균 {won(pos.mean)}
       </span>
       <div className="absolute left-0 right-0 top-[22px] h-[6px] rounded-[3px] bg-fill-inactive" />
       <div className="absolute top-[17px] h-4 w-[2px] -translate-x-1/2 bg-line-default" style={{ left: midLeft }} />
