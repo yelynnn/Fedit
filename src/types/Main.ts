@@ -314,7 +314,7 @@ export type TrendCardPoint = {
 };
 
 export type TrendCardPricePosition = {
-  /** 비교한 브랜드군 이름(예: "SPA 브랜드", "명품 브랜드", "명품 제외 브랜드") */
+  /** 비교한 브랜드군 이름(예: "SPA 브랜드", "유사 브랜드") */
   basis: string;
   count: number;
   mean: number;
