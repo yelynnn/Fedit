@@ -320,7 +320,8 @@ function PriceRail({
   dot: boolean;
 }) {
   const at = (topPct: number) => `${Math.min(100, Math.max(0, 100 - topPct))}%`;
-  const meanLeft = at(pos.mean_top_pct);
+  // 레일은 순위 비율 축이라 중앙값이 늘 가운데다
+  const midLeft = "50%";
   const myLeft = at(pos.top_pct);
   const myPct = 100 - pos.top_pct;
   // 양 끝에서는 말풍선이 레일 밖으로 나가지 않게 한쪽에 붙인다
@@ -331,12 +332,12 @@ function PriceRail({
       <span className="typo-label-xs absolute right-0 top-0 whitespace-nowrap text-tx-alt">고가</span>
       <span
         className="typo-label-xs absolute top-0 -translate-x-1/2 whitespace-nowrap text-tx-alt"
-        style={{ left: meanLeft }}
+        style={{ left: midLeft }}
       >
-        평균 {won(pos.mean)}
+        중간 가격 {won(pos.median)}
       </span>
       <div className="absolute left-0 right-0 top-[22px] h-[6px] rounded-[3px] bg-fill-inactive" />
-      <div className="absolute top-[17px] h-4 w-[2px] -translate-x-1/2 bg-line-default" style={{ left: meanLeft }} />
+      <div className="absolute top-[17px] h-4 w-[2px] -translate-x-1/2 bg-line-default" style={{ left: midLeft }} />
       <div className="absolute top-[19px] size-3 -translate-x-1/2 rounded-full bg-tx-default" style={{ left: myLeft }} />
       <div className="absolute top-[31px] h-3 w-px -translate-x-1/2 bg-line-default" style={{ left: myLeft }} />
       <div

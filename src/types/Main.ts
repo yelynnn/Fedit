@@ -324,13 +324,12 @@ export type TrendCardPricePosition = {
   /** 비교한 브랜드군 이름(예: "SPA 브랜드", "유사 브랜드") */
   basis: string;
   count: number;
-  mean: number;
+  /** 비교 상품 가격 중앙값 — 레일 가운데 눈금 */
+  median: number;
   min: number;
   max: number;
   /** 이 상품 가격 "상위 N%" */
   top_pct: number;
-  /** 평균 가격 "상위 N%" — 레일의 평균 눈금 위치 */
-  mean_top_pct: number;
 };
 
 export type TrendCardDto = {
