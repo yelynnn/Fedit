@@ -8,6 +8,21 @@ import type {
 export type TrendPeriod = 4 | 8 | 12;
 export const PERIODS: TrendPeriod[] = [4, 8, 12];
 
+/**
+ * 데이터가 닿는 기간만 고를 수 있게 한다 — 가장 오래된 랭킹이 4주 안이면 4주만,
+ * 8주 안이면 4·8주, 그보다 오래되면 4·8·12주.
+ */
+export function availablePeriods(card: TrendCardDto): TrendPeriod[] {
+  const oldest = Math.max(0, ...card.series.filter((p) => p.rank != null).map((p) => p.week));
+  return PERIODS.filter((_, i) => i === 0 || oldest > PERIODS[i - 1]);
+}
+
+/** 기본 기간: 8주(피그마 기본), 8주가 없으면 4주 */
+export function defaultPeriod(card: TrendCardDto): TrendPeriod {
+  const av = availablePeriods(card);
+  return av.includes(8) ? 8 : av[av.length - 1];
+}
+
 export type Tone = "rising" | "falling" | "steady";
 
 export const ZONE_LABELS: { zone: TrendCardZone; label: string }[] = [

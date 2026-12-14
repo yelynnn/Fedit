@@ -13,6 +13,7 @@ import {
 } from "./TrendCardParts";
 import {
   TONE_TEXT,
+  defaultPeriod,
   delta,
   deltaClassOf,
   fmt,
@@ -75,11 +76,12 @@ export default function TrendIndexCard({
         <span className="typo-body-sm text-tx-alt">불러오는 중...</span>
       </div>
     );
-  return <TrendCardView card={card} />;
+  // 상품이 바뀌면 기간 선택도 그 상품 데이터 기준으로 다시 잡는다
+  return <TrendCardView key={itemCode ?? ""} card={card} />;
 }
 
 export function TrendCardView({ card }: { card: TrendCardDto }) {
-  const [period, setPeriod] = useState<TrendPeriod>(8);
+  const [period, setPeriod] = useState<TrendPeriod>(() => defaultPeriod(card));
   if (card.mode === "ranked") return <RankedCard card={card} period={period} onPeriod={setPeriod} />;
   return <CompareCard card={card} />;
 }

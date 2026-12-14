@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { TrendCardDto } from "@/types/Main";
 import {
-  PERIODS,
+  availablePeriods,
   hasPriceHistory,
   pointsIn,
   priceSegments,
@@ -327,7 +327,7 @@ export default function RankChart({
       {/* 기간 칩 + 범례 */}
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center overflow-clip rounded-[8px]">
-          {PERIODS.map((p) => (
+          {availablePeriods(card).map((p) => (
             <button
               key={p}
               type="button"
