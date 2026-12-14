@@ -70,7 +70,8 @@ function firstLast<K extends "rank" | "price" | "likes" | "reviews">(
 /** 첫 랭킹이 이 기간 안이면 신규 진입 */
 export function isNewEntry(card: TrendCardDto, period: TrendPeriod): boolean {
   const w = weeksSinceFirstRank(card);
-  return w != null && w <= period;
+  // 기간 맨 앞 주에 처음 잡힌 건 수집 시작과 겹쳐 신규인지 알 수 없다 — 기간 안쪽에서 처음 잡혔을 때만
+  return w != null && w > 0 && w < period;
 }
 
 export function weeksSinceFirstRank(card: TrendCardDto): number | null {

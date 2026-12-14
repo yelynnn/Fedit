@@ -3,6 +3,7 @@ import type { TrendCardDto } from "@/types/Main";
 import {
   availablePeriods,
   hasPriceHistory,
+  isNewEntry,
   pointsIn,
   priceSegments,
   signedPct,
@@ -71,7 +72,7 @@ export default function RankChart({
   const yOf = (rank: number) => Y_TOP + ((rank - 1) / (yMax - 1)) * (Y_BOTTOM - Y_TOP);
 
   const firstWeek = weeksSinceFirstRank(card);
-  const newEntry = firstWeek != null && firstWeek <= period && firstWeek > 0;
+  const newEntry = isNewEntry(card, period);
   const showRecentBand = !newEntry && period > 4;
   const dotsAll = period !== 8; // 피그마: 4주·12주는 모든 관측점, 8주는 사건·현재만
 
@@ -218,7 +219,7 @@ export default function RankChart({
               최근 4주
             </span>
           )}
-          {newEntry && (
+          {newEntry && xOf(firstWeek!) - X0 >= 56 && (
             <span className={`${LABEL} absolute whitespace-nowrap`} style={{ left: X0 + 8, top: 22 }}>
               관측 전
             </span>
