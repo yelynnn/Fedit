@@ -13,7 +13,6 @@ import {
 } from "./TrendCardParts";
 import {
   TONE_TEXT,
-  ZONE_LABELS,
   delta,
   deltaClassOf,
   fmt,
@@ -137,10 +136,7 @@ function RankedCard({
         />
         <div className="flex w-full items-start gap-8">
           <div className="flex min-w-px flex-1 items-center gap-2 overflow-clip">
-            {/* 점수 숫자는 보이지 않고 구간 이름만 — 점수는 구간·평균 대비 계산에만 쓴다 */}
-            <span className="typo-title-xl whitespace-nowrap text-tx-strong">
-              {ZONE_LABELS.find((z) => z.zone === card.zone)?.label ?? "—"}
-            </span>
+            <span className="typo-title-xl whitespace-nowrap text-tx-strong">{card.score}점</span>
             {card.vs_avg_pct != null && (
               <StatusBadge tone={badgeTone}>
                 <span className="text-tx-alt">평균 대비</span>
