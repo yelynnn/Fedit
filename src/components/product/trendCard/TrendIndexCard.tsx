@@ -219,7 +219,6 @@ function CompareCard({ card }: { card: TrendCardDto }) {
   const own = card.mode === "own_mall";
   const category = card.category ?? "카테고리";
   const pos = card.price_position;
-  const scope = own ? "자사몰" : "카테고리";
 
   return (
     <div className="flex w-full flex-col items-start gap-4 rounded-[12px]">
@@ -255,7 +254,7 @@ function CompareCard({ card }: { card: TrendCardDto }) {
         <Tile
           label="가격"
           value={card.price != null ? won(card.price) : "—"}
-          sub={pos ? `${scope} 상위 ${pos.top_pct}%` : "비교 데이터 없음"}
+          sub={pos ? `비교 브랜드 상위 ${pos.top_pct}%` : "비교 데이터 없음"}
         />
         <LikesTile card={card} unit="개" />
         <ReviewsTile card={card} />
@@ -263,7 +262,7 @@ function CompareCard({ card }: { card: TrendCardDto }) {
 
       <ChartBox
         title="상품 비교"
-        right={pos ? `${own ? "자사몰 상품" : "유사 상품"} ${fmt(pos.count)}개 기준` : ""}
+        right={pos ? `${pos.basis} 상품 ${fmt(pos.count)}개 기준` : ""}
       >
         <div className="flex w-full flex-col items-start gap-3">
           <div className="flex w-full items-center gap-3">
@@ -274,21 +273,6 @@ function CompareCard({ card }: { card: TrendCardDto }) {
               <span className="typo-body-sm text-tx-alt">비교할 가격 데이터가 없어요</span>
             )}
           </div>
-          {!own && card.keywords.length > 0 && (
-            <div className="flex w-full items-center gap-3 overflow-clip">
-              <span className="typo-title-sm w-12 shrink-0 text-tx-default">검색어</span>
-              <div className="flex items-start gap-2 overflow-clip">
-                {card.keywords.map((k) => (
-                  <span
-                    key={k}
-                    className="typo-body-sm shrink-0 whitespace-nowrap rounded-[8px] border border-line-alt bg-fill-bg-strong px-[10px] py-[5px] text-tx-default"
-                  >
-                    {k}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
           {own && (
             <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
               <span className="typo-title-sm w-12 shrink-0 text-tx-default">찜</span>
@@ -308,8 +292,8 @@ function CompareCard({ card }: { card: TrendCardDto }) {
         </div>
         <p className="typo-body-sm w-full text-tx-alt">
           {own
-            ? "자사몰 상품은 랭킹 대신 가격 비교 데이터를 제공해요."
-            : "랭킹 진입 이력이 없어 현재 상품의 비교 데이터를 제공해요."}
+            ? "자사몰 상품은 랭킹 대신 비슷한 유형 브랜드와의 가격 비교를 제공해요."
+            : "랭킹 진입 이력이 없어 비슷한 유형 브랜드와의 가격 비교를 제공해요."}
         </p>
       </ChartBox>
     </div>
