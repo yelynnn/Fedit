@@ -266,7 +266,7 @@ function CompareCard({ card }: { card: TrendCardDto }) {
       >
         <div className="flex w-full flex-col items-start gap-3">
           <div className="flex w-full items-center gap-3">
-            <span className="typo-title-sm w-16 shrink-0 text-tx-default">가격</span>
+            <span className="typo-title-sm w-12 shrink-0 text-tx-default">가격</span>
             {pos && card.price != null ? (
               <PriceRail price={card.price} pos={pos} dot={!own} />
             ) : (
@@ -277,15 +277,15 @@ function CompareCard({ card }: { card: TrendCardDto }) {
         </div>
         <p className="typo-body-sm w-full text-tx-alt">
           {own
-            ? "자사몰 상품은 랭킹 대신 가격 비교와 최근 4주 랭킹 시장 반응을 보여드려요."
-            : "랭킹 진입 이력이 없어 가격 비교와 최근 4주 랭킹 시장 반응을 보여드려요."}
+            ? "자사몰 상품은 랭킹 대신 가격 비교와 브랜드의 최근 랭킹 반응을 보여드려요."
+            : "랭킹 진입 이력이 없어 가격 비교와 브랜드의 최근 랭킹 반응을 보여드려요."}
         </p>
       </ChartBox>
     </div>
   );
 }
 
-/** 상품 비교의 시장 반응 줄: 같은 브랜드의 최근 랭킹 성과, 같은 카테고리 랭킹 상품의 가격대 */
+/** 상품 비교의 시장 반응 줄: 같은 브랜드의 최근 4주 랭킹 성과 */
 function MarketRows({ market }: { market: TrendCardDto["market"] }) {
   if (!market) return null;
   const brand =
@@ -296,23 +296,11 @@ function MarketRows({ market }: { market: TrendCardDto["market"] }) {
             : ""
         }`
       : "최근 4주 랭킹에 오른 상품이 없어요";
-  const price =
-    market.ranked_price_median != null
-      ? `랭킹 상품 중간 가격 ${won(market.ranked_price_median)}${
-          market.similar_price_pct != null ? ` · 비슷한 가격대(±20%) ${market.similar_price_pct}%` : ""
-        }`
-      : "랭킹 상품 가격 데이터가 없어요";
   return (
-    <>
-      <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
-        <span className="typo-title-sm w-16 shrink-0 text-tx-default">브랜드</span>
-        <span className="whitespace-nowrap text-tx-alt">{brand}</span>
-      </div>
-      <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
-        <span className="typo-title-sm w-16 shrink-0 text-tx-default">랭킹 가격</span>
-        <span className="whitespace-nowrap text-tx-alt">{price}</span>
-      </div>
-    </>
+    <div className="typo-body-sm flex w-full items-center gap-3 overflow-clip">
+      <span className="typo-title-sm w-12 shrink-0 text-tx-default">브랜드</span>
+      <span className="whitespace-nowrap text-tx-alt">{brand}</span>
+    </div>
   );
 }
 
