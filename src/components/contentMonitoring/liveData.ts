@@ -102,6 +102,23 @@ export function useLiveOverview(): { data: LiveOverview | null; loading: boolean
 // 광고 표기 해시태그 — 키워드 순위에서는 빼고 따로 센다
 export const AD_TAGS = new Set(["광고", "제작지원", "협찬", "제품제공", "유료광고", "ad", "AD", "sponsored", "paidpartnership"]);
 
+// 광고·협찬 게시물(#광고 #제작지원 #제품제공 #협찬 …) — 고객사 요청으로 화면 전체에서 뺀다(2026-12-15)
+const AD_POST_TAG = /^(광고|ad|ads|sponsored|협찬|유료광고|유료광고포함|제작지원|제품제공|제품협찬|유료파트너십|paidpartnership)$/i;
+export const isAdPost = (p: LivePost) => p.hashtags.some((h) => AD_POST_TAG.test(h));
+
+// 키워드 그룹 — 스냅샷에 소재가 빠져 있어도 화면에는 유형·색상·디테일·소재·인기 키워드 순으로
+export const KEYWORD_GROUPS: [string, string][] = [
+  ["item", "유형"],
+  ["color", "색상"],
+  ["detail", "디테일"],
+  ["material", "소재"],
+  ["topic", "인기 키워드"],
+];
+export const keywordGroupsOf = (fromData?: Record<string, string>): [string, string][] => {
+  const extra = Object.entries(fromData ?? {}).filter(([g]) => !KEYWORD_GROUPS.some(([k]) => k === g));
+  return [...KEYWORD_GROUPS.map(([g, l]): [string, string] => [g, fromData?.[g] ?? l]), ...extra];
+};
+
 const DAY = 24 * 60 * 60 * 1000;
 
 export type Window = { from: Date; to: Date; prevFrom: Date };
@@ -227,7 +244,6 @@ export const MENTION_CONTEXTS: [string, RegExp][] = [
   ["팝업·매장", /팝업|플래그십|스토어|매장|오픈/i],
   ["세일", /세일|할인|블프|블랙\s?프라이데이|쿠폰|\bsale\b/i],
   ["스타일링", /코디|스타일링|착용|룩북|lookbook/i],
-  ["광고·협찬", /광고|협찬|제작지원|제품제공|유료/i],
 ];
 export type OcrProduct = {
   image?: string;

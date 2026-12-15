@@ -27,6 +27,8 @@ import {
   keywordRows,
   type LivePost,
   keywordPick,
+  keywordGroupsOf,
+  isAdPost,
   prevRanks,
   makeWindow,
   mentionRows,
@@ -60,7 +62,9 @@ export default function ContentMonitoringPage() {
 }
 
 // ── 실데이터 화면 ──
-function LiveContentMonitoring({ data }: { data: LiveOverview }) {
+function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
+  // 광고·협찬 표기(#광고 #제작지원 #제품제공 …) 게시물은 화면 어디에서도 세거나 보여 주지 않는다
+  const data = useMemo(() => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p)) }), [raw]);
   // 30일: 직전 30일과 비교 / 60일: 수집한 전체(60일) — 그 이전 기록이 없어 비교는 하지 않는다
   const [period, setPeriod] = useState<"30" | "60">("30");
   const compare = period === "30";
@@ -193,18 +197,14 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
         <div className="flex flex-col min-w-0 gap-5">
           <KpiRow items={kpis} />
           <LiveKeywordCard
-            groups={Object.entries(
-              data.keywordGroups ?? {
-                item: "유형",
-                color: "색상",
-                detail: "디테일",
-              },
-            ).map(([g, label]) => ({
+            groups={keywordGroupsOf(data.keywordGroups).map(([g, label]) => ({
+              key: g,
               label,
               rows: keywordRows(cur, prev, g),
               prevRank: prevRanks(prev, keywordPick(g)),
             }))}
             compare={compare}
+            magIndex={magIndex}
           />
           <LiveMentionRanking
             rows={mentions}

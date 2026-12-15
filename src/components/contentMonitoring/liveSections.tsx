@@ -86,18 +86,23 @@ export function LiveMagazineFilter({
 // ── 키워드(그룹별 상위 N) ──
 const KEYWORD_TOP = 10;
 const pct = (r: CountRow) => Math.round((r.count / r.prev - 1) * 100);
+const magCount = (r: CountRow) => Object.keys(r.byMag).length;
 
 // 기본은 많이 언급된 순 + 직전 30일 순위 대비 ▲▼, '급상승' 탭은 증가율 순(남는 칸은 언급 순)
+// 줄마다 언급 게시물 수·언급한 매거진 수를 늘 보여 주고, 키워드를 누르면 아래에 언급 게시물이 펼쳐진다
 export function LiveKeywordCard({
   groups,
   compare = true,
+  magIndex,
 }: {
-  groups: { label: string; hint?: string; rows: CountRow[]; prevRank: Map<string, number>; prefix?: string }[];
+  groups: { key: string; label: string; hint?: string; rows: CountRow[]; prevRank: Map<string, number>; prefix?: string }[];
   /** false: 비교할 직전 기간 데이터가 없음(60일 보기) — 언급 순만, ▲▼·급상승 없이 */
   compare?: boolean;
+  magIndex: Record<string, number>;
 }) {
   const [modeRaw, setMode] = useState<"top" | "rising">("top");
   const mode = compare ? modeRaw : "top";
+  const [picked, setPicked] = useState<{ group: string; name: string } | null>(null);
   const tab = (m: "top" | "rising", label: string) => (
     <button
       type="button"
@@ -108,15 +113,17 @@ export function LiveKeywordCard({
       {label}
     </button>
   );
+  const pickedGroup = picked && groups.find((g) => g.key === picked.group);
+  const pickedRow = pickedGroup?.rows.find((r) => r.name === picked?.name);
   return (
     <Card
       title="자주 언급되는 키워드"
       desc={
-        !compare
+        (!compare
           ? "최근 60일 언급 순"
           : mode === "top"
           ? "최근 30일 언급 순"
-          : "직전 30일보다 많이 늘어난 순"
+          : "직전 30일보다 많이 늘어난 순") + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -127,8 +134,8 @@ export function LiveKeywordCard({
         )
       }
     >
-      <div className="grid" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}>
-        {groups.map((g, gi) => {
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(196px,1fr))]">
+        {groups.map((g) => {
           const base = g.rows.filter((r) => !RISING_SKIP.has(r.name));
           // 직전 30일 순위 — 같은 목록(블랙·화이트 뺀) 안에서 직전 언급 수 순. 직전 기간에만 있던 키워드도 g.prevRank 로 반영
           const prevOrder = [...g.prevRank.entries()]
@@ -138,8 +145,8 @@ export function LiveKeywordCard({
           const prevPos = new Map(prevOrder.map((n, k) => [n, k + 1]));
           const rows = (mode === "top" ? base : risingRows(base, KEYWORD_TOP)).slice(0, KEYWORD_TOP);
           return (
-            <div key={g.label} className={`pb-2 min-w-0 ${gi < groups.length - 1 ? "border-r border-line-alt" : ""}`}>
-              <p className="px-5 pt-4 pb-2 typo-title-xs text-tx-strong">
+            <div key={g.key} className="pb-2 min-w-0 border-b border-r border-line-alt">
+              <p className="px-4 pt-4 pb-2 typo-title-xs text-tx-strong">
                 {g.label}
                 {g.hint && <span className="ml-1.5 font-normal typo-body-xs text-tx-assistive">{g.hint}</span>}
               </p>
@@ -148,18 +155,31 @@ export function LiveKeywordCard({
                 const before = prevPos.get(r.name) ?? 0;
                 const move = before === 0 ? 0 : before - (i + 1);
                 const fillRow = mode === "rising" && !isRising(r);
+                const active = picked?.group === g.key && picked.name === r.name;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={r.name}
-                    className={`grid ${compare ? "grid-cols-[18px_minmax(0,1fr)_44px]" : "grid-cols-[18px_minmax(0,1fr)]"} items-center gap-2 px-5 py-[7px] hover:bg-fill-hover ${
-                      fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""
-                    }`}
-                    title={compare ? `이번 30일 ${r.count}회 · 직전 30일 ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`}
+                    aria-pressed={active}
+                    onClick={() => setPicked(active ? null : { group: g.key, name: r.name })}
+                    className={`grid w-full text-left ${compare ? "grid-cols-[16px_minmax(0,1fr)_auto_30px]" : "grid-cols-[16px_minmax(0,1fr)_auto]"} items-center gap-1.5 px-4 py-[7px] ${
+                      active ? "bg-brand-subtle" : "hover:bg-fill-hover"
+                    } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
+                    title={
+                      `${g.prefix ?? ""}${r.name} · ` +
+                      (compare ? `이번 30일 ${r.count}회 · 직전 30일 ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
+                      ` · 매거진 ${magCount(r)}곳`
+                    }
                   >
                     <span className="tabular-nums typo-body-xs text-tx-assistive">{i + 1}</span>
-                    <span className="truncate typo-body-sm text-tx-strong">
+                    <span className={`truncate typo-body-sm ${active ? "font-semibold text-tx-strong" : "text-tx-strong"}`}>
                       {g.prefix}
                       {r.name}
+                    </span>
+                    <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">
+                      {mode === "rising" && !fillRow && <span className="text-tx-assistive">{r.prev}→</span>}
+                      {r.count}
+                      <span className="ml-1 text-tx-assistive">· {magCount(r)}곳</span>
                     </span>
                     {compare && (
                     <span className="text-right typo-body-xs tabular-nums">
@@ -182,13 +202,41 @@ export function LiveKeywordCard({
                       )}
                     </span>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
           );
         })}
       </div>
+      {pickedGroup && pickedRow && (
+        <div className="p-5 border-t border-line-alt bg-surface-base">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <p className="typo-title-xs text-tx-strong">
+              <span className="font-normal text-tx-alt">{pickedGroup.label}</span> {pickedGroup.prefix}
+              {pickedRow.name}
+              <span className="ml-2 font-normal typo-body-xs text-tx-assistive">
+                언급 게시물 {pickedRow.count}개 · 매거진 {magCount(pickedRow)}곳 · 최신순
+              </span>
+            </p>
+            <button
+              type="button"
+              aria-label="닫기"
+              onClick={() => setPicked(null)}
+              className="p-1 rounded-md text-tx-alt hover:bg-fill-hover"
+            >
+              <Icon icon="ph:x-bold" className="size-4" />
+            </button>
+          </div>
+          <PostGrid
+            key={`${pickedGroup.key}:${pickedRow.name}`}
+            posts={[...pickedRow.posts].sort((a, b) => b.postedAt.localeCompare(a.postedAt))}
+            magIndex={magIndex}
+            compact
+            rows={2}
+          />
+        </div>
+      )}
     </Card>
   );
 }
