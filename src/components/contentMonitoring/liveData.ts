@@ -121,13 +121,109 @@ export const keywordGroupsOf = (fromData?: Record<string, string>): [string, str
 
 const DAY = 24 * 60 * 60 * 1000;
 
-export type Window = { from: Date; to: Date; prevFrom: Date };
+/** 이번 기간 [from, to], 비교 기간 [prevFrom, prevTo) */
+export type Window = { from: Date; to: Date; prevFrom: Date; prevTo: Date };
 
 export function makeWindow(days: number, now = new Date()): Window {
   const to = now;
   const from = new Date(to.getTime() - days * DAY);
   const prevFrom = new Date(from.getTime() - days * DAY);
-  return { from, to, prevFrom };
+  return { from, to, prevFrom, prevTo: from };
+}
+
+// ── 기간: 최근 N일 · 월별 · 시즌(봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월) ──
+// 진행 중인 달·시즌은 직전 달·시즌의 '같은 기간'(시작일부터 같은 일수)과 비교한다
+export type Period = { kind: "days"; days: number } | { kind: "month"; key: string } | { kind: "season"; key: string };
+export type PeriodView = Window & {
+  label: string; // "12월 (15일까지)", "2026/27 겨울"
+  prevLabel: string; // "11월 같은 기간", "10월", "직전 30일"
+  range: string; // "2026.12.01 – 2026.12.15"
+  days: number;
+  compare: boolean; // 비교 기간에 수집 데이터가 있는지
+  startsLate: boolean; // 기간 시작이 수집 시작보다 앞섬(앞부분 데이터 없음)
+};
+
+const SEASONS = ["봄", "여름", "가을", "겨울"] as const;
+const SEASON_START = [3, 6, 9, 12]; // 시작 월
+// KST 자정 기준 날짜
+const kstDate = (y: number, m: number) => {
+  const yy = y + Math.floor((m - 1) / 12);
+  const mm = ((((m - 1) % 12) + 12) % 12) + 1;
+  return new Date(`${yy}-${String(mm).padStart(2, "0")}-01T00:00:00+09:00`);
+};
+const kstYM = (d: Date) => {
+  const k = new Date(d.getTime() + 9 * 3600 * 1000);
+  return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1 };
+};
+export const monthKey = (d: Date) => {
+  const { y, m } = kstYM(d);
+  return `${y}-${String(m).padStart(2, "0")}`;
+};
+// 시즌 키 "2026-3" = 2026년 겨울(2026.12~2027.02). 1·2월은 전년도 겨울
+export const seasonKey = (d: Date) => {
+  const { y, m } = kstYM(d);
+  const i = m >= 12 ? 3 : m >= 9 ? 2 : m >= 6 ? 1 : m >= 3 ? 0 : 3;
+  return `${m <= 2 ? y - 1 : y}-${i}`;
+};
+const seasonStart = (key: string) => {
+  const [y, i] = key.split("-").map(Number);
+  return kstDate(y, SEASON_START[i]);
+};
+export const seasonName = (key: string) => {
+  const [y, i] = key.split("-").map(Number);
+  return i === 3 ? `${y}/${String((y + 1) % 100).padStart(2, "0")} 겨울` : `${y} ${SEASONS[i]}`;
+};
+const monthName = (key: string) => `${Number(key.slice(5))}월`;
+
+// 데이터가 있는 달·시즌 목록(오래된 순) — 첫 게시물부터 오늘까지
+export function periodOptions(dataStart: Date, now = new Date()) {
+  const months: string[] = [];
+  for (let d = kstDate(kstYM(dataStart).y, kstYM(dataStart).m); d <= now; d = kstDate(kstYM(d).y, kstYM(d).m + 1)) months.push(monthKey(d));
+  const seasons = [...new Set(months.map((k) => seasonKey(kstDate(Number(k.slice(0, 4)), Number(k.slice(5))))))];
+  return { months, seasons };
+}
+
+export function periodView(p: Period, dataStart: Date | null, now = new Date()): PeriodView {
+  const fmt = (d: Date) => {
+    const k = new Date(d.getTime() + 9 * 3600 * 1000); // KST 날짜
+    return `${k.getUTCFullYear()}.${String(k.getUTCMonth() + 1).padStart(2, "0")}.${String(k.getUTCDate()).padStart(2, "0")}`;
+  };
+  let w: Window;
+  let label: string;
+  let prevLabel: string;
+  if (p.kind === "days") {
+    w = makeWindow(p.days, now);
+    label = `최근 ${p.days}일`;
+    prevLabel = `직전 ${p.days}일`;
+  } else {
+    const isMonth = p.kind === "month";
+    const from = isMonth ? kstDate(Number(p.key.slice(0, 4)), Number(p.key.slice(5))) : seasonStart(p.key);
+    const step = isMonth ? 1 : 3;
+    const { y, m } = kstYM(from);
+    const end = kstDate(y, m + step);
+    const prevFrom = kstDate(y, m - step);
+    const partial = now < end;
+    const to = partial ? now : new Date(end.getTime() - 1);
+    const prevTo = partial ? new Date(prevFrom.getTime() + (to.getTime() - from.getTime())) : from;
+    const prevName = isMonth ? monthName(monthKey(prevFrom)) : seasonName(seasonKey(prevFrom));
+    const name = isMonth ? monthName(p.key) : seasonName(p.key);
+    w = { from, to, prevFrom, prevTo };
+    label = partial ? `${name} (${kstYM(to).m}월 ${new Date(to.getTime() + 9 * 3600 * 1000).getUTCDate()}일까지)` : name;
+    prevLabel = partial ? `${prevName} 같은 기간` : prevName;
+  }
+  // 수집 시작일보다 앞선 기간은 수집 시작일부터 센다(예: 2026 가을 = 10.11~11.30)
+  const shown = dataStart && dataStart > w.from ? dataStart : w.from;
+  const days = Math.max(1, Math.round((w.to.getTime() - shown.getTime()) / DAY));
+  return {
+    ...w,
+    label,
+    prevLabel,
+    range: `${fmt(shown)} – ${fmt(w.to)}`,
+    startsLate: shown !== w.from,
+    days,
+    // 비교 기간이 수집 시작보다 앞이면(그 이전 기록이 없으면) 비교하지 않는다
+    compare: !!dataStart && dataStart.getTime() <= w.prevFrom.getTime() + DAY,
+  };
 }
 
 const ts = (p: LivePost) => new Date(p.postedAt + "+09:00").getTime();
@@ -139,10 +235,13 @@ export function splitPosts(posts: LivePost[], w: Window, on: Set<string>) {
     if (!on.has(p.mag)) continue;
     const t = ts(p);
     if (t >= w.from.getTime() && t <= w.to.getTime()) cur.push(p);
-    else if (t >= w.prevFrom.getTime() && t < w.from.getTime()) prev.push(p);
+    else if (t >= w.prevFrom.getTime() && t < w.prevTo.getTime()) prev.push(p);
   }
   return { cur, prev };
 }
+
+export const firstPostAt = (posts: LivePost[]) =>
+  posts.length ? new Date(Math.min(...posts.map(ts))) : null;
 
 export type CountRow = { name: string; count: number; prev: number; byMag: Record<string, number>; posts: LivePost[] };
 

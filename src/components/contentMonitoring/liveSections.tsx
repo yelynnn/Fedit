@@ -94,11 +94,16 @@ export function LiveKeywordCard({
   groups,
   compare = true,
   magIndex,
+  curLabel = "최근 30일",
+  prevLabel = "직전 30일",
 }: {
   groups: { key: string; label: string; hint?: string; rows: CountRow[]; prevRank: Map<string, number>; prefix?: string }[];
   /** false: 비교할 직전 기간 데이터가 없음(60일 보기) — 언급 순만, ▲▼·급상승 없이 */
   compare?: boolean;
   magIndex: Record<string, number>;
+  /** 이번 기간·비교 기간 이름 — "11월", "10월" / "최근 30일", "직전 30일" */
+  curLabel?: string;
+  prevLabel?: string;
 }) {
   const [modeRaw, setMode] = useState<"top" | "rising">("top");
   const mode = compare ? modeRaw : "top";
@@ -120,10 +125,10 @@ export function LiveKeywordCard({
       title="자주 언급되는 키워드"
       desc={
         (!compare
-          ? "최근 60일 언급 순"
+          ? `${curLabel} 언급 순`
           : mode === "top"
-          ? "최근 30일 언급 순"
-          : "직전 30일보다 많이 늘어난 순") + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
+          ? `${curLabel} 언급 순 · ▲▼는 ${prevLabel} 순위 대비`
+          : `${prevLabel}보다 많이 늘어난 순`) + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -167,7 +172,7 @@ export function LiveKeywordCard({
                     } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
                     title={
                       `${g.prefix ?? ""}${r.name} · ` +
-                      (compare ? `이번 30일 ${r.count}회 · 직전 30일 ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
+                      (compare ? `${curLabel} ${r.count}회 · ${prevLabel} ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
                       ` · 매거진 ${magCount(r)}곳`
                     }
                   >
@@ -341,8 +346,8 @@ function MagazineAvatars({ mags, magazines, magIndex, byMag }: {
 }
 
 // 직전 기간 대비 언급 수 변화 — ▲n / ▼n / NEW / –
-function ChangeArrow({ now, prev }: { now: number; prev: number }) {
-  const t = `직전 30일 ${prev}회`;
+function ChangeArrow({ now, prev, prevLabel }: { now: number; prev: number; prevLabel: string }) {
+  const t = `${prevLabel} ${prev}회`;
   if (prev === 0) return <span className="font-semibold typo-body-sm text-data-pink" title={t}>NEW</span>;
   const d = now - prev;
   if (d > 0) return <span className="tabular-nums typo-body-sm text-rising" title={t}>▲{d}</span>;
@@ -362,6 +367,7 @@ export function LiveMentionRanking({
   open,
   onToggle,
   compare = true,
+  prevLabel = "직전 30일",
 }: {
   rows: CountRow[];
   magIndex: Record<string, number>;
@@ -372,13 +378,17 @@ export function LiveMentionRanking({
   onToggle: (name: string) => void;
   /** false: 직전 기간 데이터 없음(60일 보기) — 변화 열 숨김 */
   compare?: boolean;
+  prevLabel?: string;
 }) {
   const cols = 4;
   // 상위 10개는 항상, 그 아래는 3회 이상 언급된 브랜드까지 (더 아래는 한두 게시물 운이라 순위 의미가 약함)
   // 표는 10줄 남짓 높이로 두고 안에서 세로 스크롤
   const shown = rows.filter((r, i) => i < TOP_DEFAULT || r.count >= MIN_MORE);
   return (
-    <Card title="브랜드 랭킹" desc="브랜드를 누르면 바로 아래에 언급한 게시물이 펼쳐져요.">
+    <Card
+      title="브랜드 랭킹"
+      desc={`브랜드를 누르면 바로 아래에 언급한 게시물이 펼쳐져요.${compare ? ` ▲▼는 ${prevLabel} 언급 수 대비예요.` : ""}`}
+    >
       <div className="overflow-auto max-h-[640px]">
         <table className="w-full border-collapse">
           <thead className="sticky top-0 z-10 bg-white">
@@ -451,7 +461,7 @@ export function LiveMentionRanking({
                       {/* 숫자는 가운데 기준 왼쪽 칸, 변화 화살표는 오른쪽 칸 — 숫자 자리가 흔들리지 않게 */}
                       <span className="inline-grid grid-cols-[40px_44px] items-center gap-3">
                         <span className="text-right tabular-nums">{r.count}</span>
-                        <span className="text-left">{compare && <ChangeArrow now={r.count} prev={r.prev} />}</span>
+                        <span className="text-left">{compare && <ChangeArrow now={r.count} prev={r.prev} prevLabel={prevLabel} />}</span>
                       </span>
                     </td>
                   </tr>
