@@ -29,6 +29,7 @@ import {
   keywordPick,
   keywordGroupsOf,
   isAdPost,
+  isFashionPost,
   prevRanks,
   periodView,
   periodOptions,
@@ -46,6 +47,7 @@ import {
   LiveMagazineFilter,
   LiveMentionRanking,
   LivePostFeed,
+  type OriginFilter,
 } from "@/components/contentMonitoring/liveSections";
 
 // 콘텐츠 모니터링 — 고객사 맞춤 메뉴(crbl.mify.im, lib/tenant.ts).
@@ -67,8 +69,15 @@ export default function ContentMonitoringPage() {
 
 // ── 실데이터 화면 ──
 function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
+  const origin = useMemo(() => raw.brandOrigin ?? {}, [raw]);
+  // 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등)은 기본으로 빼고 본다 — 토글로 다시 포함
+  const [fashionOnly, setFashionOnly] = useState(true);
   // 광고·협찬 표기(#광고 #제작지원 #제품제공 …) 게시물은 화면 어디에서도 세거나 보여 주지 않는다
-  const data = useMemo(() => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p)) }), [raw]);
+  const data = useMemo(
+    () => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p) && (!fashionOnly || isFashionPost(p, origin))) }),
+    [raw, fashionOnly, origin],
+  );
+  const [originFilter, setOriginFilter] = useState<OriginFilter>("all");
   // 기간: 최근 30·60일, 월별(키워드 월간 흐름), 시즌(봄·여름·가을·겨울 브랜드 랭킹)
   // 비교 기간에 수집 기록이 없으면(예: 60일, 첫 달) ▲▼·급상승 없이 언급 순만
   const dataStart = useMemo(() => firstPostAt(data.posts), [data]);
@@ -124,9 +133,14 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
     return compare ? r : { cur: r.cur, prev: [] as LivePost[] };
   }, [data, w, on, compare]);
   const accounts = useMemo(() => data.accounts ?? {}, [data]);
+  // 브랜드 아님(NOT)은 늘 빼고, 국적 필터를 고르면 그 국적만
+  const mentionsAll = useMemo(
+    () => mentionRows(cur, prev, magNames, accounts).filter((r) => origin[r.name] !== "NOT"),
+    [cur, prev, magNames, accounts, origin],
+  );
   const mentions = useMemo(
-    () => mentionRows(cur, prev, magNames, accounts),
-    [cur, prev, magNames, accounts],
+    () => (originFilter === "all" ? mentionsAll : mentionsAll.filter((r) => origin[r.name] === originFilter)),
+    [mentionsAll, originFilter, origin],
   );
   const handlesOf = useMemo(
     () => brandHandles(data.posts, accounts),
@@ -156,7 +170,7 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
     },
     {
       label: "언급 브랜드",
-      value: mentions.length,
+      value: mentionsAll.length,
       unit: "곳",
       note: !compare ? (
         `${pv.label} 동안 언급된 브랜드`
@@ -164,7 +178,7 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
         <>
           이 중{" "}
           <b className="text-tx-strong">
-            {mentions.filter((r) => r.prev === 0).length}곳
+            {mentionsAll.filter((r) => r.prev === 0).length}곳
           </b>{" "}
           신규 등장
         </>
@@ -184,6 +198,13 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          <label
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line-alt bg-white typo-body-sm text-tx-default cursor-pointer select-none"
+            title="연예·스포츠·시사 뉴스처럼 브랜드·패션 키워드·상품·가격이 하나도 없는 게시물을 뺍니다"
+          >
+            <input type="checkbox" className="accent-[var(--color-fill-primary)]" checked={fashionOnly} onChange={(e) => setFashionOnly(e.target.checked)} />
+            패션 게시물만
+          </label>
           {period.kind !== "days" && (
             <Segmented
               label={period.kind === "month" ? "월" : "시즌"}
@@ -254,6 +275,13 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
             }}
             compare={compare}
             prevLabel={pv.prevLabel}
+            origin={origin}
+            originFilter={originFilter}
+            onOriginFilter={(v) => {
+              setOriginFilter(v);
+              setOpen(null);
+              setPicked(null);
+            }}
           />
 
           <LiveBrandDetail

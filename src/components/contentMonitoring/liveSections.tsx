@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from "reac
 import { createPortal } from "react-dom";
 import { Icon } from "@iconify/react";
 import { Card } from "./sections";
-import { liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
+import { ORIGIN_LABEL, type BrandOrigin, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
 
 // 콘텐츠 모니터링 — 실데이터(인스타 매거진 수집분)용 화면 조각. 모양은 sections.tsx 의 예시 화면을 따른다.
 
@@ -355,6 +355,14 @@ function ChangeArrow({ now, prev, prevLabel }: { now: number; prev: number; prev
   return <span className="typo-body-sm text-tx-assistive" title={t}>–</span>;
 }
 
+export type OriginFilter = "all" | "KR" | "JP" | "ETC";
+const ORIGIN_TABS: [OriginFilter, string][] = [
+  ["all", "전체"],
+  ["KR", "국내"],
+  ["JP", "일본"],
+  ["ETC", "해외"],
+];
+
 const TOP_DEFAULT = 10;
 const MIN_MORE = 3;
 
@@ -368,6 +376,9 @@ export function LiveMentionRanking({
   onToggle,
   compare = true,
   prevLabel = "직전 30일",
+  origin = {},
+  originFilter = "all",
+  onOriginFilter,
 }: {
   rows: CountRow[];
   magIndex: Record<string, number>;
@@ -379,6 +390,10 @@ export function LiveMentionRanking({
   /** false: 직전 기간 데이터 없음(60일 보기) — 변화 열 숨김 */
   compare?: boolean;
   prevLabel?: string;
+  /** 브랜드 국적(국내·일본·해외) — 필터 버튼과 이름 옆 표시 */
+  origin?: Record<string, BrandOrigin>;
+  originFilter?: OriginFilter;
+  onOriginFilter?: (v: OriginFilter) => void;
 }) {
   const cols = 4;
   // 상위 10개는 항상, 그 아래는 3회 이상 언급된 브랜드까지 (더 아래는 한두 게시물 운이라 순위 의미가 약함)
@@ -388,6 +403,23 @@ export function LiveMentionRanking({
     <Card
       title="브랜드 랭킹"
       desc={`브랜드를 누르면 바로 아래에 언급한 게시물이 펼쳐져요.${compare ? ` ▲▼는 ${prevLabel} 언급 수 대비예요.` : ""}`}
+      right={
+        onOriginFilter && (
+          <div className="flex p-0.5 rounded-lg bg-fill-bg-strong" role="group" aria-label="브랜드 국적">
+            {ORIGIN_TABS.map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={originFilter === k}
+                onClick={() => onOriginFilter(k)}
+                className={`px-3 py-1 rounded-md typo-body-xs ${originFilter === k ? "bg-white text-tx-strong font-semibold shadow-sm" : "text-tx-alt"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )
+      }
     >
       <div className="overflow-auto max-h-[640px]">
         <table className="w-full border-collapse">
@@ -405,7 +437,7 @@ export function LiveMentionRanking({
             {rows.length === 0 && (
               <tr>
                 <td colSpan={cols} className="py-8 text-center typo-body-sm text-tx-assistive">
-                  이 기간 캡션에서 찾은 브랜드가 없어요.
+                  {originFilter === "all" ? "이 기간 캡션에서 찾은 브랜드가 없어요." : "이 기간 언급된 브랜드 중 해당 국적 브랜드가 없어요."}
                 </td>
               </tr>
             )}
@@ -434,7 +466,14 @@ export function LiveMentionRanking({
                         const en = hs[0] ? accounts[hs[0]]?.en : "";
                         return (
                           <>
-                            <p className="typo-title-xs text-tx-strong">{hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}</p>
+                            <p className="typo-title-xs text-tx-strong">
+                              {hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}
+                              {origin[r.name] && origin[r.name] !== "NOT" && (
+                                <span className="ml-1.5 px-1.5 py-px rounded bg-fill-bg-strong font-normal typo-label-sm text-tx-alt align-middle">
+                                  {ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">]}
+                                </span>
+                              )}
+                            </p>
                             <p className="typo-body-xs text-tx-assistive">
                               {en && <span className="mr-1.5">{en}</span>}
                               {hs.map((h) => (

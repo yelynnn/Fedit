@@ -43,7 +43,12 @@ export type LiveOverview = {
   magazines: LiveMagazine[];
   accounts?: Record<string, LiveAccount>;
   posts: LivePost[];
+  /** 브랜드 국적 — KR 국내, JP 일본, ETC 해외, NOT 브랜드 아님(랭킹 제외). 없으면 미분류 (서버 brand_origin.json) */
+  brandOrigin?: Record<string, BrandOrigin>;
 };
+
+export type BrandOrigin = "KR" | "JP" | "ETC" | "NOT";
+export const ORIGIN_LABEL: Record<Exclude<BrandOrigin, "NOT">, string> = { KR: "국내", JP: "일본", ETC: "해외" };
 
 // 이미지 주소 — 로컬 스냅샷이면 /cm-dev/images, 서버 데이터면 API 이미지 경로 + 서명 토큰
 let imageSource: { base: string; token: string | null } = { base: "/cm-dev/images/", token: null };
@@ -105,6 +110,17 @@ export const AD_TAGS = new Set(["광고", "제작지원", "협찬", "제품제�
 // 광고·협찬 게시물(#광고 #제작지원 #제품제공 #협찬 …) — 고객사 요청으로 화면 전체에서 뺀다(2026-12-15)
 const AD_POST_TAG = /^(광고|ad|ads|sponsored|협찬|유료광고|유료광고포함|제작지원|제품제공|제품협찬|유료파트너십|paidpartnership)$/i;
 export const isAdPost = (p: LivePost) => p.hashtags.some((h) => AD_POST_TAG.test(h));
+
+// 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등) — 브랜드·유형/소재/디테일 키워드·이미지 상품·가격이 하나도 없고
+// 캡션에 패션 단어도 없으면 무관으로 본다. 2026-12 스냅샷 기준 약 33%
+const FASHION_WORDS =
+  /코디|착장|착용|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|디자이너|신발|스니커즈|가방|주얼리|액세서리|향수|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|무신사|29cm|w컨셉|kream|outfit|ootd|fashion|runway|lookbook|styling/i;
+export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
+  if ((p.brands ?? []).some((b) => origin[b] !== "NOT")) return true;
+  if (p.ocrProducts?.length || p.prices?.length) return true;
+  if ((p.keywords ?? []).some(([g]) => g === "item" || g === "material" || g === "detail")) return true;
+  return FASHION_WORDS.test(`${p.caption ?? ""} ${p.hashtags.join(" ")}`);
+}
 
 // 키워드 그룹 — 스냅샷에 소재가 빠져 있어도 화면에는 유형·색상·디테일·소재·인기 키워드 순으로
 export const KEYWORD_GROUPS: [string, string][] = [
