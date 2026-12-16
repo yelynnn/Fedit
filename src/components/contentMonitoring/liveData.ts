@@ -427,3 +427,71 @@ export function brandProfile(name: string, posts: LivePost[]): BrandProfile {
     lastAt,
   };
 }
+
+// ── 매거진별 성향 — 매거진마다 주로 소개하는 브랜드·국적·상품 유형·가격대 ──
+// 가격은 캡션·이미지(OCR)에 원화 가격이 적힌 패션 게시물에서만(5천~500만 원). 기부금·상금 같은 숫자를 줄이려고 브랜드·상품·유형이 있는 게시물만 쓴다
+export const PRICE_MIN_N = 5; // 이보다 적으면 가격대를 말하지 않음
+export type MagazineProfile = {
+  mag: string;
+  posts: number;
+  brandPosts: number;
+  brands: [string, number][];
+  origins: Record<Exclude<BrandOrigin, "NOT">, number>;
+  items: [string, number][];
+  prices: number[]; // 오름차순
+};
+const quantile = (xs: number[], q: number) => {
+  if (!xs.length) return 0;
+  const i = (xs.length - 1) * q;
+  const lo = Math.floor(i);
+  return xs[lo] + (xs[Math.min(lo + 1, xs.length - 1)] - xs[lo]) * (i - lo);
+};
+export const priceStats = (xs: number[]) => ({ median: quantile(xs, 0.5), p25: quantile(xs, 0.25), p75: quantile(xs, 0.75) });
+
+export function magazineProfiles(
+  posts: LivePost[],
+  magNames: Set<string>,
+  accounts: Record<string, LiveAccount>,
+  origin: Record<string, BrandOrigin>,
+): MagazineProfile[] {
+  const byMag = new Map<string, LivePost[]>();
+  for (const p of posts) byMag.set(p.mag, [...(byMag.get(p.mag) ?? []), p]);
+  return [...byMag.entries()]
+    .map(([mag, ps]) => {
+      const brands = new Map<string, number>();
+      const items = new Map<string, number>();
+      const origins = { KR: 0, JP: 0, ETC: 0 };
+      const prices: number[] = [];
+      let brandPosts = 0;
+      for (const p of ps) {
+        const bs = [...new Set(p.brands ?? p.mentions.filter((m) => !magNames.has(m)).map((m) => brandKey(m, accounts)))].filter(
+          (b) => origin[b] !== "NOT",
+        );
+        if (bs.length) brandPosts += 1;
+        for (const b of bs) {
+          bump(brands, b);
+          const o = origin[b];
+          if (o && o !== "NOT") origins[o] += 1;
+        }
+        const its = new Set([
+          ...(p.keywords ?? []).filter(([g]) => g === "item").map(([, n]) => n),
+          ...(p.ocrProducts ?? []).flatMap((o) => (o.keywords ?? []).filter(([g]) => g === "item").map(([, n]) => n)),
+        ]);
+        for (const it of its) bump(items, it);
+        if (bs.length || its.size || p.ocrProducts?.length)
+          for (const x of [...(p.prices ?? []), ...(p.ocrProducts ?? []).map((o) => o.price_krw ?? 0)])
+            if (x >= 5000 && x <= 5_000_000) prices.push(x);
+      }
+      return {
+        mag,
+        posts: ps.length,
+        brandPosts,
+        // 한 번 나온 브랜드는 그 매거진의 '주로 소개하는' 브랜드라 보기 어려워 2회 이상만
+        brands: ranked(brands, 2, 4),
+        origins,
+        items: ranked(items, 2, 3),
+        prices: prices.sort((a, b) => a - b),
+      };
+    })
+    .sort((a, b) => b.posts - a.posts);
+}

@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from "reac
 import { createPortal } from "react-dom";
 import { Icon } from "@iconify/react";
 import { Card } from "./sections";
-import { ORIGIN_LABEL, type BrandOrigin, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
+import { ORIGIN_LABEL, type BrandOrigin, type MagazineProfile, PRICE_MIN_N, priceStats, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
 
 // 콘텐츠 모니터링 — 실데이터(인스타 매거진 수집분)용 화면 조각. 모양은 sections.tsx 의 예시 화면을 따른다.
 
@@ -849,6 +849,162 @@ export function LivePostFeed({ posts, magIndex }: { posts: LivePost[]; magIndex:
         ) : (
           <p className="py-8 typo-body-sm text-tx-assistive">선택한 매거진의 게시물이 없어요.</p>
         )}
+      </div>
+    </Card>
+  );
+}
+
+// ── 매거진별 성향 — 협력사 마케팅 채널 고를 때 보는 표 ──
+const ORIGIN_COLOR: Record<Exclude<BrandOrigin, "NOT">, string> = {
+  KR: "var(--color-data-blue-default)",
+  JP: "var(--color-data-orange-default)",
+  ETC: "var(--color-data-violet-default)",
+};
+const won = (x: number) => (x >= 10000 ? `${Math.round(x / 1000) / 10}만` : `${Math.round(x / 1000)}천`);
+
+export function LiveMagazineProfiles({
+  rows,
+  magazines,
+  onPick,
+}: {
+  rows: MagazineProfile[];
+  magazines: Record<string, LiveMagazine>;
+  /** 매거진 이름을 누르면 왼쪽 필터를 그 매거진만으로 */
+  onPick?: (mag: string) => void;
+}) {
+  const chip = "inline-flex items-center px-2 py-0.5 rounded-md bg-fill-bg-strong typo-body-xs text-tx-default";
+  return (
+    <Card
+      title="매거진별 성향"
+      desc={`매거진마다 자주 소개하는 브랜드·상품 유형·가격대예요. 브랜드·유형은 2회 이상 나온 것만, 가격대는 캡션·이미지에 가격이 적힌 게시물이 ${PRICE_MIN_N}건 이상일 때만 보여 줘요.`}
+      right={
+        <div className="flex items-center gap-3 typo-body-xs text-tx-alt">
+          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => (
+            <span key={k} className="flex items-center gap-1">
+              <span className="rounded-sm size-2.5" style={{ background: ORIGIN_COLOR[k] }} />
+              {ORIGIN_LABEL[k]}
+            </span>
+          ))}
+        </div>
+      }
+    >
+      <div className="overflow-auto max-h-[640px]">
+        <table className="w-full border-collapse">
+          <thead className="sticky top-0 z-10 bg-white">
+            <tr>
+              <th className={`${TH} pl-5`}>매거진</th>
+              <th className={TH.replace("text-left", "text-right")}>게시물</th>
+              <th className={TH}>주요 브랜드</th>
+              <th className={TH}>브랜드 국적</th>
+              <th className={TH}>주요 유형</th>
+              <th className={`${TH} pr-5`}>가격대</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={6} className="py-8 text-center typo-body-sm text-tx-assistive">
+                  이 기간 게시물이 없어요.
+                </td>
+              </tr>
+            )}
+            {rows.map((r) => {
+              const m = magazines[r.mag];
+              const oTotal = r.origins.KR + r.origins.JP + r.origins.ETC;
+              const ps = r.prices.length >= PRICE_MIN_N ? priceStats(r.prices) : null;
+              return (
+                <tr key={r.mag} className="hover:bg-fill-hover">
+                  <td className={`${TD} pl-5`}>
+                    <button
+                      type="button"
+                      onClick={() => onPick?.(r.mag)}
+                      title="이 매거진만 보기"
+                      className="flex items-center gap-2 text-left"
+                    >
+                      {m?.picture && <MagLogo src={liveImg(m.picture)} alt={m.displayName || r.mag} overlap={false} small />}
+                      <span>
+                        <span className="block typo-title-xs text-tx-strong">{m?.displayName || handle(r.mag)}</span>
+                        {m?.followers ? (
+                          <span className="block typo-body-xs text-tx-assistive">팔로워 {m.followers.toLocaleString("ko-KR")}</span>
+                        ) : null}
+                      </span>
+                    </button>
+                  </td>
+                  <td className={`${TD} text-right tabular-nums`}>
+                    {r.posts}
+                    <span className="block typo-body-xs text-tx-assistive">브랜드 {r.brandPosts}</span>
+                  </td>
+                  <td className={`${TD} whitespace-normal`}>
+                    <div className="flex flex-wrap gap-1 max-w-[260px]">
+                      {r.brands.length ? (
+                        r.brands.map(([b, n]) => (
+                          <span key={b} className={chip}>
+                            {b}
+                            <span className="ml-1 tabular-nums text-tx-assistive">{n}</span>
+                          </span>
+                        ))
+                      ) : (
+                        <span className="typo-body-xs text-tx-assistive">반복 소개 브랜드 없음</span>
+                      )}
+                    </div>
+                  </td>
+                  <td className={TD}>
+                    {oTotal ? (
+                      <div
+                        className="w-[120px]"
+                        title={(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[])
+                          .map((k) => `${ORIGIN_LABEL[k]} ${Math.round((r.origins[k] / oTotal) * 100)}%`)
+                          .join(" · ")}
+                      >
+                        <div className="flex h-2 overflow-hidden rounded-full bg-fill-bg-strong">
+                          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) =>
+                            r.origins[k] ? (
+                              <span key={k} style={{ width: `${(r.origins[k] / oTotal) * 100}%`, background: ORIGIN_COLOR[k] }} />
+                            ) : null,
+                          )}
+                        </div>
+                        <p className="mt-1 tabular-nums typo-body-xs text-tx-alt">
+                          국내 {Math.round((r.origins.KR / oTotal) * 100)}%
+                          <span className="text-tx-assistive"> · 언급 {oTotal}</span>
+                        </p>
+                      </div>
+                    ) : (
+                      <span className="typo-body-xs text-tx-assistive">–</span>
+                    )}
+                  </td>
+                  <td className={`${TD} whitespace-normal`}>
+                    <div className="flex flex-wrap gap-1 max-w-[200px]">
+                      {r.items.length ? (
+                        r.items.map(([it, n]) => (
+                          <span key={it} className={chip}>
+                            {it}
+                            <span className="ml-1 tabular-nums text-tx-assistive">{n}</span>
+                          </span>
+                        ))
+                      ) : (
+                        <span className="typo-body-xs text-tx-assistive">–</span>
+                      )}
+                    </div>
+                  </td>
+                  <td className={`${TD} pr-5 tabular-nums`}>
+                    {ps ? (
+                      <>
+                        <span className="typo-title-xs text-tx-strong">{won(ps.p25)}~{won(ps.p75)}원</span>
+                        <span className="block typo-body-xs text-tx-assistive">
+                          중간 {won(ps.median)}원 · {r.prices.length}건
+                        </span>
+                      </>
+                    ) : (
+                      <span className="typo-body-xs text-tx-assistive">
+                        가격 표기 적음{r.prices.length ? ` (${r.prices.length}건)` : ""}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </Card>
   );

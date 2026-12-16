@@ -37,6 +37,7 @@ import {
   seasonName,
   type Period,
   mentionRows,
+  magazineProfiles,
   brandHandles,
   splitPosts,
   useLiveOverview,
@@ -46,6 +47,7 @@ import {
   LiveKeywordCard,
   LiveMagazineFilter,
   LiveMentionRanking,
+  LiveMagazineProfiles,
   LivePostFeed,
   type OriginFilter,
 } from "@/components/contentMonitoring/liveSections";
@@ -141,6 +143,11 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
   const mentions = useMemo(
     () => (originFilter === "all" ? mentionsAll : mentionsAll.filter((r) => origin[r.name] === originFilter)),
     [mentionsAll, originFilter, origin],
+  );
+  // 매거진별 성향 — 국적 필터와 상관없이 그 매거진의 전체 브랜드로
+  const magProfiles = useMemo(
+    () => magazineProfiles(cur, magNames, accounts, origin),
+    [cur, magNames, accounts, origin],
   );
   const handlesOf = useMemo(
     () => brandHandles(data.posts, accounts),
@@ -288,6 +295,12 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
             row={mentions.find((r) => r.name === picked) ?? mentions[0]}
             accounts={accounts}
             handles={handlesOf.get(picked ?? mentions[0]?.name ?? "") ?? []}
+          />
+
+          <LiveMagazineProfiles
+            rows={magProfiles}
+            magazines={magByName}
+            onPick={(u) => setOn(new Set([u]))}
           />
 
           <LivePostFeed posts={cur} magIndex={magIndex} />
