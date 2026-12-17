@@ -425,14 +425,14 @@ export function LiveMentionRanking({
       }
     >
       <div className="overflow-auto max-h-[640px]">
-        <table className="w-full border-collapse">
+        {/* 순위(#) 열만 좁게, 브랜드·국가·언급 매거진·언급 게시물은 같은 너비 */}
+        <table className="w-full border-collapse table-fixed">
           <thead className="sticky top-0 z-10 bg-white">
             <tr>
-              <th className={`${TH} pl-5`}>#</th>
+              <th className={`${TH} pl-5 w-16`}>#</th>
               <th className={TH}>브랜드</th>
               <th className={TH}>국가</th>
-              {/* 남는 폭은 언급 매거진 열이 가져간다 — 브랜드·국가 열이 붙어 보이게 */}
-              <th className={`${TH} w-full`}>언급 매거진</th>
+              <th className={TH}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
               <th className={`${TH.replace("text-left", "text-center")} pr-5`}>언급 게시물</th>
 
@@ -465,7 +465,7 @@ export function LiveMentionRanking({
                       />
                       {i + 1}
                     </td>
-                    <td className={`${TD} whitespace-nowrap pr-10`}>
+                    <td className={TD}>
                       {(() => {
                         const hs = handlesOf.get(r.name) ?? [];
                         const en = hs[0] ? accounts[hs[0]]?.en : "";
