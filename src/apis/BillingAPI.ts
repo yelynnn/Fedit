@@ -93,6 +93,21 @@ const PostChangePlan = async (plan: PlanType): Promise<Subscription> => {
   }
 };
 
+// 등록된 결제 카드 교체. 결제 실패(past_due) 상태면 서버가 새 카드로 밀린
+// 결제를 바로 시도한다 — 성공하면 status가 "active", 실패하면 "past_due" 그대로
+// 내려온다(카드 교체 자체는 성공).
+const PostReplaceBillingKey = async (payload: {
+  authKey: string;
+  customerKey: string;
+}): Promise<Subscription> => {
+  try {
+    const res = await axiosInstance.post("/billing/billing-key", payload);
+    return res.data;
+  } catch (error: any) {
+    return handleError(error, "카드 변경에 실패했습니다.");
+  }
+};
+
 const PostCancelSubscription = async (): Promise<Subscription> => {
   try {
     const res = await axiosInstance.post("/billing/cancel");
@@ -117,6 +132,7 @@ export {
   GetSubscription,
   PostConfirmBilling,
   PostChangePlan,
+  PostReplaceBillingKey,
   PostCancelSubscription,
   PostStartTrial,
 };
