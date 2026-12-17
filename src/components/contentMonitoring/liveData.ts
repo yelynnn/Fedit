@@ -1,7 +1,7 @@
 // 콘텐츠 모니터링 실데이터(인스타 매거진 수집분).
 // 서버: GET /content-monitoring/overview (관리자·crbl 계정) — 수집기 스냅샷 JSON, 응답 헤더 X-Image-Token 으로 이미지 서명 토큰.
 // 로컬 개발: scripts/sync-cm-dev.sh 로 받아 둔 public/cm-dev 가 있으면 그걸 먼저 쓴다(없으면 서버 API).
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { axiosInstance } from "@/apis/AxiosInstance";
 
 export type LiveMagazine = {
@@ -35,6 +35,8 @@ export type LivePost = {
   prices?: number[];
   images: string[]; // 이미지 루트 기준 상대경로
   keywords?: [string, string][]; // [group, name] — 캡션에서 찾은 유형·색상·디테일 (서버 keywords.json 사전)
+  /** 패션 글 여부 — 사람이 확인한 값(서버 post_labels.json) 또는 분류기가 아니라고 본 false(fashion_clf.py). 있으면 아래 규칙보다 우선 */
+  fashion?: boolean;
 };
 
 export type LiveOverview = {
@@ -120,16 +122,39 @@ export const FASHION_ONLY_MAGAZINES = new Set(["snitch.archive", "closet_hang_ou
 //  · 브랜드는 KR·JP·ETC 로 분류된 것만 — 계정 태그에서 잡힌 이름('타이거즈', 연예인·카페 계정)은 근거가 못 된다
 //  · 가격만으로는 남기지 않는다 — 기부금·환율·티켓값이 가격으로 잡힌다
 //  · 뉴스에도 흔한 단어(착용·디자이너·향수·무신사·29CM·KREAM)는 근거로 쓰지 않는다 — '앞치마를 착용', 'G마켓과 무신사'
-// 2026-12 스냅샷: 광고 제외 3,020개 중 1,671개가 남는다
+// 2026-12 스냅샷: 규칙만으로는 광고 제외 3,020개 중 1,513개 — 이 1,513개는 12/17 사람이 확인해 1,216개만 남김(post_labels.json)(12/17 연예·스포츠·여행 글 규칙 추가 전 1,671개)
 const FASHION_WORDS =
   /코디|착장|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|신발|스니커즈|가방|주얼리|액세서리|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|outfit|ootd|fashion|runway|lookbook|styling/i;
 const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
+// 연예·스포츠·여행·맛집 글 — 옷 단어('드레스를 입은', '코트 위')만으로는 남기지 않는다(12/17 피드백).
+// 이런 글은 강한 근거(분류된 패션 브랜드 / 이미지 속 상품 / 코디·착장·패션 같은 단어 / 패션 키워드 3개 이상)가 있어야 남는다.
+// 패션 전문 매거진에도 적용한다('삿포로 가기 전에 참고하세요').
+const OFF_TOPIC =
+  /티저|드라마|영화|예능|가요|시상식|콘서트|컴백|앨범|뮤직비디오|팬미팅|출연|캐스팅|방송|시사회|감독|배우|선수|경기|우승|상금|대회|토너먼트|결혼|웨딩|공식 인스타그램|변신|여행|가기 전|맛집|카페|호텔|숙소|관광/;
+const STRONG_FASHION_WORDS = /코디|착장|스타일링|룩북|패션|옷차림|컬렉션|런웨이|outfit|ootd|fashion|lookbook|styling/i;
+// 제목(앞 100자)이 술집·디저트·서점·헤어·가구 글이면 더 엄격하게 — 샤넬 '컬렉션'이 지나가듯 나오거나
+// 헤어 '스타일링'이 나와도 남기지 않는다('서울 느좋 맛좋 술집', '박소담의 책방', '앞머리/깐머', '미스치프 휠 체어').
+// 남기는 근거: 이미지 속 상품 / 패션 키워드 2개 이상 / 옷 단어 2개 이상 / 편집샵·쇼룸 / 코디·착장·룩 / 분류 브랜드 + 유형 키워드
+const NON_FASHION_TITLE = /술집|이자카야|와인바|요리주점|맛집|카페|디저트|서점|책방|앞머리|헤어스타일|덮머|깐머|의자|체어|가구/;
+const SHOP_WORDS = /편집샵|빈티지샵|셀렉트샵|쇼룸|옷가게|플래그십/;
+const OUTFIT_WORDS = /코디|착장|룩북|패션|옷차림|런웨이|outfit|ootd|fashion|lookbook|[가-힣]{1,3}룩(?![가-힣])/i;
+const FASHION_WORDS_ALL = new RegExp(FASHION_WORDS.source, "gi");
 export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
+  // 제목·첫 이미지로 직접 확인한 게시물은 그 판단을 따른다(12/17). 아래 규칙은 아직 확인 전인 새 게시물용
+  if (typeof p.fashion === "boolean") return p.fashion;
+  const text = `${p.caption ?? ""} ${p.hashtags.join(" ")}`;
+  const hasBrand = (p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]));
+  const hasOcr = !!p.ocrProducts?.length;
+  const kwCount = new Set((p.keywords ?? []).filter(([g]) => g === "item" || g === "material" || g === "detail").map(([, k]) => k)).size;
+  if (NON_FASHION_TITLE.test((p.caption ?? "").slice(0, 100))) {
+    const wordCount = new Set(text.match(FASHION_WORDS_ALL) ?? []).size;
+    const hasItem = (p.keywords ?? []).some(([g]) => g === "item");
+    if (!(hasOcr || kwCount >= 2 || wordCount >= 2 || SHOP_WORDS.test(text) || OUTFIT_WORDS.test(text) || (hasBrand && hasItem))) return false;
+  }
+  if (OFF_TOPIC.test(text) && !(hasBrand || hasOcr || STRONG_FASHION_WORDS.test(text) || kwCount >= 3)) return false;
   if (FASHION_ONLY_MAGAZINES.has(p.mag)) return true;
-  if ((p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]))) return true;
-  if (p.ocrProducts?.length) return true;
-  if ((p.keywords ?? []).some(([g]) => g === "item" || g === "material" || g === "detail")) return true;
-  return FASHION_WORDS.test(`${p.caption ?? ""} ${p.hashtags.join(" ")}`);
+  if (hasBrand || hasOcr || kwCount > 0) return true;
+  return FASHION_WORDS.test(text);
 }
 
 // 키워드 그룹 — 스냅샷에 소재가 빠져 있어도 화면에는 유형·색상·디테일·소재·인기 키워드 순으로
@@ -507,4 +532,72 @@ export function magazineProfiles(
       };
     })
     .sort((a, b) => b.posts - a.posts);
+}
+
+// ── 게시물 👍/👎 — "패션 글로 도움이 되나요?" (12/17). 서버 content_monitoring.post_feedback 에 저장하고,
+// 수집기 export 가 읽어 패션 글 판정·분류기 학습에 쓴다. 👎 게시물은 다음 데이터 갱신 때 화면에서 빠진다.
+// 서버를 못 쓰는 로컬 미리보기에서는 브라우저(localStorage)에만 둔다.
+export type PostFeedback = "like" | "dislike";
+const FEEDBACK_KEY = "cm-post-feedback";
+let feedbackStore: Record<string, PostFeedback> = {};
+let feedbackLoaded = false;
+const feedbackListeners = new Set<() => void>();
+const emitFeedback = () => feedbackListeners.forEach((f) => f());
+const saveLocalFeedback = () => {
+  try {
+    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackStore));
+  } catch {
+    /* 저장 못 해도 화면은 그대로 */
+  }
+};
+async function loadFeedback() {
+  if (feedbackLoaded) return;
+  feedbackLoaded = true;
+  try {
+    feedbackStore = JSON.parse(localStorage.getItem(FEEDBACK_KEY) ?? "{}") as Record<string, PostFeedback>;
+  } catch {
+    feedbackStore = {};
+  }
+  if (imageSource.token !== null) {
+    try {
+      const res = await axiosInstance.get<Record<string, PostFeedback>>("/content-monitoring/feedback");
+      feedbackStore = res.data ?? {};
+      saveLocalFeedback();
+    } catch {
+      /* 서버 실패 시 브라우저 값 유지 */
+    }
+  }
+  emitFeedback();
+}
+
+export function usePostFeedback(): [Record<string, PostFeedback>, (postId: string, value: PostFeedback | null) => void] {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const f = () => setTick((n) => n + 1);
+    feedbackListeners.add(f);
+    void loadFeedback();
+    return () => {
+      feedbackListeners.delete(f);
+    };
+  }, []);
+  const set = useCallback((postId: string, value: PostFeedback | null) => {
+    const prev = feedbackStore[postId];
+    const next = { ...feedbackStore };
+    if (value) next[postId] = value;
+    else delete next[postId];
+    feedbackStore = next;
+    saveLocalFeedback();
+    emitFeedback();
+    if (imageSource.token === null) return; // 로컬 미리보기
+    axiosInstance.put(`/content-monitoring/posts/${encodeURIComponent(postId)}/feedback`, { value }).catch(() => {
+      // 실패하면 되돌린다
+      const back = { ...feedbackStore };
+      if (prev) back[postId] = prev;
+      else delete back[postId];
+      feedbackStore = back;
+      saveLocalFeedback();
+      emitFeedback();
+    });
+  }, []);
+  return [feedbackStore, set];
 }
