@@ -431,7 +431,8 @@ export function LiveMentionRanking({
               <th className={`${TH} pl-5`}>#</th>
               <th className={TH}>브랜드</th>
               <th className={TH}>국가</th>
-              <th className={TH}>언급 매거진</th>
+              {/* 남는 폭은 언급 매거진 열이 가져간다 — 브랜드·국가 열이 붙어 보이게 */}
+              <th className={`${TH} w-full`}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
               <th className={`${TH.replace("text-left", "text-center")} pr-5`}>언급 게시물</th>
 
@@ -464,7 +465,7 @@ export function LiveMentionRanking({
                       />
                       {i + 1}
                     </td>
-                    <td className={TD}>
+                    <td className={`${TD} whitespace-nowrap pr-10`}>
                       {(() => {
                         const hs = handlesOf.get(r.name) ?? [];
                         const en = hs[0] ? accounts[hs[0]]?.en : "";
