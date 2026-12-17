@@ -92,7 +92,8 @@ const pct = (r: CountRow) => Math.round((r.count / r.prev - 1) * 100);
 const magCount = (r: CountRow) => Object.keys(r.byMag).length;
 
 // 기본은 많이 언급된 순 + 직전 30일 순위 대비 ▲▼, '급상승' 탭은 증가율 순(남는 칸은 언급 순)
-// 줄마다 언급 게시물 수·언급한 매거진 수를 늘 보여 주고, 키워드를 누르면 아래에 언급 게시물이 펼쳐진다
+// 줄에는 순위·키워드·순위 변화만 둔다(5칸이라 숫자까지 넣으면 꽉 낌, 12/17). 언급 게시물 수·매거진 수는
+// 키워드를 누르면 펼쳐지는 게시물 위에 크게 보여 준다(마우스를 올리면 설명에도 나옴)
 export function LiveKeywordCard({
   groups,
   compare = true,
@@ -131,7 +132,7 @@ export function LiveKeywordCard({
           ? `${curLabel} 언급 순`
           : mode === "top"
           ? `${curLabel} 언급 순 · ▲▼는 ${prevLabel} 순위 대비`
-          : `${prevLabel}보다 많이 늘어난 순`) + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
+          : `${prevLabel}보다 많이 늘어난 순`) + " · 키워드를 누르면 언급 게시물 수와 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -170,7 +171,7 @@ export function LiveKeywordCard({
                     key={r.name}
                     aria-pressed={active}
                     onClick={() => setPicked(active ? null : { group: g.key, name: r.name })}
-                    className={`grid w-full text-left ${compare ? "grid-cols-[16px_minmax(0,1fr)_auto_30px]" : "grid-cols-[16px_minmax(0,1fr)_auto]"} items-center gap-1.5 px-4 py-[7px] ${
+                    className={`grid w-full text-left grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-1.5 px-4 py-[7px] ${
                       active ? "bg-brand-subtle" : "hover:bg-fill-hover"
                     } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
                     title={
@@ -184,11 +185,8 @@ export function LiveKeywordCard({
                       {g.prefix}
                       {r.name}
                     </span>
-                    <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">
-                      {mode === "rising" && !fillRow && <span className="text-tx-assistive">{r.prev}→</span>}
-                      {r.count}
-                      <span className="ml-1 text-tx-assistive">· {magCount(r)}곳</span>
-                    </span>
+                    {/* 비교 기간이 없을 때만 숫자(언급 게시물 수)를 둔다 — 순위 변화가 없어 빈 칸이 되므로 */}
+                    {!compare && <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">{r.count}</span>}
                     {compare && (
                     <span className="text-right typo-body-xs tabular-nums">
                       {mode === "top" ? (
@@ -219,14 +217,26 @@ export function LiveKeywordCard({
       </div>
       {pickedGroup && pickedRow && (
         <div className="p-5 border-t border-line-alt bg-surface-base">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <p className="typo-title-xs text-tx-strong">
-              <span className="font-normal text-tx-alt">{pickedGroup.label}</span> {pickedGroup.prefix}
-              {pickedRow.name}
-              <span className="ml-2 font-normal typo-body-xs text-tx-assistive">
-                언급 게시물 {pickedRow.count}개 · 매거진 {magCount(pickedRow)}곳 · 최신순
-              </span>
-            </p>
+          <div className="flex items-start justify-between gap-3 mb-4">
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
+              <p className="typo-title-sm text-tx-strong">
+                <span className="mr-1.5 font-normal typo-body-sm text-tx-alt">{pickedGroup.label}</span>
+                {pickedGroup.prefix}
+                {pickedRow.name}
+              </p>
+              {/* 언급 게시물·매거진 수 — 키워드 줄에서 뺀 숫자를 여기서 크게 */}
+              {[
+                ["언급 게시물", `${pickedRow.count.toLocaleString("ko-KR")}개`],
+                ["언급 매거진", `${magCount(pickedRow)}곳`],
+                ...(compare ? [[`${prevLabel}`, `${pickedRow.prev.toLocaleString("ko-KR")}개`]] : []),
+              ].map(([l, v]) => (
+                <div key={l} className="typo-body-xs text-tx-alt">
+                  {l}
+                  <b className="block tabular-nums typo-title-sm text-tx-strong">{v}</b>
+                </div>
+              ))}
+              <span className="pb-0.5 typo-body-xs text-tx-assistive">최신순</span>
+            </div>
             <button
               type="button"
               aria-label="닫기"
