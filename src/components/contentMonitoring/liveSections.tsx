@@ -929,16 +929,6 @@ export function LiveMagazineProfiles({
     <Card
       title="매거진별 성향"
       desc={`매거진마다 자주 소개하는 브랜드·상품 유형·가격대예요. 브랜드·유형은 2회 이상 나온 것만, 가격대는 캡션·이미지에 가격이 적힌 게시물이 ${PRICE_MIN_N}건 이상일 때만 보여 줘요.`}
-      right={
-        <div className="flex items-center gap-3 typo-body-xs text-tx-alt">
-          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => (
-            <span key={k} className="flex items-center gap-1">
-              <span className="rounded-sm size-2.5" style={{ background: ORIGIN_COLOR[k] }} />
-              {ORIGIN_LABEL[k]}
-            </span>
-          ))}
-        </div>
-      }
     >
       <div className="overflow-auto max-h-[640px]">
         <table className="w-full border-collapse">
@@ -947,7 +937,7 @@ export function LiveMagazineProfiles({
               <th className={`${TH} pl-5`}>매거진</th>
               <th className={TH.replace("text-left", "text-right")}>게시물</th>
               <th className={TH}>주요 브랜드</th>
-              <th className={TH}>브랜드 국적</th>
+              <th className={TH}>브랜드 국가</th>
               <th className={TH}>주요 유형</th>
               <th className={`${TH} pr-5`}>가격대</th>
             </tr>
@@ -1001,25 +991,20 @@ export function LiveMagazineProfiles({
                     </div>
                   </td>
                   <td className={TD}>
+                    {/* 국내·일본·해외를 한 줄씩 — 막대 대신 숫자로 바로 읽히게(12/18) */}
                     {oTotal ? (
-                      <div
-                        className="w-[120px]"
-                        title={(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[])
-                          .map((k) => `${ORIGIN_LABEL[k]} ${Math.round((r.origins[k] / oTotal) * 100)}%`)
-                          .join(" · ")}
-                      >
-                        <div className="flex h-2 overflow-hidden rounded-full bg-fill-bg-strong">
-                          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) =>
-                            r.origins[k] ? (
-                              <span key={k} style={{ width: `${(r.origins[k] / oTotal) * 100}%`, background: ORIGIN_COLOR[k] }} />
-                            ) : null,
-                          )}
-                        </div>
-                        <p className="mt-1 tabular-nums typo-body-xs text-tx-alt">
-                          국내 {Math.round((r.origins.KR / oTotal) * 100)}%
-                          <span className="text-tx-assistive"> · 언급 {oTotal}</span>
-                        </p>
-                      </div>
+                      <ul className="grid gap-0.5 w-[96px]" title={`브랜드 언급 ${oTotal}회 기준`}>
+                        {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => {
+                          const v = Math.round((r.origins[k] / oTotal) * 100);
+                          return (
+                            <li key={k} className={`flex items-center gap-1.5 typo-body-xs ${v ? "text-tx-default" : "text-tx-assistive"}`}>
+                              <span className="rounded-full size-2 shrink-0" style={{ background: v ? ORIGIN_COLOR[k] : "var(--color-fill-bg-strong)" }} />
+                              {ORIGIN_LABEL[k]}
+                              <span className={`ml-auto tabular-nums ${v ? "font-semibold text-tx-strong" : ""}`}>{v}%</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     ) : (
                       <span className="typo-body-xs text-tx-assistive">–</span>
                     )}
