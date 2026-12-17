@@ -47,9 +47,12 @@ export default function IconButton({
 }: Props) {
   // 아이콘: secondary · box · md 는 22px, secondary 의 md·lg 는 #3D3F41(누름 #242628), 나머지는 #6F7173
   const iconSize = variant === "secondary" && shape === "box" && size === "md" ? "size-[22px]" : SIZE[size].icon;
-  const color =
-    iconColor ??
-    (variant === "secondary" && size !== "sm" ? (pressed ? "bg-[#242628]" : "bg-[#3D3F41]") : "bg-[#6F7173]");
+  // iconColor 는 "#242628" 같은 색값도 받는다 — 클래스 자리에 색값이 들어가면 아이콘이 투명해지던 문제(눌러도 회색 원만 보임)
+  const hexColor = iconColor?.startsWith("#") ? iconColor : undefined;
+  const color = hexColor
+    ? ""
+    : (iconColor ??
+      (variant === "secondary" && size !== "sm" ? (pressed ? "bg-[#242628]" : "bg-[#3D3F41]") : "bg-[#6F7173]"));
   const radius = shape === "circle" && (size === "sm" || variant === "secondary") ? "rounded-full" : "rounded-md";
   const surface =
     variant === "secondary"
@@ -74,6 +77,7 @@ export default function IconButton({
         aria-hidden
         className={`shrink-0 ${iconSize} ${disabled ? "bg-[#BABCBE]" : color}`}
         style={{
+          ...(hexColor && !disabled ? { backgroundColor: hexColor } : {}),
           maskImage: `url("${icon}")`,
           WebkitMaskImage: `url("${icon}")`,
           maskSize: "100% 100%",

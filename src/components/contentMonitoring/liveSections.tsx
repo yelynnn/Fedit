@@ -636,13 +636,14 @@ function PostGrid({
         </button>
         {/* 👍/👎 — 상품 상세 '도움이 되셨나요?' 와 같은 모양. 👎 는 흐리게 두고 다음 데이터 갱신 때 빠진다(카드가 갑자기 사라지지 않게) */}
         <div className="flex items-center justify-between gap-1 px-3 pb-2 mt-auto">
-          <span className="truncate typo-body-xs text-tx-assistive">{fb === "dislike" ? "다음 갱신 때 빠져요" : "도움이 됐나요?"}</span>
+          <span className="truncate typo-body-xs text-tx-assistive">{fb === "dislike" ? "다음 갱신 때 빠져요" : fb === "like" ? "도움이 됐어요" : "도움이 됐나요?"}</span>
           <div className="flex gap-1 shrink-0">
             <IconButton
               icon={thumbUp20Icon}
               label="도움이 됐어요"
               size="sm"
               shape="circle"
+              className="transition-all! duration-150 active:scale-90"
               pressed={fb === "like"}
               iconColor={fb === "like" ? "#242628" : undefined}
               onClick={() => setFeedback(p.id, fb === "like" ? null : "like")}
@@ -652,6 +653,7 @@ function PostGrid({
               label="패션 글이 아니에요"
               size="sm"
               shape="circle"
+              className="transition-all! duration-150 active:scale-90"
               pressed={fb === "dislike"}
               iconColor={fb === "dislike" ? "#242628" : undefined}
               onClick={() => setFeedback(p.id, fb === "dislike" ? null : "dislike")}
