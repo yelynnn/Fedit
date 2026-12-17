@@ -27,9 +27,18 @@ import {
   keywordRows,
   type LivePost,
   keywordPick,
+  keywordGroupsOf,
+  isAdPost,
+  isFashionPost,
   prevRanks,
-  makeWindow,
+  periodView,
+  periodOptions,
+  firstPostAt,
+  lastPostAt,
+  seasonName,
+  type Period,
   mentionRows,
+  magazineProfiles,
   brandHandles,
   splitPosts,
   useLiveOverview,
@@ -39,7 +48,9 @@ import {
   LiveKeywordCard,
   LiveMagazineFilter,
   LiveMentionRanking,
+  LiveMagazineProfiles,
   LivePostFeed,
+  type OriginFilter,
 } from "@/components/contentMonitoring/liveSections";
 
 // 콘텐츠 모니터링 — 고객사 맞춤 메뉴(crbl.mify.im, lib/tenant.ts).
@@ -60,10 +71,35 @@ export default function ContentMonitoringPage() {
 }
 
 // ── 실데이터 화면 ──
-function LiveContentMonitoring({ data }: { data: LiveOverview }) {
-  // 30일: 직전 30일과 비교 / 60일: 수집한 전체(60일) — 그 이전 기록이 없어 비교는 하지 않는다
-  const [period, setPeriod] = useState<"30" | "60">("30");
-  const compare = period === "30";
+function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
+  const origin = useMemo(() => raw.brandOrigin ?? {}, [raw]);
+  // 화면 어디에서도 세거나 보여 주지 않는 게시물:
+  //  · 광고·협찬 표기(#광고 #제작지원 #제품제공 …)
+  //  · 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등 — 브랜드·패션 키워드·상품·가격이 하나도 없음). 케어라벨링 요청(12/17)으로 토글 없이 항상 뺀다
+  const data = useMemo(
+    () => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p) && isFashionPost(p, origin)) }),
+    [raw, origin],
+  );
+  const [originFilter, setOriginFilter] = useState<OriginFilter>("all");
+  // 기간: 최근 30·60일, 월별(키워드 월간 흐름), 시즌(봄·여름·가을·겨울 브랜드 랭킹)
+  // 비교 기간에 수집 기록이 없으면(예: 60일, 첫 달) ▲▼·급상승 없이 언급 순만
+  const dataStart = useMemo(() => firstPostAt(data.posts), [data]);
+  // 기간의 끝 = 마지막 게시물 시각. 오늘로 잡으면 수집이 멈춘 뒤의 날들이 빈 날로 세져
+  // '최근 30일'이 직전 30일보다 적게 나온다(12/17 화면: 12/11 수집본으로 -269개).
+  // generatedAt 은 스냅샷을 내보낸 시각이라(재생성하면 오늘) 기준으로 쓸 수 없다
+  const dataEnd = useMemo(() => {
+    const last = lastPostAt(raw.posts);
+    const now = new Date();
+    return !last || last > now ? now : last;
+  }, [raw]);
+  const opts = useMemo(
+    () => (dataStart ? periodOptions(dataStart, dataEnd) : { months: [], seasons: [] }),
+    [dataStart, dataEnd],
+  );
+  const [period, setPeriod] = useState<Period>({ kind: "days", days: 30 });
+  const pv = useMemo(() => periodView(period, dataStart, dataEnd), [period, dataStart, dataEnd]);
+  const compare = pv.compare;
+  const periodTab = period.kind === "days" ? String(period.days) : period.kind;
   const [on, setOn] = useState<Set<string>>(
     () => new Set(data.magazines.map((m) => m.username)),
   );
@@ -93,7 +129,7 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
     () => new Set(data.magazines.map((m) => m.username)),
     [data],
   );
-  const w = useMemo(() => makeWindow(Number(period)), [period]);
+  const w = pv;
   const allOn = useMemo(
     () => new Set(data.magazines.map((m) => m.username)),
     [data],
@@ -111,9 +147,19 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
     return compare ? r : { cur: r.cur, prev: [] as LivePost[] };
   }, [data, w, on, compare]);
   const accounts = useMemo(() => data.accounts ?? {}, [data]);
+  // 브랜드 아님(NOT)은 늘 빼고, 국적 필터를 고르면 그 국적만
+  const mentionsAll = useMemo(
+    () => mentionRows(cur, prev, magNames, accounts).filter((r) => origin[r.name] !== "NOT"),
+    [cur, prev, magNames, accounts, origin],
+  );
   const mentions = useMemo(
-    () => mentionRows(cur, prev, magNames, accounts),
-    [cur, prev, magNames, accounts],
+    () => (originFilter === "all" ? mentionsAll : mentionsAll.filter((r) => origin[r.name] === originFilter)),
+    [mentionsAll, originFilter, origin],
+  );
+  // 매거진별 성향 — 국적 필터와 상관없이 그 매거진의 전체 브랜드로
+  const magProfiles = useMemo(
+    () => magazineProfiles(cur, magNames, accounts, origin),
+    [cur, magNames, accounts, origin],
   );
   const handlesOf = useMemo(
     () => brandHandles(data.posts, accounts),
@@ -128,11 +174,11 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
       note: (() => {
         const mags = new Set(cur.map((p) => p.mag)).size;
         if (!compare)
-          return `매거진 ${mags}곳 · 하루 평균 ${Math.round(cur.length / 60)}개`;
+          return `매거진 ${mags}곳 · 하루 평균 ${Math.round(cur.length / pv.days)}개`;
         const d = cur.length - prev.length;
         return (
           <>
-            매거진 {mags}곳 · 직전 30일 대비{" "}
+            매거진 {mags}곳 · {pv.prevLabel} 대비{" "}
             <b className="text-tx-strong">
               {d > 0 ? "+" : ""}
               {d.toLocaleString("ko-KR")}개
@@ -143,15 +189,15 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
     },
     {
       label: "언급 브랜드",
-      value: mentions.length,
+      value: mentionsAll.length,
       unit: "곳",
       note: !compare ? (
-        "60일 동안 언급된 브랜드"
+        `${pv.label} 동안 언급된 브랜드`
       ) : (
         <>
           이 중{" "}
           <b className="text-tx-strong">
-            {mentions.filter((r) => r.prev === 0).length}곳
+            {mentionsAll.filter((r) => r.prev === 0).length}곳
           </b>{" "}
           신규 등장
         </>
@@ -166,18 +212,42 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
         <div>
           <h1 className="typo-title-xl text-tx-strong">매거진 언급 현황</h1>
           <p className="mt-1 tabular-nums typo-body-sm text-tx-assistive">
-            {compare ? "최근 30일" : "최근 60일"}
+            {pv.label} · {pv.range}
+            {!compare && period.kind !== "days" && <span className="ml-1.5">· 이전 기간 수집 기록이 부족해 증감 비교 없이 보여요</span>}
           </p>
         </div>
-        <Segmented
-          label="기간"
-          value={period}
-          onChange={setPeriod}
-          options={[
-            { key: "30", label: "30일" },
-            { key: "60", label: "60일" },
-          ]}
-        />
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {period.kind !== "days" && (
+            <Segmented
+              label={period.kind === "month" ? "월" : "시즌"}
+              value={period.key}
+              onChange={(key) => setPeriod({ kind: period.kind, key })}
+              options={(period.kind === "month" ? opts.months : opts.seasons).map((k) => ({
+                key: k,
+                label: period.kind === "month" ? `${Number(k.slice(5))}월` : seasonName(k),
+              }))}
+            />
+          )}
+          <Segmented
+            label="기간"
+            value={periodTab}
+            onChange={(v) =>
+              setPeriod(
+                v === "month"
+                  ? { kind: "month", key: opts.months[opts.months.length - 1] }
+                  : v === "season"
+                  ? { kind: "season", key: opts.seasons[opts.seasons.length - 1] }
+                  : { kind: "days", days: Number(v) },
+              )
+            }
+            options={[
+              { key: "30", label: "30일" },
+              { key: "60", label: "60일" },
+              ...(opts.months.length ? [{ key: "month", label: "월별" }] : []),
+              ...(opts.seasons.length ? [{ key: "season", label: "시즌" }] : []),
+            ]}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-[260px_minmax(0,1fr)] items-start gap-5 max-[1100px]:grid-cols-1">
@@ -193,18 +263,16 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
         <div className="flex flex-col min-w-0 gap-5">
           <KpiRow items={kpis} />
           <LiveKeywordCard
-            groups={Object.entries(
-              data.keywordGroups ?? {
-                item: "유형",
-                color: "색상",
-                detail: "디테일",
-              },
-            ).map(([g, label]) => ({
+            groups={keywordGroupsOf(data.keywordGroups).map(([g, label]) => ({
+              key: g,
               label,
               rows: keywordRows(cur, prev, g),
               prevRank: prevRanks(prev, keywordPick(g)),
             }))}
             compare={compare}
+            magIndex={magIndex}
+            curLabel={pv.label}
+            prevLabel={pv.prevLabel}
           />
           <LiveMentionRanking
             rows={mentions}
@@ -218,12 +286,26 @@ function LiveContentMonitoring({ data }: { data: LiveOverview }) {
               setPicked(n);
             }}
             compare={compare}
+            prevLabel={pv.prevLabel}
+            origin={origin}
+            originFilter={originFilter}
+            onOriginFilter={(v) => {
+              setOriginFilter(v);
+              setOpen(null);
+              setPicked(null);
+            }}
           />
 
           <LiveBrandDetail
             row={mentions.find((r) => r.name === picked) ?? mentions[0]}
             accounts={accounts}
             handles={handlesOf.get(picked ?? mentions[0]?.name ?? "") ?? []}
+          />
+
+          <LiveMagazineProfiles
+            rows={magProfiles}
+            magazines={magByName}
+            onPick={(u) => setOn(new Set([u]))}
           />
 
           <LivePostFeed posts={cur} magIndex={magIndex} />

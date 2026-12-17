@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from "reac
 import { createPortal } from "react-dom";
 import { Icon } from "@iconify/react";
 import { Card } from "./sections";
-import { liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
+import { ORIGIN_LABEL, type BrandOrigin, type MagazineProfile, PRICE_MIN_N, priceStats, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
 
 // 콘텐츠 모니터링 — 실데이터(인스타 매거진 수집분)용 화면 조각. 모양은 sections.tsx 의 예시 화면을 따른다.
 
@@ -86,18 +86,28 @@ export function LiveMagazineFilter({
 // ── 키워드(그룹별 상위 N) ──
 const KEYWORD_TOP = 10;
 const pct = (r: CountRow) => Math.round((r.count / r.prev - 1) * 100);
+const magCount = (r: CountRow) => Object.keys(r.byMag).length;
 
 // 기본은 많이 언급된 순 + 직전 30일 순위 대비 ▲▼, '급상승' 탭은 증가율 순(남는 칸은 언급 순)
+// 줄마다 언급 게시물 수·언급한 매거진 수를 늘 보여 주고, 키워드를 누르면 아래에 언급 게시물이 펼쳐진다
 export function LiveKeywordCard({
   groups,
   compare = true,
+  magIndex,
+  curLabel = "최근 30일",
+  prevLabel = "직전 30일",
 }: {
-  groups: { label: string; hint?: string; rows: CountRow[]; prevRank: Map<string, number>; prefix?: string }[];
+  groups: { key: string; label: string; hint?: string; rows: CountRow[]; prevRank: Map<string, number>; prefix?: string }[];
   /** false: 비교할 직전 기간 데이터가 없음(60일 보기) — 언급 순만, ▲▼·급상승 없이 */
   compare?: boolean;
+  magIndex: Record<string, number>;
+  /** 이번 기간·비교 기간 이름 — "11월", "10월" / "최근 30일", "직전 30일" */
+  curLabel?: string;
+  prevLabel?: string;
 }) {
   const [modeRaw, setMode] = useState<"top" | "rising">("top");
   const mode = compare ? modeRaw : "top";
+  const [picked, setPicked] = useState<{ group: string; name: string } | null>(null);
   const tab = (m: "top" | "rising", label: string) => (
     <button
       type="button"
@@ -108,15 +118,17 @@ export function LiveKeywordCard({
       {label}
     </button>
   );
+  const pickedGroup = picked && groups.find((g) => g.key === picked.group);
+  const pickedRow = pickedGroup?.rows.find((r) => r.name === picked?.name);
   return (
     <Card
       title="자주 언급되는 키워드"
       desc={
-        !compare
-          ? "최근 60일 언급 순"
+        (!compare
+          ? `${curLabel} 언급 순`
           : mode === "top"
-          ? "최근 30일 언급 순"
-          : "직전 30일보다 많이 늘어난 순"
+          ? `${curLabel} 언급 순 · ▲▼는 ${prevLabel} 순위 대비`
+          : `${prevLabel}보다 많이 늘어난 순`) + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -127,8 +139,8 @@ export function LiveKeywordCard({
         )
       }
     >
-      <div className="grid" style={{ gridTemplateColumns: `repeat(${groups.length}, minmax(0, 1fr))` }}>
-        {groups.map((g, gi) => {
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(196px,1fr))]">
+        {groups.map((g) => {
           const base = g.rows.filter((r) => !RISING_SKIP.has(r.name));
           // 직전 30일 순위 — 같은 목록(블랙·화이트 뺀) 안에서 직전 언급 수 순. 직전 기간에만 있던 키워드도 g.prevRank 로 반영
           const prevOrder = [...g.prevRank.entries()]
@@ -138,8 +150,8 @@ export function LiveKeywordCard({
           const prevPos = new Map(prevOrder.map((n, k) => [n, k + 1]));
           const rows = (mode === "top" ? base : risingRows(base, KEYWORD_TOP)).slice(0, KEYWORD_TOP);
           return (
-            <div key={g.label} className={`pb-2 min-w-0 ${gi < groups.length - 1 ? "border-r border-line-alt" : ""}`}>
-              <p className="px-5 pt-4 pb-2 typo-title-xs text-tx-strong">
+            <div key={g.key} className="pb-2 min-w-0 border-b border-r border-line-alt">
+              <p className="px-4 pt-4 pb-2 typo-title-xs text-tx-strong">
                 {g.label}
                 {g.hint && <span className="ml-1.5 font-normal typo-body-xs text-tx-assistive">{g.hint}</span>}
               </p>
@@ -148,18 +160,31 @@ export function LiveKeywordCard({
                 const before = prevPos.get(r.name) ?? 0;
                 const move = before === 0 ? 0 : before - (i + 1);
                 const fillRow = mode === "rising" && !isRising(r);
+                const active = picked?.group === g.key && picked.name === r.name;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={r.name}
-                    className={`grid ${compare ? "grid-cols-[18px_minmax(0,1fr)_44px]" : "grid-cols-[18px_minmax(0,1fr)]"} items-center gap-2 px-5 py-[7px] hover:bg-fill-hover ${
-                      fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""
-                    }`}
-                    title={compare ? `이번 30일 ${r.count}회 · 직전 30일 ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`}
+                    aria-pressed={active}
+                    onClick={() => setPicked(active ? null : { group: g.key, name: r.name })}
+                    className={`grid w-full text-left ${compare ? "grid-cols-[16px_minmax(0,1fr)_auto_30px]" : "grid-cols-[16px_minmax(0,1fr)_auto]"} items-center gap-1.5 px-4 py-[7px] ${
+                      active ? "bg-brand-subtle" : "hover:bg-fill-hover"
+                    } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
+                    title={
+                      `${g.prefix ?? ""}${r.name} · ` +
+                      (compare ? `${curLabel} ${r.count}회 · ${prevLabel} ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
+                      ` · 매거진 ${magCount(r)}곳`
+                    }
                   >
                     <span className="tabular-nums typo-body-xs text-tx-assistive">{i + 1}</span>
-                    <span className="truncate typo-body-sm text-tx-strong">
+                    <span className={`truncate typo-body-sm ${active ? "font-semibold text-tx-strong" : "text-tx-strong"}`}>
                       {g.prefix}
                       {r.name}
+                    </span>
+                    <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">
+                      {mode === "rising" && !fillRow && <span className="text-tx-assistive">{r.prev}→</span>}
+                      {r.count}
+                      <span className="ml-1 text-tx-assistive">· {magCount(r)}곳</span>
                     </span>
                     {compare && (
                     <span className="text-right typo-body-xs tabular-nums">
@@ -182,13 +207,41 @@ export function LiveKeywordCard({
                       )}
                     </span>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
           );
         })}
       </div>
+      {pickedGroup && pickedRow && (
+        <div className="p-5 border-t border-line-alt bg-surface-base">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <p className="typo-title-xs text-tx-strong">
+              <span className="font-normal text-tx-alt">{pickedGroup.label}</span> {pickedGroup.prefix}
+              {pickedRow.name}
+              <span className="ml-2 font-normal typo-body-xs text-tx-assistive">
+                언급 게시물 {pickedRow.count}개 · 매거진 {magCount(pickedRow)}곳 · 최신순
+              </span>
+            </p>
+            <button
+              type="button"
+              aria-label="닫기"
+              onClick={() => setPicked(null)}
+              className="p-1 rounded-md text-tx-alt hover:bg-fill-hover"
+            >
+              <Icon icon="ph:x-bold" className="size-4" />
+            </button>
+          </div>
+          <PostGrid
+            key={`${pickedGroup.key}:${pickedRow.name}`}
+            posts={[...pickedRow.posts].sort((a, b) => b.postedAt.localeCompare(a.postedAt))}
+            magIndex={magIndex}
+            compact
+            rows={2}
+          />
+        </div>
+      )}
     </Card>
   );
 }
@@ -293,14 +346,22 @@ function MagazineAvatars({ mags, magazines, magIndex, byMag }: {
 }
 
 // 직전 기간 대비 언급 수 변화 — ▲n / ▼n / NEW / –
-function ChangeArrow({ now, prev }: { now: number; prev: number }) {
-  const t = `직전 30일 ${prev}회`;
+function ChangeArrow({ now, prev, prevLabel }: { now: number; prev: number; prevLabel: string }) {
+  const t = `${prevLabel} ${prev}회`;
   if (prev === 0) return <span className="font-semibold typo-body-sm text-data-pink" title={t}>NEW</span>;
   const d = now - prev;
   if (d > 0) return <span className="tabular-nums typo-body-sm text-rising" title={t}>▲{d}</span>;
   if (d < 0) return <span className="tabular-nums typo-body-sm text-falling" title={t}>▼{-d}</span>;
   return <span className="typo-body-sm text-tx-assistive" title={t}>–</span>;
 }
+
+export type OriginFilter = "all" | "KR" | "JP" | "ETC";
+const ORIGIN_TABS: [OriginFilter, string][] = [
+  ["all", "전체"],
+  ["KR", "국내"],
+  ["JP", "일본"],
+  ["ETC", "해외"],
+];
 
 const TOP_DEFAULT = 10;
 const MIN_MORE = 3;
@@ -314,6 +375,10 @@ export function LiveMentionRanking({
   open,
   onToggle,
   compare = true,
+  prevLabel = "직전 30일",
+  origin = {},
+  originFilter = "all",
+  onOriginFilter,
 }: {
   rows: CountRow[];
   magIndex: Record<string, number>;
@@ -324,13 +389,38 @@ export function LiveMentionRanking({
   onToggle: (name: string) => void;
   /** false: 직전 기간 데이터 없음(60일 보기) — 변화 열 숨김 */
   compare?: boolean;
+  prevLabel?: string;
+  /** 브랜드 국적(국내·일본·해외) — 필터 버튼과 이름 옆 표시 */
+  origin?: Record<string, BrandOrigin>;
+  originFilter?: OriginFilter;
+  onOriginFilter?: (v: OriginFilter) => void;
 }) {
   const cols = 4;
   // 상위 10개는 항상, 그 아래는 3회 이상 언급된 브랜드까지 (더 아래는 한두 게시물 운이라 순위 의미가 약함)
   // 표는 10줄 남짓 높이로 두고 안에서 세로 스크롤
   const shown = rows.filter((r, i) => i < TOP_DEFAULT || r.count >= MIN_MORE);
   return (
-    <Card title="브랜드 랭킹" desc="브랜드를 누르면 바로 아래에 언급한 게시물이 펼쳐져요.">
+    <Card
+      title="브랜드 랭킹"
+      desc={`브랜드를 누르면 바로 아래에 언급한 게시물이 펼쳐져요.${compare ? ` ▲▼는 ${prevLabel} 언급 수 대비예요.` : ""}`}
+      right={
+        onOriginFilter && (
+          <div className="flex p-0.5 rounded-lg bg-fill-bg-strong" role="group" aria-label="브랜드 국적">
+            {ORIGIN_TABS.map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                aria-pressed={originFilter === k}
+                onClick={() => onOriginFilter(k)}
+                className={`px-3 py-1 rounded-md typo-body-xs ${originFilter === k ? "bg-white text-tx-strong font-semibold shadow-sm" : "text-tx-alt"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    >
       <div className="overflow-auto max-h-[640px]">
         <table className="w-full border-collapse">
           <thead className="sticky top-0 z-10 bg-white">
@@ -347,7 +437,7 @@ export function LiveMentionRanking({
             {rows.length === 0 && (
               <tr>
                 <td colSpan={cols} className="py-8 text-center typo-body-sm text-tx-assistive">
-                  이 기간 캡션에서 찾은 브랜드가 없어요.
+                  {originFilter === "all" ? "이 기간 캡션에서 찾은 브랜드가 없어요." : "이 기간 언급된 브랜드 중 해당 국적 브랜드가 없어요."}
                 </td>
               </tr>
             )}
@@ -376,7 +466,14 @@ export function LiveMentionRanking({
                         const en = hs[0] ? accounts[hs[0]]?.en : "";
                         return (
                           <>
-                            <p className="typo-title-xs text-tx-strong">{hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}</p>
+                            <p className="typo-title-xs text-tx-strong">
+                              {hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}
+                              {origin[r.name] && origin[r.name] !== "NOT" && (
+                                <span className="ml-1.5 px-1.5 py-px rounded bg-fill-bg-strong font-normal typo-label-sm text-tx-alt align-middle">
+                                  {ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">]}
+                                </span>
+                              )}
+                            </p>
                             <p className="typo-body-xs text-tx-assistive">
                               {en && <span className="mr-1.5">{en}</span>}
                               {hs.map((h) => (
@@ -403,7 +500,7 @@ export function LiveMentionRanking({
                       {/* 숫자는 가운데 기준 왼쪽 칸, 변화 화살표는 오른쪽 칸 — 숫자 자리가 흔들리지 않게 */}
                       <span className="inline-grid grid-cols-[40px_44px] items-center gap-3">
                         <span className="text-right tabular-nums">{r.count}</span>
-                        <span className="text-left">{compare && <ChangeArrow now={r.count} prev={r.prev} />}</span>
+                        <span className="text-left">{compare && <ChangeArrow now={r.count} prev={r.prev} prevLabel={prevLabel} />}</span>
                       </span>
                     </td>
                   </tr>
@@ -752,6 +849,162 @@ export function LivePostFeed({ posts, magIndex }: { posts: LivePost[]; magIndex:
         ) : (
           <p className="py-8 typo-body-sm text-tx-assistive">선택한 매거진의 게시물이 없어요.</p>
         )}
+      </div>
+    </Card>
+  );
+}
+
+// ── 매거진별 성향 — 협력사 마케팅 채널 고를 때 보는 표 ──
+const ORIGIN_COLOR: Record<Exclude<BrandOrigin, "NOT">, string> = {
+  KR: "var(--color-data-blue-default)",
+  JP: "var(--color-data-orange-default)",
+  ETC: "var(--color-data-violet-default)",
+};
+const won = (x: number) => (x >= 10000 ? `${Math.round(x / 1000) / 10}만` : `${Math.round(x / 1000)}천`);
+
+export function LiveMagazineProfiles({
+  rows,
+  magazines,
+  onPick,
+}: {
+  rows: MagazineProfile[];
+  magazines: Record<string, LiveMagazine>;
+  /** 매거진 이름을 누르면 왼쪽 필터를 그 매거진만으로 */
+  onPick?: (mag: string) => void;
+}) {
+  const chip = "inline-flex items-center px-2 py-0.5 rounded-md bg-fill-bg-strong typo-body-xs text-tx-default";
+  return (
+    <Card
+      title="매거진별 성향"
+      desc={`매거진마다 자주 소개하는 브랜드·상품 유형·가격대예요. 브랜드·유형은 2회 이상 나온 것만, 가격대는 캡션·이미지에 가격이 적힌 게시물이 ${PRICE_MIN_N}건 이상일 때만 보여 줘요.`}
+      right={
+        <div className="flex items-center gap-3 typo-body-xs text-tx-alt">
+          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => (
+            <span key={k} className="flex items-center gap-1">
+              <span className="rounded-sm size-2.5" style={{ background: ORIGIN_COLOR[k] }} />
+              {ORIGIN_LABEL[k]}
+            </span>
+          ))}
+        </div>
+      }
+    >
+      <div className="overflow-auto max-h-[640px]">
+        <table className="w-full border-collapse">
+          <thead className="sticky top-0 z-10 bg-white">
+            <tr>
+              <th className={`${TH} pl-5`}>매거진</th>
+              <th className={TH.replace("text-left", "text-right")}>게시물</th>
+              <th className={TH}>주요 브랜드</th>
+              <th className={TH}>브랜드 국적</th>
+              <th className={TH}>주요 유형</th>
+              <th className={`${TH} pr-5`}>가격대</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={6} className="py-8 text-center typo-body-sm text-tx-assistive">
+                  이 기간 게시물이 없어요.
+                </td>
+              </tr>
+            )}
+            {rows.map((r) => {
+              const m = magazines[r.mag];
+              const oTotal = r.origins.KR + r.origins.JP + r.origins.ETC;
+              const ps = r.prices.length >= PRICE_MIN_N ? priceStats(r.prices) : null;
+              return (
+                <tr key={r.mag} className="hover:bg-fill-hover">
+                  <td className={`${TD} pl-5`}>
+                    <button
+                      type="button"
+                      onClick={() => onPick?.(r.mag)}
+                      title="이 매거진만 보기"
+                      className="flex items-center gap-2 text-left"
+                    >
+                      {m?.picture && <MagLogo src={liveImg(m.picture)} alt={m.displayName || r.mag} overlap={false} small />}
+                      <span>
+                        <span className="block typo-title-xs text-tx-strong">{m?.displayName || handle(r.mag)}</span>
+                        {m?.followers ? (
+                          <span className="block typo-body-xs text-tx-assistive">팔로워 {m.followers.toLocaleString("ko-KR")}</span>
+                        ) : null}
+                      </span>
+                    </button>
+                  </td>
+                  <td className={`${TD} text-right tabular-nums`}>
+                    {r.posts}
+                    <span className="block typo-body-xs text-tx-assistive">브랜드 {r.brandPosts}</span>
+                  </td>
+                  <td className={`${TD} whitespace-normal`}>
+                    <div className="flex flex-wrap gap-1 max-w-[260px]">
+                      {r.brands.length ? (
+                        r.brands.map(([b, n]) => (
+                          <span key={b} className={chip}>
+                            {b}
+                            <span className="ml-1 tabular-nums text-tx-assistive">{n}</span>
+                          </span>
+                        ))
+                      ) : (
+                        <span className="typo-body-xs text-tx-assistive">반복 소개 브랜드 없음</span>
+                      )}
+                    </div>
+                  </td>
+                  <td className={TD}>
+                    {oTotal ? (
+                      <div
+                        className="w-[120px]"
+                        title={(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[])
+                          .map((k) => `${ORIGIN_LABEL[k]} ${Math.round((r.origins[k] / oTotal) * 100)}%`)
+                          .join(" · ")}
+                      >
+                        <div className="flex h-2 overflow-hidden rounded-full bg-fill-bg-strong">
+                          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) =>
+                            r.origins[k] ? (
+                              <span key={k} style={{ width: `${(r.origins[k] / oTotal) * 100}%`, background: ORIGIN_COLOR[k] }} />
+                            ) : null,
+                          )}
+                        </div>
+                        <p className="mt-1 tabular-nums typo-body-xs text-tx-alt">
+                          국내 {Math.round((r.origins.KR / oTotal) * 100)}%
+                          <span className="text-tx-assistive"> · 언급 {oTotal}</span>
+                        </p>
+                      </div>
+                    ) : (
+                      <span className="typo-body-xs text-tx-assistive">–</span>
+                    )}
+                  </td>
+                  <td className={`${TD} whitespace-normal`}>
+                    <div className="flex flex-wrap gap-1 max-w-[200px]">
+                      {r.items.length ? (
+                        r.items.map(([it, n]) => (
+                          <span key={it} className={chip}>
+                            {it}
+                            <span className="ml-1 tabular-nums text-tx-assistive">{n}</span>
+                          </span>
+                        ))
+                      ) : (
+                        <span className="typo-body-xs text-tx-assistive">–</span>
+                      )}
+                    </div>
+                  </td>
+                  <td className={`${TD} pr-5 tabular-nums`}>
+                    {ps ? (
+                      <>
+                        <span className="typo-title-xs text-tx-strong">{won(ps.p25)}~{won(ps.p75)}원</span>
+                        <span className="block typo-body-xs text-tx-assistive">
+                          중간 {won(ps.median)}원 · {r.prices.length}건
+                        </span>
+                      </>
+                    ) : (
+                      <span className="typo-body-xs text-tx-assistive">
+                        가격 표기 적음{r.prices.length ? ` (${r.prices.length}건)` : ""}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </Card>
   );

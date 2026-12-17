@@ -43,7 +43,12 @@ export type LiveOverview = {
   magazines: LiveMagazine[];
   accounts?: Record<string, LiveAccount>;
   posts: LivePost[];
+  /** 브랜드 국적 — KR 국내, JP 일본, ETC 해외, NOT 브랜드 아님(랭킹 제외). 없으면 미분류 (서버 brand_origin.json) */
+  brandOrigin?: Record<string, BrandOrigin>;
 };
+
+export type BrandOrigin = "KR" | "JP" | "ETC" | "NOT";
+export const ORIGIN_LABEL: Record<Exclude<BrandOrigin, "NOT">, string> = { KR: "국내", JP: "일본", ETC: "해외" };
 
 // 이미지 주소 — 로컬 스냅샷이면 /cm-dev/images, 서버 데이터면 API 이미지 경로 + 서명 토큰
 let imageSource: { base: string; token: string | null } = { base: "/cm-dev/images/", token: null };
@@ -102,15 +107,149 @@ export function useLiveOverview(): { data: LiveOverview | null; loading: boolean
 // 광고 표기 해시태그 — 키워드 순위에서는 빼고 따로 센다
 export const AD_TAGS = new Set(["광고", "제작지원", "협찬", "제품제공", "유료광고", "ad", "AD", "sponsored", "paidpartnership"]);
 
+// 광고·협찬 게시물(#광고 #제작지원 #제품제공 #협찬 …) — 고객사 요청으로 화면 전체에서 뺀다(2026-12-15)
+const AD_POST_TAG = /^(광고|ad|ads|sponsored|협찬|유료광고|유료광고포함|제작지원|제품제공|제품협찬|유료파트너십|paidpartnership)$/i;
+export const isAdPost = (p: LivePost) => p.hashtags.some((h) => AD_POST_TAG.test(h));
+
+// 패션 게시물만 올리는 매거진 — 거르지 않는다. 캡션이 짧은 패션 글('영감 덩어리', '알아두면 좋은')을
+// 판정이 놓치기 때문(12/17 확인: 이 5곳에서 빠지던 13개 중 11개가 패션 글). 새 매거진은 기본으로 거른다
+export const FASHION_ONLY_MAGAZINES = new Set(["snitch.archive", "closet_hang_out", "finders.kr", "magazinebao", "thebl__ank"]);
+
+// 그 밖의 매거진(종합·라이프스타일, 패션 중심 + 문화)은 패션과 무관한 게시물(연예·스포츠·시사 뉴스, 맛집, 뷰티 등)을 뺀다.
+// 패션 근거가 하나라도 있으면 남긴다: 국적이 분류된 패션 브랜드 / 이미지 속 상품 / 유형·소재·디테일 키워드 / 패션 단어.
+//  · 브랜드는 KR·JP·ETC 로 분류된 것만 — 계정 태그에서 잡힌 이름('타이거즈', 연예인·카페 계정)은 근거가 못 된다
+//  · 가격만으로는 남기지 않는다 — 기부금·환율·티켓값이 가격으로 잡힌다
+//  · 뉴스에도 흔한 단어(착용·디자이너·향수·무신사·29CM·KREAM)는 근거로 쓰지 않는다 — '앞치마를 착용', 'G마켓과 무신사'
+// 2026-12 스냅샷: 광고 제외 3,020개 중 1,671개가 남는다
+const FASHION_WORDS =
+  /코디|착장|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|신발|스니커즈|가방|주얼리|액세서리|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|outfit|ootd|fashion|runway|lookbook|styling/i;
+const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
+export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
+  if (FASHION_ONLY_MAGAZINES.has(p.mag)) return true;
+  if ((p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]))) return true;
+  if (p.ocrProducts?.length) return true;
+  if ((p.keywords ?? []).some(([g]) => g === "item" || g === "material" || g === "detail")) return true;
+  return FASHION_WORDS.test(`${p.caption ?? ""} ${p.hashtags.join(" ")}`);
+}
+
+// 키워드 그룹 — 스냅샷에 소재가 빠져 있어도 화면에는 유형·색상·디테일·소재·인기 키워드 순으로
+export const KEYWORD_GROUPS: [string, string][] = [
+  ["item", "유형"],
+  ["color", "색상"],
+  ["detail", "디테일"],
+  ["material", "소재"],
+  ["topic", "인기 키워드"],
+];
+export const keywordGroupsOf = (fromData?: Record<string, string>): [string, string][] => {
+  const extra = Object.entries(fromData ?? {}).filter(([g]) => !KEYWORD_GROUPS.some(([k]) => k === g));
+  return [...KEYWORD_GROUPS.map(([g, l]): [string, string] => [g, fromData?.[g] ?? l]), ...extra];
+};
+
 const DAY = 24 * 60 * 60 * 1000;
 
-export type Window = { from: Date; to: Date; prevFrom: Date };
+/** 이번 기간 [from, to], 비교 기간 [prevFrom, prevTo) */
+export type Window = { from: Date; to: Date; prevFrom: Date; prevTo: Date };
 
 export function makeWindow(days: number, now = new Date()): Window {
   const to = now;
   const from = new Date(to.getTime() - days * DAY);
   const prevFrom = new Date(from.getTime() - days * DAY);
-  return { from, to, prevFrom };
+  return { from, to, prevFrom, prevTo: from };
+}
+
+// ── 기간: 최근 N일 · 월별 · 시즌(봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월) ──
+// 진행 중인 달·시즌은 직전 달·시즌의 '같은 기간'(시작일부터 같은 일수)과 비교한다
+export type Period = { kind: "days"; days: number } | { kind: "month"; key: string } | { kind: "season"; key: string };
+export type PeriodView = Window & {
+  label: string; // "12월 (15일까지)", "2026/27 겨울"
+  prevLabel: string; // "11월 같은 기간", "10월", "직전 30일"
+  range: string; // "2026.12.01 – 2026.12.15"
+  days: number;
+  compare: boolean; // 비교 기간에 수집 데이터가 있는지
+  startsLate: boolean; // 기간 시작이 수집 시작보다 앞섬(앞부분 데이터 없음)
+};
+
+const SEASONS = ["봄", "여름", "가을", "겨울"] as const;
+const SEASON_START = [3, 6, 9, 12]; // 시작 월
+// KST 자정 기준 날짜
+const kstDate = (y: number, m: number) => {
+  const yy = y + Math.floor((m - 1) / 12);
+  const mm = ((((m - 1) % 12) + 12) % 12) + 1;
+  return new Date(`${yy}-${String(mm).padStart(2, "0")}-01T00:00:00+09:00`);
+};
+const kstYM = (d: Date) => {
+  const k = new Date(d.getTime() + 9 * 3600 * 1000);
+  return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1 };
+};
+export const monthKey = (d: Date) => {
+  const { y, m } = kstYM(d);
+  return `${y}-${String(m).padStart(2, "0")}`;
+};
+// 시즌 키 "2026-3" = 2026년 겨울(2026.12~2027.02). 1·2월은 전년도 겨울
+export const seasonKey = (d: Date) => {
+  const { y, m } = kstYM(d);
+  const i = m >= 12 ? 3 : m >= 9 ? 2 : m >= 6 ? 1 : m >= 3 ? 0 : 3;
+  return `${m <= 2 ? y - 1 : y}-${i}`;
+};
+const seasonStart = (key: string) => {
+  const [y, i] = key.split("-").map(Number);
+  return kstDate(y, SEASON_START[i]);
+};
+export const seasonName = (key: string) => {
+  const [y, i] = key.split("-").map(Number);
+  return i === 3 ? `${y}/${String((y + 1) % 100).padStart(2, "0")} 겨울` : `${y} ${SEASONS[i]}`;
+};
+const monthName = (key: string) => `${Number(key.slice(5))}월`;
+
+// 데이터가 있는 달·시즌 목록(오래된 순) — 첫 게시물부터 오늘까지
+export function periodOptions(dataStart: Date, now = new Date()) {
+  const months: string[] = [];
+  for (let d = kstDate(kstYM(dataStart).y, kstYM(dataStart).m); d <= now; d = kstDate(kstYM(d).y, kstYM(d).m + 1)) months.push(monthKey(d));
+  const seasons = [...new Set(months.map((k) => seasonKey(kstDate(Number(k.slice(0, 4)), Number(k.slice(5))))))];
+  return { months, seasons };
+}
+
+export function periodView(p: Period, dataStart: Date | null, now = new Date()): PeriodView {
+  const fmt = (d: Date) => {
+    const k = new Date(d.getTime() + 9 * 3600 * 1000); // KST 날짜
+    return `${k.getUTCFullYear()}.${String(k.getUTCMonth() + 1).padStart(2, "0")}.${String(k.getUTCDate()).padStart(2, "0")}`;
+  };
+  let w: Window;
+  let label: string;
+  let prevLabel: string;
+  if (p.kind === "days") {
+    w = makeWindow(p.days, now);
+    label = `최근 ${p.days}일`;
+    prevLabel = `직전 ${p.days}일`;
+  } else {
+    const isMonth = p.kind === "month";
+    const from = isMonth ? kstDate(Number(p.key.slice(0, 4)), Number(p.key.slice(5))) : seasonStart(p.key);
+    const step = isMonth ? 1 : 3;
+    const { y, m } = kstYM(from);
+    const end = kstDate(y, m + step);
+    const prevFrom = kstDate(y, m - step);
+    const partial = now < end;
+    const to = partial ? now : new Date(end.getTime() - 1);
+    const prevTo = partial ? new Date(prevFrom.getTime() + (to.getTime() - from.getTime())) : from;
+    const prevName = isMonth ? monthName(monthKey(prevFrom)) : seasonName(seasonKey(prevFrom));
+    const name = isMonth ? monthName(p.key) : seasonName(p.key);
+    w = { from, to, prevFrom, prevTo };
+    label = partial ? `${name} (${kstYM(to).m}월 ${new Date(to.getTime() + 9 * 3600 * 1000).getUTCDate()}일까지)` : name;
+    prevLabel = partial ? `${prevName} 같은 기간` : prevName;
+  }
+  // 수집 시작일보다 앞선 기간은 수집 시작일부터 센다(예: 2026 가을 = 10.11~11.30)
+  const shown = dataStart && dataStart > w.from ? dataStart : w.from;
+  const days = Math.max(1, Math.round((w.to.getTime() - shown.getTime()) / DAY));
+  return {
+    ...w,
+    label,
+    prevLabel,
+    range: `${fmt(shown)} – ${fmt(w.to)}`,
+    startsLate: shown !== w.from,
+    days,
+    // 비교 기간이 수집 시작보다 앞이면(그 이전 기록이 없으면) 비교하지 않는다
+    compare: !!dataStart && dataStart.getTime() <= w.prevFrom.getTime() + DAY,
+  };
 }
 
 const ts = (p: LivePost) => new Date(p.postedAt + "+09:00").getTime();
@@ -122,10 +261,16 @@ export function splitPosts(posts: LivePost[], w: Window, on: Set<string>) {
     if (!on.has(p.mag)) continue;
     const t = ts(p);
     if (t >= w.from.getTime() && t <= w.to.getTime()) cur.push(p);
-    else if (t >= w.prevFrom.getTime() && t < w.from.getTime()) prev.push(p);
+    else if (t >= w.prevFrom.getTime() && t < w.prevTo.getTime()) prev.push(p);
   }
   return { cur, prev };
 }
+
+export const firstPostAt = (posts: LivePost[]) =>
+  posts.length ? new Date(Math.min(...posts.map(ts))) : null;
+// 마지막 게시물 시각 = 데이터의 끝. 스냅샷 generatedAt 은 내보낸 시각이라 수집 시각과 다를 수 있다
+export const lastPostAt = (posts: LivePost[]) =>
+  posts.length ? new Date(Math.max(...posts.map(ts))) : null;
 
 export type CountRow = { name: string; count: number; prev: number; byMag: Record<string, number>; posts: LivePost[] };
 
@@ -227,7 +372,6 @@ export const MENTION_CONTEXTS: [string, RegExp][] = [
   ["팝업·매장", /팝업|플래그십|스토어|매장|오픈/i],
   ["세일", /세일|할인|블프|블랙\s?프라이데이|쿠폰|\bsale\b/i],
   ["스타일링", /코디|스타일링|착용|룩북|lookbook/i],
-  ["광고·협찬", /광고|협찬|제작지원|제품제공|유료/i],
 ];
 export type OcrProduct = {
   image?: string;
@@ -295,4 +439,72 @@ export function brandProfile(name: string, posts: LivePost[]): BrandProfile {
     people: ranked(ppl, 1, 5),
     lastAt,
   };
+}
+
+// ── 매거진별 성향 — 매거진마다 주로 소개하는 브랜드·국적·상품 유형·가격대 ──
+// 가격은 캡션·이미지(OCR)에 원화 가격이 적힌 패션 게시물에서만(5천~500만 원). 기부금·상금 같은 숫자를 줄이려고 브랜드·상품·유형이 있는 게시물만 쓴다
+export const PRICE_MIN_N = 5; // 이보다 적으면 가격대를 말하지 않음
+export type MagazineProfile = {
+  mag: string;
+  posts: number;
+  brandPosts: number;
+  brands: [string, number][];
+  origins: Record<Exclude<BrandOrigin, "NOT">, number>;
+  items: [string, number][];
+  prices: number[]; // 오름차순
+};
+const quantile = (xs: number[], q: number) => {
+  if (!xs.length) return 0;
+  const i = (xs.length - 1) * q;
+  const lo = Math.floor(i);
+  return xs[lo] + (xs[Math.min(lo + 1, xs.length - 1)] - xs[lo]) * (i - lo);
+};
+export const priceStats = (xs: number[]) => ({ median: quantile(xs, 0.5), p25: quantile(xs, 0.25), p75: quantile(xs, 0.75) });
+
+export function magazineProfiles(
+  posts: LivePost[],
+  magNames: Set<string>,
+  accounts: Record<string, LiveAccount>,
+  origin: Record<string, BrandOrigin>,
+): MagazineProfile[] {
+  const byMag = new Map<string, LivePost[]>();
+  for (const p of posts) byMag.set(p.mag, [...(byMag.get(p.mag) ?? []), p]);
+  return [...byMag.entries()]
+    .map(([mag, ps]) => {
+      const brands = new Map<string, number>();
+      const items = new Map<string, number>();
+      const origins = { KR: 0, JP: 0, ETC: 0 };
+      const prices: number[] = [];
+      let brandPosts = 0;
+      for (const p of ps) {
+        const bs = [...new Set(p.brands ?? p.mentions.filter((m) => !magNames.has(m)).map((m) => brandKey(m, accounts)))].filter(
+          (b) => origin[b] !== "NOT",
+        );
+        if (bs.length) brandPosts += 1;
+        for (const b of bs) {
+          bump(brands, b);
+          const o = origin[b];
+          if (o && o !== "NOT") origins[o] += 1;
+        }
+        const its = new Set([
+          ...(p.keywords ?? []).filter(([g]) => g === "item").map(([, n]) => n),
+          ...(p.ocrProducts ?? []).flatMap((o) => (o.keywords ?? []).filter(([g]) => g === "item").map(([, n]) => n)),
+        ]);
+        for (const it of its) bump(items, it);
+        if (bs.length || its.size || p.ocrProducts?.length)
+          for (const x of [...(p.prices ?? []), ...(p.ocrProducts ?? []).map((o) => o.price_krw ?? 0)])
+            if (x >= 5000 && x <= 5_000_000) prices.push(x);
+      }
+      return {
+        mag,
+        posts: ps.length,
+        brandPosts,
+        // 한 번 나온 브랜드는 그 매거진의 '주로 소개하는' 브랜드라 보기 어려워 2회 이상만
+        brands: ranked(brands, 2, 4),
+        origins,
+        items: ranked(items, 2, 3),
+        prices: prices.sort((a, b) => a - b),
+      };
+    })
+    .sort((a, b) => b.posts - a.posts);
 }
