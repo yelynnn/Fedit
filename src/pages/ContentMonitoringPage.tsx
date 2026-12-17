@@ -34,6 +34,7 @@ import {
   periodView,
   periodOptions,
   firstPostAt,
+  lastPostAt,
   seasonName,
   type Period,
   mentionRows,
@@ -83,13 +84,14 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
   // 기간: 최근 30·60일, 월별(키워드 월간 흐름), 시즌(봄·여름·가을·겨울 브랜드 랭킹)
   // 비교 기간에 수집 기록이 없으면(예: 60일, 첫 달) ▲▼·급상승 없이 언급 순만
   const dataStart = useMemo(() => firstPostAt(data.posts), [data]);
-  // 기간의 끝 = 마지막 수집 시각(generatedAt). 오늘로 잡으면 수집이 멈춘 뒤의 날들이 빈 날로 세져
-  // '최근 30일'이 직전 30일보다 적게 나온다(12/17 화면: 12/11 수집본으로 -269개)
+  // 기간의 끝 = 마지막 게시물 시각. 오늘로 잡으면 수집이 멈춘 뒤의 날들이 빈 날로 세져
+  // '최근 30일'이 직전 30일보다 적게 나온다(12/17 화면: 12/11 수집본으로 -269개).
+  // generatedAt 은 스냅샷을 내보낸 시각이라(재생성하면 오늘) 기준으로 쓸 수 없다
   const dataEnd = useMemo(() => {
-    const g = new Date(data.generatedAt);
+    const last = lastPostAt(raw.posts);
     const now = new Date();
-    return Number.isNaN(g.getTime()) || g > now ? now : g;
-  }, [data]);
+    return !last || last > now ? now : last;
+  }, [raw]);
   const opts = useMemo(
     () => (dataStart ? periodOptions(dataStart, dataEnd) : { months: [], seasons: [] }),
     [dataStart, dataEnd],

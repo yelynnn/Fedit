@@ -268,6 +268,9 @@ export function splitPosts(posts: LivePost[], w: Window, on: Set<string>) {
 
 export const firstPostAt = (posts: LivePost[]) =>
   posts.length ? new Date(Math.min(...posts.map(ts))) : null;
+// 마지막 게시물 시각 = 데이터의 끝. 스냅샷 generatedAt 은 내보낸 시각이라 수집 시각과 다를 수 있다
+export const lastPostAt = (posts: LivePost[]) =>
+  posts.length ? new Date(Math.max(...posts.map(ts))) : null;
 
 export type CountRow = { name: string; count: number; prev: number; byMag: Record<string, number>; posts: LivePost[] };
 
