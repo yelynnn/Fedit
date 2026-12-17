@@ -175,8 +175,11 @@ export function LiveKeywordCard({
                       active ? "bg-brand-subtle" : "hover:bg-fill-hover"
                     } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
                   >
-                    {/* 호버하면 바로 뜨는 말풍선 — 언급 게시물·매거진 수(급상승은 직전→이번도) */}
-                    <span className="pointer-events-none absolute bottom-full left-3 z-20 mb-0.5 hidden whitespace-nowrap rounded-lg bg-black/70 px-2.5 py-1.5 typo-body-xs text-white shadow-xl backdrop-blur-md group-hover:block">
+                    {/* 호버하면 바로 뜨는 말풍선 — 언급 게시물·매거진 수(급상승은 직전→이번도). 줄 아래에 띄우되,
+                        카드가 overflow-hidden 이라 맨 아래 두 줄은 잘리지 않게 위로 */}
+                    <span className={`pointer-events-none absolute left-3 z-20 hidden ${
+                      i >= rows.length - 2 ? "bottom-full mb-0.5" : "top-full mt-0.5"
+                    } whitespace-nowrap rounded-lg bg-black/70 px-2.5 py-1.5 typo-body-xs text-white shadow-xl backdrop-blur-md group-hover:block`}>
                       언급 게시물 <b className="tabular-nums">{r.count.toLocaleString("ko-KR")}개</b> · 매거진{" "}
                       <b className="tabular-nums">{magCount(r)}곳</b>
                       {compare && mode === "rising" && (
