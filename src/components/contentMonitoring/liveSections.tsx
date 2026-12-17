@@ -430,7 +430,7 @@ export function LiveMentionRanking({
             <tr>
               <th className={`${TH} pl-5`}>#</th>
               <th className={TH}>브랜드</th>
-              <th className={TH}>국적</th>
+              <th className={TH}>국가</th>
               <th className={TH}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
               <th className={`${TH.replace("text-left", "text-center")} pr-5`}>언급 게시물</th>
@@ -492,7 +492,7 @@ export function LiveMentionRanking({
                         );
                       })()}
                     </td>
-                    {/* 국적 — 국내·일본·해외 (서버 brand_origin.json 수동 분류). 미분류는 – */}
+                    {/* 국가 — 국내·일본·해외 (서버 brand_origin.json 수동 분류). 미분류는 – */}
                     <td className={`${TD} whitespace-nowrap typo-body-sm text-tx-alt`}>
                       {origin[r.name] && origin[r.name] !== "NOT" ? ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">] : "–"}
                     </td>
