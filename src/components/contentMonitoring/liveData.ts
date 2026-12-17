@@ -35,7 +35,7 @@ export type LivePost = {
   prices?: number[];
   images: string[]; // 이미지 루트 기준 상대경로
   keywords?: [string, string][]; // [group, name] — 캡션에서 찾은 유형·색상·디테일 (서버 keywords.json 사전)
-  /** 사람이 확인한 패션 글 여부 (서버 post_labels.json) — 있으면 자동 판정보다 우선 */
+  /** 패션 글 여부 — 사람이 확인한 값(서버 post_labels.json) 또는 분류기가 아니라고 본 false(fashion_clf.py). 있으면 아래 규칙보다 우선 */
   fashion?: boolean;
 };
 
