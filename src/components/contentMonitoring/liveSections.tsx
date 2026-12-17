@@ -238,7 +238,6 @@ export function LiveKeywordCard({
             {[
               ["언급 게시물", `${pickedRow.count.toLocaleString("ko-KR")}개`],
               ["언급 매거진", `${magCount(pickedRow)}곳`],
-              ...(compare ? [[`${prevLabel}`, `${pickedRow.prev.toLocaleString("ko-KR")}개`]] : []),
             ].map(([l, v]) => (
               <div key={l} className="min-w-32 px-4 py-3 bg-white border rounded-xl border-line-alt">
                 <p className="typo-body-xs text-tx-alt">{l}</p>
