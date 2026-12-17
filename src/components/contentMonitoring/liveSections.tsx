@@ -425,12 +425,12 @@ export function LiveMentionRanking({
       }
     >
       <div className="overflow-auto max-h-[640px]">
-        {/* 순위(#) 열만 좁게, 브랜드·국가·언급 매거진·언급 게시물은 같은 너비 */}
+        {/* 순위(#) 열은 좁게, 브랜드는 조금 넓게(34%), 국가·언급 매거진·언급 게시물은 남은 폭을 똑같이 */}
         <table className="w-full border-collapse table-fixed">
           <thead className="sticky top-0 z-10 bg-white">
             <tr>
               <th className={`${TH} pl-5 w-16`}>#</th>
-              <th className={TH}>브랜드</th>
+              <th className={`${TH} w-[34%]`}>브랜드</th>
               <th className={TH}>국가</th>
               <th className={TH}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
