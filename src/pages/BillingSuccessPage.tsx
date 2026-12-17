@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import LoadingMotion from "@/components/common/LoadingMotion";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Icon } from "@iconify/react";
-import { PostConfirmBilling, type PlanType } from "@/apis/BillingAPI";
+import {
+  PostConfirmBilling,
+  PostReplaceBillingKey,
+  type PlanType,
+} from "@/apis/BillingAPI";
 import { useUIStore } from "@/stores/UIStore";
 import {
   useSubscriptionStore,
@@ -32,6 +36,36 @@ function BillingSuccessPage() {
     const authKey = searchParams.get("authKey");
     const customerKey = searchParams.get("customerKey");
     const plan = searchParams.get("plan") as PlanType | null;
+
+    // 설정 > 구독의 "카드 변경"에서 온 경우: 요금제 결제가 아니라 카드만 교체.
+    // 결제 실패(past_due) 상태였다면 서버가 새 카드로 밀린 결제를 바로 시도한다.
+    if (searchParams.get("mode") === "card") {
+      if (!authKey || !customerKey) {
+        setStatus("error");
+        setErrorMessage("잘못된 접근입니다.");
+        return;
+      }
+      // 결제창으로 페이지를 떠났다 돌아오므로, 출발 당시 결제 실패 상태였는지는 URL로 받는다.
+      const wasPastDue = searchParams.get("pastDue") === "1";
+      PostReplaceBillingKey({ authKey, customerKey })
+        .then((subscription) => {
+          setSubscription(subscription);
+          navigate("/", { replace: true });
+          openSettingsModal("구독");
+          if (subscription.status === "past_due") {
+            alert("카드는 변경됐지만 결제가 승인되지 않았어요. 카드 정보를 확인하거나 다른 카드로 다시 변경해주세요.");
+          } else if (wasPastDue) {
+            alert("카드가 변경되고 결제가 완료됐어요.");
+          } else {
+            alert("결제 카드가 변경됐어요. 다음 결제일부터 새 카드로 결제돼요.");
+          }
+        })
+        .catch((error: Error) => {
+          setStatus("error");
+          setErrorMessage(error.message);
+        });
+      return;
+    }
 
     if (!authKey || !customerKey || !plan || !(plan in PLAN_LABELS)) {
       setStatus("error");
