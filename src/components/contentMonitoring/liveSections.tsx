@@ -2,7 +2,10 @@ import { Fragment, useCallback, useEffect, useState, type ReactNode } from "reac
 import { createPortal } from "react-dom";
 import { Icon } from "@iconify/react";
 import { Card } from "./sections";
-import { ORIGIN_LABEL, type BrandOrigin, type MagazineProfile, PRICE_MIN_N, priceStats, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
+import IconButton from "@/components/common/IconButton";
+import thumbUp20Icon from "@/assets/etc/thumbUp20Icon.svg";
+import thumbDown20Icon from "@/assets/etc/thumbDown20Icon.svg";
+import { ORIGIN_LABEL, type BrandOrigin, type MagazineProfile, PRICE_MIN_N, priceStats, liveImg, RISING_SKIP, captionTitle, isRising, risingRows, magColor, usePostFeedback, type CountRow, type LiveAccount, type LiveMagazine, type LivePost } from "./liveData";
 
 // 콘텐츠 모니터링 — 실데이터(인스타 매거진 수집분)용 화면 조각. 모양은 sections.tsx 의 예시 화면을 따른다.
 
@@ -544,6 +547,7 @@ function PostGrid({
   rows?: number;
 }) {
   const [openAt, setOpenAt] = useState<number | null>(null);
+  const [feedback, setFeedback] = usePostFeedback();
   const [cols, setCols] = useState(compact ? 6 : 5);
   const [grid, setGrid] = useState<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -573,12 +577,14 @@ function PostGrid({
   return (
     <>
     <div ref={setGrid} className={`grid gap-3 ${compact ? "grid-cols-[repeat(auto-fill,minmax(150px,1fr))]" : "grid-cols-[repeat(auto-fill,minmax(180px,1fr))]"}`}>
-      {posts.slice(start, start + pageSize).map((p, idx) => (
+      {posts.slice(start, start + pageSize).map((p, idx) => {
+        const fb = feedback[p.id];
+        return (
+        <div key={p.id} className="flex flex-col overflow-hidden bg-white border rounded-lg border-line-alt hover:border-line-default">
         <button
-          key={p.id}
           type="button"
           onClick={() => openPost(start + idx)}
-          className="flex flex-col overflow-hidden text-left bg-white border border-line-alt rounded-lg hover:border-line-default"
+          className={`flex flex-col flex-1 text-left ${fb === "dislike" ? "opacity-40" : ""}`}
         >
           <div className="relative aspect-[4/5] bg-fill-bg-strong">
             {p.images[0] && (
@@ -628,7 +634,33 @@ function PostGrid({
             })()}
           </div>
         </button>
-      ))}
+        {/* 👍/👎 — 상품 상세 '도움이 되셨나요?' 와 같은 모양. 👎 는 흐리게 두고 다음 데이터 갱신 때 빠진다(카드가 갑자기 사라지지 않게) */}
+        <div className="flex items-center justify-between gap-1 px-3 pb-2 mt-auto">
+          <span className="truncate typo-body-xs text-tx-assistive">{fb === "dislike" ? "다음 갱신 때 빠져요" : "도움이 됐나요?"}</span>
+          <div className="flex gap-1 shrink-0">
+            <IconButton
+              icon={thumbUp20Icon}
+              label="도움이 됐어요"
+              size="sm"
+              shape="circle"
+              pressed={fb === "like"}
+              iconColor={fb === "like" ? "#242628" : undefined}
+              onClick={() => setFeedback(p.id, fb === "like" ? null : "like")}
+            />
+            <IconButton
+              icon={thumbDown20Icon}
+              label="패션 글이 아니에요"
+              size="sm"
+              shape="circle"
+              pressed={fb === "dislike"}
+              iconColor={fb === "dislike" ? "#242628" : undefined}
+              onClick={() => setFeedback(p.id, fb === "dislike" ? null : "dislike")}
+            />
+          </div>
+        </div>
+        </div>
+        );
+      })}
     </div>
     {pages > 1 && (
       <div className="flex items-center justify-center gap-3 mt-4">

@@ -1,7 +1,7 @@
 // 콘텐츠 모니터링 실데이터(인스타 매거진 수집분).
 // 서버: GET /content-monitoring/overview (관리자·crbl 계정) — 수집기 스냅샷 JSON, 응답 헤더 X-Image-Token 으로 이미지 서명 토큰.
 // 로컬 개발: scripts/sync-cm-dev.sh 로 받아 둔 public/cm-dev 가 있으면 그걸 먼저 쓴다(없으면 서버 API).
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { axiosInstance } from "@/apis/AxiosInstance";
 
 export type LiveMagazine = {
@@ -532,4 +532,72 @@ export function magazineProfiles(
       };
     })
     .sort((a, b) => b.posts - a.posts);
+}
+
+// ── 게시물 👍/👎 — "패션 글로 도움이 되나요?" (12/17). 서버 content_monitoring.post_feedback 에 저장하고,
+// 수집기 export 가 읽어 패션 글 판정·분류기 학습에 쓴다. 👎 게시물은 다음 데이터 갱신 때 화면에서 빠진다.
+// 서버를 못 쓰는 로컬 미리보기에서는 브라우저(localStorage)에만 둔다.
+export type PostFeedback = "like" | "dislike";
+const FEEDBACK_KEY = "cm-post-feedback";
+let feedbackStore: Record<string, PostFeedback> = {};
+let feedbackLoaded = false;
+const feedbackListeners = new Set<() => void>();
+const emitFeedback = () => feedbackListeners.forEach((f) => f());
+const saveLocalFeedback = () => {
+  try {
+    localStorage.setItem(FEEDBACK_KEY, JSON.stringify(feedbackStore));
+  } catch {
+    /* 저장 못 해도 화면은 그대로 */
+  }
+};
+async function loadFeedback() {
+  if (feedbackLoaded) return;
+  feedbackLoaded = true;
+  try {
+    feedbackStore = JSON.parse(localStorage.getItem(FEEDBACK_KEY) ?? "{}") as Record<string, PostFeedback>;
+  } catch {
+    feedbackStore = {};
+  }
+  if (imageSource.token !== null) {
+    try {
+      const res = await axiosInstance.get<Record<string, PostFeedback>>("/content-monitoring/feedback");
+      feedbackStore = res.data ?? {};
+      saveLocalFeedback();
+    } catch {
+      /* 서버 실패 시 브라우저 값 유지 */
+    }
+  }
+  emitFeedback();
+}
+
+export function usePostFeedback(): [Record<string, PostFeedback>, (postId: string, value: PostFeedback | null) => void] {
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const f = () => setTick((n) => n + 1);
+    feedbackListeners.add(f);
+    void loadFeedback();
+    return () => {
+      feedbackListeners.delete(f);
+    };
+  }, []);
+  const set = useCallback((postId: string, value: PostFeedback | null) => {
+    const prev = feedbackStore[postId];
+    const next = { ...feedbackStore };
+    if (value) next[postId] = value;
+    else delete next[postId];
+    feedbackStore = next;
+    saveLocalFeedback();
+    emitFeedback();
+    if (imageSource.token === null) return; // 로컬 미리보기
+    axiosInstance.put(`/content-monitoring/posts/${encodeURIComponent(postId)}/feedback`, { value }).catch(() => {
+      // 실패하면 되돌린다
+      const back = { ...feedbackStore };
+      if (prev) back[postId] = prev;
+      else delete back[postId];
+      feedbackStore = back;
+      saveLocalFeedback();
+      emitFeedback();
+    });
+  }, []);
+  return [feedbackStore, set];
 }
