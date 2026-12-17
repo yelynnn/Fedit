@@ -398,7 +398,7 @@ export function LiveMentionRanking({
   originFilter?: OriginFilter;
   onOriginFilter?: (v: OriginFilter) => void;
 }) {
-  const cols = 4;
+  const cols = 5;
   // 상위 10개는 항상, 그 아래는 3회 이상 언급된 브랜드까지 (더 아래는 한두 게시물 운이라 순위 의미가 약함)
   // 표는 10줄 남짓 높이로 두고 안에서 세로 스크롤
   const shown = rows.filter((r, i) => i < TOP_DEFAULT || r.count >= MIN_MORE);
@@ -430,6 +430,7 @@ export function LiveMentionRanking({
             <tr>
               <th className={`${TH} pl-5`}>#</th>
               <th className={TH}>브랜드</th>
+              <th className={TH}>국적</th>
               <th className={TH}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
               <th className={`${TH.replace("text-left", "text-center")} pr-5`}>언급 게시물</th>
@@ -471,11 +472,6 @@ export function LiveMentionRanking({
                           <>
                             <p className="typo-title-xs text-tx-strong">
                               {hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}
-                              {origin[r.name] && origin[r.name] !== "NOT" && (
-                                <span className="ml-1.5 px-1.5 py-px rounded bg-fill-bg-strong font-normal typo-label-sm text-tx-alt align-middle">
-                                  {ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">]}
-                                </span>
-                              )}
                             </p>
                             <p className="typo-body-xs text-tx-assistive">
                               {en && <span className="mr-1.5">{en}</span>}
@@ -495,6 +491,10 @@ export function LiveMentionRanking({
                           </>
                         );
                       })()}
+                    </td>
+                    {/* 국적 — 국내·일본·해외 (서버 brand_origin.json 수동 분류). 미분류는 – */}
+                    <td className={`${TD} whitespace-nowrap typo-body-sm text-tx-alt`}>
+                      {origin[r.name] && origin[r.name] !== "NOT" ? ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">] : "–"}
                     </td>
                     <td className={TD}>
                       <MagazineAvatars mags={mags} magazines={magazines} magIndex={magIndex} byMag={r.byMag} />
