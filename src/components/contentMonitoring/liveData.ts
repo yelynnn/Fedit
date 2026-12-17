@@ -35,6 +35,8 @@ export type LivePost = {
   prices?: number[];
   images: string[]; // 이미지 루트 기준 상대경로
   keywords?: [string, string][]; // [group, name] — 캡션에서 찾은 유형·색상·디테일 (서버 keywords.json 사전)
+  /** 사람이 확인한 패션 글 여부 (서버 post_labels.json) — 있으면 자동 판정보다 우선 */
+  fashion?: boolean;
 };
 
 export type LiveOverview = {
@@ -120,7 +122,7 @@ export const FASHION_ONLY_MAGAZINES = new Set(["snitch.archive", "closet_hang_ou
 //  · 브랜드는 KR·JP·ETC 로 분류된 것만 — 계정 태그에서 잡힌 이름('타이거즈', 연예인·카페 계정)은 근거가 못 된다
 //  · 가격만으로는 남기지 않는다 — 기부금·환율·티켓값이 가격으로 잡힌다
 //  · 뉴스에도 흔한 단어(착용·디자이너·향수·무신사·29CM·KREAM)는 근거로 쓰지 않는다 — '앞치마를 착용', 'G마켓과 무신사'
-// 2026-12 스냅샷: 광고 제외 3,020개 중 1,513개가 남는다(12/17 연예·스포츠·여행 글 규칙 추가 전 1,671개)
+// 2026-12 스냅샷: 규칙만으로는 광고 제외 3,020개 중 1,513개 — 이 1,513개는 12/17 사람이 확인해 1,216개만 남김(post_labels.json)(12/17 연예·스포츠·여행 글 규칙 추가 전 1,671개)
 const FASHION_WORDS =
   /코디|착장|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|신발|스니커즈|가방|주얼리|액세서리|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|outfit|ootd|fashion|runway|lookbook|styling/i;
 const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
@@ -138,6 +140,8 @@ const SHOP_WORDS = /편집샵|빈티지샵|셀렉트샵|쇼룸|옷가게|플래�
 const OUTFIT_WORDS = /코디|착장|룩북|패션|옷차림|런웨이|outfit|ootd|fashion|lookbook|[가-힣]{1,3}룩(?![가-힣])/i;
 const FASHION_WORDS_ALL = new RegExp(FASHION_WORDS.source, "gi");
 export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
+  // 제목·첫 이미지로 직접 확인한 게시물은 그 판단을 따른다(12/17). 아래 규칙은 아직 확인 전인 새 게시물용
+  if (typeof p.fashion === "boolean") return p.fashion;
   const text = `${p.caption ?? ""} ${p.hashtags.join(" ")}`;
   const hasBrand = (p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]));
   const hasOcr = !!p.ocrProducts?.length;
