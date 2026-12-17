@@ -120,7 +120,7 @@ export const FASHION_ONLY_MAGAZINES = new Set(["snitch.archive", "closet_hang_ou
 //  · 브랜드는 KR·JP·ETC 로 분류된 것만 — 계정 태그에서 잡힌 이름('타이거즈', 연예인·카페 계정)은 근거가 못 된다
 //  · 가격만으로는 남기지 않는다 — 기부금·환율·티켓값이 가격으로 잡힌다
 //  · 뉴스에도 흔한 단어(착용·디자이너·향수·무신사·29CM·KREAM)는 근거로 쓰지 않는다 — '앞치마를 착용', 'G마켓과 무신사'
-// 2026-12 스냅샷: 광고 제외 3,020개 중 1,534개가 남는다(12/17 연예·스포츠·여행 글 규칙 추가 전 1,671개)
+// 2026-12 스냅샷: 광고 제외 3,020개 중 1,513개가 남는다(12/17 연예·스포츠·여행 글 규칙 추가 전 1,671개)
 const FASHION_WORDS =
   /코디|착장|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|신발|스니커즈|가방|주얼리|액세서리|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|outfit|ootd|fashion|runway|lookbook|styling/i;
 const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
@@ -128,28 +128,28 @@ const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
 // 이런 글은 강한 근거(분류된 패션 브랜드 / 이미지 속 상품 / 코디·착장·패션 같은 단어 / 패션 키워드 3개 이상)가 있어야 남는다.
 // 패션 전문 매거진에도 적용한다('삿포로 가기 전에 참고하세요').
 const OFF_TOPIC =
-  /티저|드라마|영화|예능|가요|시상식|콘서트|컴백|앨범|뮤직비디오|팬미팅|출연|캐스팅|방송|시사회|감독|선수|경기|우승|상금|대회|토너먼트|결혼|웨딩|공식 인스타그램|변신|여행|가기 전|맛집|카페|호텔|숙소|관광/;
-const OFF_TOPIC_ALL = new RegExp(OFF_TOPIC.source, "g");
-const PLACE_WORDS = /여행|가기 전|맛집|카페|호텔|숙소|관광/;
-const WEAR_WORDS = /입은|입고|입었/;
+  /티저|드라마|영화|예능|가요|시상식|콘서트|컴백|앨범|뮤직비디오|팬미팅|출연|캐스팅|방송|시사회|감독|배우|선수|경기|우승|상금|대회|토너먼트|결혼|웨딩|공식 인스타그램|변신|여행|가기 전|맛집|카페|호텔|숙소|관광/;
 const STRONG_FASHION_WORDS = /코디|착장|스타일링|룩북|패션|옷차림|컬렉션|런웨이|outfit|ootd|fashion|lookbook|styling/i;
+// 제목(앞 100자)이 술집·디저트·서점·헤어·가구 글이면 더 엄격하게 — 샤넬 '컬렉션'이 지나가듯 나오거나
+// 헤어 '스타일링'이 나와도 남기지 않는다('서울 느좋 맛좋 술집', '박소담의 책방', '앞머리/깐머', '미스치프 휠 체어').
+// 남기는 근거: 이미지 속 상품 / 패션 키워드 2개 이상 / 옷 단어 2개 이상 / 편집샵·쇼룸 / 코디·착장·룩 / 분류 브랜드 + 유형 키워드
+const NON_FASHION_TITLE = /술집|이자카야|와인바|요리주점|맛집|카페|디저트|서점|책방|앞머리|헤어스타일|덮머|깐머|의자|체어|가구/;
+const SHOP_WORDS = /편집샵|빈티지샵|셀렉트샵|쇼룸|옷가게|플래그십/;
+const OUTFIT_WORDS = /코디|착장|룩북|패션|옷차림|런웨이|outfit|ootd|fashion|lookbook|[가-힣]{1,3}룩(?![가-힣])/i;
+const FASHION_WORDS_ALL = new RegExp(FASHION_WORDS.source, "gi");
 export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
   const text = `${p.caption ?? ""} ${p.hashtags.join(" ")}`;
   const hasBrand = (p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]));
+  const hasOcr = !!p.ocrProducts?.length;
   const kwCount = new Set((p.keywords ?? []).filter(([g]) => g === "item" || g === "material" || g === "detail").map(([, k]) => k)).size;
-  // 연예 글이라도 옷을 입은 모습을 색까지 짚어 소개하면 남긴다('버건디 니트를 입은 안재현') — 그런 단어가 하나뿐이고 장소 글이 아닐 때
-  const offHits = new Set(text.match(OFF_TOPIC_ALL) ?? []).size;
-  const wornOutfit =
-    offHits === 1 &&
-    !PLACE_WORDS.test(text) &&
-    WEAR_WORDS.test(text) &&
-    (p.keywords ?? []).some(([g]) => g === "item") &&
-    (p.keywords ?? []).some(([g]) => g === "color");
-  if (offHits > 0 && !(hasBrand || p.ocrProducts?.length || STRONG_FASHION_WORDS.test(text) || kwCount >= 3 || wornOutfit)) return false;
+  if (NON_FASHION_TITLE.test((p.caption ?? "").slice(0, 100))) {
+    const wordCount = new Set(text.match(FASHION_WORDS_ALL) ?? []).size;
+    const hasItem = (p.keywords ?? []).some(([g]) => g === "item");
+    if (!(hasOcr || kwCount >= 2 || wordCount >= 2 || SHOP_WORDS.test(text) || OUTFIT_WORDS.test(text) || (hasBrand && hasItem))) return false;
+  }
+  if (OFF_TOPIC.test(text) && !(hasBrand || hasOcr || STRONG_FASHION_WORDS.test(text) || kwCount >= 3)) return false;
   if (FASHION_ONLY_MAGAZINES.has(p.mag)) return true;
-  if (hasBrand) return true;
-  if (p.ocrProducts?.length) return true;
-  if (kwCount > 0) return true;
+  if (hasBrand || hasOcr || kwCount > 0) return true;
   return FASHION_WORDS.test(text);
 }
 
