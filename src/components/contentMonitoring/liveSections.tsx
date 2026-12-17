@@ -132,7 +132,7 @@ export function LiveKeywordCard({
           ? `${curLabel} 언급 순`
           : mode === "top"
           ? `${curLabel} 언급 순 · ▲▼는 ${prevLabel} 순위 대비`
-          : `${prevLabel}보다 많이 늘어난 순`) + " · 키워드를 누르면 언급 게시물 수와 게시물을 볼 수 있어요"
+          : `${prevLabel}보다 많이 늘어난 순`) + " · 키워드에 마우스를 올리면 언급 수, 누르면 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -171,15 +171,20 @@ export function LiveKeywordCard({
                     key={r.name}
                     aria-pressed={active}
                     onClick={() => setPicked(active ? null : { group: g.key, name: r.name })}
-                    className={`grid w-full text-left grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-1.5 px-4 py-[7px] ${
+                    className={`group relative grid w-full text-left grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-1.5 px-4 py-[7px] ${
                       active ? "bg-brand-subtle" : "hover:bg-fill-hover"
                     } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
-                    title={
-                      `${g.prefix ?? ""}${r.name} · ` +
-                      (compare ? `${curLabel} ${r.count}회 · ${prevLabel} ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
-                      ` · 매거진 ${magCount(r)}곳`
-                    }
                   >
+                    {/* 호버하면 바로 뜨는 말풍선 — 언급 게시물·매거진 수(급상승은 직전→이번도) */}
+                    <span className="pointer-events-none absolute bottom-full left-3 z-20 mb-0.5 hidden whitespace-nowrap rounded-lg bg-black/70 px-2.5 py-1.5 typo-body-xs text-white shadow-xl backdrop-blur-md group-hover:block">
+                      언급 게시물 <b className="tabular-nums">{r.count.toLocaleString("ko-KR")}개</b> · 매거진{" "}
+                      <b className="tabular-nums">{magCount(r)}곳</b>
+                      {compare && mode === "rising" && (
+                        <span className="block mt-0.5 text-white/70 tabular-nums">
+                          {prevLabel} {r.prev}개 → 이번 {r.count}개
+                        </span>
+                      )}
+                    </span>
                     <span className="tabular-nums typo-body-xs text-tx-assistive">{i + 1}</span>
                     <span className={`truncate typo-body-sm ${active ? "font-semibold text-tx-strong" : "text-tx-strong"}`}>
                       {g.prefix}
