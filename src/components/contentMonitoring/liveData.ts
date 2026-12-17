@@ -111,13 +111,23 @@ export const AD_TAGS = new Set(["광고", "제작지원", "협찬", "제품제�
 const AD_POST_TAG = /^(광고|ad|ads|sponsored|협찬|유료광고|유료광고포함|제작지원|제품제공|제품협찬|유료파트너십|paidpartnership)$/i;
 export const isAdPost = (p: LivePost) => p.hashtags.some((h) => AD_POST_TAG.test(h));
 
-// 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등) — 브랜드·유형/소재/디테일 키워드·이미지 상품·가격이 하나도 없고
-// 캡션에 패션 단어도 없으면 무관으로 본다. 2026-12 스냅샷 기준 약 33%
+// 패션 게시물만 올리는 매거진 — 거르지 않는다. 캡션이 짧은 패션 글('영감 덩어리', '알아두면 좋은')을
+// 판정이 놓치기 때문(12/17 확인: 이 5곳에서 빠지던 13개 중 11개가 패션 글). 새 매거진은 기본으로 거른다
+export const FASHION_ONLY_MAGAZINES = new Set(["snitch.archive", "closet_hang_out", "finders.kr", "magazinebao", "thebl__ank"]);
+
+// 그 밖의 매거진(종합·라이프스타일, 패션 중심 + 문화)은 패션과 무관한 게시물(연예·스포츠·시사 뉴스, 맛집, 뷰티 등)을 뺀다.
+// 패션 근거가 하나라도 있으면 남긴다: 국적이 분류된 패션 브랜드 / 이미지 속 상품 / 유형·소재·디테일 키워드 / 패션 단어.
+//  · 브랜드는 KR·JP·ETC 로 분류된 것만 — 계정 태그에서 잡힌 이름('타이거즈', 연예인·카페 계정)은 근거가 못 된다
+//  · 가격만으로는 남기지 않는다 — 기부금·환율·티켓값이 가격으로 잡힌다
+//  · 뉴스에도 흔한 단어(착용·디자이너·향수·무신사·29CM·KREAM)는 근거로 쓰지 않는다 — '앞치마를 착용', 'G마켓과 무신사'
+// 2026-12 스냅샷: 광고 제외 3,020개 중 1,671개가 남는다
 const FASHION_WORDS =
-  /코디|착장|착용|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|디자이너|신발|스니커즈|가방|주얼리|액세서리|향수|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|무신사|29cm|w컨셉|kream|outfit|ootd|fashion|runway|lookbook|styling/i;
+  /코디|착장|스타일링|룩북|[가-힣]{1,4}룩(?![가-힣])|패션|의류|옷차림|옷장|옷잘|컬렉션|런웨이|패션위크|신발|스니커즈|가방|주얼리|액세서리|선글라스|아우터|자켓|재킷|코트|니트|셔츠|팬츠|스커트|원피스|outfit|ootd|fashion|runway|lookbook|styling/i;
+const FASHION_ORIGIN = new Set<BrandOrigin>(["KR", "JP", "ETC"]);
 export function isFashionPost(p: LivePost, origin: Record<string, BrandOrigin> = {}): boolean {
-  if ((p.brands ?? []).some((b) => origin[b] !== "NOT")) return true;
-  if (p.ocrProducts?.length || p.prices?.length) return true;
+  if (FASHION_ONLY_MAGAZINES.has(p.mag)) return true;
+  if ((p.brands ?? []).some((b) => FASHION_ORIGIN.has(origin[b]))) return true;
+  if (p.ocrProducts?.length) return true;
   if ((p.keywords ?? []).some(([g]) => g === "item" || g === "material" || g === "detail")) return true;
   return FASHION_WORDS.test(`${p.caption ?? ""} ${p.hashtags.join(" ")}`);
 }

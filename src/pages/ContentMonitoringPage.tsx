@@ -72,20 +72,30 @@ export default function ContentMonitoringPage() {
 // ── 실데이터 화면 ──
 function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
   const origin = useMemo(() => raw.brandOrigin ?? {}, [raw]);
-  // 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등)은 기본으로 빼고 본다 — 토글로 다시 포함
-  const [fashionOnly, setFashionOnly] = useState(true);
-  // 광고·협찬 표기(#광고 #제작지원 #제품제공 …) 게시물은 화면 어디에서도 세거나 보여 주지 않는다
+  // 화면 어디에서도 세거나 보여 주지 않는 게시물:
+  //  · 광고·협찬 표기(#광고 #제작지원 #제품제공 …)
+  //  · 패션과 무관한 게시물(연예·스포츠·시사 뉴스 등 — 브랜드·패션 키워드·상품·가격이 하나도 없음). 케어라벨링 요청(12/17)으로 토글 없이 항상 뺀다
   const data = useMemo(
-    () => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p) && (!fashionOnly || isFashionPost(p, origin))) }),
-    [raw, fashionOnly, origin],
+    () => ({ ...raw, posts: raw.posts.filter((p) => !isAdPost(p) && isFashionPost(p, origin)) }),
+    [raw, origin],
   );
   const [originFilter, setOriginFilter] = useState<OriginFilter>("all");
   // 기간: 최근 30·60일, 월별(키워드 월간 흐름), 시즌(봄·여름·가을·겨울 브랜드 랭킹)
   // 비교 기간에 수집 기록이 없으면(예: 60일, 첫 달) ▲▼·급상승 없이 언급 순만
   const dataStart = useMemo(() => firstPostAt(data.posts), [data]);
-  const opts = useMemo(() => (dataStart ? periodOptions(dataStart) : { months: [], seasons: [] }), [dataStart]);
+  // 기간의 끝 = 마지막 수집 시각(generatedAt). 오늘로 잡으면 수집이 멈춘 뒤의 날들이 빈 날로 세져
+  // '최근 30일'이 직전 30일보다 적게 나온다(12/17 화면: 12/11 수집본으로 -269개)
+  const dataEnd = useMemo(() => {
+    const g = new Date(data.generatedAt);
+    const now = new Date();
+    return Number.isNaN(g.getTime()) || g > now ? now : g;
+  }, [data]);
+  const opts = useMemo(
+    () => (dataStart ? periodOptions(dataStart, dataEnd) : { months: [], seasons: [] }),
+    [dataStart, dataEnd],
+  );
   const [period, setPeriod] = useState<Period>({ kind: "days", days: 30 });
-  const pv = useMemo(() => periodView(period, dataStart), [period, dataStart]);
+  const pv = useMemo(() => periodView(period, dataStart, dataEnd), [period, dataStart, dataEnd]);
   const compare = pv.compare;
   const periodTab = period.kind === "days" ? String(period.days) : period.kind;
   const [on, setOn] = useState<Set<string>>(
@@ -205,13 +215,6 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <label
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-line-alt bg-white typo-body-sm text-tx-default cursor-pointer select-none"
-            title="연예·스포츠·시사 뉴스처럼 브랜드·패션 키워드·상품·가격이 하나도 없는 게시물을 뺍니다"
-          >
-            <input type="checkbox" className="accent-[var(--color-fill-primary)]" checked={fashionOnly} onChange={(e) => setFashionOnly(e.target.checked)} />
-            패션 게시물만
-          </label>
           {period.kind !== "days" && (
             <Segmented
               label={period.kind === "month" ? "월" : "시즌"}
