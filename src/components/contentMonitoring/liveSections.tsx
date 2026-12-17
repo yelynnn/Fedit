@@ -217,26 +217,13 @@ export function LiveKeywordCard({
       </div>
       {pickedGroup && pickedRow && (
         <div className="p-5 border-t border-line-alt bg-surface-base">
-          <div className="flex items-start justify-between gap-3 mb-4">
-            <div className="flex flex-wrap items-end gap-x-8 gap-y-2">
-              <p className="typo-title-sm text-tx-strong">
-                <span className="mr-1.5 font-normal typo-body-sm text-tx-alt">{pickedGroup.label}</span>
-                {pickedGroup.prefix}
-                {pickedRow.name}
-              </p>
-              {/* 언급 게시물·매거진 수 — 키워드 줄에서 뺀 숫자를 여기서 크게 */}
-              {[
-                ["언급 게시물", `${pickedRow.count.toLocaleString("ko-KR")}개`],
-                ["언급 매거진", `${magCount(pickedRow)}곳`],
-                ...(compare ? [[`${prevLabel}`, `${pickedRow.prev.toLocaleString("ko-KR")}개`]] : []),
-              ].map(([l, v]) => (
-                <div key={l} className="typo-body-xs text-tx-alt">
-                  {l}
-                  <b className="block tabular-nums typo-title-sm text-tx-strong">{v}</b>
-                </div>
-              ))}
-              <span className="pb-0.5 typo-body-xs text-tx-assistive">최신순</span>
-            </div>
+          {/* 키워드 이름(윗줄)과 숫자 상자(아랫줄)를 나눠 높이 어긋남 없이 구분 */}
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <p className="typo-title-sm text-tx-strong">
+              <span className="mr-1.5 font-normal typo-body-sm text-tx-alt">{pickedGroup.label}</span>
+              {pickedGroup.prefix}
+              {pickedRow.name}
+            </p>
             <button
               type="button"
               aria-label="닫기"
@@ -245,6 +232,19 @@ export function LiveKeywordCard({
             >
               <Icon icon="ph:x-bold" className="size-4" />
             </button>
+          </div>
+          {/* 언급 게시물·매거진 수 — 키워드 줄에서 뺀 숫자를 여기서 크게 */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {[
+              ["언급 게시물", `${pickedRow.count.toLocaleString("ko-KR")}개`],
+              ["언급 매거진", `${magCount(pickedRow)}곳`],
+              ...(compare ? [[`${prevLabel}`, `${pickedRow.prev.toLocaleString("ko-KR")}개`]] : []),
+            ].map(([l, v]) => (
+              <div key={l} className="min-w-32 px-4 py-3 bg-white border rounded-xl border-line-alt">
+                <p className="typo-body-xs text-tx-alt">{l}</p>
+                <b className="block mt-0.5 tabular-nums typo-title-sm text-tx-strong">{v}</b>
+              </div>
+            ))}
           </div>
           <PostGrid
             key={`${pickedGroup.key}:${pickedRow.name}`}
