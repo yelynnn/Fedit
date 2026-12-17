@@ -1469,7 +1469,7 @@ export default function SettingsPage() {
                               icon="ph:warning-circle"
                               className="w-4 h-4"
                             />
-                            결제에 실패했어요. 카드를 변경하면 바로 다시 결제돼요.
+                            결제에 실패했어요. 아래 현재 플랜에서 결제 카드를 변경하면 바로 다시 결제돼요.
                           </p>
                         ) : subscription?.downgradePending ? (
                           <p className="flex items-center gap-1 mt-0.5 typo-label-sm text-tx-alt">
@@ -1490,26 +1490,10 @@ export default function SettingsPage() {
                       </>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                  {/* 결제 카드 변경 — 카드가 등록된 유료 구독자만. 결제 실패 상태면 눈에 띄게 */}
+                  {/* 유료 구독 중(Basic·Pro)·만료에는 버튼을 두지 않는다 — 문의는 고객센터 탭에서 */}
                   {!isAdmin &&
                     subscriptionLoaded &&
-                    subscription?.hasBillingKey &&
-                    !trialing &&
-                    (currentPlan === "basic" || currentPlan === "pro") && (
-                      <button
-                        onClick={handleChangeCard}
-                        disabled={isChangingCard}
-                        className={`px-5 py-2 typo-title-sm rounded-xl transition-colors disabled:opacity-60 ${
-                          subscription?.status === "past_due"
-                            ? "bg-status-error text-white hover:opacity-90"
-                            : "border border-[#E4E4E4] bg-white text-tx-neutral hover:bg-surface-base"
-                        }`}
-                      >
-                        카드 변경
-                      </button>
-                    )}
-                  {!isAdmin && currentPlan !== "enterprise" && (
+                    (effectivePlan === "none" || trialing || currentPlan === "free") && (
                     <button
                       onClick={() => {
                         if (effectivePlan === "none") {
@@ -1543,7 +1527,6 @@ export default function SettingsPage() {
                             : "문의하기"}
                     </button>
                   )}
-                  </div>
                 </div>
 
                 <h3 className="mb-4 typo-title-lg text-[#3D3F41]">
@@ -1752,19 +1735,37 @@ export default function SettingsPage() {
                           isCurrent &&
                           plan.key !== "free" &&
                           !trialing &&
-                          (subscription?.cancelAtPeriodEnd ? (
-                            <p className="pt-2 mt-auto typo-body-xs text-tx-assistive">
-                              {subscription?.nextBillingDate ?? "-"}까지 이용
-                              가능 · 해지 예약됨
-                            </p>
-                          ) : (
-                            <button
-                              onClick={() => setShowCancelModal(true)}
-                              className="self-start text-left mt-auto pt-2 typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] text-[#242628] transition-colors hover:text-status-error"
-                            >
-                              구독 해지
-                            </button>
-                          ))}
+                          (
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 mt-auto">
+                              {/* 결제 카드 변경 — 결제 실패 상태면 빨간 글씨로 */}
+                              {subscription?.hasBillingKey && (
+                                <button
+                                  onClick={handleChangeCard}
+                                  disabled={isChangingCard}
+                                  className={`text-left typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] transition-colors disabled:opacity-60 ${
+                                    subscription?.status === "past_due"
+                                      ? "text-status-error"
+                                      : "text-[#242628] hover:text-tx-strong"
+                                  }`}
+                                >
+                                  결제 카드 변경
+                                </button>
+                              )}
+                              {subscription?.cancelAtPeriodEnd ? (
+                                <p className="typo-body-xs text-tx-assistive">
+                                  {subscription?.nextBillingDate ?? "-"}까지 이용
+                                  가능 · 해지 예약됨
+                                </p>
+                              ) : (
+                                <button
+                                  onClick={() => setShowCancelModal(true)}
+                                  className="text-left typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] text-[#242628] transition-colors hover:text-status-error"
+                                >
+                                  구독 해지
+                                </button>
+                              )}
+                            </div>
+                          )}
                       </div>
                     );
                   })}
