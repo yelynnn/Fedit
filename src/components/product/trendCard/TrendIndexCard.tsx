@@ -19,7 +19,6 @@ import {
   fmt,
   hasPriceHistory,
   isNewEntry,
-  mmdd,
   observedWeeks,
   pctTone,
   pointsIn,
@@ -229,7 +228,6 @@ function CompareCard({ card }: { card: TrendCardDto }) {
           chip={
             <SourceChip
               platform={own ? null : card.platform}
-              left={`최근 업데이트 ${mmdd(card.updated_at ?? card.as_of)}`}
               right={own ? "자사몰 기준" : `${category} 카테고리 내`}
             />
           }
@@ -247,9 +245,9 @@ function CompareCard({ card }: { card: TrendCardDto }) {
       </div>
 
       <div className="flex w-full items-start gap-3 overflow-clip">
-        {/* 랭킹이 없는 카드는 랭킹 칸 대신 검색량(브랜드 네이버 주간 검색량) */}
+        {/* 랭킹이 없는 카드는 랭킹 칸 대신 검색량(브랜드+카테고리 네이버 검색량, 없으면 브랜드명 검색량) */}
         <Tile
-          label="검색량"
+          label={card.search_basis === "brand" ? "브랜드 검색량" : "검색량"}
           value={card.search_volume != null ? fmt(card.search_volume) : "—"}
           sub={card.search_top_pct != null ? `브랜드 ${rankPct(card.search_top_pct)}` : "검색량 집계 전"}
         />
