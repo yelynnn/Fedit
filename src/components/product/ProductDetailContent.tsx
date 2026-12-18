@@ -30,6 +30,8 @@ import DetailItem from "./DetailItem";
 import defaultImg from "@/assets/logo/defaultImg.svg";
 import AIAnalysisBox from "./AIAnalysisBox";
 import TrendIndexCard from "./trendCard/TrendIndexCard";
+import { ZONE_LABELS } from "./trendCard/trendCardModel";
+import type { TrendCardDto } from "@/types/Main";
 import SizeChartBox from "./SizeChartBox";
 import { formatSalesCount } from "@/lib/utils";
 import { getDisplayPrices } from "@/lib/price";
@@ -134,6 +136,7 @@ export default function ProductDetailContent({
   const [related, setRelated] = useState<RelatedItem[]>([]);
   // 랭킹 상품(previewSnapshot) 상세일 때만 /trend/{id}/similar로 채운다.
   const [trendSimilar, setTrendSimilar] = useState<TrendSimilarItemDto[]>([]);
+  const [cardResult, setCardResult] = useState<{ itemcode: string; card: TrendCardDto | null } | null>(null);
   const [trendSnapshot, setTrendSnapshot] =
     useState<TrendSnapshotDetailDto | null>(null);
   const [isTrendLoading, setIsTrendLoading] = useState(false);
@@ -454,9 +457,23 @@ export default function ProductDetailContent({
 
   useEffect(() => {
     if (!isInPageDetail || !detailData) return;
-    // 다른 상품으로 넘어가는 중이면 이전 상품의 지수가 섞이지 않게 같은 상품일 때만 쓴다
-    const index =
-      trendSnapshot?.itemcode === detailData.itemcode ? trendSnapshot.integrated_index : undefined;
+    // 상단 '통합 지수' 배지: 트렌드 카드와 같은 기준. 랭킹 상품만 점수를 보이고, 집계 전·자사몰은 숨긴다.
+    // 카드를 못 받은 상품(확장 상품 등)만 예전 스냅샷 지수를 쓴다.
+    // 다른 상품으로 넘어가는 중이면 이전 상품 값이 섞이지 않게 같은 상품일 때만 쓴다
+    const cardRes = cardResult?.itemcode === detailData.itemcode ? cardResult : undefined;
+    let score: number | null = null;
+    let band: string | null = null;
+    if (cardRes?.card) {
+      if (cardRes.card.mode === "ranked" && cardRes.card.score != null) {
+        score = cardRes.card.score;
+        band = ZONE_LABELS.find((z) => z.zone === cardRes.card?.zone)?.label ?? null;
+      }
+    } else if (cardRes) {
+      const index =
+        trendSnapshot?.itemcode === detailData.itemcode ? trendSnapshot.integrated_index : undefined;
+      score = index?.score ?? null;
+      band = index?.band ?? null;
+    }
     setSelectedProductMeta({
       itemcode: detailData.itemcode,
       name: detailData.product_name,
@@ -464,10 +481,10 @@ export default function ProductDetailContent({
       imageUrl: detailData.thumbnail || detailData.front_image_url || null,
       mainCategory: detailData.categories?.[0]?.main_category ?? null,
       category: detailData.categories?.[0]?.category ?? null,
-      trendScore: index?.score ?? null,
-      trendBand: index?.band ?? null,
+      trendScore: score,
+      trendBand: band,
     });
-  }, [isInPageDetail, detailData, trendSnapshot, setSelectedProductMeta]);
+  }, [isInPageDetail, detailData, trendSnapshot, cardResult, setSelectedProductMeta]);
 
   const mainCategory = useMemo(
     () => detailData?.categories?.[0]?.main_category ?? "",
@@ -810,6 +827,7 @@ export default function ProductDetailContent({
               itemCode={previewSnapshot ? previewSnapshot.itemcode : effectiveId}
               fallback={trendSnapshot}
               fallbackLoading={isTrendLoading}
+              onResult={(itemcode, card) => setCardResult({ itemcode, card })}
             />
             {showSimilarSection && (
               <>

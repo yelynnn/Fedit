@@ -41,10 +41,13 @@ export default function TrendIndexCard({
   itemCode,
   fallback,
   fallbackLoading,
+  onResult,
 }: {
   itemCode: string | null | undefined;
   fallback: TrendSnapshotDetailDto | null;
   fallbackLoading?: boolean;
+  /** 카드 응답(실패면 null) — 상단 '통합 지수' 배지를 카드와 같은 기준으로 맞출 때 쓴다 */
+  onResult?: (itemCode: string, card: TrendCardDto | null) => void;
 }) {
   const [card, setCard] = useState<TrendCardDto | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "fail">("loading");
@@ -61,13 +64,18 @@ export default function TrendIndexCard({
         if (canceled) return;
         setCard(res);
         setState("ok");
+        onResult?.(itemCode, res);
       })
       .catch(() => {
-        if (!canceled) setState("fail");
+        if (canceled) return;
+        setState("fail");
+        onResult?.(itemCode, null);
       });
     return () => {
       canceled = true;
     };
+    // onResult 는 부모가 넘기는 콜백이라 의존성에서 뺀다(상품이 바뀔 때만 다시 불러온다)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemCode]);
 
   if (state === "fail") return <TrendIndexBoxMock data={fallback} isLoading={fallbackLoading} />;
@@ -245,9 +253,15 @@ function CompareCard({ card }: { card: TrendCardDto }) {
       </div>
 
       <div className="flex w-full items-start gap-3 overflow-clip">
-        {/* 랭킹이 없는 카드는 랭킹 칸 대신 검색량(브랜드+카테고리 네이버 검색량, 없으면 브랜드명 검색량) */}
+        {/* 랭킹이 없는 카드는 랭킹 칸 대신 검색량: 브랜드+유형 = 상품 검색량, 없으면 브랜드명 = 브랜드 검색량, 둘 다 없으면 검색량 — */}
         <Tile
-          label={card.search_basis === "brand" ? "브랜드 검색량" : "검색량"}
+          label={
+            card.search_volume == null
+              ? "검색량"
+              : card.search_basis === "brand"
+                ? "브랜드 검색량"
+                : "상품 검색량"
+          }
           value={card.search_volume != null ? fmt(card.search_volume) : "—"}
           sub={card.search_top_pct != null ? `브랜드 ${rankPct(card.search_top_pct)}` : "검색량 집계 전"}
         />
