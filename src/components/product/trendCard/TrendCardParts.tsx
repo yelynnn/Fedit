@@ -67,9 +67,12 @@ export function SourceChip({
   left?: string;
   right: string;
 }) {
+  const logo = platform === "무신사" || platform === "wconcept" || platform === "29cm";
   return (
-    <div className="flex h-[30px] shrink-0 items-center gap-1 overflow-clip rounded-[8px] bg-steady-bg p-1">
-      <PlatformLogo platform={platform} />
+    <div
+      className={`flex h-[30px] shrink-0 items-center gap-1.5 overflow-clip rounded-[8px] bg-steady-bg py-1 pr-2.5 ${logo ? "pl-1" : "pl-2.5"}`}
+    >
+      {logo ? <PlatformLogo platform={platform} /> : <span className="size-[5px] shrink-0 rounded-full bg-tx-alt" />}
       {left && (
         <>
           <span className="typo-body-xs whitespace-nowrap text-tx-neutral">{left}</span>
