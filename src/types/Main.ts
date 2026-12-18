@@ -358,6 +358,8 @@ export type TrendCardDto = {
   search_volume: number | null;
   /** 검색량이 잡힌 브랜드 중 상위 % */
   search_top_pct: number | null;
+  /** category = 브랜드+세부카테고리 검색량, brand = 브랜드명 검색량(앞의 값이 없을 때) */
+  search_basis?: "category" | "brand" | null;
   /** 랭킹이 없는 카드의 시장 반응(브랜드 최근 4주 랭킹). ranked 면 null */
   market: TrendCardMarket | null;
 };
