@@ -19,7 +19,6 @@ import {
   fmt,
   hasPriceHistory,
   isNewEntry,
-  mmdd,
   observedWeeks,
   pctTone,
   pointsIn,
@@ -229,7 +228,6 @@ function CompareCard({ card }: { card: TrendCardDto }) {
           chip={
             <SourceChip
               platform={own ? null : card.platform}
-              left={`최근 업데이트 ${mmdd(card.updated_at ?? card.as_of)}`}
               right={own ? "자사몰 기준" : `${category} 카테고리 내`}
             />
           }

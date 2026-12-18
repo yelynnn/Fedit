@@ -64,14 +64,18 @@ export function SourceChip({
   right,
 }: {
   platform: string | null;
-  left: string;
+  left?: string;
   right: string;
 }) {
   return (
     <div className="flex h-[30px] shrink-0 items-center gap-1 overflow-clip rounded-[8px] bg-steady-bg p-1">
       <PlatformLogo platform={platform} />
-      <span className="typo-body-xs whitespace-nowrap text-tx-neutral">{left}</span>
-      <span className="size-[6px] shrink-0 rounded-full bg-fill-pressed" />
+      {left && (
+        <>
+          <span className="typo-body-xs whitespace-nowrap text-tx-neutral">{left}</span>
+          <span className="size-[6px] shrink-0 rounded-full bg-fill-pressed" />
+        </>
+      )}
       <span className="typo-body-xs whitespace-nowrap text-tx-neutral">{right}</span>
     </div>
   );
