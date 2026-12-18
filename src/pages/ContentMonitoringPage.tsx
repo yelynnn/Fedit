@@ -171,21 +171,8 @@ function LiveContentMonitoring({ data: raw }: { data: LiveOverview }) {
       label: "수집 게시물",
       value: cur.length,
       unit: "개",
-      note: (() => {
-        const mags = new Set(cur.map((p) => p.mag)).size;
-        if (!compare)
-          return `매거진 ${mags}곳 · 하루 평균 ${Math.round(cur.length / pv.days)}개`;
-        const d = cur.length - prev.length;
-        return (
-          <>
-            매거진 {mags}곳 · {pv.prevLabel} 대비{" "}
-            <b className="text-tx-strong">
-              {d > 0 ? "+" : ""}
-              {d.toLocaleString("ko-KR")}개
-            </b>
-          </>
-        );
-      })(),
+      // 직전 기간 대비 증감은 보여 주지 않는다(12/17 요청) — 매거진 수와 하루 평균만
+      note: `매거진 ${new Set(cur.map((p) => p.mag)).size}곳 · 하루 평균 ${Math.round(cur.length / pv.days)}개`,
     },
     {
       label: "언급 브랜드",

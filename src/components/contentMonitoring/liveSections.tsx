@@ -92,7 +92,8 @@ const pct = (r: CountRow) => Math.round((r.count / r.prev - 1) * 100);
 const magCount = (r: CountRow) => Object.keys(r.byMag).length;
 
 // 기본은 많이 언급된 순 + 직전 30일 순위 대비 ▲▼, '급상승' 탭은 증가율 순(남는 칸은 언급 순)
-// 줄마다 언급 게시물 수·언급한 매거진 수를 늘 보여 주고, 키워드를 누르면 아래에 언급 게시물이 펼쳐진다
+// 줄에는 순위·키워드·순위 변화만 둔다(5칸이라 숫자까지 넣으면 꽉 낌, 12/17). 언급 게시물 수·매거진 수는
+// 키워드를 누르면 펼쳐지는 게시물 위에 크게 보여 준다(마우스를 올리면 설명에도 나옴)
 export function LiveKeywordCard({
   groups,
   compare = true,
@@ -131,7 +132,7 @@ export function LiveKeywordCard({
           ? `${curLabel} 언급 순`
           : mode === "top"
           ? `${curLabel} 언급 순 · ▲▼는 ${prevLabel} 순위 대비`
-          : `${prevLabel}보다 많이 늘어난 순`) + " · 숫자는 언급 게시물 수 · 언급한 매거진 수예요. 키워드를 누르면 게시물을 볼 수 있어요"
+          : `${prevLabel}보다 많이 늘어난 순`) + " · 키워드에 마우스를 올리면 언급 수, 누르면 게시물을 볼 수 있어요"
       }
       right={
         compare && (
@@ -170,25 +171,30 @@ export function LiveKeywordCard({
                     key={r.name}
                     aria-pressed={active}
                     onClick={() => setPicked(active ? null : { group: g.key, name: r.name })}
-                    className={`grid w-full text-left ${compare ? "grid-cols-[16px_minmax(0,1fr)_auto_30px]" : "grid-cols-[16px_minmax(0,1fr)_auto]"} items-center gap-1.5 px-4 py-[7px] ${
+                    className={`group relative grid w-full text-left grid-cols-[16px_minmax(0,1fr)_auto] items-center gap-1.5 px-4 py-[7px] ${
                       active ? "bg-brand-subtle" : "hover:bg-fill-hover"
                     } ${fillRow && i > 0 && isRising(rows[i - 1]) ? "border-t border-dashed border-line-alt" : ""}`}
-                    title={
-                      `${g.prefix ?? ""}${r.name} · ` +
-                      (compare ? `${curLabel} ${r.count}회 · ${prevLabel} ${r.prev}회${before ? ` (직전 ${before}위)` : ""}` : `${r.count}회`) +
-                      ` · 매거진 ${magCount(r)}곳`
-                    }
                   >
+                    {/* 호버하면 바로 뜨는 말풍선 — 언급 게시물·매거진 수(급상승은 직전→이번도). 줄 아래에 띄우되,
+                        카드가 overflow-hidden 이라 맨 아래 두 줄은 잘리지 않게 위로 */}
+                    <span className={`pointer-events-none absolute left-3 z-20 hidden ${
+                      i >= rows.length - 2 ? "bottom-full mb-0.5" : "top-full mt-0.5"
+                    } whitespace-nowrap rounded-lg bg-black/70 px-2.5 py-1.5 typo-body-xs text-white shadow-xl backdrop-blur-md group-hover:block`}>
+                      언급 게시물 <b className="tabular-nums">{r.count.toLocaleString("ko-KR")}개</b> · 매거진{" "}
+                      <b className="tabular-nums">{magCount(r)}곳</b>
+                      {compare && mode === "rising" && (
+                        <span className="block mt-0.5 text-white/70 tabular-nums">
+                          {prevLabel} {r.prev}개 → 이번 {r.count}개
+                        </span>
+                      )}
+                    </span>
                     <span className="tabular-nums typo-body-xs text-tx-assistive">{i + 1}</span>
                     <span className={`truncate typo-body-sm ${active ? "font-semibold text-tx-strong" : "text-tx-strong"}`}>
                       {g.prefix}
                       {r.name}
                     </span>
-                    <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">
-                      {mode === "rising" && !fillRow && <span className="text-tx-assistive">{r.prev}→</span>}
-                      {r.count}
-                      <span className="ml-1 text-tx-assistive">· {magCount(r)}곳</span>
-                    </span>
+                    {/* 비교 기간이 없을 때만 숫자(언급 게시물 수)를 둔다 — 순위 변화가 없어 빈 칸이 되므로 */}
+                    {!compare && <span className="text-right tabular-nums typo-body-xs text-tx-alt whitespace-nowrap">{r.count}</span>}
                     {compare && (
                     <span className="text-right typo-body-xs tabular-nums">
                       {mode === "top" ? (
@@ -219,13 +225,12 @@ export function LiveKeywordCard({
       </div>
       {pickedGroup && pickedRow && (
         <div className="p-5 border-t border-line-alt bg-surface-base">
+          {/* 키워드 이름(윗줄)과 숫자 상자(아랫줄)를 나눠 높이 어긋남 없이 구분 */}
           <div className="flex items-center justify-between gap-3 mb-3">
-            <p className="typo-title-xs text-tx-strong">
-              <span className="font-normal text-tx-alt">{pickedGroup.label}</span> {pickedGroup.prefix}
+            <p className="typo-title-sm text-tx-strong">
+              <span className="mr-1.5 font-normal typo-body-sm text-tx-alt">{pickedGroup.label}</span>
+              {pickedGroup.prefix}
               {pickedRow.name}
-              <span className="ml-2 font-normal typo-body-xs text-tx-assistive">
-                언급 게시물 {pickedRow.count}개 · 매거진 {magCount(pickedRow)}곳 · 최신순
-              </span>
             </p>
             <button
               type="button"
@@ -235,6 +240,18 @@ export function LiveKeywordCard({
             >
               <Icon icon="ph:x-bold" className="size-4" />
             </button>
+          </div>
+          {/* 언급 게시물·매거진 수 — 키워드 줄에서 뺀 숫자를 여기서 크게 */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {[
+              ["언급 게시물", `${pickedRow.count.toLocaleString("ko-KR")}개`],
+              ["언급 매거진", `${magCount(pickedRow)}곳`],
+            ].map(([l, v]) => (
+              <div key={l} className="min-w-32 px-4 py-3 bg-white border rounded-xl border-line-alt">
+                <p className="typo-body-xs text-tx-alt">{l}</p>
+                <b className="block mt-0.5 tabular-nums typo-title-sm text-tx-strong">{v}</b>
+              </div>
+            ))}
           </div>
           <PostGrid
             key={`${pickedGroup.key}:${pickedRow.name}`}
@@ -398,7 +415,7 @@ export function LiveMentionRanking({
   originFilter?: OriginFilter;
   onOriginFilter?: (v: OriginFilter) => void;
 }) {
-  const cols = 4;
+  const cols = 5;
   // 상위 10개는 항상, 그 아래는 3회 이상 언급된 브랜드까지 (더 아래는 한두 게시물 운이라 순위 의미가 약함)
   // 표는 10줄 남짓 높이로 두고 안에서 세로 스크롤
   const shown = rows.filter((r, i) => i < TOP_DEFAULT || r.count >= MIN_MORE);
@@ -425,11 +442,13 @@ export function LiveMentionRanking({
       }
     >
       <div className="overflow-auto max-h-[640px]">
-        <table className="w-full border-collapse">
+        {/* 순위(#) 열은 좁게, 브랜드는 조금 넓게(34%), 국가·언급 매거진·언급 게시물은 남은 폭을 똑같이 */}
+        <table className="w-full border-collapse table-fixed">
           <thead className="sticky top-0 z-10 bg-white">
             <tr>
-              <th className={`${TH} pl-5`}>#</th>
-              <th className={TH}>브랜드</th>
+              <th className={`${TH} pl-5 w-16`}>#</th>
+              <th className={`${TH} w-[34%]`}>브랜드</th>
+              <th className={TH}>국가</th>
               <th className={TH}>언급 매거진</th>
               {/* TH 의 text-left 와 겹치지 않게 정렬 클래스만 따로 */}
               <th className={`${TH.replace("text-left", "text-center")} pr-5`}>언급 게시물</th>
@@ -471,11 +490,6 @@ export function LiveMentionRanking({
                           <>
                             <p className="typo-title-xs text-tx-strong">
                               {hs[0] === r.name && !accounts[r.name] ? handle(r.name) : r.name}
-                              {origin[r.name] && origin[r.name] !== "NOT" && (
-                                <span className="ml-1.5 px-1.5 py-px rounded bg-fill-bg-strong font-normal typo-label-sm text-tx-alt align-middle">
-                                  {ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">]}
-                                </span>
-                              )}
                             </p>
                             <p className="typo-body-xs text-tx-assistive">
                               {en && <span className="mr-1.5">{en}</span>}
@@ -495,6 +509,10 @@ export function LiveMentionRanking({
                           </>
                         );
                       })()}
+                    </td>
+                    {/* 국가 — 국내·일본·해외 (서버 brand_origin.json 수동 분류). 미분류는 – */}
+                    <td className={`${TD} whitespace-nowrap typo-body-sm text-tx-alt`}>
+                      {origin[r.name] && origin[r.name] !== "NOT" ? ORIGIN_LABEL[origin[r.name] as Exclude<BrandOrigin, "NOT">] : "–"}
                     </td>
                     <td className={TD}>
                       <MagazineAvatars mags={mags} magazines={magazines} magIndex={magIndex} byMag={r.byMag} />
@@ -911,16 +929,6 @@ export function LiveMagazineProfiles({
     <Card
       title="매거진별 성향"
       desc={`매거진마다 자주 소개하는 브랜드·상품 유형·가격대예요. 브랜드·유형은 2회 이상 나온 것만, 가격대는 캡션·이미지에 가격이 적힌 게시물이 ${PRICE_MIN_N}건 이상일 때만 보여 줘요.`}
-      right={
-        <div className="flex items-center gap-3 typo-body-xs text-tx-alt">
-          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => (
-            <span key={k} className="flex items-center gap-1">
-              <span className="rounded-sm size-2.5" style={{ background: ORIGIN_COLOR[k] }} />
-              {ORIGIN_LABEL[k]}
-            </span>
-          ))}
-        </div>
-      }
     >
       <div className="overflow-auto max-h-[640px]">
         <table className="w-full border-collapse">
@@ -929,7 +937,7 @@ export function LiveMagazineProfiles({
               <th className={`${TH} pl-5`}>매거진</th>
               <th className={TH.replace("text-left", "text-right")}>게시물</th>
               <th className={TH}>주요 브랜드</th>
-              <th className={TH}>브랜드 국적</th>
+              <th className={TH}>브랜드 국가</th>
               <th className={TH}>주요 유형</th>
               <th className={`${TH} pr-5`}>가격대</th>
             </tr>
@@ -983,25 +991,20 @@ export function LiveMagazineProfiles({
                     </div>
                   </td>
                   <td className={TD}>
+                    {/* 국내·일본·해외를 한 줄씩 — 막대 대신 숫자로 바로 읽히게(12/18) */}
                     {oTotal ? (
-                      <div
-                        className="w-[120px]"
-                        title={(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[])
-                          .map((k) => `${ORIGIN_LABEL[k]} ${Math.round((r.origins[k] / oTotal) * 100)}%`)
-                          .join(" · ")}
-                      >
-                        <div className="flex h-2 overflow-hidden rounded-full bg-fill-bg-strong">
-                          {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) =>
-                            r.origins[k] ? (
-                              <span key={k} style={{ width: `${(r.origins[k] / oTotal) * 100}%`, background: ORIGIN_COLOR[k] }} />
-                            ) : null,
-                          )}
-                        </div>
-                        <p className="mt-1 tabular-nums typo-body-xs text-tx-alt">
-                          국내 {Math.round((r.origins.KR / oTotal) * 100)}%
-                          <span className="text-tx-assistive"> · 언급 {oTotal}</span>
-                        </p>
-                      </div>
+                      <ul className="grid gap-0.5 w-[96px]" title={`브랜드 언급 ${oTotal}회 기준`}>
+                        {(Object.keys(ORIGIN_COLOR) as (keyof typeof ORIGIN_COLOR)[]).map((k) => {
+                          const v = Math.round((r.origins[k] / oTotal) * 100);
+                          return (
+                            <li key={k} className={`flex items-center gap-1.5 typo-body-xs ${v ? "text-tx-default" : "text-tx-assistive"}`}>
+                              <span className="rounded-full size-2 shrink-0" style={{ background: v ? ORIGIN_COLOR[k] : "var(--color-fill-bg-strong)" }} />
+                              {ORIGIN_LABEL[k]}
+                              <span className={`ml-auto tabular-nums ${v ? "font-semibold text-tx-strong" : ""}`}>{v}%</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     ) : (
                       <span className="typo-body-xs text-tx-assistive">–</span>
                     )}

@@ -73,65 +73,76 @@ export function LiveBrandDetail({
         </div>
       </div>
 
-      {/* 왼쪽: 유형 상위 5 가로 막대 / 오른쪽: 컬러·소재·디테일 */}
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-8 gap-y-4 px-5 py-4 border-b border-line-alt max-[900px]:grid-cols-1">
-        <div className="flex flex-col gap-2">
-          <p className="typo-body-xs font-semibold text-tx-alt">언급된 상품 유형</p>
-          {mixTotal ? (
-            mixTop.map(([k, n], i) => (
-              <div key={k} className="grid grid-cols-[88px_minmax(0,1fr)_36px] items-center gap-2 typo-body-xs">
-                <span className="truncate text-tx-default" title={k}>
-                  {k}
-                </span>
-                <span className="h-2 overflow-hidden rounded-full bg-fill-bg-strong">
-                  <span className="block h-full rounded-full" style={{ width: `${(n / mixTop[0][1]) * 100}%`, background: MIX_COLORS[i] }} />
-                </span>
-                <span className="text-right tabular-nums text-tx-alt">{Math.round((n / mixTotal) * 100)}%</span>
-              </div>
-            ))
-          ) : (
-            <p className="typo-body-xs text-tx-assistive">캡션에서 품목을 찾지 못했어요</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-3.5">
-          <div className="flex flex-col gap-2">
-            <p className="typo-body-xs font-semibold text-tx-alt">주요 컬러</p>
-            {prof.allColors.length ? (
-              <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-                {prof.allColors.slice(0, 6).map(([c]) => (
-                  <span key={c} className="flex items-center gap-1.5 typo-body-xs text-tx-default">
-                    <i className="rounded-full size-5 shrink-0 ring-1 ring-inset ring-black/10" style={{ background: COLOR_HEX[c] ?? "#ddd" }} />
-                    {c}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="typo-body-xs text-tx-assistive">–</p>
-            )}
-          </div>
-          {(
-            [
-              ["소재", prof.materials],
-              ["디테일", prof.details],
-            ] as [string, [string, number][]][]
-          ).map(([label, vals]) => (
-            <div key={label} className="flex flex-col gap-2">
-              <p className="typo-body-xs font-semibold text-tx-alt">{label}</p>
-              {vals.length ? (
-                <div className="flex flex-wrap gap-1">
-                  {vals.map(([k]) => (
-                    <span key={k} className="px-1.5 py-0.5 rounded bg-fill-bg-strong typo-label-sm text-tx-default">
+      {/* 왼쪽: 유형 상위 5 가로 막대 / 오른쪽: 컬러·소재·디테일 — 값이 없는 항목은 칸째로 숨기고,
+          전부 없으면 한 줄 안내만(12/18) */}
+      {(() => {
+        const traits = (
+          [
+            ["소재", prof.materials],
+            ["디테일", prof.details],
+          ] as [string, [string, number][]][]
+        ).filter(([, vals]) => vals.length);
+        const hasRight = prof.allColors.length > 0 || traits.length > 0;
+        if (!mixTotal && !hasRight)
+          return (
+            <p className="px-5 py-3 border-b border-line-alt typo-body-xs text-tx-assistive">
+              캡션·이미지에서 상품 유형·컬러·소재·디테일을 찾지 못했어요
+            </p>
+          );
+        return (
+          <div
+            className={`grid gap-x-8 gap-y-4 px-5 py-4 border-b border-line-alt max-[900px]:grid-cols-1 ${
+              mixTotal && hasRight ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-cols-1"
+            }`}
+          >
+            {mixTotal > 0 && (
+              <div className="flex flex-col gap-2">
+                <p className="typo-body-xs font-semibold text-tx-alt">언급된 상품 유형</p>
+                {mixTop.map(([k, n], i) => (
+                  <div key={k} className="grid grid-cols-[88px_minmax(0,1fr)_36px] items-center gap-2 typo-body-xs">
+                    <span className="truncate text-tx-default" title={k}>
                       {k}
                     </span>
-                  ))}
-                </div>
-              ) : (
-                <p className="typo-body-xs text-tx-assistive">–</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+                    <span className="h-2 overflow-hidden rounded-full bg-fill-bg-strong">
+                      <span className="block h-full rounded-full" style={{ width: `${(n / mixTop[0][1]) * 100}%`, background: MIX_COLORS[i] }} />
+                    </span>
+                    <span className="text-right tabular-nums text-tx-alt">{Math.round((n / mixTotal) * 100)}%</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {hasRight && (
+              <div className="flex flex-col gap-3.5">
+                {prof.allColors.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <p className="typo-body-xs font-semibold text-tx-alt">주요 컬러</p>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                      {prof.allColors.slice(0, 6).map(([c]) => (
+                        <span key={c} className="flex items-center gap-1.5 typo-body-xs text-tx-default">
+                          <i className="rounded-full size-5 shrink-0 ring-1 ring-inset ring-black/10" style={{ background: COLOR_HEX[c] ?? "#ddd" }} />
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {traits.map(([label, vals]) => (
+                  <div key={label} className="flex flex-col gap-2">
+                    <p className="typo-body-xs font-semibold text-tx-alt">{label}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {vals.map(([k]) => (
+                        <span key={k} className="px-1.5 py-0.5 rounded bg-fill-bg-strong typo-label-sm text-tx-default">
+                          {k}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {products.length > 0 && (
         <div className="px-5 pt-4 pb-1">
