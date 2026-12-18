@@ -66,7 +66,7 @@ export function CustomerOnboarding({
       <div className="flex flex-col gap-2">
         <h3 className="typo-title-lg text-tx-strong">리뷰로 브랜드의 고객을 분석해요</h3>
         <p className="typo-label-sm text-tx-alt">
-          무신사·29CM·W컨셉 리뷰로 누가 사는지, 무엇에 만족하고 아쉬워하는지, 다른 어떤 브랜드를 같이
+          플랫폼 3사 리뷰로 누가 사는지, 무엇에 만족하고 아쉬워하는지, 다른 어떤 브랜드를 같이
           사는지 보여줘요. 다음 시즌 기획과 리오더 판단의 근거로 써 보세요.
         </p>
       </div>
@@ -117,7 +117,7 @@ export function CustomerOnboarding({
           ))}
         </ol>
         <p className="typo-label-xs text-tx-assistive">
-          교차 구매는 같은 플랫폼(무신사·29CM·W컨셉)에 입점한 브랜드끼리만 추적할 수 있고, 리뷰가 있는 브랜드만
+          교차 구매는 플랫폼 3사 중 같은 플랫폼에 입점한 브랜드끼리만 추적할 수 있고, 리뷰가 있는 브랜드만
           분석할 수 있어요.
         </p>
       </div>

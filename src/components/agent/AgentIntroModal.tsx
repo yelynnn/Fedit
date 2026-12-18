@@ -23,7 +23,7 @@ const DIFFS: { label: string; general: string; fedi: string }[] = [
   {
     label: "데이터",
     general: "웹에 공개된 일반 지식, 학습 시점에 멈춘 정보",
-    fedi: "지금 분석 중인 경쟁사의 실제 상품 데이터(무신사·29CM·W컨셉·자사몰 상품·랭킹·리뷰, 매주 수집)",
+    fedi: "지금 분석 중인 경쟁사의 실제 상품 데이터(플랫폼 3사·자사몰 상품·랭킹·리뷰, 매주 수집)",
   },
   {
     label: "상품 이미지",

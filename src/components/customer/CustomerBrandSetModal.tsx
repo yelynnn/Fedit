@@ -26,7 +26,7 @@ type Props = {
   onConfirm: (names: string[]) => void;
 };
 
-// 검색창 아래 안내 한 줄 — 리뷰는 플랫폼(무신사·29CM·W컨셉)에서 모아서 입점 브랜드일수록 인사이트가 많다
+// 검색창 아래 안내 한 줄 — 리뷰는 플랫폼 3사에서 모아서 입점 브랜드일수록 인사이트가 많다
 const AVAILABLE_NOTICE = "리뷰 분석이 가능한 브랜드만 보여요. 플랫폼 입점 브랜드를 추천해요.";
 const PICKS_NOTICE = "리뷰 분석이 가능한 관심 브랜드만 보여요. 플랫폼 입점 브랜드를 추천해요.";
 const REQUEST_ANY_LABEL = "찾는 브랜드가 없나요? 리뷰 분석 신청";
