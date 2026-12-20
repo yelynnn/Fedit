@@ -19,6 +19,7 @@ import PrivacyPolicy20260714Page from "@/pages/Auth/PrivacyPolicy20260714Page";
 import BillingSuccessPage from "@/pages/BillingSuccessPage";
 import BillingFailPage from "@/pages/BillingFailPage";
 import KakaoUpgradeAdminPage from "@/pages/admin/KakaoUpgradeAdminPage";
+import Cafe24BrandAdminPage from "@/pages/admin/Cafe24BrandAdminPage";
 import ProtectedRoute from "./ProtectedRoute";
 import RouteErrorPage from "@/pages/RouteErrorPage";
 
@@ -132,6 +133,10 @@ const router = createBrowserRouter([
           {
             path: "admin/kakao-upgrades",
             element: <KakaoUpgradeAdminPage />,
+          },
+          {
+            path: "admin/cafe24-malls",
+            element: <Cafe24BrandAdminPage />,
           },
         ],
       },

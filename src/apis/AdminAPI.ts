@@ -49,3 +49,58 @@ const PostRejectUpgradeRequest = async (id: number): Promise<void> => {
 };
 
 export { GetUpgradeRequests, PostApproveUpgradeRequest, PostRejectUpgradeRequest };
+
+// ───────── 카페24 쇼핑몰 브랜드 확정 ─────────
+
+export interface AdminCafe24Mall {
+  mallId: string;
+  status: string;
+  customerId: number | null;
+  customerEmail: string | null;
+  linkedAt: string | null;
+  brandCandidateName: string | null;
+  brandId: number | null;
+  brandName: string | null;
+  brandConfirmedAt: string | null;
+  brandConfirmedBy: string | null;
+}
+
+export interface Cafe24ConfirmResult {
+  mallId: string;
+  brandId: number;
+  brandName: string;
+  brandCreated: boolean;
+  ownBrandSet: boolean;
+  addedToPicks: boolean;
+}
+
+/** 기존 브랜드는 brandName, 새 브랜드는 newBrandName(+brandType) 중 하나만 */
+export type Cafe24ConfirmBody =
+  | { brandName: string }
+  | { newBrandName: string; brandType?: string };
+
+const GetAdminCafe24Malls = async (): Promise<AdminCafe24Mall[]> => {
+  try {
+    const res = await axiosInstance.get("/admin/cafe24/malls");
+    return Array.isArray(res.data) ? res.data : [];
+  } catch (error: any) {
+    return handleError(error, "카페24 쇼핑몰 목록을 불러오지 못했습니다.");
+  }
+};
+
+const PostConfirmCafe24Brand = async (
+  mallId: string,
+  body: Cafe24ConfirmBody,
+): Promise<Cafe24ConfirmResult> => {
+  try {
+    const res = await axiosInstance.post(
+      `/admin/cafe24/malls/${encodeURIComponent(mallId)}/brand`,
+      body,
+    );
+    return res.data;
+  } catch (error: any) {
+    return handleError(error, "브랜드 확정에 실패했습니다.");
+  }
+};
+
+export { GetAdminCafe24Malls, PostConfirmCafe24Brand };
