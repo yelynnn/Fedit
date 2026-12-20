@@ -61,6 +61,7 @@ export interface AdminCafe24Mall {
   brandCandidateName: string | null;
   brandId: number | null;
   brandName: string | null;
+  brandType: string | null;
   brandConfirmedAt: string | null;
   brandConfirmedBy: string | null;
 }
@@ -103,4 +104,20 @@ const PostConfirmCafe24Brand = async (
   }
 };
 
-export { GetAdminCafe24Malls, PostConfirmCafe24Brand };
+/** 확정된 쇼핑몰 브랜드 유형 변경(카페24로 새로 만든 브랜드만). 빈 값이면 유형 없음 */
+const PatchCafe24BrandType = async (
+  mallId: string,
+  brandType: string,
+): Promise<AdminCafe24Mall> => {
+  try {
+    const res = await axiosInstance.patch(
+      `/admin/cafe24/malls/${encodeURIComponent(mallId)}/brand-type`,
+      { brandType },
+    );
+    return res.data;
+  } catch (error: any) {
+    return handleError(error, "브랜드 유형 변경에 실패했습니다.");
+  }
+};
+
+export { GetAdminCafe24Malls, PostConfirmCafe24Brand, PatchCafe24BrandType };
