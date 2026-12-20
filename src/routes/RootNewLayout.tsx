@@ -23,6 +23,8 @@ import OnboardingTour from "@/components/onboarding/OnboardingTour";
 import { useFilterStore } from "@/stores/FilterStore";
 import { CaptureGuard } from "@/capture-guard";
 import { SHOW_PRICING_AFTER_SIGNUP_KEY, setSecretEntry } from "@/lib/secretEntry";
+import { completeCafe24Link } from "@/lib/cafe24Link";
+import { useToastStore } from "@/stores/ToastStore";
 import {
   isPendingBasicDowngrade,
   clearPendingBasicDowngrade,
@@ -188,6 +190,16 @@ function RootNewLayout() {
     setSelectedTab("상품 분석");
     openOnboardingTour();
   };
+
+  // 카페24에서 앱을 실행해 로그인 화면으로 들어온 경우 — 잡아 둔 연결키로 이 계정에 쇼핑몰을 연결하고 결과를 알린다.
+  useEffect(() => {
+    completeCafe24Link().then((result) => {
+      if (!result) return;
+      useToastStore.getState().show(result.message);
+      // 연결로 체험이 시작됐으면 구독 상태를 다시 받아 화면(잠금·체험 안내)을 바로 바꾼다
+      if (result.trialStarted) useSubscriptionStore.getState().fetchSubscription();
+    });
+  }, []);
 
   // 마케팅 랜딩페이지(?ref=vip 또는 ?ref=landing)를 거쳐 방금 회원가입을
   // 마친 경우, 첫 로그인 직후 바로 요금제 화면으로 보내 결제로 이어지게 한다.

@@ -6,6 +6,11 @@ import { useNavigate } from "react-router-dom";
 import { PostLogin } from "@/apis/AuthAPI";
 import { useFilterStore } from "@/stores/FilterStore";
 import { captureLandingRef } from "@/lib/secretEntry";
+import {
+  captureCafe24Params,
+  hasPendingCafe24Link,
+  takeCafe24Error,
+} from "@/lib/cafe24Link";
 
 type LoginType = "personal" | "company";
 
@@ -21,6 +26,21 @@ const LoginPage = () => {
   // - ref=landing: 가입 직후 요금제 화면 노출만 (특가 없음)
   useEffect(() => {
     captureLandingRef();
+  }, []);
+
+  // 카페24에서 앱을 실행해 들어온 경우(?cafe24_link= / ?cafe24_error=).
+  // 이미 로그인돼 있으면 바로 메인으로 보내 거기서 연결한다(RootNewLayout).
+  const [cafe24Pending, setCafe24Pending] = useState(false);
+  const [cafe24Error, setCafe24Error] = useState<string | null>(null);
+  useEffect(() => {
+    captureCafe24Params();
+    setCafe24Error(takeCafe24Error());
+    const pending = hasPendingCafe24Link();
+    setCafe24Pending(pending);
+    if (pending && localStorage.getItem("accessToken")) {
+      navigate("/", { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [loginType, setLoginType] = useState<LoginType>("personal");
   const [id, setId] = useState("");
@@ -85,6 +105,20 @@ const LoginPage = () => {
               기업 회원 로그인
             </button>
           </div>
+
+          {cafe24Pending && (
+            <div className="mb-[22px] rounded-[6px] border border-line-alt bg-surface-base px-4 py-3 typo-label-sm text-tx-default">
+              <p className="typo-title-sm">카페24 쇼핑몰 연결</p>
+              <p className="mt-1 text-tx-alt">
+                로그인하면 이 계정에 쇼핑몰이 연결돼요. 처음이라면 회원가입 후 10분 안에 로그인해 주세요.
+              </p>
+            </div>
+          )}
+          {cafe24Error && (
+            <div className="mb-[22px] rounded-[6px] border border-line-alt bg-surface-base px-4 py-3 typo-label-sm text-rising">
+              {cafe24Error}
+            </div>
+          )}
 
           <div className="mb-[26px]">
             <h1 className="mb-2 typo-title-xl">
