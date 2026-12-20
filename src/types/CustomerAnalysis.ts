@@ -1,7 +1,7 @@
 // 고객 분석(리뷰 기반) 화면 타입 — 백엔드 계약은 src/apis/CustomerAnalysisAPI.ts 맨 위 주석 참고
 
-/** 교차 구매까지 보는 플랫폼 + SSF샵·자사몰(own:브랜드) — 뒤의 둘은 그 브랜드 리뷰만 모아 교차 구매가 없다 */
-export type CustomerPlatform = "musinsa" | "29cm" | "wconcept" | "ssfshop" | `own:${string}`;
+/** 교차 구매까지 보는 플랫폼 + SSF샵·자사몰(own:브랜드, cafe24:쇼핑몰 — 카페24는 연결한 주인에게만) — 그 브랜드 리뷰만 모아 교차 구매가 없다 */
+export type CustomerPlatform = "musinsa" | "29cm" | "wconcept" | "ssfshop" | `own:${string}` | `cafe24:${string}`;
 /** 플랫폼 선택값 — all = 전체 플랫폼 */
 export type CustomerPlatformFilter = "all" | CustomerPlatform;
 /** 0 = 전체(수집된 리뷰 전부 — 리뷰가 적어 전체 기간을 받은 브랜드용) */
