@@ -4,16 +4,23 @@ import dayjs from "dayjs";
 import {
   GetAdminCafe24Malls,
   PostConfirmCafe24Brand,
+  PatchCafe24BrandType,
   type AdminCafe24Mall,
 } from "@/apis/AdminAPI";
 import { GetBrandList } from "@/apis/AnalysisAPI";
 
 type BrandMenu = { categories?: { label: string; brands: string[] }[] };
 
+// API 는 상태를 소문자(installed 등)로 준다 — 비교는 대문자로 맞춰서
 const STATUS_LABEL: Record<string, string> = {
   INSTALLED: "설치됨",
   UNINSTALLED: "삭제됨",
+  REAUTH_REQUIRED: "재인증 필요",
 };
+const statusOf = (s?: string | null) => (s ?? "").toUpperCase();
+
+/** 새 브랜드 유형 기본값 — 관리자가 바꿀 수 있다 */
+const DEFAULT_BRAND_TYPE = "디자이너";
 
 function formatDate(value?: string | null) {
   if (!value) return "-";
@@ -35,7 +42,9 @@ function MallRow({
   onConfirmed: (m: AdminCafe24Mall) => void;
 }) {
   const [name, setName] = useState(mall.brandCandidateName ?? "");
-  const [brandType, setBrandType] = useState("");
+  const [brandType, setBrandType] = useState(DEFAULT_BRAND_TYPE);
+  const [editType, setEditType] = useState(mall.brandType ?? "");
+  const [savingType, setSavingType] = useState(false);
   const [saving, setSaving] = useState(false);
   const existing = brandNames.get(norm(name));
   const confirmed = mall.brandId != null;
@@ -62,12 +71,15 @@ function MallRow({
           ? { brandName: existing }
           : { newBrandName: value, brandType: brandType || undefined },
       );
+      const nextType = existing ? null : brandType || null;
       onConfirmed({
         ...mall,
         brandId: r.brandId,
         brandName: r.brandName,
+        brandType: existing ? (mall.brandType ?? null) : nextType,
         brandConfirmedAt: new Date().toISOString(),
       });
+      setEditType(nextType ?? "");
       alert(
         `확정했어요: ${r.brandName}${r.brandCreated ? " (새 브랜드)" : ""}\n` +
           `자사 브랜드 지정: ${r.ownBrandSet ? "예" : "아니오(연결 고객 없음)"} · ` +
@@ -80,11 +92,26 @@ function MallRow({
     }
   };
 
+  const saveType = async () => {
+    if (savingType || editType === (mall.brandType ?? "")) return;
+    setSavingType(true);
+    try {
+      const r = await PatchCafe24BrandType(mall.mallId, editType);
+      onConfirmed({ ...mall, brandType: r.brandType });
+      setEditType(r.brandType ?? "");
+    } catch (e: any) {
+      alert(e?.message || "브랜드 유형 변경에 실패했습니다.");
+      setEditType(mall.brandType ?? "");
+    } finally {
+      setSavingType(false);
+    }
+  };
+
   return (
     <tr>
       <td className="px-4 py-3 font-medium text-tx-strong">{mall.mallId}</td>
       <td className="px-4 py-3 text-tx-neutral">
-        {STATUS_LABEL[mall.status] ?? mall.status}
+        {STATUS_LABEL[statusOf(mall.status)] ?? mall.status}
       </td>
       <td className="px-4 py-3 text-tx-neutral">
         <div>{mall.customerEmail ?? "-"}</div>
@@ -96,6 +123,30 @@ function MallRow({
         {confirmed ? (
           <div>
             <div className="font-medium text-tx-strong">{mall.brandName}</div>
+            <div className="flex items-center gap-1.5 my-1">
+              <select
+                value={editType}
+                onChange={(e) => setEditType(e.target.value)}
+                disabled={savingType}
+                className="px-2 py-1 border rounded-md typo-label-xs border-line-divider"
+              >
+                <option value="">유형 없음</option>
+                {[...new Set([...brandTypes, ...(editType ? [editType] : [])])].map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              {editType !== (mall.brandType ?? "") && (
+                <button
+                  onClick={saveType}
+                  disabled={savingType}
+                  className="px-2 py-1 typo-label-xs text-white rounded-md bg-fill-primary hover:bg-black disabled:opacity-50"
+                >
+                  {savingType ? "저장 중" : "유형 저장"}
+                </button>
+              )}
+            </div>
             <div className="typo-label-xs text-tx-assistive">
               {formatDate(mall.brandConfirmedAt)}
               {mall.brandConfirmedBy ? ` · ${mall.brandConfirmedBy}` : ""}
@@ -128,7 +179,7 @@ function MallRow({
                     onChange={(e) => setBrandType(e.target.value)}
                     className="px-2 py-1 border rounded-md typo-label-xs border-line-divider"
                   >
-                    <option value="">브랜드 유형 선택</option>
+                    <option value="">유형 없음</option>
                     {brandTypes.map((t) => (
                       <option key={t} value={t}>
                         {t}
@@ -144,7 +195,7 @@ function MallRow({
         {!confirmed && (
           <button
             onClick={submit}
-            disabled={saving || !name.trim() || mall.status !== "INSTALLED"}
+            disabled={saving || !name.trim() || statusOf(mall.status) !== "INSTALLED"}
             className="inline-flex items-center gap-1 px-3 py-1.5 typo-title-xs text-white rounded-lg bg-fill-primary hover:bg-black disabled:opacity-50"
           >
             {saving && (
@@ -187,6 +238,7 @@ export default function Cafe24BrandAdminPage() {
       if (c.label && !types.includes(c.label)) types.push(c.label);
       for (const b of c.brands ?? []) names.set(norm(b), b);
     }
+    if (!types.includes(DEFAULT_BRAND_TYPE)) types.unshift(DEFAULT_BRAND_TYPE);
     return { brandNames: names, brandTypes: types };
   }, [menu]);
 
