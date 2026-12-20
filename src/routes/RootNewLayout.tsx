@@ -194,7 +194,10 @@ function RootNewLayout() {
   // 카페24에서 앱을 실행해 로그인 화면으로 들어온 경우 — 잡아 둔 연결키로 이 계정에 쇼핑몰을 연결하고 결과를 알린다.
   useEffect(() => {
     completeCafe24Link().then((result) => {
-      if (result) useToastStore.getState().show(result.message);
+      if (!result) return;
+      useToastStore.getState().show(result.message);
+      // 연결로 체험이 시작됐으면 구독 상태를 다시 받아 화면(잠금·체험 안내)을 바로 바꾼다
+      if (result.trialStarted) useSubscriptionStore.getState().fetchSubscription();
     });
   }, []);
 

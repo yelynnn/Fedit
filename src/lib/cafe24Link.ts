@@ -69,27 +69,43 @@ export const takeCafe24Error = (): string | null => {
   return cafe24ErrorMessage(code);
 };
 
-export type Cafe24Mall = { mallId: string; status: string; installedAt: string; linkedAt: string | null };
+export type Cafe24Mall = {
+  mallId: string;
+  status: string;
+  installedAt: string;
+  linkedAt: string | null;
+  /** 이번 연결로 5일 무료체험이 시작됐는지(체험 전 계정만) */
+  trialStarted?: boolean;
+};
+
+export type Cafe24LinkResult = { ok: boolean; message: string; trialStarted?: boolean };
 
 /**
  * 잡아 둔 연결키가 있으면 로그인한 계정에 쇼핑몰을 연결한다. 키가 없으면 null.
  * 실패해도 키는 지운다(서버에서 이미 쓰였거나 만료된 키). 단 전용 사이트 거절은 서버가 키를 남기므로 그대로 둔다.
  */
-let inflight: Promise<{ ok: boolean; message: string } | null> | null = null;
+let inflight: Promise<Cafe24LinkResult | null> | null = null;
 
-export const completeCafe24Link = (): Promise<{ ok: boolean; message: string } | null> => {
+export const completeCafe24Link = (): Promise<Cafe24LinkResult | null> => {
   // 화면이 두 번 그려져도(StrictMode 등) 한 번만 보낸다 — 두 번째 요청은 이미 쓴 키라 실패한다
   if (!inflight) inflight = linkOnce().finally(() => (inflight = null));
   return inflight;
 };
 
-const linkOnce = async (): Promise<{ ok: boolean; message: string } | null> => {
+const linkOnce = async (): Promise<Cafe24LinkResult | null> => {
   const linkKey = load(LINK_KEY);
   if (!linkKey) return null;
   try {
     const res = await axiosInstance.post<Cafe24Mall>("/cafe24/link", { linkKey });
     sessionStorage.removeItem(LINK_KEY);
-    return { ok: true, message: `카페24 쇼핑몰(${res.data.mallId})이 연결됐어요.` };
+    const trialStarted = res.data.trialStarted === true;
+    return {
+      ok: true,
+      trialStarted,
+      message: trialStarted
+        ? `카페24 쇼핑몰(${res.data.mallId})이 연결되고 5일 무료체험이 시작됐어요.`
+        : `카페24 쇼핑몰(${res.data.mallId})이 연결됐어요.`,
+    };
   } catch (e: any) {
     const code = e?.response?.data?.code;
     if (code !== "TENANT_ACCOUNT") sessionStorage.removeItem(LINK_KEY);
