@@ -13,9 +13,9 @@ const LABELS: Record<string, string> = {
   ssfshop: "SSF샵",
 };
 
-const oneLabel = (p: string) => LABELS[p] ?? (p.startsWith("own:") ? "자사몰" : p);
+const oneLabel = (p: string) => LABELS[p] ?? (p.startsWith("own:") || p.startsWith("cafe24:") ? "자사몰" : p);
 
-/** 플랫폼 이름 — own:* 는 자사몰, 여러 플랫폼("29cm,wconcept")은 "29CM·W컨셉" */
+/** 플랫폼 이름 — own:*·cafe24:*(카페24 연결 쇼핑몰, 주인에게만 옴) 는 자사몰, 여러 플랫폼("29cm,wconcept")은 "29CM·W컨셉" */
 export const platformLabel = (p: CustomerPlatformFilter | string) => p.split(",").map(oneLabel).join("·");
 
 export const PLATFORMS: CustomerPlatform[] = ["musinsa", "29cm", "wconcept"];
