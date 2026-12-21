@@ -74,20 +74,20 @@ const TrendColorBox = ({ data, period }: Props) => {
     {/* 카드 — #F9FAFB, 테두리 #E4E4E4, 둥글기 12px. 전체 브랜드 기준(isTotal) 카드는 보라 테두리 — 선택한 브랜드에서 4개를 못 채워 전체 브랜드에서 찾은 색 */}
     <div
       className={`flex w-full flex-col overflow-hidden rounded-lg border ${
-        data.isTotal ? "border-[#9E86FC] bg-[#FBFAFF]" : "border-line-alt bg-fill-bg-strong"
+        data.isTotal ? "border-[#9E86FC] bg-data-violet-assistive" : "border-line-alt bg-fill-bg-strong"
       }`}
     >
       {/* 1. 요약 — 순위 · 색상명 · 성장 가속도 · 동시 출시 태그 */}
       <div className="flex w-full flex-col gap-3 p-4">
         <div className="flex w-full items-center gap-2">
-          <span className="flex shrink-0 items-center justify-center rounded-md bg-[rgba(11,14,15,0.05)] px-[11px] py-[3px] typo-body-md text-tx-default">
+          <span className="flex shrink-0 items-center justify-center rounded-md bg-fill-normal-interaction-hover px-[11px] py-[3px] typo-body-md text-tx-default">
             {data.rank}
           </span>
           <h3 className="min-w-0 flex-1 truncate typo-title-md text-tx-default">
             {data.colorName}
           </h3>
           {data.isTotal && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F0ECFE] px-2 py-1">
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-data-violet-lighten px-2 py-1">
               <img src={starFilledIcon} alt="" className="size-[18px] shrink-0" />
               <span className="typo-title-xs text-[#9E86FC] whitespace-nowrap">
                 전체 브랜드 기준
@@ -99,7 +99,7 @@ const TrendColorBox = ({ data, period }: Props) => {
           {growth !== 0 && (
             <div className="flex flex-wrap items-center gap-1 typo-body-sm whitespace-nowrap">
               <span className="text-tx-alt">성장 가속도</span>
-              <span className={growth > 0 ? "text-[#FF4242]" : "text-data-blue"}>
+              <span className={growth > 0 ? "text-trend-rising-default" : "text-data-blue"}>
                 {growth > 0 ? "+" : ""}
                 {growth}%
               </span>
@@ -148,7 +148,7 @@ const TrendColorBox = ({ data, period }: Props) => {
               {data.brands.map((brand, idx) => (
                 <div
                   key={`${brand.brandName}-${idx}`}
-                  className="flex w-full shrink-0 items-center justify-between border border-[#F6F8FA] bg-white px-4 py-3"
+                  className="flex w-full shrink-0 items-center justify-between border border-line-normal-assistive bg-white px-4 py-3"
                 >
                   <div className="flex min-w-0 flex-col items-start gap-[2px] whitespace-nowrap">
                     <div className="flex items-center gap-2 typo-title-sm text-tx-neutral">
@@ -161,7 +161,7 @@ const TrendColorBox = ({ data, period }: Props) => {
                   </div>
                   <button
                     onClick={() => handleRelatedItemClick(brand.brandName)}
-                    className="flex h-7 shrink-0 items-center justify-center gap-1 rounded-md px-2 py-1 bg-[rgba(11,14,15,0.05)] text-[#3D3F41] typo-title-xs hover:bg-[rgba(11,14,15,0.08)] transition-colors"
+                    className="flex h-7 shrink-0 items-center justify-center gap-1 rounded-md px-2 py-1 bg-fill-normal-interaction-hover text-text-normal-neutral typo-title-xs hover:bg-fill-normal-interaction-pressed transition-colors"
                   >
                     관련 아이템
                   </button>

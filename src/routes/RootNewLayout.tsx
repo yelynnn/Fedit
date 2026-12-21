@@ -420,7 +420,7 @@ function RootNewLayout() {
           onClick={() => (isAgentOpen ? closeAgent() : openAgent())}
           title="FEDI Agent (베타 테스트 중)"
           aria-label={isAgentOpen ? "챗봇 닫기" : "챗봇 열기"}
-          className="relative flex items-center justify-center transition-colors rounded-full size-12 bg-[#242628] shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#0B0E0F] active:bg-[#242628] active:shadow-[0_2px_4px_0_rgba(0,0,0,0.08)]"
+          className="relative flex items-center justify-center transition-colors rounded-full size-12 bg-fill-primary-normal shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-fill-primary-interaction-hover active:bg-fill-primary-normal active:shadow-[0_2px_4px_0_rgba(0,0,0,0.08)]"
         >
           <img
             src={isAgentOpen ? cancel28WhiteIcon : fediAgentFilledIcon}
@@ -431,7 +431,7 @@ function RootNewLayout() {
           {hasUnreadAnswer && !isAgentOpen && (
             <span
               aria-label="확인하지 않은 답변"
-              className="absolute left-[31px] top-px size-[14px] rounded-full border-2 border-white bg-[#6BE016]"
+              className="absolute left-[31px] top-px size-[14px] rounded-full border-2 border-white bg-accent-brand-default"
             />
           )}
         </button>

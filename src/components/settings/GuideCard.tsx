@@ -14,7 +14,7 @@ export default function GuideCard({
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-start self-stretch overflow-hidden rounded-xl border border-[#E4E4E4] bg-white text-left transition-colors hover:bg-[rgba(11,14,15,0.05)]"
+      className="flex flex-col items-start self-stretch overflow-hidden rounded-xl border border-line-normal-alternative bg-white text-left transition-colors hover:bg-fill-normal-interaction-hover"
     >
       <div className="h-[120px] w-full flex-shrink-0 self-stretch bg-[#E9EBED]">
         {thumbnailSrc && (
@@ -26,10 +26,10 @@ export default function GuideCard({
         )}
       </div>
       <div className="flex flex-col items-start gap-1.5 self-stretch p-5 break-keep">
-        <p className="typo-body-sm text-[#A1A3A5]">
+        <p className="typo-body-sm text-text-normal-assistive">
           {desc}
         </p>
-        <p className="typo-title-md text-[#3D3F41]">
+        <p className="typo-title-md text-text-normal-neutral">
           {title}
         </p>
       </div>

@@ -151,6 +151,99 @@
   --color-data-violet-light:     var(--color-data-violet-lighten); /* #f0ecfe — AI 상품 개요 박스 테두리 */
   --color-data-violet-assistive: var(--palette-violet-99);         /* #fbfaff — AI 상품 개요 박스 배경 */
 
+  /* ---------- Figma Semantic: Color (이름 그대로) ----------
+     Figma 변수 경로를 그대로 클래스로 쓴다: Text/Normal/Strong → text-text-normal-strong,
+     Fill/Normal/Strong → bg-fill-normal-strong, Line/Normal/Alternative → border-line-normal-alternative.
+     값은 styles/fedit-tokens.css 의 같은 이름 변수(= Figma Light 모드). 새 화면은 #색상값 대신 이 이름을 쓴다.
+  ----------------------------------------- */
+  --color-fill-normal-normal: var(--color-fill-normal-normal); /* Fill/Normal/Normal #FFFFFF */
+  --color-fill-normal-strong: var(--color-fill-normal-strong); /* Fill/Normal/Strong #F9FAFB */
+  --color-fill-normal-interaction-hover: var(--color-fill-normal-interaction-hover); /* Fill/Normal/interaction/Hover #0B0E0F0D */
+  --color-fill-normal-interaction-pressed: var(--color-fill-normal-interaction-pressed); /* Fill/Normal/interaction/Pressed #0B0E0F14 */
+  --color-fill-normal-interaction-pressed-hover: var(--color-fill-normal-interaction-pressed-hover); /* Fill/Normal/interaction/Pressed_Hover #0B0E0F14 */
+  --color-fill-primary-normal: var(--color-fill-primary-normal); /* Fill/Primary/Normal #242628 */
+  --color-fill-normal-interaction-inactive: var(--color-fill-normal-interaction-inactive); /* Fill/Normal/interaction/Inactive #E4E4E4 */
+  --color-fill-primary-interaction-hover: var(--color-fill-primary-interaction-hover); /* Fill/Primary/interaction/Hover #0B0E0F */
+  --color-fill-primary-interaction-pressed: var(--color-fill-primary-interaction-pressed); /* Fill/Primary/interaction/Pressed #242628 */
+  --color-text-normal-strong: var(--color-text-normal-strong); /* Text/Normal/Strong #0B0E0F */
+  --color-text-primary-normal: var(--color-text-primary-normal); /* Text/Primary/Normal #0B0E0F */
+  --color-text-normal-normal: var(--color-text-normal-normal); /* Text/Normal/Normal #242628 */
+  --color-text-normal-neutral: var(--color-text-normal-neutral); /* Text/Normal/Neutral #3D3F41 */
+  --color-text-normal-alternative: var(--color-text-normal-alternative); /* Text/Normal/Alternative #6F7173 */
+  --color-text-normal-assistive: var(--color-text-normal-assistive); /* Text/Normal/Assistive #A1A3A5 */
+  --color-text-normal-inverse: var(--color-text-normal-inverse); /* Text/Normal/Inverse #FFFFFF */
+  --color-line-normal-strong: var(--color-line-normal-strong); /* Line/Normal/Strong #3D3F41 */
+  --color-line-normal-normal: var(--color-line-normal-normal); /* Line/Normal/Normal #56585A */
+  --color-line-normal-neutral: var(--color-line-normal-neutral); /* Line/Normal/Neutral #BABCBE */
+  --color-line-normal-alternative: var(--color-line-normal-alternative); /* Line/Normal/Alternative #E4E4E4 */
+  --color-line-normal-assistive: var(--color-line-normal-assistive); /* Line/Normal/Assistive #F6F8FA */
+  --color-line-normal-inverse: var(--color-line-normal-inverse); /* Line/Normal/Inverse #FFFFFF */
+  --color-icon-normal-strong: var(--color-icon-normal-strong); /* Icon/Normal/Strong #242628 */
+  --color-icon-normal-normal: var(--color-icon-normal-normal); /* Icon/Normal/Normal #3D3F41 */
+  --color-icon-normal-neutral: var(--color-icon-normal-neutral); /* Icon/Normal/Neutral #6F7173 */
+  --color-icon-normal-alternative: var(--color-icon-normal-alternative); /* Icon/Normal/Alternative #A1A3A5 */
+  --color-icon-normal-assistive: var(--color-icon-normal-assistive); /* Icon/Normal/Assistive #BABCBE */
+  --color-icon-normal-inverse: var(--color-icon-normal-inverse); /* Icon/Normal/Inverse #FFFFFF */
+  --color-accent-brand-default: var(--color-accent-brand-default); /* Accent/Brand/Default #6BE016 */
+  --color-accent-brand-subtle: var(--color-accent-brand-subtle); /* Accent/Brand/Subtle #F4FFEE */
+  --color-accent-brand-subtle-hover: var(--color-accent-brand-subtle-hover); /* Accent/Brand/Subtle-Hover #E8FFD8 */
+  --color-accent-brand-subtle-pressed: var(--color-accent-brand-subtle-pressed); /* Accent/Brand/Subtle-Pressed #CCFCA9 */
+  --color-trend-rising-default: var(--color-trend-rising-default); /* Trend/Rising/Default #FF4242 */
+  --color-trend-rising-subtle: var(--color-trend-rising-subtle); /* Trend/Rising/Subtle #FEECEC */
+  --color-trend-falling-default: var(--color-trend-falling-default); /* Trend/Falling/Default #0066FF */
+  --color-trend-falling-subtle: var(--color-trend-falling-subtle); /* Trend/Falling/Subtle #EAF2FE */
+  --color-trend-steady-default: var(--color-trend-steady-default); /* Trend/Steady/Default #6F7173 */
+  --color-trend-steady-subtle: var(--color-trend-steady-subtle); /* Trend/Steady/Subtle #ECEEF0 */
+  --color-trend-rising-medium: var(--color-trend-rising-medium); /* Trend/Rising/Medium #FF8C8C */
+  --color-trend-falling-medium: var(--color-trend-falling-medium); /* Trend/Falling/Medium #69A5FF */
+  --color-trend-inactive-default: var(--color-trend-inactive-default); /* Trend/Inactive/Default #E4E4E4 */
+  --color-data-blue-default: var(--color-data-blue-default); /* Data/Blue/Default #1A75FF */
+  --color-data-blue-lighten: var(--color-data-blue-lighten); /* Data/Blue/Lighten #EAF2FE */
+  --color-data-blue-assistive: var(--color-data-blue-assistive); /* Data/Blue/Assistive #F7FBFF */
+  --color-data-violet-default: var(--color-data-violet-default); /* Data/Violet/Default #9E86FC */
+  --color-data-violet-medium: var(--color-data-violet-medium); /* Data/Violet/Medium #C0B0FF */
+  --color-data-violet-lighten: var(--color-data-violet-lighten); /* Data/Violet/Lighten #F0ECFE */
+  --color-data-pink-default: var(--color-data-pink-default); /* Data/Pink/Default #F2639B */
+  --color-data-pink-medium: var(--color-data-pink-medium); /* Data/Pink/Medium #F694BA */
+  --color-data-pink-lighten: var(--color-data-pink-lighten); /* Data/Pink/Lighten #FDE8F0 */
+  --color-data-pink-assistive: var(--color-data-pink-assistive); /* Data/Pink/Assistive #FFF4F8 */
+  --color-data-red-orange-default: var(--color-data-red-orange-default); /* Data/Red Orange/Default #FF7B2E */
+  --color-data-red-orange-medium: var(--color-data-red-orange-medium); /* Data/Red Orange/Medium #FFBD96 */
+  --color-data-red-orange-lighten: var(--color-data-red-orange-lighten); /* Data/Red Orange/Lighten #FED9C4 */
+  --color-data-red-orange-assistive: var(--color-data-red-orange-assistive); /* Data/Red Orange/Assistive #FEEEE5 */
+  --color-data-orange-default: var(--color-data-orange-default); /* Data/Orange/Default #FF9200 */
+  --color-data-orange-medium: var(--color-data-orange-medium); /* Data/Orange/Medium #FFD49C */
+  --color-data-orange-lighten: var(--color-data-orange-lighten); /* Data/Orange/Lighten #FEF4E6 */
+  --color-data-orange-assistive: var(--color-data-orange-assistive); /* Data/Orange/Assistive #FFFCF7 */
+  --color-data-red-default: var(--color-data-red-default); /* Data/Red/Default #FF4242 */
+  --color-data-red-lighten: var(--color-data-red-lighten); /* Data/Red/Lighten #FEECEC */
+  --color-data-red-assistive: var(--color-data-red-assistive); /* Data/Red/Assistive #FFFAFA */
+  --color-system-success: var(--color-system-success); /* System/Success #00BF40 */
+  --color-system-error: var(--color-system-error); /* System/Error #FF4242 */
+  --color-system-warning: var(--color-system-warning); /* System/Warning #FF9200 */
+  --color-system-info: var(--color-system-info); /* System/Info #0066FF */
+  --color-static-white: var(--color-static-white); /* Static/White #FFFFFF */
+  --color-static-black: var(--color-static-black); /* Static/Black #030303 */
+  --color-material-scrim: var(--color-material-scrim); /* Material/Scrim #FFFFFF80 */
+  --color-surface-basement: var(--color-surface-basement); /* Surface/Basement #F6F8FA */
+  --color-surface-default: var(--color-surface-default); /* Surface/Default #FFFFFF */
+  --color-surface-elevated: var(--color-surface-elevated); /* Surface/Elevated #FFFFFF */
+  --color-surface-floating: var(--color-surface-floating); /* Surface/Floating #FFFFFF */
+  --color-overlay-dim: var(--color-overlay-dim); /* Overlay/Dim #00000080 */
+  --color-overlay-dim-strong: var(--color-overlay-dim-strong); /* Overlay/Dim-Strong #000000BF */
+  --color-overlay-scrim-weak: var(--color-overlay-scrim-weak); /* Overlay/Scrim-Weak #00000040 */
+  --color-overlay-lighten-weak: var(--color-overlay-lighten-weak); /* Overlay/Lighten-Weak #FFFFFF40 */
+  --color-overlay-lighten-strong: var(--color-overlay-lighten-strong); /* Overlay/Lighten-Strong #FFFFFFBF */
+  --color-diagnosis-healthy-default: var(--color-diagnosis-healthy-default); /* Diagnosis/Healthy/Default #006E25 */
+  --color-diagnosis-healthy-subtle: var(--color-diagnosis-healthy-subtle); /* Diagnosis/Healthy/Subtle #D9FFE6 */
+  --color-diagnosis-opportunity-default: var(--color-diagnosis-opportunity-default); /* Diagnosis/Opportunity/Default #6541F2 */
+  --color-diagnosis-opportunity-medium: var(--color-diagnosis-opportunity-medium); /* Diagnosis/Opportunity/Medium #C0B0FF */
+  --color-diagnosis-opportunity-subtle: var(--color-diagnosis-opportunity-subtle); /* Diagnosis/Opportunity/Subtle #F0ECFE */
+  --color-diagnosis-attention-default: var(--color-diagnosis-attention-default); /* Diagnosis/Attention/Default #9C5800 */
+  --color-diagnosis-attention-subtle: var(--color-diagnosis-attention-subtle); /* Diagnosis/Attention/Subtle #FEF4E6 */
+  --color-diagnosis-neutral-default: var(--color-diagnosis-neutral-default); /* Diagnosis/Neutral/Default #56585A */
+  --color-diagnosis-neutral-subtle: var(--color-diagnosis-neutral-subtle); /* Diagnosis/Neutral/Subtle #E4E4E4 */
+
   /* ---------- 폰트 ---------- */
   --font-sans: var(--font-family-base);
 }

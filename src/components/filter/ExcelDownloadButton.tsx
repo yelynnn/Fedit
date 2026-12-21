@@ -565,7 +565,7 @@ function ExcelDownloadButton() {
           "flex h-[34px] shrink-0 select-none items-center justify-center gap-[6px] overflow-hidden rounded-md px-2 py-1 typo-body-sm transition-colors",
           isDownloading
             ? "border border-fill-primary bg-fill-primary text-white cursor-pointer"
-            : "border border-[#E4E4E4] bg-white text-[#3D3F41]",
+            : "border border-line-normal-alternative bg-white text-text-normal-neutral",
           !isDownloading && isDownloadDisabled
             ? "cursor-not-allowed opacity-40"
             : !isDownloading

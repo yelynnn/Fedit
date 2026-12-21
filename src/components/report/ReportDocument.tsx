@@ -55,7 +55,7 @@ function StackRows({ rows }: { rows: ReportStackRow[] }) {
       {rows.map((r) => (
         <div key={r.label} className="grid grid-cols-[92px_1fr] items-center gap-3">
           <div className="leading-tight">
-            <p className={`typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
+            <p className={`typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-text-normal-neutral"}`}>
               {r.label}
               {r.own && <span className="ml-1 typo-title-xs text-[#1F7A4A]">자사</span>}
             </p>
@@ -94,7 +94,7 @@ function BarRows({ rows, swatches, muted }: { rows: ReportBarRow[]; swatches?: b
             </span>
           </span>
         ) : (
-          <span className={`flex min-w-0 items-center gap-2 typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-[#3D3F41]"}`}>
+          <span className={`flex min-w-0 items-center gap-2 typo-label-xs ${r.own ? "font-bold text-[#111]" : "text-text-normal-neutral"}`}>
             {swatches && r.hex && (
               <span className="h-3 w-3 shrink-0 rounded-[3px] border border-black/10" style={{ background: r.hex }} />
             )}
@@ -136,7 +136,7 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
       <div className="report-block">
         <p className="mb-2 typo-title-sm text-[#111]">{s.brandsTitle}</p>
         <BarRows rows={s.brands} />
-        <p className="mt-3 typo-label-xs break-keep text-[#3D3F41]">{s.paragraph}</p>
+        <p className="mt-3 typo-label-xs break-keep text-text-normal-neutral">{s.paragraph}</p>
       </div>
 
       <div className="report-block">
@@ -154,7 +154,7 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
               <tr key={k.kind} className="border-b border-[#EEEFEF]">
                 <td className="py-1.5 text-[#111]">{k.kind}</td>
                 <td className="py-1.5 text-right tabular-nums text-[#111]">{k.pct}</td>
-                <td className="py-1.5 pl-4 text-[#3D3F41]">{k.keywords}</td>
+                <td className="py-1.5 pl-4 text-text-normal-neutral">{k.keywords}</td>
               </tr>
             ))}
           </tbody>
@@ -213,7 +213,7 @@ function CrossBlock({ s, part = "all" }: { s: Extract<ReportSection, { kind: "cr
                 <b className="font-semibold text-[#111]">{r.product}</b>
                 <span className="ml-1.5 text-[#8A8C8E]">{r.meta}</span>
               </p>
-              <p className="mt-1 typo-label-xs break-keep text-[#3D3F41]">“{r.quote}”</p>
+              <p className="mt-1 typo-label-xs break-keep text-text-normal-neutral">“{r.quote}”</p>
             </div>
           ))}
         </div>
@@ -255,8 +255,8 @@ function SectionBody({ s }: { s: ReportSection }) {
               <p className="mb-1.5 typo-title-xs text-[#8A8C8E]">{c.platform}</p>
               <ol className="flex flex-col gap-1 typo-label-xs">
                 {c.items.map((it, i) => (
-                  <li key={it.text} className={it.hl ? "font-bold text-[#111]" : "text-[#3D3F41]"}>
-                    <span className="mr-1.5 tabular-nums text-[#A1A3A5]">{i + 1}</span>
+                  <li key={it.text} className={it.hl ? "font-bold text-[#111]" : "text-text-normal-neutral"}>
+                    <span className="mr-1.5 tabular-nums text-text-normal-assistive">{i + 1}</span>
                     {it.text}
                   </li>
                 ))}
@@ -276,7 +276,7 @@ function LockedCard({ onUpgrade }: { onUpgrade: () => void }) {
   return (
     <div className="flex w-[380px] max-w-[90%] flex-col items-center gap-3 rounded-xl border border-[#E3E4E5] bg-white px-6 py-5 text-center shadow-[0_8px_28px_rgba(0,0,0,0.12)]">
       <span className="grid h-10 w-10 place-items-center rounded-lg bg-[#F2F3F5]">
-        <Icon icon="ph:lock-simple-fill" className="h-5 w-5 text-[#242628]" />
+        <Icon icon="ph:lock-simple-fill" className="h-5 w-5 text-text-normal-normal" />
       </span>
       <div className="flex flex-col gap-1">
         <p className="typo-title-md text-[#111]">전체 리포트는 Pro부터 볼 수 있어요</p>
@@ -334,13 +334,13 @@ export function ReportDocument({
         <h1 className="mt-1.5 typo-headline text-[#111]">{report.title}</h1>
         <dl className="mt-3 grid grid-cols-[64px_1fr] gap-x-3 gap-y-1 typo-label-xs">
           <dt className="text-[#8A8C8E]">발행</dt>
-          <dd className="text-[#3D3F41]">{report.publishedAt}</dd>
+          <dd className="text-text-normal-neutral">{report.publishedAt}</dd>
           <dt className="text-[#8A8C8E]">대상</dt>
-          <dd className="text-[#3D3F41]">
+          <dd className="text-text-normal-neutral">
             <b className="font-semibold text-[#111]">{report.ownBrand}</b> (자사) · 비교 {report.compareBrands.join(", ")}
           </dd>
           <dt className="text-[#8A8C8E]">데이터</dt>
-          <dd className="text-[#3D3F41]">{report.basis}</dd>
+          <dd className="text-text-normal-neutral">{report.basis}</dd>
         </dl>
       </header>
 
@@ -375,7 +375,7 @@ export function ReportDocument({
         </div>
       )}
 
-      <footer className="mt-8 flex items-center justify-between border-t border-[#E3E4E5] pt-3 typo-label-xs text-[#A1A3A5]">
+      <footer className="mt-8 flex items-center justify-between border-t border-[#E3E4E5] pt-3 typo-label-xs text-text-normal-assistive">
         <span>FEDIT · {example ? "예시 리포트" : `${report.ownBrand} 계정 전용 리포트`}</span>
         <span>{report.publishedAt} 발행</span>
       </footer>

@@ -55,9 +55,9 @@ export default function ColorBar({ title, brand, data, onClose, period }: ColorB
   return (
     <>
       {/* 색상 비중 비교 리스트형(피그마 5906-65815) — 행 높이 48(피그마 안쪽 선 기준이라 위아래 9px+1px 선) — 카드 #F9FAFB·1px #F6F8FA·둥글기 12px·안쪽 16px·간격 16px */}
-      <div className="flex w-full flex-col gap-4 rounded-lg border border-[#F6F8FA] bg-[#F9FAFB] p-4">
+      <div className="flex w-full flex-col gap-4 rounded-lg border border-line-normal-assistive bg-fill-normal-strong p-4">
         <div className="flex h-6 w-full items-center justify-between gap-2">
-          <h2 className="min-w-0 truncate typo-title-md text-[#242628]">
+          <h2 className="min-w-0 truncate typo-title-md text-text-normal-normal">
             {title}
           </h2>
           {onClose && (
@@ -76,11 +76,11 @@ export default function ColorBar({ title, brand, data, onClose, period }: ColorB
           {chartData.map((item, index) => (
             <div
               key={`${item.name}-${index}`}
-              className="relative flex w-full items-center justify-between gap-2 overflow-hidden rounded-lg border border-[#E4E4E4] bg-white px-3 py-[9px]"
+              className="relative flex w-full items-center justify-between gap-2 overflow-hidden rounded-lg border border-line-normal-alternative bg-white px-3 py-[9px]"
             >
               {/* 비중 막대 — #F4FFEE, 행 높이 전체 */}
               <div
-                className="absolute inset-y-0 left-0 bg-[#F4FFEE] transition-all duration-500 ease-out"
+                className="absolute inset-y-0 left-0 bg-accent-brand-subtle transition-all duration-500 ease-out"
                 style={{ width: `${item.size}%` }}
               />
 
@@ -89,20 +89,20 @@ export default function ColorBar({ title, brand, data, onClose, period }: ColorB
                   className="size-5 shrink-0 rounded-full"
                   style={{ backgroundColor: item.fill }}
                 />
-                <span className="truncate whitespace-nowrap typo-title-sm text-[#242628]">
+                <span className="truncate whitespace-nowrap typo-title-sm text-text-normal-normal">
                   {item.name}
                 </span>
               </div>
 
               <div className="relative flex shrink-0 items-center gap-4">
-                <span className="whitespace-nowrap typo-title-sm text-[#242628]">
+                <span className="whitespace-nowrap typo-title-sm text-text-normal-normal">
                   {item.size}%
                 </span>
                 {/* Box Buttons — 높이 28·좌우 8·둥글기 8, 바탕 rgba(11,14,15,0.05), 12px 600 #3D3F41 */}
                 <button
                   type="button"
                   onClick={() => handleRelatedItemClick(item.fill)}
-                  className="flex h-7 items-center justify-center rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 typo-title-xs text-[#3D3F41] whitespace-nowrap transition-colors hover:bg-[rgba(11,14,15,0.08)] active:bg-[rgba(11,14,15,0.12)]"
+                  className="flex h-7 items-center justify-center rounded-md bg-fill-normal-interaction-hover px-2 py-1 typo-title-xs text-text-normal-neutral whitespace-nowrap transition-colors hover:bg-fill-normal-interaction-pressed active:bg-[rgba(11,14,15,0.12)]"
                 >
                   관련 아이템
                 </button>

@@ -15,8 +15,8 @@ const COL_CLASS = ["min-w-0 flex-1", "min-w-0 flex-1", "-mr-5 w-[98px] shrink-0"
 
 const KeyWordBox: React.FC<KeyWordProps> = (props) => {
   return (
-    <div className="flex w-full flex-col border-b border-[#E4E4E4] bg-[#EAF2FE] py-1">
-      <div className="flex px-5 py-1 typo-title-sm text-[#1A75FF]">
+    <div className="flex w-full flex-col border-b border-line-normal-alternative bg-data-blue-lighten py-1">
+      <div className="flex px-5 py-1 typo-title-sm text-data-blue-default">
         {COLS.map((c, ci) => (
           <span key={c.key} className={COL_CLASS[ci]}>{c.label}</span>
         ))}
@@ -26,8 +26,8 @@ const KeyWordBox: React.FC<KeyWordProps> = (props) => {
           <div key={c.key} className={`flex flex-col items-start gap-3 pr-2 ${COL_CLASS[ci]}`}>
             {(props[c.key] ?? []).slice(0, 3).map((v, i) => (
               <div key={i} className="flex min-w-0 max-w-full items-center gap-2">
-                <span className="shrink-0 text-[#1A75FF]">{i + 1}위</span>
-                <span className="truncate text-[#242628]" title={v}>{v}</span>
+                <span className="shrink-0 text-data-blue-default">{i + 1}위</span>
+                <span className="truncate text-text-normal-normal" title={v}>{v}</span>
               </div>
             ))}
           </div>

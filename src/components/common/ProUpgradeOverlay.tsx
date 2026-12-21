@@ -97,7 +97,7 @@ export default function ProUpgradeOverlay({
 
       {!dismissed && config && (
         <div
-          className={`border border-[#E4E4E4] relative z-10 flex max-h-[94vh] flex-col items-start overflow-y-auto rounded-xl bg-surface-modal p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)] ${
+          className={`border border-line-normal-alternative relative z-10 flex max-h-[94vh] flex-col items-start overflow-y-auto rounded-xl bg-surface-modal p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)] ${
             compact ? "w-[800px] max-w-[94vw] gap-4" : "w-[600px] gap-6"
           }`}
         >
@@ -115,7 +115,7 @@ export default function ProUpgradeOverlay({
             <div className="flex items-center gap-3">
               {config.iconify ? (
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-surface-base">
-                  <Icon icon={config.iconify} className="h-6 w-6 text-[#242628]" />
+                  <Icon icon={config.iconify} className="h-6 w-6 text-text-normal-normal" />
                 </span>
               ) : (
                 <img

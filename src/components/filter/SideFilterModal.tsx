@@ -22,11 +22,11 @@ export default function SideFilterModal({ onClose, initialTab }: Props) {
       <div className="flex flex-col flex-1 min-h-0 gap-4">
       {/* 제목 줄 — 좌우 20px, 20px·600·140%·-0.24px #0B0E0F. 닫기 40px(호버 0.05·누름 0.08, 둥글기 8px) */}
       <div className="flex items-center justify-between px-5">
-        <h2 className="typo-title-xl text-[#0B0E0F]">필터</h2>
+        <h2 className="typo-title-xl text-text-normal-strong">필터</h2>
         <button
           onClick={onClose}
           aria-label="닫기"
-          className="flex items-center justify-center p-2 rounded-md size-10 hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"
+          className="flex items-center justify-center p-2 rounded-md size-10 hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed"
         >
           <img src={cancel28Icon} alt="" className="size-7 shrink-0" />
         </button>

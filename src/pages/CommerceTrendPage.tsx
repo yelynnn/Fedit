@@ -436,7 +436,7 @@ function PlatformColumn({
                     </p>
                   );
                   return (
-                    <div className="pointer-events-none absolute left-8 top-full z-20 mt-1 hidden w-[250px] flex-col gap-1 rounded-lg border border-[#E4E4E4] bg-white p-3 typo-body-xs [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.12))] group-hover:flex">
+                    <div className="pointer-events-none absolute left-8 top-full z-20 mt-1 hidden w-[250px] flex-col gap-1 rounded-lg border border-line-normal-alternative bg-white p-3 typo-body-xs [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.12))] group-hover:flex">
                       <p className="mb-0.5 typo-title-xs text-tx-strong">{detailLabel(t.name)}</p>
                       {row("랭킹 상품", `${its.length}개 · 최고 ${st.bestRank}위 · 평균 ${st.avgRank}위`)}
                       {row("평균 찜 수", st.avgLikes == null ? "제공 안 됨" : `${st.avgLikes.toLocaleString("ko-KR")}`)}
@@ -635,7 +635,7 @@ function PlatformColumn({
                       }}
                       className="object-cover size-full"
                     />
-                    <span className="absolute left-0 top-0 flex h-[19px] min-w-[19px] items-center justify-center bg-[#242628] px-1 typo-body-xs text-white">
+                    <span className="absolute left-0 top-0 flex h-[19px] min-w-[19px] items-center justify-center bg-fill-primary-normal px-1 typo-body-xs text-white">
                       {it.rank}
                     </span>
                     {isNew(m) && (

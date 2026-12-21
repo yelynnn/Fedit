@@ -44,7 +44,7 @@ function CheckMenu({
         className="size-6 shrink-0"
       />
       <span
-        className={`typo-body-md ${checked ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
+        className={`typo-body-md ${checked ? "text-text-normal-strong" : "text-tx-neutral"}`}
       >
         {label}
       </span>
@@ -131,7 +131,7 @@ export default function FilterCheckList({ title }: Props) {
                   )}
                 </span>
                 <span
-                  className={`typo-body-md ${checked ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
+                  className={`typo-body-md ${checked ? "text-text-normal-strong" : "text-tx-neutral"}`}
                 >
                   {c.label}
                 </span>

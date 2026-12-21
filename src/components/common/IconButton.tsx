@@ -52,18 +52,18 @@ export default function IconButton({
   const color = hexColor
     ? ""
     : (iconColor ??
-      (variant === "secondary" && size !== "sm" ? (pressed ? "bg-[#242628]" : "bg-[#3D3F41]") : "bg-[#6F7173]"));
+      (variant === "secondary" && size !== "sm" ? (pressed ? "bg-fill-primary-normal" : "bg-[#3D3F41]") : "bg-[#6F7173]"));
   const radius = shape === "circle" && (size === "sm" || variant === "secondary") ? "rounded-full" : "rounded-md";
   const surface =
     variant === "secondary"
       ? disabled
-        ? "bg-[#E4E4E4] border border-[#F6F8FA]"
-        : `border border-[#E4E4E4] ${pressed ? "bg-[rgba(11,14,15,0.08)]" : "bg-white hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"}`
+        ? "bg-fill-normal-interaction-inactive border border-line-normal-assistive"
+        : `border border-line-normal-alternative ${pressed ? "bg-fill-normal-interaction-pressed" : "bg-white hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed"}`
       : disabled
         ? ""
         : pressed
-          ? "bg-[rgba(11,14,15,0.08)]"
-          : "hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+          ? "bg-fill-normal-interaction-pressed"
+          : "hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed";
   const button = (
     <button
       type="button"

@@ -36,11 +36,11 @@ export default function RunwaySeasonSelect() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center justify-between w-[300px] min-w-[111px] h-9 px-3 py-[5px] bg-white border border-[#E4E4E4] rounded-md transition-colors hover:bg-[#F9FAFB]"
+        className="flex items-center justify-between w-[300px] min-w-[111px] h-9 px-3 py-[5px] bg-white border border-line-normal-alternative rounded-md transition-colors hover:bg-fill-normal-strong"
       >
         <span className="flex items-center gap-9 whitespace-nowrap">
-          <span className="typo-body-sm text-[#6F7173]">시즌 선택</span>
-          <span className="typo-title-md text-[#3D3F41]">
+          <span className="typo-body-sm text-text-normal-alternative">시즌 선택</span>
+          <span className="typo-title-md text-text-normal-neutral">
             {selected.label}
           </span>
         </span>
@@ -55,7 +55,7 @@ export default function RunwaySeasonSelect() {
       {open && (
         <div
           role="listbox"
-          className="absolute right-0 z-30 flex flex-col w-full p-1 mt-1 bg-white border border-[#E4E4E4] rounded-lg shadow-[0_4px_16px_0_rgba(0,0,0,0.08)] top-full"
+          className="absolute right-0 z-30 flex flex-col w-full p-1 mt-1 bg-white border border-line-normal-alternative rounded-lg shadow-[0_4px_16px_0_rgba(0,0,0,0.08)] top-full"
         >
           {RUNWAY_SEASONS.map((season) => {
             const active = season.value === selected.value;
@@ -73,8 +73,8 @@ export default function RunwaySeasonSelect() {
                   setSearchParams(next);
                   showToast(`${season.label} 시즌으로 바꿨어요`);
                 }}
-                className={`flex items-center w-full h-9 p-2 text-left rounded-md typo-label-sm transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] ${
-                  active ? "font-semibold text-[#242628]" : "font-medium text-[#6F7173]"
+                className={`flex items-center w-full h-9 p-2 text-left rounded-md typo-label-sm transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed ${
+                  active ? "font-semibold text-text-normal-normal" : "font-medium text-text-normal-alternative"
                 }`}
               >
                 {season.label}

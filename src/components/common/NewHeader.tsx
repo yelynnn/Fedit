@@ -45,9 +45,9 @@ const TAB_ICONS: Record<string, { src?: string; iconify?: string }> = {
 // 헤더 오른쪽 버튼 공통 모양 — 높이 34px, 패딩 4px 8px, 아이콘·글씨 간격 6px,
 // 둥글기 8px, 1px #E4E4E4 테두리, 흰 바탕, Body(md)/small(14px·500) #3D3F41
 const HEADER_BUTTON =
-  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-md border border-[#E4E4E4] bg-white px-2 py-1 typo-body-sm text-[#3D3F41] transition-colors hover:bg-surface-base";
+  "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-md border border-line-normal-alternative bg-white px-2 py-1 typo-body-sm text-text-normal-neutral transition-colors hover:bg-surface-base";
 // 헤더 버튼 아이콘 크기(13.75 × 16.25, #3D3F41)
-const HEADER_ICON = "h-[16.25px] w-[13.75px] shrink-0 text-[#3D3F41]";
+const HEADER_ICON = "h-[16.25px] w-[13.75px] shrink-0 text-text-normal-neutral";
 // 저장됨·비교 추가됨 상태 — Fill/Primary/Normal 배경, Text/Normal/Inverse 글자, Body(md)/small
 const HEADER_BUTTON_ACTIVE =
   "flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-[6px] rounded-md border border-fill-primary bg-fill-primary px-2 py-1 typo-body-sm text-tx-inverse transition-colors hover:bg-fill-primary-hover";
@@ -113,7 +113,7 @@ export default function NewHeader() {
     // 피그마 Header 정의서(9561-41648): 아래 선 — 기본·비교 #F6F8FA, 상품 상세 #E4E4E4
     <header
       className={`sticky top-0 z-20 w-full bg-white border-b content-container ${
-        isProductDetail ? "border-[#E4E4E4]" : "border-[#F6F8FA]"
+        isProductDetail ? "border-line-normal-alternative" : "border-line-normal-assistive"
       }`}
     >
     {/* 위 줄 — 높이 50px(여백 8px + 34px). 좌우 폭·여백은 아래 콘텐츠와 같은 .content-frame
@@ -137,7 +137,7 @@ export default function NewHeader() {
             size="md"
             onClick={closeComparePage}
           />
-          <span className="typo-title-md text-[#242628]">
+          <span className="typo-title-md text-text-normal-normal">
             상품 비교
           </span>
           <span className="typo-body-sm text-tx-assistive">
@@ -171,7 +171,7 @@ export default function NewHeader() {
                   <button
                     type="button"
                     onClick={() => setSelectedProductId(null)}
-                    className={`${CRUMB} shrink-0 text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]`}
+                    className={`${CRUMB} shrink-0 text-text-normal-alternative hover:bg-fill-normal-interaction-hover`}
                   >
                     {tabLabel("상품 분석")}
                   </button>
@@ -189,13 +189,13 @@ export default function NewHeader() {
                   {parent && (
                     <>
                       {sep}
-                      <span className={`${CRUMB} shrink-0 text-[#6F7173]`}>{parent}</span>
+                      <span className={`${CRUMB} shrink-0 text-text-normal-alternative`}>{parent}</span>
                     </>
                   )}
                   {current && (
                     <>
                       {sep}
-                      <span title={current} className={`${CRUMB} min-w-0 max-[1024px]:max-w-[240px] text-[#0B0E0F]`}>
+                      <span title={current} className={`${CRUMB} min-w-0 max-[1024px]:max-w-[240px] text-text-normal-strong`}>
                         <span className="truncate">{current}</span>
                       </span>
                     </>
@@ -216,7 +216,7 @@ export default function NewHeader() {
           )}
         </span>
         {/* Title(sb)/medium — 16px·600·150%·-0.08px, #242628 */}
-        <span className="typo-title-md text-[#242628]">
+        <span className="typo-title-md text-text-normal-normal">
           {tabLabel(selectedTab || "실시간 랭킹")}
         </span>
       </div>
@@ -260,17 +260,17 @@ export default function NewHeader() {
           type="button"
           data-tour="brand-chip"
           onClick={openBrandFilterModal}
-          className="flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-md border border-[#E4E4E4] bg-white py-[2px] pl-[2px] pr-1 typo-title-sm text-[#3D3F41] transition-colors hover:bg-surface-base"
+          className="flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-md border border-line-normal-alternative bg-white py-[2px] pl-[2px] pr-1 typo-title-sm text-text-normal-neutral transition-colors hover:bg-surface-base"
         >
           {/* 초록 아이콘 박스 — 패딩 4px, 둥글기 8px, #E8FFD8 */}
-          <span className="flex items-center p-1 rounded-md bg-[#E8FFD8]">
+          <span className="flex items-center p-1 rounded-md bg-accent-brand-subtle-hover">
             <img src={storeFilledIcon} alt="" className="size-[22px] shrink-0" />
           </span>
           {/* 1024px 이하에서는 아이콘 + 개수만 */}
           <span className={COMPACT_LABEL}>관심 브랜드</span>
           {/* 지금 선택된 브랜드 개수(플랫폼 전체 선택은 그 플랫폼 브랜드 수로 계산)
               — 높이·최소 너비 20px, 패딩 4px, #242628, 숫자 10px·500 흰색 */}
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#242628] p-1 text-center typo-body-xs text-white">
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-fill-primary-normal p-1 text-center typo-body-xs text-white">
             {selectedBrandCount}
           </span>
         </button>
@@ -284,22 +284,22 @@ export default function NewHeader() {
         // overflow 를 자르지 않는다 — 내 보드에 저장 드롭다운이 줄 아래로 펼쳐져야 해서
         <div className="flex items-center self-stretch gap-3 py-2 content-frame h-14" data-width="product">
           {/* 첫 글자 배지 — 폭 32px, 여백 6px, #242628 바탕·1px #E4E4E4, 둥글기 8px, 14px·600 흰색 */}
-          <span className="flex flex-col items-center justify-center shrink-0 w-8 p-[6px] overflow-hidden rounded-md bg-[#242628] border border-[#E4E4E4] text-center typo-title-sm text-white">
+          <span className="flex flex-col items-center justify-center shrink-0 w-8 p-[6px] overflow-hidden rounded-md bg-fill-primary-normal border border-line-normal-alternative text-center typo-title-sm text-white">
             {(productMeta.name || productMeta.brand || "").slice(0, 1)}
           </span>
           {/* 제목 — 브랜드 · 분류(12px·500 #6F7173, 4px 점) / 상품명(14px·600 #3D3F41), 간격 1px */}
           <div className="flex flex-col flex-1 min-w-0 gap-px overflow-hidden">
-            <div className="flex items-center min-w-0 gap-1 typo-body-xs text-[#6F7173]">
+            <div className="flex items-center min-w-0 gap-1 typo-body-xs text-text-normal-alternative">
               {[productMeta.brand, productMeta.category ?? productMeta.mainCategory]
                 .filter(Boolean)
                 .map((t, i) => (
                   <span key={`${t}-${i}`} className="flex items-center gap-1 whitespace-nowrap">
-                    {i > 0 && <span className="size-1 shrink-0 rounded-full bg-[rgba(11,14,15,0.08)]" />}
+                    {i > 0 && <span className="size-1 shrink-0 rounded-full bg-fill-normal-interaction-pressed" />}
                     {t}
                   </span>
                 ))}
             </div>
-            <p className="truncate typo-title-sm text-[#3D3F41]">
+            <p className="truncate typo-title-sm text-text-normal-neutral">
               {productMeta.name}
             </p>
           </div>
@@ -307,7 +307,7 @@ export default function NewHeader() {
           {/* Tag · rising · sm — #FEECEC 바탕, 여백 4px 8px, 둥글기 4px, 12px·600 #FF4242 / 버튼들 간격 8px */}
           <div className="flex items-center flex-shrink-0 gap-2">
             {productMeta.trendScore != null && (
-              <span className="mr-1 flex items-center justify-center rounded-sm bg-[#FEECEC] px-2 py-1 typo-title-xs text-[#FF4242] whitespace-nowrap">
+              <span className="mr-1 flex items-center justify-center rounded-sm bg-trend-rising-subtle px-2 py-1 typo-title-xs text-trend-rising-default whitespace-nowrap">
                 통합 지수 {Math.round(productMeta.trendScore)}점
                 {productMeta.trendBand ? ` · ${productMeta.trendBand}` : ""}
               </span>

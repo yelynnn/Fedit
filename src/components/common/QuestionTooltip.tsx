@@ -23,7 +23,7 @@ function QuestionTooltip({ label, infoText }: QuestionTooltipProps) {
       {/* Tooltip · helper — 피그마 1038-14938: #242628·둥글기 8·좌우 20 위아래 12·간격 4, 그림자 0 4 16 rgba(0,0,0,0.1), 폭 최대 376
           머리: help_small 20 + '도움말' 14px 600 흰색(간격 8) / 본문 14px 600 흰색 */}
       {showTooltip && (
-        <div className="absolute left-0 top-[calc(100%+8px)] z-50 flex w-max max-w-[376px] flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
+        <div className="absolute left-0 top-[calc(100%+8px)] z-50 flex w-max max-w-[376px] flex-col gap-1 rounded-md bg-fill-primary-normal px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]">
           <div className="flex items-center gap-2">
             <img src={helpSmall20WhiteIcon} alt="" className="size-5 shrink-0" />
             <span className="truncate typo-title-sm text-white">도움말</span>

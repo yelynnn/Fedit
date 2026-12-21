@@ -16,20 +16,20 @@ import lightbulb20GreenIcon from "@/assets/etc/lightbulb20GreenIcon.svg";
 // - 요약 상자(summary): #F9FAFB·둥글기 10·여백 14/11, Title(sb)/small #3D3F41
 // - 카드(cards): #F9FAFB·둥글기 10·여백 14/12·간격 4, 제목 Title(sb)/small #0B0E0F + 흐름 Body(md)/xsmall #3D3F41
 
-const BODY = "typo-label-sm text-[#3D3F41]";
+const BODY = "typo-label-sm text-text-normal-neutral";
 const CALLOUT_ICON = { error: error20OrangeIcon, lightbulb: lightbulb20GreenIcon } as const;
 
 function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lead?: boolean }) {
   switch (block.type) {
     case "heading":
-      return <h3 className={small ? "typo-title-sm text-[#0B0E0F]" : "typo-title-md text-[#0B0E0F]"}>{block.text}</h3>;
+      return <h3 className={small ? "typo-title-sm text-text-normal-strong" : "typo-title-md text-text-normal-strong"}>{block.text}</h3>;
     case "paragraph":
       return <p className={BODY}>{renderInline(block.text)}</p>;
     case "quote":
       return (
         <div className="flex items-stretch gap-3">
           <span className="w-[3px] shrink-0 bg-[#BABCBE]" aria-hidden />
-          <p className={`flex-1 min-w-0 ${lead ? "typo-label-sm text-[#6F7173]" : "typo-body-sm text-[#0B0E0F]"}`}>
+          <p className={`flex-1 min-w-0 ${lead ? "typo-label-sm text-text-normal-alternative" : "typo-body-sm text-text-normal-strong"}`}>
             {renderInline(block.text)}
           </p>
         </div>
@@ -61,18 +61,18 @@ function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lea
       const last = n - 1;
       const cellText = (c: number) =>
         block.compact
-          ? "typo-label-xs text-[#3D3F41]"
+          ? "typo-label-xs text-text-normal-neutral"
           : c === 0
-            ? "typo-title-sm text-[#242628]"
+            ? "typo-title-sm text-text-normal-normal"
             : block.noteCol && c === last
-              ? "typo-body-xs text-[#6F7173]"
-              : "typo-body-sm text-[#6F7173]";
+              ? "typo-body-xs text-text-normal-alternative"
+              : "typo-body-sm text-text-normal-alternative";
       const headText = (c: number) =>
-        block.compact || (block.noteCol && c === last) ? "typo-title-xs text-[#3D3F41]" : "typo-title-sm text-[#3D3F41]";
+        block.compact || (block.noteCol && c === last) ? "typo-title-xs text-text-normal-neutral" : "typo-title-sm text-text-normal-neutral";
       return (
         <div className="w-full overflow-x-auto">
           <div className="flex min-w-full flex-col">
-            <div className={`flex items-center border-y border-[#E4E4E4] bg-[#F9FAFB] py-2 ${block.compact ? "" : "gap-3 px-4"}`}>
+            <div className={`flex items-center border-y border-line-normal-alternative bg-fill-normal-strong py-2 ${block.compact ? "" : "gap-3 px-4"}`}>
               {block.headers.map((h, c) => (
                 <span key={h} className={`${col(c)} ${headText(c)}`}>
                   {h}
@@ -80,7 +80,7 @@ function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lea
               ))}
             </div>
             {block.rows.map((row, r) => (
-              <div key={r} className={`flex items-center border-b border-[#E4E4E4] bg-white py-3 ${block.compact ? "" : "gap-3 px-4"}`}>
+              <div key={r} className={`flex items-center border-b border-line-normal-alternative bg-white py-3 ${block.compact ? "" : "gap-3 px-4"}`}>
                 {row.map((cell, c) => (
                   <span key={c} className={`${col(c)} ${cellText(c)}`}>
                     {renderInline(cell)}
@@ -94,22 +94,22 @@ function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lea
     }
     case "callout":
       return block.icon ? (
-        <div className="flex items-start gap-3 rounded-lg bg-[#F9FAFB] p-5">
+        <div className="flex items-start gap-3 rounded-lg bg-fill-normal-strong p-5">
           <img src={CALLOUT_ICON[block.icon]} alt="" className="size-5 shrink-0" />
           <div className="flex flex-1 min-w-0 flex-col gap-1.5">
-            {block.title && <p className="typo-title-sm text-[#242628]">{block.title}</p>}
+            {block.title && <p className="typo-title-sm text-text-normal-normal">{block.title}</p>}
             <p className={BODY}>{renderInline(block.text)}</p>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-3 rounded-lg bg-[#F9FAFB] p-5">
-          {block.title && <p className="typo-title-sm text-[#242628]">{block.title}</p>}
+        <div className="flex flex-col gap-3 rounded-lg bg-fill-normal-strong p-5">
+          {block.title && <p className="typo-title-sm text-text-normal-normal">{block.title}</p>}
           <p className={BODY}>{renderInline(block.text)}</p>
         </div>
       );
     case "summary":
       return (
-        <p className="whitespace-pre-wrap rounded-[10px] bg-[#F9FAFB] px-3.5 py-[11px] typo-title-sm text-[#3D3F41]">
+        <p className="whitespace-pre-wrap rounded-[10px] bg-fill-normal-strong px-3.5 py-[11px] typo-title-sm text-text-normal-neutral">
           {renderInline(block.text)}
         </p>
       );
@@ -117,17 +117,17 @@ function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lea
       return (
         <div className="flex flex-col gap-2">
           {block.items.map((it) => (
-            <div key={it.title} className="flex flex-col gap-1 rounded-[10px] bg-[#F9FAFB] px-3.5 py-3">
-              <p className="typo-title-sm text-[#0B0E0F]">{it.title}</p>
-              <p className="typo-body-xs text-[#3D3F41]">{renderInline(it.text)}</p>
+            <div key={it.title} className="flex flex-col gap-1 rounded-[10px] bg-fill-normal-strong px-3.5 py-3">
+              <p className="typo-title-sm text-text-normal-strong">{it.title}</p>
+              <p className="typo-body-xs text-text-normal-neutral">{renderInline(it.text)}</p>
             </div>
           ))}
         </div>
       );
     case "note":
-      return <p className="typo-body-xs text-[#A1A3A5]">{renderInline(block.text)}</p>;
+      return <p className="typo-body-xs text-text-normal-assistive">{renderInline(block.text)}</p>;
     case "image":
-      return <img src={block.src} alt={block.alt ?? ""} className="w-full rounded-lg border border-[#E4E4E4]" />;
+      return <img src={block.src} alt={block.alt ?? ""} className="w-full rounded-lg border border-line-normal-alternative" />;
     default:
       return null;
   }
@@ -135,7 +135,7 @@ function Block({ block, small, lead }: { block: GuideBlock; small?: boolean; lea
 
 export default function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
   if (blocks.length === 0) {
-    return <p className="py-8 text-center typo-label-sm text-[#A1A3A5]">콘텐츠 준비 중입니다.</p>;
+    return <p className="py-8 text-center typo-label-sm text-text-normal-assistive">콘텐츠 준비 중입니다.</p>;
   }
 
   // 소제목에서 다음 소제목 전까지를 한 묶음으로. 강조·요약 상자, 소제목 없는 소개 문장은 따로 한 묶음.

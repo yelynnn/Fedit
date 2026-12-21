@@ -159,10 +159,10 @@ export default function BrandApplyPanel() {
 
   return (
     <div className="mx-auto mt-3 w-full max-w-[668px]">
-      <h1 className="typo-headline text-[#0B0E0F]">
+      <h1 className="typo-headline text-text-normal-strong">
         브랜드 분석 신청
       </h1>
-      <p className="mt-1 mb-6 typo-body-md text-[#6F7173]">
+      <p className="mt-1 mb-6 typo-body-md text-text-normal-alternative">
         찾으시는 브랜드가 없다면 검색 후 신청해보세요.
       </p>
 
@@ -284,7 +284,7 @@ export default function BrandApplyPanel() {
 
       {showApplyConfirm && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
-          <div className="border border-[#E4E4E4] flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+          <div className="border border-line-normal-alternative flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFBF3]">
               <Icon
                 icon="solar:shop-2-linear"
@@ -322,7 +322,7 @@ export default function BrandApplyPanel() {
 
       {applyErrorMessage && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
-          <div className="border border-[#E4E4E4] flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+          <div className="border border-line-normal-alternative flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FDECEC]">
               <Icon
                 icon="ph:warning-circle-fill"

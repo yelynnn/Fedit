@@ -174,7 +174,7 @@ const NextSignupPage = () => {
     <div className="flex min-h-screen flex-col bg-white text-tx-default">
       {showSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-scrim">
-          <div className="border border-[#E4E4E4] flex flex-col items-center gap-[14px] rounded-[16px] bg-white px-[40px] py-[36px] shadow-[0_8px_40px_rgba(0,0,0,0.18)]">
+          <div className="border border-line-normal-alternative flex flex-col items-center gap-[14px] rounded-[16px] bg-white px-[40px] py-[36px] shadow-[0_8px_40px_rgba(0,0,0,0.18)]">
             <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-fill-primary">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                 <path d="M5 13l4 4L19 7" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -355,7 +355,7 @@ const PromoCodeField = ({ value, onChange, onApply, status }: PromoCodeFieldProp
     status.state === "invalid"
       ? "border-rising focus:border-rising"
       : status.state === "valid"
-        ? "border-[#1A75FF] focus:border-[#1A75FF]"
+        ? "border-data-blue-default focus:border-data-blue-default"
         : "border-line-alt focus:border-fill-primary";
   return (
     <div>
@@ -403,7 +403,7 @@ const PromoCodeField = ({ value, onChange, onApply, status }: PromoCodeFieldProp
         </p>
       )}
       {status.state === "valid" && (
-        <p className="mt-[6px] typo-body-sm text-[#1A75FF]">
+        <p className="mt-[6px] typo-body-sm text-data-blue-default">
           {status.message}
         </p>
       )}

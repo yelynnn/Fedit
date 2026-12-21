@@ -27,7 +27,7 @@ const won = (n: number) => `₩${n.toLocaleString("ko-KR")}`;
 // 툴팁(피그마 10352-32505 / 10352-32535): #242628·둥글기 8·여백 20/12·간격 4·그림자 0 4 16 10%, 폭 376.
 // 머리 help_small 20 + 제목(간격 8), 본문 — 모두 Title(sb)/small 흰색. 피그마처럼 아이콘 위쪽에 뜬다.
 const TOOLTIP_BOX =
-  "z-50 flex flex-col gap-1 rounded-md bg-[#242628] px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]";
+  "z-50 flex flex-col gap-1 rounded-md bg-fill-primary-normal px-5 py-3 shadow-[0_4px_16px_0_rgba(0,0,0,0.1)]";
 
 function InfoTooltip({ title, text }: { title: string; text: string }) {
   const [open, setOpen] = useState(false);
@@ -80,9 +80,9 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start min-w-0 gap-4 p-5 bg-white border rounded-lg border-[#E4E4E4]">
+    <div className="flex flex-col items-start min-w-0 gap-4 p-5 bg-white border rounded-lg border-line-normal-alternative">
       <div className="flex items-center gap-1">
-        <h3 className="typo-title-md text-[#3D3F41]">{title}</h3>
+        <h3 className="typo-title-md text-text-normal-neutral">{title}</h3>
         <InfoTooltip title={info.title} text={info.text} />
       </div>
       {children}
@@ -93,7 +93,7 @@ function Card({
 // 진행 막대: 높이 12·#E4E4E4 위에 #9EC5FF, 양 끝 둥글게
 function Bar({ pct }: { pct: number }) {
   return (
-    <div className="h-3 w-full min-w-0 overflow-hidden rounded-full bg-[#E4E4E4]">
+    <div className="h-3 w-full min-w-0 overflow-hidden rounded-full bg-fill-normal-interaction-inactive">
       <div
         className="h-full rounded-full bg-[#9EC5FF]"
         style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
@@ -105,7 +105,7 @@ function Bar({ pct }: { pct: number }) {
 // 키워드 칩(피그마 9261-45246, Tag violet sm): 한 줄에 들어가는 만큼만 보이고 나머지는 '+N'.
 // '+N'을 누르면 툴팁으로 나머지 키워드를 보여 준다(바깥 클릭·Esc로 닫힘).
 const CHIP =
-  "flex items-center justify-center px-2 py-1 rounded-[4px] bg-[#F0ECFE] typo-title-xs text-[#6541F2] whitespace-nowrap";
+  "flex items-center justify-center px-2 py-1 rounded-[4px] bg-data-violet-lighten typo-title-xs text-source-predicted-default whitespace-nowrap";
 const GAP = 8;
 
 function KeywordChips({ keywords }: { keywords: string[] }) {
@@ -237,7 +237,7 @@ function KeywordCoverageCard({
       {noPicks ? (
         // 관심 브랜드를 안 골랐으면 비교할 키워드가 없다 — 선택 안내
         <div className="flex flex-col items-start w-full gap-3">
-          <p className="typo-body-sm text-[#6F7173] [word-break:keep-all]">
+          <p className="typo-body-sm text-text-normal-alternative [word-break:keep-all]">
             관심 브랜드를 선택하면, 관심 브랜드 상품의 트렌드 키워드가 내
             브랜드에 얼마나 반영됐는지 볼 수 있어요.
           </p>
@@ -250,7 +250,7 @@ function KeywordCoverageCard({
           </button>
         </div>
       ) : data.total === 0 ? (
-        <p className="typo-body-xs text-[#A1A3A5]">
+        <p className="typo-body-xs text-text-normal-assistive">
           이 기간에 관심 브랜드 상품에서 뽑을 키워드가 없어요.
         </p>
       ) : (
@@ -258,10 +258,10 @@ function KeywordCoverageCard({
           {/* 숫자 줄(Display + 설명 Body(md)/small #6F7173, 간격 12) → 12 → 진행 막대 */}
           <div className="flex flex-col w-full gap-3">
             <div className="flex items-center w-full gap-3">
-              <p className="flex-1 min-w-0 typo-display text-[#0B0E0F]">
+              <p className="flex-1 min-w-0 typo-display text-text-normal-strong">
                 {pct}%
               </p>
-              <p className="shrink-0 typo-body-sm text-[#6F7173]">
+              <p className="shrink-0 typo-body-sm text-text-normal-alternative">
                 관심 브랜드 키워드 {data.total}개 중 {data.covered}개 반영
               </p>
             </div>
@@ -275,8 +275,8 @@ function KeywordCoverageCard({
                 alt=""
                 className="-mb-2.5 h-[22px] w-[68px] shrink-0"
               />
-              <div className="flex flex-col w-full gap-2 p-3 rounded-md bg-[#FFF4F8]">
-                <p className="typo-body-xs text-[#6F7173]">
+              <div className="flex flex-col w-full gap-2 p-3 rounded-md bg-data-pink-assistive">
+                <p className="typo-body-xs text-text-normal-alternative">
                   관심 브랜드엔 있고 내 브랜드엔 없는 키워드
                 </p>
                 <KeywordChips keywords={data.missingKeywords} />
@@ -299,13 +299,13 @@ function PricePositionCard({ prices }: { prices: Insights["prices"] }) {
       }}
     >
       {prices.length === 0 ? (
-        <p className="typo-body-xs text-[#A1A3A5]">
+        <p className="typo-body-xs text-text-normal-assistive">
           이 기간에 비교할 우리 상품이 없어요.
         </p>
       ) : (
         // 피그마 10618-47616: 왼쪽(빈칸 48 · 24 · 저가/중가/고가 막대) → 12 → 오른쪽 '내 브랜드 평균 판매가' 104 왼쪽 정렬. 머리줄 → 8 → 행들(간격 12)
         <div className="flex flex-col w-full gap-2">
-          <div className="flex items-center w-full gap-3 typo-body-xs text-[#6F7173]">
+          <div className="flex items-center w-full gap-3 typo-body-xs text-text-normal-alternative">
             <div className="flex flex-1 min-w-0 gap-6">
               <span className="w-12 shrink-0" />
               <div className="flex flex-1 min-w-0">
@@ -320,14 +320,14 @@ function PricePositionCard({ prices }: { prices: Insights["prices"] }) {
             {prices.map((p) => (
               <div key={p.type} className="flex items-center w-full gap-3">
                 <div className="flex items-center flex-1 min-w-0 gap-6">
-                  <span className="w-12 truncate shrink-0 typo-body-xs text-[#6F7173]">
+                  <span className="w-12 truncate shrink-0 typo-body-xs text-text-normal-alternative">
                     {p.type}
                   </span>
                   <div className="flex-1 min-w-0">
                     <Bar pct={p.percentile} />
                   </div>
                 </div>
-                <span className="w-[104px] shrink-0 typo-body-xs text-[#3D3F41]">
+                <span className="w-[104px] shrink-0 typo-body-xs text-text-normal-neutral">
                   {won(p.price)}
                 </span>
               </div>
@@ -376,7 +376,7 @@ export default function OwnBrandInsights({ period }: { period: Period }) {
   if (!ownBrand) {
     return (
       // 내용 길이만큼만 — 큰 화면에서 줄이 끝까지 늘어나지 않게
-      <div className="inline-flex items-center gap-6 py-2 pl-4 pr-2 mt-6 rounded-lg bg-[#EAF2FE] max-w-full">
+      <div className="inline-flex items-center gap-6 py-2 pl-4 pr-2 mt-6 rounded-lg bg-data-blue-lighten max-w-full">
         <p className="typo-body-sm text-tx-neutral [word-break:keep-all]">
           자사 브랜드를 지정하면 유형별로 우리 상품과 시장을 비교해 볼 수
           있어요.

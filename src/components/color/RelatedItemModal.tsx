@@ -89,11 +89,11 @@ export default function RelatedItemModal({
       />
 
       {/* 모달 본체 — 피그마 5902-55747: 410×450, 흰 바탕·1px #E4E4E4·둥글기 16·안쪽 20, Shadow/Modal 0 8 32 rgba(0,0,0,0.16) */}
-      <div className="relative flex h-[450px] w-[410px] max-w-full flex-col gap-4 overflow-hidden rounded-xl border border-[#E4E4E4] bg-white p-5 shadow-[0_8px_32px_rgba(0,0,0,0.16)]">
+      <div className="relative flex h-[450px] w-[410px] max-w-full flex-col gap-4 overflow-hidden rounded-xl border border-line-normal-alternative bg-white p-5 shadow-[0_8px_32px_rgba(0,0,0,0.16)]">
         {/* 헤더 — 제목 16px 600 #0B0E0F + 닫기 아이콘 버튼(34), 아래 설명 14px 500 #242628 (간격 4) */}
         <div className="flex w-full shrink-0 flex-col gap-1">
           <div className="flex w-full items-center justify-between gap-2">
-            <h2 className="min-w-0 truncate typo-title-md text-[#0B0E0F]">
+            <h2 className="min-w-0 truncate typo-title-md text-text-normal-strong">
               해당 컬러 기반 아이템 확인하기
             </h2>
             <IconButton
@@ -105,7 +105,7 @@ export default function RelatedItemModal({
               className="shrink-0"
             />
           </div>
-          <p className="typo-body-sm text-[#242628]">
+          <p className="typo-body-sm text-text-normal-normal">
             색상 데이터를 기반으로 연관 상품을 제공합니다.
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function RelatedItemModal({
                   key={`${item.itemcode}-${idx}`}
                   type="button"
                   onClick={() => setSelectedItemcode(item.itemcode)}
-                  className="relative h-[116px] w-full overflow-hidden rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] transition-opacity hover:opacity-80"
+                  className="relative h-[116px] w-full overflow-hidden rounded-lg border border-line-normal-alternative bg-fill-normal-strong transition-opacity hover:opacity-80"
                 >
                   <img
                     src={item.thumbnail}

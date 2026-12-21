@@ -9,9 +9,9 @@ import help24DarkIcon from "@/assets/etc/help24DarkIcon.svg";
 //  {{chip-up:상승}}     → 상승 뱃지(#FEECEC, 아이콘 24 + 14·500 #FF4242) · chip-down(#EAF2FE/#0066FF) · chip-flat(#ECEEF0/#6F7173)
 //  {{up}} {{down}} {{flat}} → 순위 아이콘만(24) · {{help}} → 도움말 아이콘(24)
 const TREND = {
-  up: { icon: trendUp24Icon, chip: "bg-[#FEECEC] text-[#FF4242]" },
-  down: { icon: trendDown24Icon, chip: "bg-[#EAF2FE] text-[#0066FF]" },
-  flat: { icon: trendFlat24Icon, chip: "bg-[#ECEEF0] text-[#6F7173]" },
+  up: { icon: trendUp24Icon, chip: "bg-trend-rising-subtle text-trend-rising-default" },
+  down: { icon: trendDown24Icon, chip: "bg-data-blue-lighten text-trend-falling-default" },
+  flat: { icon: trendFlat24Icon, chip: "bg-trend-steady-subtle text-text-normal-alternative" },
 } as const;
 
 export function renderInline(text: string): ReactNode[] {
@@ -19,7 +19,7 @@ export function renderInline(text: string): ReactNode[] {
     const bold = part.match(/^\*\*([^*]+)\*\*$/);
     if (bold)
       return (
-        <strong key={i} className="font-semibold text-[#0B0E0F]">
+        <strong key={i} className="font-semibold text-text-normal-strong">
           {bold[1]}
         </strong>
       );

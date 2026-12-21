@@ -201,7 +201,7 @@ export default function OnboardingTour() {
       <>
         <div className="fixed inset-0 z-[9997] bg-[rgba(11,14,15,0.55)]" />
         <div className="fixed inset-0 z-[9999] flex items-center justify-center">
-          <div className="border border-[#E4E4E4] flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]">
+          <div className="border border-line-normal-alternative flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]">
             <img src={sparkleIcon} alt="" className="h-11 w-11" />
             <div className="flex flex-col items-center gap-2">
               <h3 className="typo-title-xl text-tx-strong">
@@ -313,8 +313,8 @@ export default function OnboardingTour() {
               key={i}
               className={
                 i === step
-                  ? "h-1.5 w-6 rounded-full bg-[#0B0E0F]"
-                  : "h-1.5 w-1.5 rounded-full bg-[#E4E4E4]"
+                  ? "h-1.5 w-6 rounded-full bg-fill-primary-interaction-hover"
+                  : "h-1.5 w-1.5 rounded-full bg-fill-normal-interaction-inactive"
               }
             />
           ))}

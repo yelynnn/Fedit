@@ -11,7 +11,7 @@ import profileLogoutIcon from "@/assets/etc/profileLogoutIcon.svg";
 
 // 프로필 메뉴 줄(피그마 Dropdown menu) — 호버 rgba(11,14,15,0.05), 누름 0.08
 const PROFILE_ROW =
-  "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left typo-body-sm text-[#242628] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+  "flex items-center w-full h-9 gap-3 p-2 rounded-md text-left typo-body-sm text-text-normal-normal transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed";
 import { useFeatureReleased } from "@/lib/features";
 import { tabLabel } from "@/lib/tenant";
 import { useUserStore } from "@/stores/UserStore";
@@ -40,7 +40,7 @@ const TABS_CONFIG: {
   {
     label: "잡화 트렌드",
     iconify: "ph:handbag-fill",
-    iconClassName: "text-[#3D3F41]",
+    iconClassName: "text-text-normal-neutral",
   },
   { label: "상품 분석", icon: analysisIcon },
   // 고객사 맞춤 메뉴(lib/tenant.ts TENANT_ONLY_TABS) — 기본 FEDIT에서는 안 보인다
@@ -48,7 +48,7 @@ const TABS_CONFIG: {
     label: "콘텐츠 모니터링",
     shortLabel: "콘텐츠",
     iconify: "ph:play-circle-fill",
-    iconClassName: "text-[#3D3F41]",
+    iconClassName: "text-text-normal-neutral",
   },
   { label: "색상 분석", icon: colorIcon },
   { label: "유형 분석", icon: categoryIcon },
@@ -57,7 +57,7 @@ const TABS_CONFIG: {
   {
     label: "고객 분석",
     iconify: "ph:users-three-fill",
-    iconClassName: "text-[#3D3F41]",
+    iconClassName: "text-text-normal-neutral",
   },
   // 계정별 맞춤 리포트(월 1회) — 받은 리포트가 없으면 예시 리포트를 보여 준다(lib/reports.ts)
   // 전체화면 FEDI 챗봇(AgentPage)
@@ -217,7 +217,7 @@ export default function Sidebar() {
           const active = selectedTab === tab.label;
           const stateClasses = active
             ? "bg-brand-subtle hover:bg-brand-subtle-hover"
-            : "hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+            : "hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed";
           return (
             <button
               key={tab.label}
@@ -275,17 +275,17 @@ export default function Sidebar() {
       {/* 가이드 / 의견보내기 — 펼쳐진 상태에서만 표시 */}
       {!isCollapsed && (
         <div className="flex-shrink-0 px-2 pb-2">
-          <div className="flex items-center rounded-lg bg-[#F9FAFB] overflow-hidden">
+          <div className="flex items-center rounded-lg bg-fill-normal-strong overflow-hidden">
             <button
               onClick={() => openSettingsModal("사용가이드")}
-              className="flex-1 py-3 text-center typo-title-xs text-[#6F7173] hover:text-tx-default transition-colors"
+              className="flex-1 py-3 text-center typo-title-xs text-text-normal-alternative hover:text-tx-default transition-colors"
             >
               가이드
             </button>
             <div className="flex-shrink-0 w-px h-4 bg-line-divider" />
             <button
               onClick={() => openSettingsModal("FAQ")}
-              className="flex-1 py-3 text-center typo-title-xs text-[#6F7173] hover:text-tx-default transition-colors"
+              className="flex-1 py-3 text-center typo-title-xs text-text-normal-alternative hover:text-tx-default transition-colors"
             >
               의견보내기
             </button>
@@ -325,7 +325,7 @@ export default function Sidebar() {
         {profileOpen && (
           // 피그마 Profile Modal(6950-39179): 흰 바탕·1px #E4E4E4·둥글기 12px·여백 8px·간격 8px
           <div
-            className="fixed z-[100] flex flex-col items-center gap-2 p-2 bg-white border border-[#E4E4E4] rounded-lg [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.16))]"
+            className="fixed z-[100] flex flex-col items-center gap-2 p-2 bg-white border border-line-normal-alternative rounded-lg [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.16))]"
             style={{ width: 250, bottom: popupPos.bottom, left: popupPos.left }}
           >
             {/* 유저 정보 — 여백 8px, 간격 8px. 30px 동그라미(#FF7B2E, 첫 글자 14px·500 흰색) */}
@@ -334,16 +334,16 @@ export default function Sidebar() {
                 {(userName || userEmail || "U").trim().slice(0, 1).toUpperCase()}
               </span>
               <div className="flex flex-col flex-1 min-w-0 gap-[2px]">
-                <p className="truncate typo-body-sm text-[#3D3F41]">
+                <p className="truncate typo-body-sm text-text-normal-neutral">
                   {userName}
                 </p>
-                <p className="truncate typo-body-xs text-[#A1A3A5]">
+                <p className="truncate typo-body-xs text-text-normal-assistive">
                   {userEmail}
                 </p>
               </div>
             </div>
 
-            <div className="w-full h-px bg-[#E4E4E4]" />
+            <div className="w-full h-px bg-fill-normal-interaction-inactive" />
 
             {/* Dropdown menu — 높이 36px, 여백 8px, 간격 12px, 둥글기 8px, 20px 아이콘 + 14px·500 #242628 */}
             <div className="flex flex-col w-full">
@@ -385,7 +385,7 @@ export default function Sidebar() {
               </button>
             </div>
 
-            <div className="w-full h-px bg-[#E4E4E4]" />
+            <div className="w-full h-px bg-fill-normal-interaction-inactive" />
 
             <div className="flex flex-col w-full">
               <button

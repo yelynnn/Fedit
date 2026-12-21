@@ -17,15 +17,15 @@ export default function GuideDetailView({
         <button
           type="button"
           onClick={onBack}
-          className="flex h-[34px] items-center gap-2 rounded-md px-2 py-1 typo-title-md text-[#6F7173] transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"
+          className="flex h-[34px] items-center gap-2 rounded-md px-2 py-1 typo-title-md text-text-normal-alternative transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed"
         >
           <img src={arrowBack24GrayIcon} alt="" className="size-6 shrink-0" />
           가이드 목록
         </button>
         {/* 제목 Headline #0B0E0F + 설명 Body(md)/medium #6F7173, 간격 6 */}
         <div className="flex flex-col gap-1.5">
-          <h1 className="typo-headline text-[#0B0E0F]">{topic.title}</h1>
-          <p className="typo-body-md text-[#6F7173]">{topic.subtitle}</p>
+          <h1 className="typo-headline text-text-normal-strong">{topic.title}</h1>
+          <p className="typo-body-md text-text-normal-alternative">{topic.subtitle}</p>
         </div>
       </div>
 

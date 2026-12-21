@@ -307,11 +307,11 @@ function NewProductAnalysis() {
           // 피그마 9743-49318: #EAF2FE·둥글기 12·여백 8·간격 8, 글자 묶음 좌우 4(아이콘 20 + Title(sb)/small #3D3F41), 버튼 Box Buttons primary md
           <div
             data-tour="brand-banner"
-            className="mt-6 flex w-[calc(100%-20px)] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-[#EAF2FE] p-2"
+            className="mt-6 flex w-[calc(100%-20px)] flex-shrink-0 items-center justify-center gap-2 rounded-lg bg-data-blue-lighten p-2"
           >
             <div className="flex min-w-0 flex-1 items-center gap-2 px-1">
               <img src={errorIcon} alt="" className="size-5 shrink-0" />
-              <span className="min-w-0 flex-1 truncate typo-title-sm text-[#3D3F41]">
+              <span className="min-w-0 flex-1 truncate typo-title-sm text-text-normal-neutral">
                 아직 브랜드를 고르지 않았어요. 지금은 무신사 기본 데이터를 보고 있어요. 관심 브랜드 {brandCap}개를 고르면
                 분석이 더 정확해져요.
               </span>
@@ -346,10 +346,10 @@ function NewProductAnalysis() {
             {/* 불러왔는데 조건에 맞는 상품이 없을 때 */}
             {hasLoaded && !isFetching && !isResetting && resultLists.length === 0 && (
               <div className="flex w-full flex-col items-center justify-center gap-2 py-24 text-center">
-                <p className="typo-title-md text-[#3D3F41]">
+                <p className="typo-title-md text-text-normal-neutral">
                   조건에 맞는 상품이 없어요
                 </p>
-                <p className="typo-body-sm text-[#6F7173]">
+                <p className="typo-body-sm text-text-normal-alternative">
                   왼쪽 필터에서 조건을 줄이거나 바꿔 보세요.
                 </p>
               </div>
@@ -399,7 +399,7 @@ function NewProductAnalysis() {
         overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[100]"
         // 테두리 1px #E4E4E4(피그마 안쪽 선 = border-box 테두리). inset 그림자로 그리면 칩 줄 배경(#F9FAFB)이
         // 그 위를 덮어 좌우 선이 끊겨 보여서 실제 테두리로 그린다. 그림자 Shadow/Modal 0 0 30 4%
-        className="box-border flex flex-col py-5 bg-white border border-[#E4E4E4] shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none w-125 h-138 rounded-xl overflow-hidden"
+        className="box-border flex flex-col py-5 bg-white border border-line-normal-alternative shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none w-125 h-138 rounded-xl overflow-hidden"
       >
         <SideFilterModal
           onClose={() => setFilterOpen(false)}

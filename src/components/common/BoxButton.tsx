@@ -19,11 +19,11 @@ const SIZE: Record<Size, string> = {
 
 const KIND: Record<Kind, string> = {
   primary:
-    "bg-[#242628] text-white hover:bg-[#0B0E0F] active:bg-[#242628] disabled:bg-[#F6F8FA] disabled:text-[#A1A3A5]",
+    "bg-fill-primary-normal text-white hover:bg-fill-primary-interaction-hover active:bg-fill-primary-normal disabled:bg-surface-basement disabled:text-text-normal-assistive",
   secondary:
-    "border border-[#E4E4E4] bg-white text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)] active:border-[#BABCBE] disabled:border-[#E4E4E4] disabled:bg-[#E4E4E4] disabled:text-[#A1A3A5]",
+    "border border-line-normal-alternative bg-white text-text-normal-neutral hover:bg-fill-normal-interaction-pressed active:border-line-normal-neutral disabled:border-line-normal-alternative disabled:bg-fill-normal-interaction-inactive disabled:text-text-normal-assistive",
   tertiary:
-    "bg-[rgba(11,14,15,0.05)] text-[#3D3F41] hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] disabled:bg-[#E4E4E4] disabled:text-[#A1A3A5]",
+    "bg-fill-normal-interaction-hover text-text-normal-neutral hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed disabled:bg-fill-normal-interaction-inactive disabled:text-text-normal-assistive",
 };
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

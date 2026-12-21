@@ -34,7 +34,7 @@ export default function SearchBar({
     <label
       className={`flex w-full shrink-0 items-center gap-1 overflow-hidden rounded-md border bg-white p-3 transition-colors ${
         height === 48 ? "h-12" : "h-10"
-      } ${focused ? "border-[#56585A]" : "border-[#E4E4E4]"} ${className}`}
+      } ${focused ? "border-line-normal-normal" : "border-line-normal-alternative"} ${className}`}
     >
       <input
         ref={inputRef}
@@ -49,7 +49,7 @@ export default function SearchBar({
           onBlur?.(e);
         }}
         placeholder={placeholder}
-        className="min-w-0 flex-1 bg-transparent typo-body-md text-[#242628] caret-[#56585A] outline-none placeholder:text-[#A1A3A5]"
+        className="min-w-0 flex-1 bg-transparent typo-body-md text-text-normal-normal caret-[#56585A] outline-none placeholder:text-text-normal-assistive"
         {...rest}
       />
       {focused && hasValue && (

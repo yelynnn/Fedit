@@ -32,22 +32,22 @@ function NewTypeBox({ block }: Props) {
       <div className="flex w-full flex-col gap-3">
         {/* 브랜드 16px 600 #0B0E0F | 16px 세로선 | 합계 16px 600 #0B0E0F + '전체 합계' 12px 600 #242628 */}
         <div className="flex w-full items-center gap-3">
-          <p className="min-w-0 truncate typo-title-md text-[#0B0E0F]">
+          <p className="min-w-0 truncate typo-title-md text-text-normal-strong">
             {block.brand}
           </p>
-          <span className="h-4 w-px shrink-0 bg-[#E4E4E4]" />
+          <span className="h-4 w-px shrink-0 bg-fill-normal-interaction-inactive" />
           <div className="flex shrink-0 items-center gap-2 whitespace-nowrap font-semibold">
-            <span className="typo-title-md text-[#0B0E0F]">
+            <span className="typo-title-md text-text-normal-strong">
               {block.total?.toLocaleString?.() ?? block.total}
             </span>
-            <span className="typo-title-xs text-[#242628]">전체 합계</span>
+            <span className="typo-title-xs text-text-normal-normal">전체 합계</span>
           </div>
         </div>
         <TypeBarChart data={block.rows} />
       </div>
       {/* 표 — 바깥 테두리·둥글기 없음. 머리: #F9FAFB·위아래 1px #E4E4E4·좌우 20 위아래 8, 12px 600 #3D3F41 */}
       <section className="w-full overflow-hidden bg-white">
-        <div className="flex items-center justify-between border-y border-[#E4E4E4] bg-[#F9FAFB] px-5 py-2 typo-title-xs text-[#3D3F41]">
+        <div className="flex items-center justify-between border-y border-line-normal-alternative bg-fill-normal-strong px-5 py-2 typo-title-xs text-text-normal-neutral">
           <span className="flex-1">카테고리</span>
           <span className="flex-1">합계(SKU)</span>
           <span className="w-[56px] shrink-0 text-left">비중</span>
@@ -79,7 +79,7 @@ function NewTypeBox({ block }: Props) {
                         }
                       : undefined
                   }
-                  className={`flex items-center justify-between border-b border-[#E4E4E4] bg-white px-5 py-3 typo-title-sm ${
+                  className={`flex items-center justify-between border-b border-line-normal-alternative bg-white px-5 py-3 typo-title-sm ${
                     expandable ? "cursor-pointer" : ""
                   }`}
                 >
@@ -88,16 +88,16 @@ function NewTypeBox({ block }: Props) {
                       className="size-3 shrink-0 rounded-full border-2 border-white"
                       style={{ backgroundColor: color }}
                     />
-                    <span className="min-w-0 flex-1 truncate text-[#242628]" title={row.category}>
+                    <span className="min-w-0 flex-1 truncate text-text-normal-normal" title={row.category}>
                       {row.category}
                     </span>
                   </div>
-                  <div className="min-w-0 flex-1 text-[#242628]">
+                  <div className="min-w-0 flex-1 text-text-normal-normal">
                     {row.count?.toLocaleString?.() ?? row.count}
                   </div>
                   {/* 머리줄과 같은 칸 — 비중 56(왼쪽 정렬) + 화살표 22. 숫자 길이(9% / 24%)와 상관없이 열이 맞는다 */}
                   <div className="flex shrink-0 items-center">
-                    <span className="w-[56px] shrink-0 whitespace-nowrap text-left text-[#3D3F41]">
+                    <span className="w-[56px] shrink-0 whitespace-nowrap text-left text-text-normal-neutral">
                       {formatRatio(row.ratio)}
                     </span>
                     {expandable ? (

@@ -14,7 +14,7 @@ import { useOwnBrandStore } from "@/stores/OwnBrandStore";
 
 const MODAL_OVERLAY = "fixed inset-0 bg-scrim flex items-center justify-center z-[9999]";
 const MODAL_BOX =
-  "box-border flex flex-col w-[560px] max-h-[720px] rounded-2xl border border-[#E4E4E4] bg-white p-8 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none";
+  "box-border flex flex-col w-[560px] max-h-[720px] rounded-2xl border border-line-normal-alternative bg-white p-8 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none";
 
 function OwnBrandSelectModal({
   isOpen,
@@ -69,10 +69,10 @@ function OwnBrandSelectModal({
       shouldCloseOnOverlayClick
     >
       <div className="flex flex-col gap-1">
-        <h1 className="typo-title-xl text-[#0B0E0F]">
+        <h1 className="typo-title-xl text-text-normal-strong">
           우리 브랜드를 선택해주세요
         </h1>
-        <p className="typo-label-md text-[#6F7173] [word-break:keep-all]">
+        <p className="typo-label-md text-text-normal-alternative [word-break:keep-all]">
           선택한 브랜드를 기준으로 자사 맞춤 분석을 보여드려요.
         </p>
       </div>
@@ -105,7 +105,7 @@ function OwnBrandSelectModal({
                   className={[
                     "inline-flex items-center rounded-md px-3 py-1.5 typo-body-sm transition-colors",
                     on
-                      ? "bg-[#0B0E0F] text-white"
+                      ? "bg-fill-primary-interaction-hover text-white"
                       : "border border-line-alt bg-fill-bg-strong text-tx-neutral hover:border-[#0B0E0F]",
                   ].join(" ")}
                 >
@@ -182,17 +182,17 @@ function OwnBrandApplyModal({ isOpen, onClose }: { isOpen: boolean; onClose: () 
       shouldCloseOnOverlayClick
     >
       <div className="flex flex-col gap-1">
-        <h1 className="typo-title-xl text-[#0B0E0F]">
+        <h1 className="typo-title-xl text-text-normal-strong">
           자사 브랜드 분석 신청
         </h1>
-        <p className="typo-label-md text-[#6F7173] [word-break:keep-all]">
+        <p className="typo-label-md text-text-normal-alternative [word-break:keep-all]">
           신청하시면 영업일 기준 1~2일 안에 데이터를 수집해 반영해드려요. 반영되면 자사 브랜드로 선택할 수 있어요.
         </p>
       </div>
 
       {state === "done" ? (
         <div className="flex flex-col items-center gap-3 py-10 text-center">
-          <Icon icon="ph:check-circle-fill" className="w-10 h-10 text-[#1A75FF]" />
+          <Icon icon="ph:check-circle-fill" className="w-10 h-10 text-data-blue-default" />
           <p className="typo-title-md text-tx-strong">신청이 접수됐어요</p>
           <p className="typo-label-sm text-tx-alt">영업일 기준 1~2일 안에 반영해드릴게요.</p>
           <BoxButton
@@ -262,7 +262,7 @@ export default function OwnBrandSection({ picks, allBrands = false }: { picks: s
 
   return (
     <div className="p-5 mt-4 border border-line-divider rounded-xl">
-      <h3 className="typo-title-lg text-[#3D3F41]">자사 브랜드</h3>
+      <h3 className="typo-title-lg text-text-normal-neutral">자사 브랜드</h3>
       <p className="mt-1 mb-4 typo-body-sm text-tx-alt [word-break:keep-all]">
         {allBrands ? "전체 브랜드" : "관심 브랜드"} 중 우리 브랜드를 골라 주세요. 요즘 뜨는 키워드와 우리 상품 비교,
         종류별 판매가 위치 같은 자사 맞춤 분석과 자사 맞춤 리포트를 받아볼 수 있어요.

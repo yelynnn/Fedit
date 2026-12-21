@@ -13,7 +13,7 @@ type FabProps = {
 
 // 기본은 숨김 — 감싼 프레임(group/hscroll)에 마우스를 올리거나 키보드 포커스가 들어오면 보인다
 const FAB =
-  "pointer-events-none opacity-0 group-hover/hscroll:pointer-events-auto group-hover/hscroll:opacity-100 group-focus-within/hscroll:pointer-events-auto group-focus-within/hscroll:opacity-100 transition-opacity absolute z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#E4E4E4] bg-white p-2 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]";
+  "pointer-events-none opacity-0 group-hover/hscroll:pointer-events-auto group-hover/hscroll:opacity-100 group-focus-within/hscroll:pointer-events-auto group-focus-within/hscroll:opacity-100 transition-opacity absolute z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line-normal-alternative bg-white p-2 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-fill-normal-strong";
 
 export function HScrollFabs({ canLeft, canRight, onScroll, top = "50%", label = "항목" }: FabProps) {
   return (

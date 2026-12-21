@@ -125,7 +125,7 @@ function Composer({
   return (
     <div
       className={`flex w-full flex-col gap-3 rounded-xl p-4 shadow-[0_0_0_1px_#E4E4E4] ${
-        disabled ? "bg-[#F9FAFB]" : "bg-white"
+        disabled ? "bg-fill-normal-strong" : "bg-white"
       }`}
     >
       <textarea
@@ -141,7 +141,7 @@ function Composer({
         }}
         disabled={disabled}
         placeholder={placeholder}
-        className={`w-full resize-none bg-transparent caret-[#56585A] typo-body-md text-[#3D3F41] outline-none placeholder:text-[#A1A3A5] disabled:cursor-not-allowed ${
+        className={`w-full resize-none bg-transparent caret-[#56585A] typo-body-md text-text-normal-neutral outline-none placeholder:text-text-normal-assistive disabled:cursor-not-allowed ${
           tall ? "min-h-[50px]" : "min-h-[24px]"
         }`}
       />
@@ -154,7 +154,7 @@ function Composer({
             onClick={onStop}
             aria-label="답변 멈추기"
             title="답변 멈추기"
-            className="flex items-center p-2 rounded-full bg-[#242628] hover:bg-black"
+            className="flex items-center p-2 rounded-full bg-fill-primary-normal hover:bg-black"
           >
             <MaskIcon src={cancelCircleFilledIcon} className="bg-white size-7" />
           </button>
@@ -165,7 +165,7 @@ function Composer({
           disabled={!canSend}
           aria-label="전송"
           className={`flex items-center p-2 rounded-full transition-colors disabled:cursor-not-allowed ${
-            canSend ? "bg-[#242628] hover:bg-black" : "bg-[#E4E4E4]"
+            canSend ? "bg-fill-primary-normal hover:bg-black" : "bg-fill-normal-interaction-inactive"
           }`}
         >
           <MaskIcon
@@ -186,7 +186,7 @@ function DateDivider({ at }: { at: number }) {
   return (
     <div className="relative flex justify-center my-2">
       <div className="absolute inset-x-0 top-1/2 h-px bg-[#EAEAEA]" />
-      <span className="relative px-6 py-1 typo-label-sm text-[#6F7173] bg-white border border-[#E6E6E6] rounded-full">
+      <span className="relative px-6 py-1 typo-label-sm text-text-normal-alternative bg-white border border-[#E6E6E6] rounded-full">
         {label}
       </span>
     </div>
@@ -300,7 +300,7 @@ function ConversationView({
             type="button"
             onClick={onToggleHistory}
             title="대화 기록 펼치기"
-            className="flex items-center justify-center p-1 rounded-md size-[34px] shrink-0 text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
+            className="flex items-center justify-center p-1 rounded-md size-[34px] shrink-0 text-text-normal-alternative hover:bg-fill-normal-interaction-hover"
           >
             <Icon icon="ph:caret-double-right" className="w-5 h-5" />
           </button>
@@ -325,7 +325,7 @@ function ConversationView({
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) commitTitle();
                 if (e.key === "Escape") setEditingTitle(false);
               }}
-              className="w-full max-w-[480px] typo-title-sm text-[#3D3F41] outline-none border-b border-[#A1A3A5] bg-transparent"
+              className="w-full max-w-[480px] typo-title-sm text-text-normal-neutral outline-none border-b border-[#A1A3A5] bg-transparent"
             />
           ) : (
             <button
@@ -336,7 +336,7 @@ function ConversationView({
                 setEditingTitle(true);
               }}
               title={isEmpty ? undefined : "더블클릭으로 제목 수정"}
-              className="block max-w-full text-left truncate typo-title-sm text-[#3D3F41]"
+              className="block max-w-full text-left truncate typo-title-sm text-text-normal-neutral"
             >
               {title}
             </button>
@@ -352,7 +352,7 @@ function ConversationView({
             onClick={() => setMenuOpen((v) => !v)}
           />
           {menuOpen && (
-            <div className="absolute right-0 top-11 z-30 w-44 p-1.5 bg-white border border-line-divider rounded-xl shadow-xl typo-label-sm text-[#242628]">
+            <div className="absolute right-0 top-11 z-30 w-44 p-1.5 bg-white border border-line-divider rounded-xl shadow-xl typo-label-sm text-text-normal-normal">
               <button
                 type="button"
                 onClick={() => {
@@ -419,7 +419,7 @@ function ConversationView({
           {/* Hero — 최대 760px, 간격 20px: 3D 로고 · 제목 24px·600 · 입력창 + 안내 문구 */}
           <div className="flex flex-col items-center w-full max-w-[760px] gap-5">
             <AgentHeroLogo />
-            <h1 className="max-w-full truncate text-center typo-headline text-[#0B0E0F]">
+            <h1 className="max-w-full truncate text-center typo-headline text-text-normal-strong">
               어떤 패션 기획을 진행할까요?
             </h1>
             {isLockedPlan && (
@@ -445,7 +445,7 @@ function ConversationView({
                 tall
                 textareaRef={composerRef}
               />
-              <p className="w-full text-center typo-body-xs text-[#A1A3A5]">
+              <p className="w-full text-center typo-body-xs text-text-normal-assistive">
                 출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을 확인해주세요.
               </p>
             </div>
@@ -455,7 +455,7 @@ function ConversationView({
           <div className="flex flex-col w-full max-w-[760px] gap-4">
             <div className="flex items-center gap-2">
               <img src={sparkle20Icon} alt="" className="size-5 shrink-0" />
-              <span className="typo-body-sm text-[#6F7173]">
+              <span className="typo-body-sm text-text-normal-alternative">
                 템플릿으로 시작하기
               </span>
             </div>
@@ -470,12 +470,12 @@ function ConversationView({
                     requestAnimationFrame(() => composerRef.current?.focus());
                   }}
                   // 카드 — 흰 배경, 1px #E4E4E4, 둥글기 12px, 여백 20px, 제목·설명 사이 6px
-                  className="flex flex-col items-start self-start gap-[6px] p-5 text-left bg-white border border-[#E4E4E4] rounded-lg transition-colors hover:bg-[#F9FAFB] active:bg-[rgba(11,14,15,0.05)] disabled:opacity-50 disabled:pointer-events-none"
+                  className="flex flex-col items-start self-start gap-[6px] p-5 text-left bg-white border border-line-normal-alternative rounded-lg transition-colors hover:bg-fill-normal-strong active:bg-fill-normal-interaction-hover disabled:opacity-50 disabled:pointer-events-none"
                 >
-                  <span className="typo-title-sm text-[#242628]">
+                  <span className="typo-title-sm text-text-normal-normal">
                     {t.title}
                   </span>
-                  <span className="typo-body-sm text-[#6F7173]">
+                  <span className="typo-body-sm text-text-normal-alternative">
                     {t.desc}
                   </span>
                 </button>
@@ -538,7 +538,7 @@ function ConversationView({
                 generating={isLoading}
                 onStop={stop}
               />
-              <p className="mt-2 text-center typo-body-xs text-[#A1A3A5]">
+              <p className="mt-2 text-center typo-body-xs text-text-normal-assistive">
                 출처를 기반으로 정보를 제공합니다. 자세한 내용은 원문을
                 확인해주세요.
               </p>
@@ -624,7 +624,7 @@ export default function AgentPage() {
     <div className="flex h-full">
       {historyOpen && <AgentHistoryPanel />}
       <div className="flex-1 min-w-0 h-full p-2">
-        <div className="flex flex-col h-full overflow-hidden bg-white border border-[#E4E4E4] rounded-xl">
+        <div className="flex flex-col h-full overflow-hidden bg-white border border-line-normal-alternative rounded-xl">
           {exists && activeConversationId && (
             // 대화가 바뀌면 입력·칩 상태를 새로 시작하도록 key로 다시 그린다
             <ConversationView

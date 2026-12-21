@@ -131,7 +131,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                   setEditingTitle(false);
                 }
               }}
-              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none typo-title-md text-[#242628]"
+              className="flex-1 min-w-0 bg-transparent border-b border-[#A1A3A5] outline-none typo-title-md text-text-normal-normal"
             />
           ) : (
             <button
@@ -142,7 +142,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                 setEditingTitle(true);
               }}
               title={isEmpty ? undefined : '더블클릭으로 제목 수정'}
-              className="min-w-0 text-left truncate typo-title-md text-[#242628]"
+              className="min-w-0 text-left truncate typo-title-md text-text-normal-normal"
             >
               {currentTitle}
             </button>
@@ -193,10 +193,10 @@ export default function AgentChat({ conversationId, onClose }: Props) {
           {isEmpty && (
             <div className="flex flex-col items-center justify-center flex-1 gap-3 text-center">
               <AgentHeroLogo still />
-              <p className="typo-title-lg text-[#242628]">
+              <p className="typo-title-lg text-text-normal-normal">
                 무엇을 도와드릴까요?
               </p>
-              <p className="typo-body-sm text-[#6F7173]">
+              <p className="typo-body-sm text-text-normal-alternative">
                 상품·브랜드·트렌드를 물어보세요.
                 <br />
                 수집된 데이터를 근거로 답변합니다.
@@ -234,7 +234,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
                 type="button"
                 onClick={() => handleSend(s)}
                 disabled={isBusy || !isEnterprise}
-                className="flex items-center justify-center h-[30px] shrink-0 px-[10px] py-1 bg-white border border-[#E4E4E4] rounded-full typo-body-xs text-[#3D3F41] whitespace-nowrap hover:bg-[#F9FAFB] disabled:opacity-50"
+                className="flex items-center justify-center h-[30px] shrink-0 px-[10px] py-1 bg-white border border-line-normal-alternative rounded-full typo-body-xs text-text-normal-neutral whitespace-nowrap hover:bg-fill-normal-strong disabled:opacity-50"
               >
                 {s}
               </button>
@@ -244,8 +244,8 @@ export default function AgentChat({ conversationId, onClose }: Props) {
         {/* 입력(피그마 chat input · small) — 흰 바탕(사용 불가 #F9FAFB), 1px #F6F8FA(높이 58px에 포함), 알약 모양, 여백 6px,
             간격 12px, 그림자 0 0 15 #FEF4E6. 포커스해도 선 색은 바뀌지 않는다 */}
         <div
-          className={`flex items-center w-full gap-3 p-[6px] border border-[#F6F8FA] rounded-full shadow-[0_0_15px_0_#FEF4E6] ${
-            isEnterprise ? 'bg-white' : 'bg-[#F9FAFB]'
+          className={`flex items-center w-full gap-3 p-[6px] border border-line-normal-assistive rounded-full shadow-[0_0_15px_0_#FEF4E6] ${
+            isEnterprise ? 'bg-white' : 'bg-fill-normal-strong'
           }`}
         >
           <div className="flex items-center flex-1 min-w-0 px-2">
@@ -264,7 +264,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
               placeholder={
                 isEnterprise || !planLoaded ? '어떤 것을 도와드릴까요?' : 'Enterprise 요금제에서만 이용할 수 있어요'
               }
-              className="flex-1 min-w-0 bg-transparent outline-none caret-[#56585A] typo-body-md text-[#3D3F41] placeholder:text-[#A1A3A5] disabled:cursor-not-allowed"
+              className="flex-1 min-w-0 bg-transparent outline-none caret-[#56585A] typo-body-md text-text-normal-neutral placeholder:text-text-normal-assistive disabled:cursor-not-allowed"
             />
           </div>
           {/* 생성 중 — 정지 버튼(rgba(0,0,0,0.5) 동그라미 + 28px 정지 아이콘), 누르면 답변 기다리기를 멈춘다 */}
@@ -274,7 +274,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
               onClick={stop}
               aria-label="답변 멈추기"
               title="답변 멈추기"
-              className="flex items-center p-2 rounded-full shrink-0 bg-[rgba(0,0,0,0.5)] hover:bg-[rgba(0,0,0,0.6)]"
+              className="flex items-center p-2 rounded-full shrink-0 bg-overlay-dim hover:bg-[rgba(0,0,0,0.6)]"
             >
               <MaskIcon src={stopIcon} className="bg-white size-7" />
             </button>
@@ -286,7 +286,7 @@ export default function AgentChat({ conversationId, onClose }: Props) {
             disabled={!canSend}
             aria-label="전송"
             className={`flex items-center p-2 rounded-full shrink-0 transition-colors disabled:cursor-not-allowed ${
-              canSend ? 'bg-[#242628] hover:bg-black' : 'bg-[#E4E4E4]'
+              canSend ? 'bg-fill-primary-normal hover:bg-black' : 'bg-fill-normal-interaction-inactive'
             }`}
           >
             <MaskIcon src={sendFilledIcon} className={`size-7 ${canSend ? 'bg-white' : 'bg-[#BABCBE]'}`} />
