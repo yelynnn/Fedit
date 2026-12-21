@@ -101,14 +101,25 @@ function mapSnapshotToApiDetail(snapshot: TrendSnapshotDetailDto): ApiDetail {
   };
 }
 
-// 수영복은 VLM 이 아니라 사람이 속성을 채워 넣는다. 넥라인 칸에 상의 형태(홀터넥·반두·삼각 등),
-// 기장 칸에 하의 형태(하이컷·하이웨이스트·사이드 타이 등)를 담으므로 수영복일 때만 이름을 바꿔 보여 준다.
+// 수영복·이너웨어는 VLM 이 아니라 사람이 속성을 채워 넣는다. 넥라인 칸에 상의 형태(홀터넥·반두·몰드컵 등),
+// 기장 칸에 하의 형태(하이컷·하이웨이스트·치키 등)를 담으므로 그 대분류일 때만 이름을 바꿔 보여 준다.
+// 이너웨어는 핏 칸에 서포트(노와이어·와이어·볼륨패드·접착식 등)를 담는다.
 const SWIMWEAR_MAIN_CATEGORY = "수영복";
+const INNERWEAR_MAIN_CATEGORY = "이너웨어";
 
-function isSwimwear(detail: ApiDetail): boolean {
-  return (detail.categories ?? []).some(
-    (c) => c?.main_category === SWIMWEAR_MAIN_CATEGORY,
+function hasMainCategory(detail: ApiDetail, name: string): boolean {
+  return (detail.categories ?? []).some((c) => c?.main_category === name);
+}
+
+function usesShapeLabels(detail: ApiDetail): boolean {
+  return (
+    hasMainCategory(detail, SWIMWEAR_MAIN_CATEGORY) ||
+    hasMainCategory(detail, INNERWEAR_MAIN_CATEGORY)
   );
+}
+
+function isInnerwear(detail: ApiDetail): boolean {
+  return hasMainCategory(detail, INNERWEAR_MAIN_CATEGORY);
 }
 
 export default function ProductDetailContent({
@@ -751,7 +762,7 @@ export default function ProductDetailContent({
                   )}
                   {hasValue(detailData.vlm?.length) && (
                     <DetailItem
-                      title={isSwimwear(detailData) ? "하의 형태" : "기장"}
+                      title={usesShapeLabels(detailData) ? "하의 형태" : "기장"}
                       content={detailData.vlm!.length}
                       itemcode={effectiveId ?? ""}
                     />
@@ -765,14 +776,14 @@ export default function ProductDetailContent({
                   )}
                   {hasValue(detailData.vlm?.neckline) && (
                     <DetailItem
-                      title={isSwimwear(detailData) ? "상의 형태" : "넥라인"}
+                      title={usesShapeLabels(detailData) ? "상의 형태" : "넥라인"}
                       content={detailData.vlm!.neckline}
                       itemcode={effectiveId ?? ""}
                     />
                   )}
                   {hasValue(detailData.vlm?.fit) && (
                     <DetailItem
-                      title="핏"
+                      title={isInnerwear(detailData) ? "서포트" : "핏"}
                       content={detailData.vlm!.fit}
                       itemcode={effectiveId ?? ""}
                     />
