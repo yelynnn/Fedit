@@ -179,7 +179,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                 <HScrollFabs canLeft={paletteScroll.canLeft} canRight={paletteScroll.canRight} onScroll={paletteScroll.scroll} top="22px" label="색상" />
                 </div>
               </div>
-              {/* 핵심 포인트 — 제목·태그 간격 16px, Tag · blue · lg(#EAF2FE, 여백 2px 6px, 둥글기 4px, 4px 점 + 14px·600 #1A75FF), 간격 20px */}
+              {/* 핵심 포인트 — 제목·태그 간격 16px, Tag · blue · lg(#EAF2FE, 여백 2px 6px, 둥글기 4px, 4px 점 + Body(md)/small 14px·500 #1A75FF), 간격 20px */}
               <div className="flex flex-col flex-1 min-w-0 gap-4">
                 <p className="typo-title-sm text-[#242628]">
                   핵심 포인트
@@ -188,7 +188,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                   {currentBrandData.points?.map((p: string, i: number) => (
                     <span
                       key={i}
-                      className="flex items-center justify-center gap-1 px-[6px] py-[2px] rounded-sm bg-[#EAF2FE] typo-title-sm text-[#1A75FF]"
+                      className="flex items-center justify-center gap-1 px-[6px] py-[2px] rounded-sm bg-[#EAF2FE] typo-body-sm text-[#1A75FF]"
                     >
                       <span className="size-1 shrink-0 rounded-full bg-[#1A75FF]" />
                       {p}

@@ -1,11 +1,10 @@
+import check20DarkIcon from "@/assets/etc/check20DarkIcon.svg";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@iconify/react";
 import vogueIcon from "../../assets/magazine/vogue.png";
 import elleIcon from "../../assets/magazine/elle.png";
 import wIcon from "../../assets/brand/W.png";
 import bazaarIcon from "../../assets/magazine/bazaar.svg";
-import arrowCircleRight24Icon from "@/assets/etc/arrowCircleRight24Icon.svg";
-import check20GrayIcon from "@/assets/etc/check20GrayIcon.svg";
 import kebab28Icon from "@/assets/etc/kebab28Icon.svg";
 import { HScrollFabs } from "@/components/common/HScrollFab";
 import { useHScroll } from "@/lib/useHScroll";
@@ -31,8 +30,9 @@ const magazineIconOf = (name: string) => {
   );
 };
 
+// 피그마 5908-75207: 매거진 로고 28×28·1px #BABCBE·둥글기 8, 8px씩 겹쳐 쌓기
 const MAG_BOX =
-  "relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#BABCBE] bg-white";
+  "relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#BABCBE] bg-white";
 const MAG_VISIBLE = 4;
 
 function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazine_url: string }> }) {
@@ -53,26 +53,29 @@ function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazin
   if (magazines.length === 0) return null;
 
   return (
-    <div ref={rootRef} className="relative flex h-9 shrink-0 items-start pr-[10px]">
+    <div ref={rootRef} className="relative flex h-7 shrink-0 items-start pr-2">
       {shown.map((m, i) => {
         const icon = magazineIconOf(m.name);
         return (
-          <a
-            key={i}
-            href={m.magazine_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={m.name}
-            aria-label={m.name}
-            className={`${MAG_BOX} -mr-[10px] transition-transform hover:z-10 hover:-translate-y-0.5`}
-            style={{ zIndex: i }}
-          >
-            {icon ? (
-              <img src={icon} alt="" className="size-full object-cover" />
-            ) : (
-              <span className="typo-title-xs uppercase text-[#3D3F41]">{m.name.substring(0, 1)}</span>
-            )}
-          </a>
+          // 호버해도 움직이지 않고, 아래에 매거진 이름만 띄운다(툴팁: rgba(0,0,0,0.75)·둥글기 8·여백 8/4·Body(md)/xsmall 흰색)
+          <span key={i} className="group/mag relative -mr-2 shrink-0" style={{ zIndex: i }}>
+            <a
+              href={m.magazine_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={m.name}
+              className={MAG_BOX}
+            >
+              {icon ? (
+                <img src={icon} alt="" className="size-full object-cover" />
+              ) : (
+                <span className="typo-title-xs uppercase text-[#3D3F41]">{m.name.substring(0, 1)}</span>
+              )}
+            </a>
+            <span className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-[rgba(0,0,0,0.75)] px-2 py-1 typo-body-xs text-white group-hover/mag:block">
+              {m.name}
+            </span>
+          </span>
         );
       })}
       {rest.length > 0 && (
@@ -81,11 +84,11 @@ function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazin
           onClick={() => setOpen((v) => !v)}
           aria-label={`매거진 ${rest.length}개 더 보기`}
           aria-expanded={open}
-          className={`${MAG_BOX} -mr-[10px] w-auto bg-white p-1`}
+          className={`${MAG_BOX} -mr-2 bg-white`}
           style={{ zIndex: shown.length }}
         >
           <span className="absolute inset-0 bg-[rgba(11,14,15,0.05)]" />
-          <img src={kebab28Icon} alt="" className="relative size-7 rotate-90" />
+          <img src={kebab28Icon} alt="" className="relative size-6 rotate-90" />
         </button>
       )}
       {open && rest.length > 0 && (
@@ -148,43 +151,49 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
   return (
     <div className="bg-white font-sans text-tx-default">
       {/* 헤더 섹션 */}
-      <header className="flex items-start justify-between mb-6">
+      {/* 피그마 5908-75202: 제목 줄 → 8 → (부제가 있을 때만 부제 → 8) → 시즌 인사이트. 부제 데이터가 없어 자리를 비우지 않고 내용 높이만큼 */}
+      <header className="flex items-center justify-between mb-2">
         <div>
-          <div className="flex items-center gap-3 mb-1">
+          <div className="flex items-center gap-3">
             {/* 20px·600 #0B0E0F, 줄높이 140%, 자간 -1.2% */}
             <h1 className="typo-title-xl text-[#0B0E0F]">
               {data.brand === "all" ? "" : data.brand} 전반적 분석
             </h1>
-            {/* Tag · grey · sm — rgba(11,14,15,0.08), 여백 4px 8px, 둥글기 4px, 12px·600 #6F7173 */}
-            <span className="flex items-center justify-center px-2 py-1 rounded-sm bg-[rgba(11,14,15,0.08)] typo-title-xs text-[#6F7173]">
+            {/* Tag · blue · guide(피그마 7262-73830) — #EAF2FE·1px #9EC5FF·알약 모양, 여백 4px 8px, Title(sb)/xsmall #6F7173 */}
+            <span className="flex items-center justify-center px-2 py-1 rounded-full border border-[#9EC5FF] bg-[#EAF2FE] typo-title-xs text-[#6F7173]">
               시즌 분석
             </span>
           </div>
         </div>
-        {/* 매거진 로고 — 피그마 5908-74656: 36×36 겹쳐 쌓기(-10px), 1px #BABCBE·둥글기 8 (그림자 없음)
-            4개까지 보이고, 더 있으면 마지막에 더보기(가로 케밥 28, 바탕 rgba(11,14,15,0.05)) → 나머지 목록 */}
+        {/* 매거진 로고 — 피그마 5908-75207: 28×28, 8px씩 겹쳐 쌓기, 1px #BABCBE·둥글기 8 (그림자 없음)
+            4개까지 보이고, 더 있으면 마지막에 더보기(케밥 28, 바탕 rgba(11,14,15,0.05)) → 나머지 목록 */}
         <MagazineStack magazines={data.magazine} />
       </header>
 
       {/* 시즌 인사이트 섹션 */}
-      <section className="bg-[#FBFAFF] border border-[#F0ECFE] rounded-xl p-5 mb-5">
+      {/* 시즌 인사이트 — #FBFAFF·1px #F0ECFE·둥글기 12·여백 20·간격 12, 전구 24 + 제목(간격 4) */}
+      <section className="bg-[#FBFAFF] border border-[#F0ECFE] rounded-lg p-5 mb-5">
         <div className="flex items-center gap-1 mb-3">
-          <Icon icon="ph:lightbulb-fill" className="text-data-violet w-5 h-5" />
+          <Icon icon="ph:lightbulb-fill" className="text-data-violet size-6" />
           <span className="typo-title-md text-[#0B0E0F]">시즌 인사이트</span>
         </div>
-        <p className="typo-title-md text-[#242628]">
+        {/* 인사이트 본문 — Body(md)/medium #242628 */}
+        <p className="typo-body-md text-[#242628]">
           {data.insight}
         </p>
       </section>
 
       {/* 분석 그리드 섹션 */}
-      <div className="grid grid-cols-2 gap-5 mb-10">
-        <div className="group/hscroll border border-line-divider rounded-xl p-4">
-          <h3 className="mb-5 typo-title-md text-[#0B0E0F]">대표 포인트 컬러</h3>
-          <div className="relative mb-6">
+      {/* 피그마 5908-75222 — 두 카드 간격 24, 카드: 흰 바탕·1px #E4E4E4·둥글기 12·여백 16 */}
+      <div className="grid grid-cols-2 gap-6 mb-10">
+        {/* 대표 포인트 컬러(피그마 5908-75223) — 제목 → 16 → 색 → 16 → 구분선 → 16 → 설명 줄 */}
+        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
+          <h3 className="typo-title-md text-[#0B0E0F]">대표 포인트 컬러</h3>
+          <div className="relative">
+          {/* 색 동그라미 50 + 이름 Body(md)/small #242628(간격 8), 항목 간격 24, 그림자 Shadow/Card */}
           <div
             ref={colorScroll.ref}
-            className="flex gap-4 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-6 overflow-x-auto drop-shadow-[0_2px_3px_rgba(0,0,0,0.06)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
           >
             {data.point_color.map((color, i) => (
               <div
@@ -192,7 +201,7 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
                 className="flex flex-col items-center flex-shrink-0 gap-2"
               >
                 <div
-                  className="w-12 h-12 border rounded-full border-black/5"
+                  className="size-[50px] shrink-0 rounded-full"
                   style={{ backgroundColor: color.hex }}
                 />
                 <span className="typo-body-sm text-[#242628] whitespace-nowrap">
@@ -201,25 +210,20 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
               </div>
             ))}
           </div>
-          {/* 가로 스크롤 FAB — 원형 스와치(48px) 가운데 높이 */}
-          <HScrollFabs canLeft={colorScroll.canLeft} canRight={colorScroll.canRight} onScroll={colorScroll.scroll} top="24px" label="색상" />
+          {/* 가로 스크롤 FAB — 원형 스와치(50px) 가운데 높이 */}
+          <HScrollFabs canLeft={colorScroll.canLeft} canRight={colorScroll.canRight} onScroll={colorScroll.scroll} top="25px" label="색상" />
           </div>
-          <div className="w-full h-[1px] bg-line-alt mb-5" />
+          <div className="w-full h-px bg-[#E4E4E4]" />
 
-          {/* 피그마 5908-74843 — arrow_circle_right 24(#1A75FF) + 16px 600 #0B0E0F, 간격 8, 위 정렬 */}
-          <div className="flex items-start gap-2">
-            <img src={arrowCircleRight24Icon} alt="" className="size-6 shrink-0" />
-            <span className="min-w-0 flex-1 typo-title-md text-[#0B0E0F] [word-break:keep-all]">
-              {data.color_insight}
-            </span>
-          </div>
+          {/* 설명 줄 — 아이콘 없이 Body(md)/medium 16px·500 #0B0E0F */}
+          <p className="typo-body-md text-[#0B0E0F] [word-break:keep-all]">{data.color_insight}</p>
         </div>
 
         {/* 주요 소재 & 텍스쳐 */}
-        <div className="group/hscroll border border-line-divider rounded-xl p-4">
-          <h3 className="mb-3 typo-title-md text-[#0B0E0F]">주요 소재 & 텍스쳐</h3>
+        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
+          <h3 className="typo-title-md text-[#0B0E0F]">주요 소재 & 텍스쳐</h3>
           {/* 피그마 5908-74850 — 항목 사이 24·위 정렬, 항목 안 간격 8·왼쪽 정렬
-              Tag · blue · lg(#EAF2FE·2px 6px·둥글기 4·14px 600 #1A75FF) / 이미지 88·1px #E4E4E4·둥글기 12 / 이름 14px 600 #242628 (줄바꿈해서 전부 보임) */}
+              Tag · blue · lg(#EAF2FE·2px 6px·둥글기 4·14px 600 #1A75FF) / 이미지 88·1px #E4E4E4·둥글기 12 / 이름 Title(sb)/small #242628 한 줄 말줄임(피그마 5908-75222) */}
           <div className="relative">
           <div ref={textureScroll.ref} className="flex items-start gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {data.texture.map((t, i) => (
@@ -232,7 +236,7 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
                   className="size-[88px] shrink-0 rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] object-cover"
                   alt={t.name}
                 />
-                <span className="w-full break-keep typo-title-sm text-[#242628]">
+                <span className="w-full truncate typo-title-sm text-[#242628]" title={t.detail}>
                   {t.detail}
                 </span>
               </div>
@@ -245,17 +249,20 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
       </div>
 
       {/* 실무 적용 포인트 */}
-      {/* 실무 적용 포인트 — 피그마 5908-74883: 제목 16px 600 #242628, 간격 12
-          표: 흰 바탕·1px #E4E4E4·둥글기 12 / 행: 안쪽 12·간격 12·아래 구분선 1px #E4E4E4, 체크 20(#6F7173) + 16px 500 #0B0E0F */}
+      {/* 실무 적용 포인트 — 피그마 5908-75271: 제목 Title(sb)/medium #0B0E0F, 간격 12
+          표: 흰 바탕·1px #E4E4E4·둥글기 12 / 행: 안쪽 12·간격 12·아래 구분선 1px #E4E4E4, 연두 상자 체크 + Body(md)/medium #0B0E0F */}
       <section className="mb-5 flex flex-col gap-3">
-        <h3 className="typo-title-md text-[#242628]">실무 적용 포인트</h3>
+        <h3 className="typo-title-md text-[#0B0E0F]">실무 적용 포인트</h3>
         <div className="flex w-full flex-col overflow-hidden rounded-lg border border-[#E4E4E4] bg-white">
           {data.apply_point.map((point, i) => (
             <div
               key={i}
               className="flex w-full items-center gap-3 border-b border-[#E4E4E4] p-3 last:border-b-0"
             >
-              <img src={check20GrayIcon} alt="" className="size-5 shrink-0" />
+              {/* 피그마 5908-75271: 체크 20(#3D3F41)을 #E8FFD8 상자(여백 2·둥글기 4)에 */}
+              <span className="flex shrink-0 rounded-[4px] bg-[#E8FFD8] p-0.5">
+                <img src={check20DarkIcon} alt="" className="size-5 shrink-0" />
+              </span>
               <span className="min-w-0 typo-body-md text-[#0B0E0F] [word-break:keep-all]">
                 {point}
               </span>

@@ -109,7 +109,7 @@ function RunwayPage() {
     <div className="relative">
       <div className="mb-2">
         <div className="flex items-center gap-3">
-          {/* 피그마 5908-75194 텍스트 — 제목 Display 28px·600 #0B0E0F / 부제 16px·600 #3D3F41 */}
+          {/* 피그마 7262-73830 텍스트 — 제목 Display 28px·600 #0B0E0F / 부제 Body(md)/medium 16px·500 #3D3F41 */}
           <h1 className="typo-display text-[#0B0E0F]">
             Fashion Week Runway Analysis
           </h1>
@@ -119,7 +119,7 @@ function RunwayPage() {
           />
         </div>
         <div className="flex items-center gap-3 mt-2">
-          <p className="typo-title-md text-[#3D3F41]">
+          <p className="typo-body-md text-[#3D3F41]">
             주요 브랜드 런웨이 비교 분석 & 시즌 트렌드 인사이트
           </p>
           <div className="flex gap-2">
