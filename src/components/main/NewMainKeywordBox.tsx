@@ -153,10 +153,10 @@ function NewMainKeywordBox({
                     className="absolute z-50 w-3 h-2 overflow-hidden"
                     style={{ left: 135, top: 19 }}
                   >
-                    <div className="absolute left-1/2 top-1 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-[rgba(0,0,0,0.75)]" />
+                    <div className="absolute left-1/2 top-1 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-overlay-dim-strong" />
                   </div>
                   <div
-                    className="absolute z-50 flex flex-col items-center justify-center gap-2.5 rounded-lg bg-[rgba(0,0,0,0.75)] px-2 py-1 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
+                    className="absolute z-50 flex flex-col items-center justify-center gap-2.5 rounded-lg bg-overlay-dim-strong px-2 py-1 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
                     style={{ left: 8, top: 27 }}
                   >
                     <span className="text-center typo-body-xs whitespace-nowrap text-tx-inverse">

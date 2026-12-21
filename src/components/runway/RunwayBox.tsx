@@ -55,8 +55,8 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
             // Tab Item — 16px·600, 선택 #0B0E0F / 기본 #6F7173(피그마 5346-21261)
             className={`py-2 typo-title-md capitalize border-b-2 transition-all ${
               activeTab === brand.id
-                ? "border-[#0B0E0F] text-[#0B0E0F]"
-                : "border-transparent text-[#6F7173] hover:text-[#3D3F41]"
+                ? "border-[#0B0E0F] text-text-normal-strong"
+                : "border-transparent text-text-normal-alternative hover:text-text-normal-neutral"
             }`}
           >
             {brand.name}
@@ -76,7 +76,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
               <button
                 onClick={() => setIsDetailOpen(false)}
                 // capsule button — "자세히 보기"와 같은 모양(높이 38px, 1px #E4E4E4, 16px·500 #3D3F41)
-                className="mt-6 flex items-center justify-center w-full h-[38px] gap-2 px-3 py-2 bg-white border border-[#E4E4E4] rounded-full typo-body-md text-[#3D3F41] transition-colors hover:bg-[rgba(11,14,15,0.05)]"
+                className="mt-6 flex items-center justify-center w-full h-[38px] gap-2 px-3 py-2 bg-white border border-line-normal-alternative rounded-full typo-body-md text-text-normal-neutral transition-colors hover:bg-fill-normal-interaction-hover"
               >
                 간단히 보기
               </button>
@@ -90,10 +90,10 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
               <div className="flex flex-col h-full gap-2 w-[286px] shrink-0">
                 {/* 브랜드명(28px·600 #0B0E0F) + 시즌 태그(Tag · grey · sm), 높이 36px·간격 20px */}
                 <div className="flex flex-wrap items-center h-9 gap-x-5 gap-y-2">
-                  <h2 className="typo-display text-[#0B0E0F] whitespace-nowrap">
+                  <h2 className="typo-display text-text-normal-strong whitespace-nowrap">
                     {currentBrandData.name}
                   </h2>
-                  <span className="flex items-center justify-center gap-1 px-2 py-1 rounded-sm bg-[rgba(11,14,15,0.08)] typo-title-xs text-[#6F7173] whitespace-nowrap">
+                  <span className="flex items-center justify-center gap-1 px-2 py-1 rounded-sm bg-fill-normal-interaction-pressed typo-title-xs text-text-normal-alternative whitespace-nowrap">
                     {formatSeason(season)}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                     전역 p 스타일이 display 를 덮어써 line-clamp 가 안 먹어서 직접 -webkit-box 를 지정한다 */}
                 <div className="flex-1 min-h-0">
                   <p
-                    className="overflow-hidden text-ellipsis typo-label-sm text-[#3D3F41] [word-break:break-word]"
+                    className="overflow-hidden text-ellipsis typo-label-sm text-text-normal-neutral [word-break:break-word]"
                     style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 5 }}
                   >
                     {currentBrandData.description}
@@ -111,7 +111,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                 <button
                   type="button"
                   onClick={() => setIsDetailOpen(true)}
-                  className="flex items-center justify-center w-full h-[38px] gap-2 px-3 py-2 bg-white border border-[#E4E4E4] rounded-full typo-body-md text-[#3D3F41] shrink-0 transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"
+                  className="flex items-center justify-center w-full h-[38px] gap-2 px-3 py-2 bg-white border border-line-normal-alternative rounded-full typo-body-md text-text-normal-neutral shrink-0 transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed"
                 >
                   자세히 보기
                 </button>
@@ -128,7 +128,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                       onMouseLeave={() => setHoveredIdx(null)}
                     >
                       {/* Image Button — 높이 168px, 1px #E4E4E4, 둥글기 12px, 호버 시 rgba(0,0,0,0.1) 덮개 */}
-                      <div className="relative w-full overflow-hidden border border-[#E4E4E4] h-[168px] rounded-lg bg-[#F9FAFB]">
+                      <div className="relative w-full overflow-hidden border border-line-normal-alternative h-[168px] rounded-lg bg-fill-normal-strong">
                         <img src={item.image_url} alt={item.name} className="object-cover w-full h-full" />
                         {/* 툴팁(상세 설명)이 있는 이미지만 호버 시 어둡게 */}
                         {hoveredIdx === i && String(item.detail ?? "").trim() !== "" && <div className="absolute inset-0 bg-[rgba(0,0,0,0.1)]" />}
@@ -145,7 +145,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                       {/* 아이템명 — 14px·600 #242628, 가운데, 한 줄 말줄임 */}
                       <p
                         title={item.name}
-                        className="w-full truncate text-center typo-title-sm text-[#242628]"
+                        className="w-full truncate text-center typo-title-sm text-text-normal-normal"
                       >
                         {item.name}
                       </p>
@@ -161,7 +161,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
             <div className="flex items-end w-full gap-9">
               {/* Color Palette — 폭 286px, 제목·목록 간격 16px, 동그라미 44px(선·그림자 없음) + 14px·500 #242628 */}
               <div className="flex flex-col items-start gap-4 w-[286px] shrink-0">
-                <p className="typo-title-sm text-[#242628]">
+                <p className="typo-title-sm text-text-normal-normal">
                   Color Palette
                 </p>
                 <div className="group/hscroll relative w-full">
@@ -169,7 +169,7 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
                   {currentBrandData.point_color.map((color: any, i: number) => (
                     <div key={i} className="flex flex-col items-center justify-center gap-1 min-w-[55px] shrink-0">
                       <div className="rounded-full size-11 shrink-0" style={{ backgroundColor: color.hex }} />
-                      <span className="typo-body-sm text-[#242628] whitespace-nowrap">
+                      <span className="typo-body-sm text-text-normal-normal whitespace-nowrap">
                         {color.name.split(" ")[0]}
                       </span>
                     </div>
@@ -181,14 +181,14 @@ export default function RunwayBox({ brands, season }: RunwayBoxProps) {
               </div>
               {/* 핵심 포인트 — 제목·태그 간격 16px, Tag · blue · lg(#EAF2FE, 여백 2px 6px, 둥글기 4px, 4px 점 + Body(md)/small 14px·500 #1A75FF), 간격 20px */}
               <div className="flex flex-col flex-1 min-w-0 gap-4">
-                <p className="typo-title-sm text-[#242628]">
+                <p className="typo-title-sm text-text-normal-normal">
                   핵심 포인트
                 </p>
                 <div className="flex flex-wrap items-start gap-5">
                   {currentBrandData.points?.map((p: string, i: number) => (
                     <span
                       key={i}
-                      className="flex items-center justify-center gap-1 px-[6px] py-[2px] rounded-sm bg-[#EAF2FE] typo-body-sm text-[#1A75FF]"
+                      className="flex items-center justify-center gap-1 px-[6px] py-[2px] rounded-sm bg-data-blue-lighten typo-body-sm text-data-blue-default"
                     >
                       <span className="size-1 shrink-0 rounded-full bg-[#1A75FF]" />
                       {p}

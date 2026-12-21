@@ -274,4 +274,22 @@
   --color-trend-rising-subtle: var(--palette-red-95);
   --color-trend-steady-default: var(--palette-gray-50);
   --color-trend-steady-subtle: var(--palette-gray-95);
+  /* Figma 'Semantic: Color' 중 빠져 있던 토큰 (2026-12-21, 값은 Figma Light 모드와 동일) */
+  --color-fill-normal-interaction-pressed-hover: var(--palette-alpha-neutral-dark-8);
+  --color-trend-rising-medium: var(--palette-red-70);
+  --color-trend-falling-medium: var(--palette-blue-70);
+  --color-trend-inactive-default: var(--palette-gray-90);
+  --color-source-predicted-default: var(--palette-violet-50);
+  --color-source-predicted-subtle: var(--palette-violet-95);
+  --color-source-market-default: var(--palette-cyan-30);
+  --color-source-market-subtle: var(--palette-cyan-95);
+  --color-diagnosis-healthy-default: var(--palette-green-30);
+  --color-diagnosis-healthy-subtle: var(--palette-green-95);
+  --color-diagnosis-opportunity-default: var(--palette-violet-50);
+  --color-diagnosis-opportunity-medium: var(--palette-violet-80);
+  --color-diagnosis-opportunity-subtle: var(--palette-violet-95);
+  --color-diagnosis-attention-default: var(--palette-orange-30);
+  --color-diagnosis-attention-subtle: var(--palette-orange-95);
+  --color-diagnosis-neutral-default: var(--palette-gray-40);
+  --color-diagnosis-neutral-subtle: var(--palette-gray-90);
 }

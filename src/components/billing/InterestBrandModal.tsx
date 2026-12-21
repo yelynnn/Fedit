@@ -299,33 +299,33 @@ export default function InterestBrandModal({
         ariaHideApp={false}
         parentSelector={parentSelector}
         overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999]"
-        className="box-border flex h-[800px] max-h-[calc(100vh-48px)] w-[1120px] max-w-[calc(100vw-48px)] gap-9 rounded-2xl border border-[#E4E4E4] bg-white p-9 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
+        className="box-border flex h-[800px] max-h-[calc(100vh-48px)] w-[1120px] max-w-[calc(100vw-48px)] gap-9 rounded-2xl border border-line-normal-alternative bg-white p-9 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
         shouldCloseOnOverlayClick
       >
         {/* 피그마 9743-53869: 좌우 476씩 간격 36. 좌: 헤더 → 24 → 선택 현황 → 24 → 버튼 */}
         <div className="flex h-full w-[476px] min-w-0 flex-shrink flex-col gap-6">
           <div className="flex flex-col items-start w-full gap-3">
             {/* 피그마 9743-53873: #242628·둥글기 8·여백 8/4, Title(sb)/small 흰색, 플랜명과 '플랜 설정' 사이 공백 두 칸 */}
-            <span className="inline-flex items-center whitespace-pre rounded-md bg-[#242628] px-2 py-1 typo-title-sm text-white">
+            <span className="inline-flex items-center whitespace-pre rounded-md bg-fill-primary-normal px-2 py-1 typo-title-sm text-white">
               {mode === "change" ? "분석 브랜드 변경" : `${isProPlan ? "PRO" : "BASIC"}  플랜 설정`}
             </span>
-            <h1 className="typo-headline text-[#0B0E0F]">
+            <h1 className="typo-headline text-text-normal-strong">
               관심 브랜드를 최대 {cap}개까지 선택해주세요
             </h1>
             {mode === "change" ? (
-              <p className="typo-label-md text-[#6F7173]">
+              <p className="typo-label-md text-text-normal-alternative">
                 이번 주기에 분석할 브랜드를 최대 {cap}개까지 골라주세요.
                 <br />
                 저장하면 다음 결제일{" "}
-                <b className="font-semibold text-[#3D3F41]">{nextCycleLabel}</b>
+                <b className="font-semibold text-text-normal-neutral">{nextCycleLabel}</b>
                 까지 유지돼요.
               </p>
             ) : (
-              <p className="typo-label-md text-[#6F7173]">
+              <p className="typo-label-md text-text-normal-alternative">
                 선택한 브랜드를 기준으로 트렌드와 분석을 보여드려요.
                 <br />
                 선택한 브랜드를 다른 브랜드로 바꾸는 건 다음 결제일(
-                <b className="font-semibold text-[#3D3F41]">{nextCycleLabel}</b>
+                <b className="font-semibold text-text-normal-neutral">{nextCycleLabel}</b>
                 )부터 가능하고, 추가 브랜드 선택은 언제든 할 수 있어요.
               </p>
             )}
@@ -335,7 +335,7 @@ export default function InterestBrandModal({
           {/* 아무것도 안 골랐을 때(9743-53877): 테두리·바탕·개수 줄 없이 아이콘 44 + 안내 문구(간격 16)만 */}
           <div
             className={`flex flex-1 flex-col overflow-hidden rounded-lg p-5 ${
-              brandList.length > 0 ? "border border-[#56585A] bg-[#F9FAFB]" : ""
+              brandList.length > 0 ? "border border-line-normal-normal bg-fill-normal-strong" : ""
             }`}
           >
             {brandList.length > 0 && (
@@ -343,14 +343,14 @@ export default function InterestBrandModal({
             {/* 9743-53672: 개수 원 24·#242628 + '/ N 선택' Title(sb)/medium #A1A3A5(간격 4), 오른쪽 Body(md)/xsmall #3D3F41 */}
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#242628] typo-title-md text-white">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-fill-primary-normal typo-title-md text-white">
                   {brandList.length}
                 </span>
-                <span className="typo-title-md text-[#A1A3A5]">
+                <span className="typo-title-md text-text-normal-assistive">
                   / {cap} 선택
                 </span>
               </div>
-              <span className="typo-body-xs text-[#3D3F41]">
+              <span className="typo-body-xs text-text-normal-neutral">
                 {isFull
                   ? "모두 선택했어요!"
                   : brandList.length > 0
@@ -359,9 +359,9 @@ export default function InterestBrandModal({
               </span>
             </div>
 
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#E4E4E4]">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-fill-normal-interaction-inactive">
               <div
-                className="h-full rounded-full bg-[#242628] transition-all"
+                className="h-full rounded-full bg-fill-primary-normal transition-all"
                 style={{
                   width: `${(brandList.length / cap) * 100}%`,
                 }}
@@ -381,7 +381,7 @@ export default function InterestBrandModal({
               {brandList.length === 0 ? (
                 <>
                   <img src={pointIcon} alt="" className="h-11 w-11" />
-                  <p className="text-center typo-title-sm text-[#6F7173]">
+                  <p className="text-center typo-title-sm text-text-normal-alternative">
                     먼저, 우측패널에서
                     <br />
                     브랜드를 선택해주세요
@@ -402,7 +402,7 @@ export default function InterestBrandModal({
                           "inline-flex items-center gap-2 rounded-md px-4 py-2 typo-body-md",
                           locked
                             ? "cursor-default bg-[#3D3F41] text-white"
-                            : "bg-[#0B0E0F] text-white hover:bg-black",
+                            : "bg-fill-primary-interaction-hover text-white hover:bg-black",
                         ].join(" ")}
                       >
                         <span>{brand}</span>
@@ -425,8 +425,8 @@ export default function InterestBrandModal({
               className={[
                 "flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 typo-title-md transition-colors",
                 canSubmit
-                  ? "bg-[#0B0E0F] text-tx-inverse hover:bg-black"
-                  : "bg-[#F4F4F5] text-[#A1A3A5] cursor-not-allowed",
+                  ? "bg-fill-primary-interaction-hover text-tx-inverse hover:bg-black"
+                  : "bg-[#F4F4F5] text-text-normal-assistive cursor-not-allowed",
               ].join(" ")}
             >
               {mode === "change"
@@ -458,7 +458,7 @@ export default function InterestBrandModal({
 
           <div
             ref={tabBarRef}
-            className="mt-3 flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-[#E4E4E4]"
+            className="mt-3 flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-line-normal-alternative"
           >
             {categories.map((c) => {
               const active = c.label === activeTab;
@@ -470,8 +470,8 @@ export default function InterestBrandModal({
                   className={[
                     "pb-2.5 -mb-px shrink-0 typo-title-md transition-colors",
                     active
-                      ? "text-[#0B0E0F] border-b-2 border-[#0B0E0F]"
-                      : "text-[#A1A3A5] border-b-2 border-transparent hover:text-[#3D3F41]",
+                      ? "text-text-normal-strong border-b-2 border-[#0B0E0F]"
+                      : "text-text-normal-assistive border-b-2 border-transparent hover:text-text-normal-neutral",
                   ].join(" ")}
                 >
                   {c.label}
@@ -480,7 +480,7 @@ export default function InterestBrandModal({
             })}
           </div>
 
-          <p className="mt-3 typo-body-sm text-[#6F7173]">
+          <p className="mt-3 typo-body-sm text-text-normal-alternative">
             {visibleBrands.length}개
           </p>
 
@@ -492,7 +492,7 @@ export default function InterestBrandModal({
               className="h-full min-w-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {loading ? (
-                <div className="py-10 text-center typo-label-sm text-[#A1A3A5]">
+                <div className="py-10 text-center typo-label-sm text-text-normal-assistive">
                   불러오는 중…
                 </div>
               ) : err ? (
@@ -500,7 +500,7 @@ export default function InterestBrandModal({
                   {err}
                 </div>
               ) : visibleBrands.length === 0 ? (
-                <div className="py-10 text-center typo-label-sm text-[#A1A3A5]">
+                <div className="py-10 text-center typo-label-sm text-text-normal-assistive">
                   검색 결과가 없어요.
                 </div>
               ) : (
@@ -521,7 +521,7 @@ export default function InterestBrandModal({
                         className={[
                           "flex max-w-full items-center justify-center gap-2 rounded-md px-4 py-2 typo-body-md transition-colors",
                           selected
-                            ? "bg-[#0B0E0F] text-white"
+                            ? "bg-fill-primary-interaction-hover text-white"
                             : "border border-line-alt bg-fill-bg-strong text-tx-neutral hover:border-[#0B0E0F]",
                           !selected && isFull
                             ? "opacity-40"
@@ -555,9 +555,9 @@ export default function InterestBrandModal({
                     className={[
                       "flex size-6 items-center justify-center rounded-full p-1 typo-title-xs transition-colors",
                       active
-                        ? "bg-[rgba(11,14,15,0.08)] text-[#6F7173]"
+                        ? "bg-fill-normal-interaction-pressed text-text-normal-alternative"
                         : available
-                          ? "text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
+                          ? "text-text-normal-alternative hover:bg-fill-normal-interaction-hover"
                           : "text-[#BABCBE]",
                     ].join(" ")}
                   >
@@ -569,7 +569,7 @@ export default function InterestBrandModal({
             <div className="relative h-full w-3 bg-white p-0.5" aria-hidden>
               {thumb && (
                 <div
-                  className="absolute left-0.5 w-2 rounded-xl bg-[rgba(11,14,15,0.08)]"
+                  className="absolute left-0.5 w-2 rounded-xl bg-fill-normal-interaction-pressed"
                   style={{ top: 2 + thumb.top, height: thumb.height }}
                 />
               )}
@@ -591,18 +591,18 @@ export default function InterestBrandModal({
           <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
             {/* 피그마 9743-56993: 흰 바탕·둥글기 16·여백 24·간격 24, 그림자 Shadow/Modal(0 8 32 16%)
                 아이콘 store 28 + #F4FFEE 상자(여백 8·둥글기 8), 제목 Title(sb)/xlarge #0B0E0F, 묶음 간격 12 */}
-            <div className="border border-[#E4E4E4] flex w-[420px] flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative flex w-[420px] flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex w-full flex-col items-center gap-3">
-                <span className="flex rounded-md bg-[#F4FFEE] p-2">
+                <span className="flex rounded-md bg-accent-brand-subtle p-2">
                   <img src={store28Icon} alt="" className="size-7 shrink-0" />
                 </span>
-                <h2 className="text-center typo-title-xl text-[#0B0E0F]">
+                <h2 className="text-center typo-title-xl text-text-normal-strong">
                   {mode === "change"
                     ? `이 ${brandList.length}개 브랜드로 변경할까요?`
                     : `이 ${brandList.length}개 브랜드로 분석을 시작할까요?`}
                 </h2>
               {/* 안내 상자: #F9FAFB·1px #F6F8FA·둥글기 12·여백 12/16, Body(md)/small #3D3F41, 날짜는 Title(sb)/small #0B0E0F */}
-              <div className="w-full rounded-lg border border-[#F6F8FA] bg-[#F9FAFB] px-3 py-4 typo-body-sm text-[#3D3F41]">
+              <div className="w-full rounded-lg border border-line-normal-assistive bg-fill-normal-strong px-3 py-4 typo-body-sm text-text-normal-neutral">
                 {isPureAddition && !reachedCap ? (
                   <>
                     기존에 고른 브랜드는 그대로 두고 브랜드만 추가돼요. 남은
@@ -610,13 +610,13 @@ export default function InterestBrandModal({
                   </>
                 ) : isPureAddition ? (
                   <>
-                    이제 최대 개수를 다 채웠어요. <b className="typo-title-sm text-[#0B0E0F]">{nextCycleLabel}</b>
+                    이제 최대 개수를 다 채웠어요. <b className="typo-title-sm text-text-normal-strong">{nextCycleLabel}</b>
                     까지 이 구성으로 분석하고, 브랜드 교체는 다음 결제일부터
                     가능해요.
                   </>
                 ) : (
                   <>
-                    저장하면 <b className="typo-title-sm text-[#0B0E0F]">{nextCycleLabel}(다음 결제일)</b>까지 이
+                    저장하면 <b className="typo-title-sm text-text-normal-strong">{nextCycleLabel}(다음 결제일)</b>까지 이
                     구성으로 트렌드를 분석해요. 브랜드 교체는 {nextCycleLabel}부터, 추가 선택은 언제든 가능해요.
                   </>
                 )}

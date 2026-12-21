@@ -22,7 +22,7 @@ function SimilarThumb({ src }: { src: string | null }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
   return (
-    <div className="relative size-[90px] shrink-0 overflow-hidden rounded-md border border-[#F6F8FA] bg-[#FAFAFA]">
+    <div className="relative size-[90px] shrink-0 overflow-hidden rounded-md border border-line-normal-assistive bg-[#FAFAFA]">
       <img
         src={src && !failed ? src : defaultImg}
         alt=""
@@ -153,7 +153,7 @@ export default function RankSimilarBox({ tempItemId }: RankSimilarBoxProps) {
                     <span className="overflow-hidden typo-body-sm text-tx-assistive text-ellipsis truncate">
                       {item.brand}
                     </span>
-                    <span className="overflow-hidden typo-title-sm text-[#3D3F41] text-ellipsis line-clamp-2">
+                    <span className="overflow-hidden typo-title-sm text-text-normal-neutral text-ellipsis line-clamp-2">
                       {item.product_name}
                     </span>
                   </div>

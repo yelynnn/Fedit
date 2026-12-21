@@ -99,32 +99,32 @@ export default function AgentHistoryPanel() {
       <div className="flex flex-col flex-shrink-0 gap-2 px-2">
         {/* 제목 + 새 대화(+) — 높이 36px, 왼쪽 2px, 간격 4px */}
         <div className="flex items-center h-9 gap-1 pl-[2px]">
-          <span className="flex-1 min-w-0 truncate typo-title-md text-[#242628]">
+          <span className="flex-1 min-w-0 truncate typo-title-md text-text-normal-normal">
             FEDI Agent
           </span>
           {/* Icon Button · tertiary · circle · sm */}
           <IconButton icon={add400Icon} label="새 대화" size="sm" onClick={() => openNewConversation()} />
         </div>
         {/* 검색 — 배경 rgba(11,14,15,0.05), 1px #F6F8FA, 여백 8px 12px, 둥글기 8px, ⌘K 표시 */}
-        <label className="flex items-center h-9 gap-1 px-3 py-[7px] overflow-hidden rounded-md cursor-text bg-[rgba(11,14,15,0.05)] border border-[#F6F8FA]">
+        <label className="flex items-center h-9 gap-1 px-3 py-[7px] overflow-hidden rounded-md cursor-text bg-fill-normal-interaction-hover border border-line-normal-assistive">
           <input
             ref={searchRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
             placeholder="검색어를 입력하세요."
-            className="flex-1 min-w-0 bg-transparent outline-none typo-body-sm text-[#242628] placeholder:text-[#A1A3A5]"
+            className="flex-1 min-w-0 bg-transparent outline-none typo-body-sm text-text-normal-normal placeholder:text-text-normal-assistive"
           />
-          <span className="flex items-center shrink-0 gap-[2px] px-1 py-[2px] rounded-sm bg-[rgba(11,14,15,0.08)]">
+          <span className="flex items-center shrink-0 gap-[2px] px-1 py-[2px] rounded-sm bg-fill-normal-interaction-pressed">
             <img src={commandIcon} alt="" className="size-[14px]" />
-            <span className="typo-body-xs text-[#6F7173]">K</span>
+            <span className="typo-body-xs text-text-normal-alternative">K</span>
           </span>
         </label>
       </div>
 
       <div className="flex-1 min-h-0 px-2 pt-3 overflow-y-auto hide-scrollbar">
         {groups.length === 0 ? (
-          <p className="px-[10px] py-8 text-center typo-body-xs text-[#A1A3A5]">
+          <p className="px-[10px] py-8 text-center typo-body-xs text-text-normal-assistive">
             {listLoading ? "불러오는 중…" : q ? "검색 결과가 없어요" : "아직 대화가 없어요"}
           </p>
         ) : (
@@ -132,7 +132,7 @@ export default function AgentHistoryPanel() {
           <div className="flex flex-col gap-6">
           {groups.map((group) => (
             <div key={group.label} className="flex flex-col gap-[6px]">
-              <p className="px-[10px] typo-body-xs text-[#6F7173]">{group.label}</p>
+              <p className="px-[10px] typo-body-xs text-text-normal-alternative">{group.label}</p>
               <div className="flex flex-col">
               {group.items.map((c) => {
                 const active = c.id === activeConversationId;
@@ -144,10 +144,10 @@ export default function AgentHistoryPanel() {
                 // - 누름(케밥 팝업 열림 포함): 배경 rgba(11,14,15,0.08)
                 // - 선택(지금 보는 대화): 배경 #F4FFEE
                 const bg = menuOpen
-                  ? "bg-[rgba(11,14,15,0.08)]"
+                  ? "bg-fill-normal-interaction-pressed"
                   : active
-                    ? "bg-[#F4FFEE]"
-                    : "hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+                    ? "bg-accent-brand-subtle"
+                    : "hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed";
                 return (
                   <div
                     key={c.id}
@@ -166,17 +166,17 @@ export default function AgentHistoryPanel() {
                             if (e.key === "Escape") setEditingId(null);
                           }}
                           onClick={(e) => e.stopPropagation()}
-                          className="w-full min-w-0 bg-transparent border-b border-[#A1A3A5] typo-body-sm text-[#242628] outline-none"
+                          className="w-full min-w-0 bg-transparent border-b border-[#A1A3A5] typo-body-sm text-text-normal-normal outline-none"
                         />
                       ) : (
                         <p
                           title={c.title}
-                          className="truncate typo-body-sm text-[#242628]"
+                          className="truncate typo-body-sm text-text-normal-normal"
                         >
                           {c.title}
                         </p>
                       )}
-                      <p className="flex items-center gap-1 typo-body-xs text-[#A1A3A5]">
+                      <p className="flex items-center gap-1 typo-body-xs text-text-normal-assistive">
                         {formatConversationTime(c.updatedAt)}
                         {c.id === pendingConversationId && (
                           <Icon icon="mdi:loading" className="w-3 h-3 animate-spin" />
@@ -220,13 +220,13 @@ export default function AgentHistoryPanel() {
         const target = conversations.find((x) => x.id === menu.id);
         if (!target) return null;
         const ROW =
-          "flex w-full h-9 items-center gap-2 p-2 rounded-md text-left typo-body-sm transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)] disabled:opacity-40 disabled:pointer-events-none";
+          "flex w-full h-9 items-center gap-2 p-2 rounded-md text-left typo-body-sm transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed disabled:opacity-40 disabled:pointer-events-none";
         return (
           <div
             ref={menuRef}
             role="menu"
             style={{ position: "fixed", top: menu.top, left: menu.left }}
-            className="z-[300] w-[140px] p-1 bg-white border border-[#E4E4E4] rounded-lg shadow-[0_4px_16px_0_rgba(0,0,0,0.08)]"
+            className="z-[300] w-[140px] p-1 bg-white border border-line-normal-alternative rounded-lg shadow-[0_4px_16px_0_rgba(0,0,0,0.08)]"
           >
             <button
               type="button"
@@ -236,9 +236,9 @@ export default function AgentHistoryPanel() {
                 setEditingId(target.id);
                 setMenu(null);
               }}
-              className={`${ROW} text-[#3D3F41]`}
+              className={`${ROW} text-text-normal-neutral`}
             >
-              <Icon icon="lucide:pencil" className="size-4 shrink-0 text-[#6F7173]" />
+              <Icon icon="lucide:pencil" className="size-4 shrink-0 text-text-normal-alternative" />
               이름 변경
             </button>
             <button
@@ -249,7 +249,7 @@ export default function AgentHistoryPanel() {
                 setMenu(null);
                 handleDelete(target.id);
               }}
-              className={`${ROW} text-[#FF4242]`}
+              className={`${ROW} text-trend-rising-default`}
             >
               <Icon icon="ph:trash" className="size-4 shrink-0" />
               삭제

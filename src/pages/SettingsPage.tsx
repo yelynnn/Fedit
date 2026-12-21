@@ -208,7 +208,7 @@ function PlanScroller({ children }: { children: React.ReactNode }) {
       aria-label={dir === 1 ? "다음 요금제" : "이전 요금제"}
       className={`absolute top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line-divider bg-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] hover:bg-surface-base ${dir === 1 ? "right-2" : "left-2"}`}
     >
-      <Icon icon={dir === 1 ? "ph:arrow-right" : "ph:arrow-left"} className="h-5 w-5 text-[#3D3F41]" />
+      <Icon icon={dir === 1 ? "ph:arrow-right" : "ph:arrow-left"} className="h-5 w-5 text-text-normal-neutral" />
     </button>
   );
   return (
@@ -295,7 +295,7 @@ function Toggle({ value, onChange }: { value: boolean; onChange: () => void }) {
       // icon/toggle switch(피그마) — 폭 40·여백 2·손잡이 18 흰색, 켜짐 #242628 / 꺼짐 #BABCBE
       role="switch"
       aria-checked={value}
-      className={`relative flex w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${value ? "bg-[#242628]" : "bg-[#BABCBE]"}`}
+      className={`relative flex w-10 shrink-0 items-center rounded-full p-0.5 transition-colors ${value ? "bg-fill-primary-normal" : "bg-[#BABCBE]"}`}
     >
       <span
         className={`size-[18px] rounded-full bg-white shadow-[0_1px_25px_0_rgba(0,0,0,0.03)] transition-transform ${value ? "translate-x-[18px]" : "translate-x-0"}`}
@@ -789,13 +789,13 @@ export default function SettingsPage() {
     >
       <div
         // 테두리·그림자는 필터 모달과 같게 — 1px #E4E4E4(실제 선) + Shadow/Modal 0 0 30 4%
-        className="relative box-border flex overflow-hidden bg-white border border-[#E4E4E4] shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl"
+        className="relative box-border flex overflow-hidden bg-white border border-line-normal-alternative shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl"
         style={{ height: 740 }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left nav */}
         <aside
-          className="shrink-0 border-r border-line-divider flex flex-col items-start self-stretch overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-[#F9FAFB]"
+          className="shrink-0 border-r border-line-divider flex flex-col items-start self-stretch overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-fill-normal-strong"
           style={{ width: 240, padding: "20px 16px", gap: 24 }}
         >
           {/* Nav groups */}
@@ -827,8 +827,8 @@ export default function SettingsPage() {
                       // 선택: 배경 rgba(11,14,15,0.08), 글씨 #242628·아이콘 #3D3F41 / 기본: 글씨 #3D3F41·아이콘 #6F7173
                       className={`group w-full flex h-9 items-center gap-3 overflow-hidden text-left p-2 rounded-md typo-body-sm transition-colors ${
                         active === item.id
-                          ? "bg-[rgba(11,14,15,0.08)] text-[#242628]"
-                          : "text-[#3D3F41] hover:bg-[rgba(11,14,15,0.05)]"
+                          ? "bg-fill-normal-interaction-pressed text-text-normal-normal"
+                          : "text-text-normal-neutral hover:bg-fill-normal-interaction-hover"
                       }`}
                     >
                       {/* 24px 아이콘 — 그림 모양만 쓰고 색은 상태에 따라 칠한다 */}
@@ -855,10 +855,10 @@ export default function SettingsPage() {
             <div className="w-full shrink-0">
               {/* 피그마 9743-51905: 흰 바탕·1px #E4E4E4·둥글기 12·여백 12·간격 12, 그림자 Shadow/Card(0 2 6 6%)
                   제목 Title(sb)/small #242628 + 설명 Body(md)/xsmall #6F7173(간격 4), 버튼 Box Buttons primary md + upgrade_arrow 20 */}
-              <div className="flex flex-col items-start gap-3 self-stretch rounded-lg border border-[#E4E4E4] bg-white p-3 shadow-[0_2px_6px_0_rgba(0,0,0,0.06)]">
+              <div className="flex flex-col items-start gap-3 self-stretch rounded-lg border border-line-normal-alternative bg-white p-3 shadow-[0_2px_6px_0_rgba(0,0,0,0.06)]">
                 <div className="flex flex-col gap-1">
-                  <p className="typo-title-sm text-[#242628]">FEDIT Enterprise</p>
-                  <p className="typo-body-xs text-[#6F7173]">무제한 분석과 트렌드 리포트를 확인</p>
+                  <p className="typo-title-sm text-text-normal-normal">FEDIT Enterprise</p>
+                  <p className="typo-body-xs text-text-normal-alternative">무제한 분석과 트렌드 리포트를 확인</p>
                 </div>
                 <BoxButton kind="primary" size="md" className="w-full" onClick={() => setActive("구독")}>
                   <img src={upgradeArrow20WhiteIcon} alt="" className="size-5 shrink-0" />
@@ -887,14 +887,14 @@ export default function SettingsPage() {
             {/* 설정 메뉴 화면은 모두 관심 브랜드 설정(피그마 9743-55809)처럼 오른쪽 영역 가운데 — 폭 668px, 위 여백 12 */}
             {active === "내정보" && (
               <div className="mx-auto mt-3 w-full max-w-[668px]">
-                <h1 className="typo-headline text-[#0B0E0F]">
+                <h1 className="typo-headline text-text-normal-strong">
                   내 정보
                 </h1>
-                <p className="typo-body-md text-[#6F7173] mt-1 mb-6">
+                <p className="typo-body-md text-text-normal-alternative mt-1 mb-6">
                   계정 정보와 로그인 방식을 관리해요
                 </p>
 
-                <h3 className="mt-6 mb-4 typo-title-lg text-[#3D3F41]">
+                <h3 className="mt-6 mb-4 typo-title-lg text-text-normal-neutral">
                   기본 정보
                 </h3>
                 <div className="border-t border-line-divider" />
@@ -925,7 +925,7 @@ export default function SettingsPage() {
                   </BoxButton>
                 </div>
 
-                <h3 className="mt-8 mb-4 typo-title-lg text-[#3D3F41]">
+                <h3 className="mt-8 mb-4 typo-title-lg text-text-normal-neutral">
                   계정 관리
                 </h3>
                 <div className="border-t border-line-divider" />
@@ -971,14 +971,14 @@ export default function SettingsPage() {
             {/* ── 알림 ── */}
             {active === "알림" && (
               <div className="mx-auto mt-3 w-full max-w-[668px]">
-                <h1 className="typo-headline text-[#0B0E0F]">알림</h1>
-                <p className="typo-body-md text-[#6F7173] mt-1 mb-6">
+                <h1 className="typo-headline text-text-normal-strong">알림</h1>
+                <p className="typo-body-md text-text-normal-alternative mt-1 mb-6">
                   알림을 받을 시점과 방법을 설정하세요
                 </p>
 
                 {/* 푸시 알림(피그마 9743-52964) — 묶음 제목 Title(sb)/large #3D3F41, 위아래 16·아래 1px #E4E4E4, 목록과 간격 4 */}
                 <div className="flex flex-col gap-1">
-                <h3 className="border-b border-[#E4E4E4] py-4 typo-title-lg text-[#3D3F41]">
+                <h3 className="border-b border-line-normal-alternative py-4 typo-title-lg text-text-normal-neutral">
                   푸시 알림
                 </h3>
                 <div className="flex flex-col">
@@ -999,8 +999,8 @@ export default function SettingsPage() {
                   // 항목 — 위아래 12, 제목 Title(sb)/small #3D3F41 + 설명 Body(md)/small #6F7173, 간격 6
                   <div key={item.label} className="flex items-center justify-between py-3">
                     <div className="flex flex-col gap-1.5">
-                      <p className="typo-title-sm text-[#3D3F41]">{item.label}</p>
-                      <p className="typo-body-sm text-[#6F7173]">{item.desc}</p>
+                      <p className="typo-title-sm text-text-normal-neutral">{item.label}</p>
+                      <p className="typo-body-sm text-text-normal-alternative">{item.desc}</p>
                     </div>
                     <Toggle value={item.value} onChange={item.toggle} />
                   </div>
@@ -1017,19 +1017,19 @@ export default function SettingsPage() {
               <div className="mx-auto mt-3 flex w-full max-w-[668px] flex-col gap-3">
                 {/* 제목 Headline #0B0E0F + 설명 Body(md)/medium #6F7173, 간격 6 */}
                 <div className="flex flex-col gap-1.5">
-                  <h1 className="typo-headline text-[#0B0E0F]">FEDI 채팅 목록</h1>
-                  <p className="typo-body-md text-[#6F7173]">총 {savedConversations.length}개의 대화</p>
+                  <h1 className="typo-headline text-text-normal-strong">FEDI 채팅 목록</h1>
+                  <p className="typo-body-md text-text-normal-alternative">총 {savedConversations.length}개의 대화</p>
                 </div>
 
                 {/* 검색 — 전체 폭(목록은 항상 최신순) */}
                 <SearchBar className="w-full" value={chatSearch} onValueChange={setChatSearch} />
 
                 {filteredConversations.length === 0 && listLoading ? (
-                  <div className="flex items-center justify-center py-16 typo-body-sm text-[#A1A3A5]">
+                  <div className="flex items-center justify-center py-16 typo-body-sm text-text-normal-assistive">
                     대화 목록을 불러오는 중…
                   </div>
                 ) : filteredConversations.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-16 text-[#A1A3A5]">
+                  <div className="flex flex-col items-center justify-center py-16 text-text-normal-assistive">
                     <img src={emptyBox80} alt="" className="mb-3 size-20" />
                     <p className="typo-body-sm">
                       {chatSearch ? "검색 결과가 없습니다" : "대화 내역이 없습니다"}
@@ -1040,7 +1040,7 @@ export default function SettingsPage() {
                     {conversationGroups.map((group) => (
                       // 기간 묶음 — 라벨 Body(md)/xsmall #6F7173, 목록과 간격 4. 줄 사이 간격 없음(줄 높이 46)
                       <div key={group.label} className="flex flex-col gap-1">
-                        <p className="typo-body-xs text-[#6F7173]">{group.label}</p>
+                        <p className="typo-body-xs text-text-normal-alternative">{group.label}</p>
                         <div className="flex flex-col">
                           {group.items.map((conv) => (
                             <ChatRow
@@ -1087,10 +1087,10 @@ export default function SettingsPage() {
                 })()
               ) : (
                 <div className="mx-auto mt-3 w-full max-w-[668px]">
-                  <h1 className="typo-headline text-[#0B0E0F]">
+                  <h1 className="typo-headline text-text-normal-strong">
                     서비스 사용 가이드
                   </h1>
-                  <p className="typo-body-md text-[#6F7173] mt-1 mb-6">
+                  <p className="typo-body-md text-text-normal-alternative mt-1 mb-6">
                     주제를 골라 FEDIT 활용법을 자세히 알아보세요
                   </p>
 
@@ -1101,13 +1101,13 @@ export default function SettingsPage() {
                         onClick={() => setActiveGuideTab(tab)}
                         className={`relative flex-shrink-0 pb-3 typo-title-sm whitespace-nowrap transition-colors ${
                           activeGuideTab === tab
-                            ? "text-[#0B0E0F]"
+                            ? "text-text-normal-strong"
                             : "text-tx-assistive hover:text-tx-neutral"
                         }`}
                       >
                         {tab}
                         {activeGuideTab === tab && (
-                          <span className="absolute inset-x-0 -bottom-px h-[2px] bg-[#0B0E0F]" />
+                          <span className="absolute inset-x-0 -bottom-px h-[2px] bg-fill-primary-interaction-hover" />
                         )}
                       </button>
                     ))}
@@ -1146,12 +1146,12 @@ export default function SettingsPage() {
             {active === "FAQ" && (
               <div className="mx-auto mt-3 flex w-full max-w-[668px] flex-col gap-9">
                 <div className="flex flex-col gap-1.5">
-                  <h1 className="typo-headline text-[#0B0E0F]">자주 찾는 질문</h1>
-                  <p className="typo-body-md text-[#6F7173]">궁금한 점을 빠르게 해결하세요</p>
+                  <h1 className="typo-headline text-text-normal-strong">자주 찾는 질문</h1>
+                  <p className="typo-body-md text-text-normal-alternative">궁금한 점을 빠르게 해결하세요</p>
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <h3 className="border-b border-[#E4E4E4] py-4 typo-title-lg text-[#3D3F41]">자주 찾는 질문</h3>
+                  <h3 className="border-b border-line-normal-alternative py-4 typo-title-lg text-text-normal-neutral">자주 찾는 질문</h3>
                   <div className="flex flex-col">
                     {[
                   {
@@ -1185,7 +1185,7 @@ export default function SettingsPage() {
                           }}
                           className="flex h-8 cursor-pointer items-center justify-between gap-4 text-left"
                         >
-                          <span className="typo-title-md text-[#3D3F41]">{item.q}</span>
+                          <span className="typo-title-md text-text-normal-neutral">{item.q}</span>
                           <IconButton
                             icon={triangleUp24Icon}
                             label={openFaq === i ? "답변 접기" : "답변 펼치기"}
@@ -1196,7 +1196,7 @@ export default function SettingsPage() {
                           />
                         </div>
                         {openFaq === i && (
-                          <p className="py-1 pr-3 typo-body-sm text-[#6F7173]">{item.a}</p>
+                          <p className="py-1 pr-3 typo-body-sm text-text-normal-alternative">{item.a}</p>
                         )}
                       </div>
                     ))}
@@ -1204,17 +1204,17 @@ export default function SettingsPage() {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <h3 ref={inquiryFormRef} className="border-b border-[#E4E4E4] py-4 typo-title-lg text-[#3D3F41]">
+                  <h3 ref={inquiryFormRef} className="border-b border-line-normal-alternative py-4 typo-title-lg text-text-normal-neutral">
                     1:1 문의
                   </h3>
                   <div className="flex flex-col gap-5 pt-2">
                     <div className="flex flex-col gap-2">
-                      <label className="typo-title-md text-[#3D3F41]">문의 유형</label>
+                      <label className="typo-title-md text-text-normal-neutral">문의 유형</label>
                       <div className="relative">
                         <select
                           value={inquiryType}
                           onChange={(e) => setInquiryType(e.target.value)}
-                          className="h-[46px] w-full cursor-pointer appearance-none rounded-md border border-[#E4E4E4] bg-white pl-3.5 pr-10 typo-body-md text-[#3D3F41] focus:border-[#242628] focus:outline-none"
+                          className="h-[46px] w-full cursor-pointer appearance-none rounded-md border border-line-normal-alternative bg-white pl-3.5 pr-10 typo-body-md text-text-normal-neutral focus:border-[#242628] focus:outline-none"
                         >
                           <option>요금제·결제 문의</option>
                           <option>서비스 이용 문의</option>
@@ -1231,27 +1231,27 @@ export default function SettingsPage() {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="typo-title-md text-[#3D3F41]">문의 내용</label>
+                      <label className="typo-title-md text-text-normal-neutral">문의 내용</label>
                       <textarea
                         value={inquiryContent}
                         onChange={(e) => setInquiryContent(e.target.value)}
                         placeholder="궁금한 점이나 겪고 계신 문제를 자세히 적어주세요."
-                        className="h-[120px] w-full resize-none rounded-md border border-[#E4E4E4] bg-white px-3.5 py-3 typo-body-md text-[#3D3F41] placeholder:text-[#A1A3A5] focus:border-[#242628] focus:outline-none"
+                        className="h-[120px] w-full resize-none rounded-md border border-line-normal-alternative bg-white px-3.5 py-3 typo-body-md text-text-normal-neutral placeholder:text-text-normal-assistive focus:border-[#242628] focus:outline-none"
                       />
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <label className="typo-title-md text-[#3D3F41]">답변 받을 이메일</label>
+                      <label className="typo-title-md text-text-normal-neutral">답변 받을 이메일</label>
                       <input
                         type="email"
                         value={inquiryEmail || userEmail}
                         onChange={(e) => setInquiryEmail(e.target.value)}
-                        className="h-[46px] w-full rounded-md border border-[#E4E4E4] bg-white p-3 typo-body-md text-[#242628] focus:border-[#242628] focus:outline-none"
+                        className="h-[46px] w-full rounded-md border border-line-normal-alternative bg-white p-3 typo-body-md text-text-normal-normal focus:border-[#242628] focus:outline-none"
                       />
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <p className="typo-body-xs text-[#A1A3A5]">보통 1영업일 이내에 답변드려요 · 평일 10:00–18:00</p>
+                      <p className="typo-body-xs text-text-normal-assistive">보통 1영업일 이내에 답변드려요 · 평일 10:00–18:00</p>
                       <BoxButton
                         kind="primary"
                         size="lg"
@@ -1274,34 +1274,34 @@ export default function SettingsPage() {
               (currentPlan === "basic" || currentPlan === "pro") && (
                 // 피그마(9743-55809): 관심 브랜드 설정 내용은 오른쪽 영역 가운데 — 폭 668px, 좌우 64px·위 48px 여백
                 <div className="max-w-[668px] mx-auto mt-3">
-                  <h1 className="typo-headline text-[#0B0E0F]">
+                  <h1 className="typo-headline text-text-normal-strong">
                     관심 브랜드 설정
                   </h1>
-                  <p className="typo-body-md text-[#6F7173] mt-1 mb-6">
+                  <p className="typo-body-md text-text-normal-alternative mt-1 mb-6">
                     분석에 사용할 브랜드를 관리하세요
                   </p>
 
                   {/* 피그마 9743-55813 / 55536: #EAF2FE·둥글기 8·여백 12/8·간격 8, info_filled 18 + Body(md)/xsmall #1A75FF 한 줄
                       이번 주기에 아직 바꿀 수 있으면 '골라주세요' 안내, 이미 바꿨으면 다음 변경일 안내 */}
-                  <div className="mb-3 flex items-center gap-2 rounded-md bg-[#EAF2FE] px-3 py-2 [word-break:keep-all]">
+                  <div className="mb-3 flex items-center gap-2 rounded-md bg-data-blue-lighten px-3 py-2 [word-break:keep-all]">
                     <img src={infoFilled18BlueIcon} alt="" className="size-[18px] shrink-0" />
-                    <p className="min-w-0 flex-1 typo-body-xs text-[#1A75FF]">
+                    <p className="min-w-0 flex-1 typo-body-xs text-data-blue-default">
                       {hasChangedThisCycle
                         ? `브랜드는 결제일마다 1회 변경할 수 있어요.${subscription?.nextBillingDate ? ` 다음 변경일은 ${formatMonthDay(subscription.nextBillingDate)}이에요.` : ""}`
                         : `이번 주기에 분석할 브랜드 ${brandCap}개를 골라주세요.${subscription?.nextBillingDate ? ` 저장하면 다음 결제일(${formatMonthDay(subscription.nextBillingDate)})까지 유지돼요.` : ""}`}
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-6 rounded-lg border border-[#E4E4E4] bg-white p-5">
+                  <div className="flex flex-col gap-6 rounded-lg border border-line-normal-alternative bg-white p-5">
                     {/* 피그마 9743-55818: 제목 Title(sb)/large #3D3F41 + 기간 태그(간격 12), 버튼과 간격 20
                         기간 태그: rgba(11,14,15,0.05)·둥글기 8·여백 8/4·간격 8, 달력 18 + Body(md)/small #6F7173 */}
                     <div className="flex items-center gap-5">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <h3 className="shrink-0 typo-title-lg text-[#3D3F41]">
+                        <h3 className="shrink-0 typo-title-lg text-text-normal-neutral">
                           지금 적용 중인 브랜드
                         </h3>
                         {currentPeriodLabel && (
-                          <span className="flex shrink-0 items-center gap-2 rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 typo-body-sm text-[#6F7173]">
+                          <span className="flex shrink-0 items-center gap-2 rounded-md bg-fill-normal-interaction-hover px-2 py-1 typo-body-sm text-text-normal-alternative">
                             <img src={calendar18GrayIcon} alt="" className="size-[18px] shrink-0" />
                             {currentPeriodLabel} 분석에 반영 중
                           </span>
@@ -1331,7 +1331,7 @@ export default function SettingsPage() {
                         {Array.from({ length: 10 }).map((_, i) => (
                           <div
                             key={i}
-                            className="h-[64px] rounded-lg bg-[#F9FAFB] animate-pulse"
+                            className="h-[64px] rounded-lg bg-fill-normal-strong animate-pulse"
                           />
                         ))}
                       </div>
@@ -1354,15 +1354,15 @@ export default function SettingsPage() {
                         {currentBrandPicks.map((brand) => (
                           <div
                             key={brand}
-                            className="flex min-w-0 items-center gap-3 rounded-lg border border-[#E4E4E4] bg-white p-3"
+                            className="flex min-w-0 items-center gap-3 rounded-lg border border-line-normal-alternative bg-white p-3"
                           >
-                            <span className="flex size-[38px] shrink-0 items-center justify-center rounded-md bg-[#F9FAFB] typo-title-sm text-[#0B0E0F]">
+                            <span className="flex size-[38px] shrink-0 items-center justify-center rounded-md bg-fill-normal-strong typo-title-sm text-text-normal-strong">
                               {brand.trim().charAt(0)}
                             </span>
                             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                              <p className="truncate typo-title-sm text-[#0B0E0F]">{brand}</p>
+                              <p className="truncate typo-title-sm text-text-normal-strong">{brand}</p>
                               {brandCategoryMap[brand] && (
-                                <p className="truncate typo-body-xs text-[#6F7173]">{brandCategoryMap[brand]}</p>
+                                <p className="truncate typo-body-xs text-text-normal-alternative">{brandCategoryMap[brand]}</p>
                               )}
                             </div>
                           </div>
@@ -1381,10 +1381,10 @@ export default function SettingsPage() {
             {/* Enterprise·관리자(요금제와 무관): 관심 브랜드 제한이 없어 자사 브랜드만 전체 브랜드에서 고른다 */}
             {active === "관심브랜드" && (currentPlan === "enterprise" || isAdmin) && currentPlan !== "basic" && currentPlan !== "pro" && (
               <div className="max-w-[668px] mx-auto mt-3">
-                <h1 className="typo-headline text-[#0B0E0F]">
+                <h1 className="typo-headline text-text-normal-strong">
                   관심 브랜드 설정
                 </h1>
-                <p className="typo-body-md text-[#6F7173] mt-1 mb-2">
+                <p className="typo-body-md text-text-normal-alternative mt-1 mb-2">
                   Enterprise 요금제는 모든 브랜드를 분석할 수 있어요
                 </p>
                 <OwnBrandSection picks={[]} allBrands />
@@ -1394,17 +1394,17 @@ export default function SettingsPage() {
             {/* ── 구독 관리 ── */}
             {active === "구독" && (
               <div className="mx-auto mt-3 w-full max-w-[668px]">
-                <h1 className="typo-headline text-[#0B0E0F]">
+                <h1 className="typo-headline text-text-normal-strong">
                   구독 관리
                 </h1>
-                <p className="typo-body-md text-[#6F7173] mt-1 mb-6">
+                <p className="typo-body-md text-text-normal-alternative mt-1 mb-6">
                   모든 Fedit 요금제를 살펴보세요
                 </p>
 
-                <h3 className="mt-6 mb-4 typo-title-lg text-[#3D3F41]">
+                <h3 className="mt-6 mb-4 typo-title-lg text-text-normal-neutral">
                   현재 요금제
                 </h3>
-                <div className="flex items-center justify-between p-5 bg-[#F9FAFB] border border-line-divider rounded-xl mb-8">
+                <div className="flex items-center justify-between p-5 bg-fill-normal-strong border border-line-divider rounded-xl mb-8">
                   <div>
                     {isAdmin ? (
                       <>
@@ -1514,7 +1514,7 @@ export default function SettingsPage() {
                         effectivePlan === "none" ||
                         effectivePlan === "expired" ||
                         trialing
-                          ? "border border-[#E4E4E4] bg-white text-tx-neutral hover:bg-surface-base"
+                          ? "border border-line-normal-alternative bg-white text-tx-neutral hover:bg-surface-base"
                           : "bg-[#111827] text-white hover:bg-black"
                       }`}
                     >
@@ -1529,7 +1529,7 @@ export default function SettingsPage() {
                   )}
                 </div>
 
-                <h3 className="mb-4 typo-title-lg text-[#3D3F41]">
+                <h3 className="mb-4 typo-title-lg text-text-normal-neutral">
                   모든 요금제 비교하기
                 </h3>
 
@@ -1586,12 +1586,12 @@ export default function SettingsPage() {
                     return (
                       <div
                         key={plan.label}
-                        className={`flex min-w-[232px] flex-1 snap-start flex-col ${plan.key === "pro" ? "bg-white" : "bg-[#F9FAFB]"} ${index < arr.length - 1 ? "border-r border-line-divider" : ""}`}
+                        className={`flex min-w-[232px] flex-1 snap-start flex-col ${plan.key === "pro" ? "bg-white" : "bg-fill-normal-strong"} ${index < arr.length - 1 ? "border-r border-line-divider" : ""}`}
                         style={{ padding: "20px 16px", gap: 20 }}
                       >
                         {/* 플랜명 + 배지 */}
                         <div className="flex items-center gap-2">
-                          <p className="typo-title-md text-[#242628]">
+                          <p className="typo-title-md text-text-normal-normal">
                             {plan.label}
                           </p>
                           {plan.badge &&
@@ -1612,7 +1612,7 @@ export default function SettingsPage() {
                               </span>
                             ) : (
                               <span
-                                className="px-1.5 py-0.5 typo-title-xs text-[#1A75FF]"
+                                className="px-1.5 py-0.5 typo-title-xs text-data-blue-default"
                                 style={{
                                   borderRadius: 4,
                                   background: "#EAF2FE",
@@ -1635,7 +1635,7 @@ export default function SettingsPage() {
                           )}
                           {plan.originalPrice && (
                             <div className="flex min-h-[34px] flex-col justify-center gap-0.5">
-                              <span className="typo-label-xs whitespace-nowrap line-through text-[#A1A3A5]">
+                              <span className="typo-label-xs whitespace-nowrap line-through text-text-normal-assistive">
                                 정가 {plan.originalPrice}
                                 {plan.originalUsd && ` · ${plan.originalUsd}`}
                               </span>
@@ -1644,17 +1644,17 @@ export default function SettingsPage() {
                               </span>
                             </div>
                           )}
-                          <p className="typo-headline text-[#0B0E0F]">
+                          <p className="typo-headline text-text-normal-strong">
                             {plan.price}
                             {(plan.key === "basic" || plan.key === "pro") && (
-                              <span className="typo-body-sm text-[#6F7173] ml-0.5">
+                              <span className="typo-body-sm text-text-normal-alternative ml-0.5">
                                 {plan.sub}
                               </span>
                             )}
                           </p>
                           {(plan.key === "free" ||
                             plan.key === "enterprise") && plan.sub && (
-                            <p className="mt-1.5 typo-body-xs text-[#6F7173]">
+                            <p className="mt-1.5 typo-body-xs text-text-normal-alternative">
                               {plan.sub}
                             </p>
                           )}
@@ -1688,8 +1688,8 @@ export default function SettingsPage() {
                             }}
                             className={`flex h-[34px] px-2 py-1 justify-center items-center w-full rounded-md typo-title-sm transition-colors ${
                               isCurrent || isFreeDisabled
-                                ? "border border-[#E4E4E4] bg-[#E4E4E4] text-[#A1A3A5] cursor-default"
-                                : "border border-line-divider bg-white text-[#3D3F41] hover:bg-surface-base cursor-pointer disabled:opacity-60 disabled:cursor-default"
+                                ? "border border-line-normal-alternative bg-fill-normal-interaction-inactive text-text-normal-assistive cursor-default"
+                                : "border border-line-divider bg-white text-text-normal-neutral hover:bg-surface-base cursor-pointer disabled:opacity-60 disabled:cursor-default"
                             }`}
                           >
                             {isLoading ? (
@@ -1709,9 +1709,9 @@ export default function SettingsPage() {
                             <li className="flex items-start gap-2">
                               <Icon
                                 icon="ph:sparkle-fill"
-                                className="w-4 h-4 flex-shrink-0 mt-0.5 text-[#1A75FF]"
+                                className="w-4 h-4 flex-shrink-0 mt-0.5 text-data-blue-default"
                               />
-                              <span className="typo-title-sm text-[#242628]">
+                              <span className="typo-title-sm text-text-normal-normal">
                                 {plan.inherits} 플랜의 모든 기능 포함
                               </span>
                             </li>
@@ -1720,10 +1720,10 @@ export default function SettingsPage() {
                             <li key={f.text} className="flex items-start gap-2">
                               <Icon
                                 icon={f.ok ? "ph:check" : "ph:x"}
-                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${f.ok ? "text-[#3D3F41]" : "text-[#A1A3A5]"}`}
+                                className={`w-4 h-4 flex-shrink-0 mt-0.5 ${f.ok ? "text-text-normal-neutral" : "text-text-normal-assistive"}`}
                               />
                               <span
-                                className={`typo-body-sm ${f.ok ? "text-[#3D3F41]" : "text-[#A1A3A5]"}`}
+                                className={`typo-body-sm ${f.ok ? "text-text-normal-neutral" : "text-text-normal-assistive"}`}
                               >
                                 {f.text}
                               </span>
@@ -1745,7 +1745,7 @@ export default function SettingsPage() {
                                   className={`text-left typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] transition-colors disabled:opacity-60 ${
                                     subscription?.status === "past_due"
                                       ? "text-status-error"
-                                      : "text-[#242628] hover:text-tx-strong"
+                                      : "text-text-normal-normal hover:text-tx-strong"
                                   }`}
                                 >
                                   결제 카드 변경
@@ -1759,7 +1759,7 @@ export default function SettingsPage() {
                               ) : (
                                 <button
                                   onClick={() => setShowCancelModal(true)}
-                                  className="text-left typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] text-[#242628] transition-colors hover:text-status-error"
+                                  className="text-left typo-body-xs underline decoration-solid decoration-auto underline-offset-auto [text-underline-position:from-font] text-text-normal-normal transition-colors hover:text-status-error"
                                 >
                                   구독 해지
                                 </button>
@@ -1774,13 +1774,13 @@ export default function SettingsPage() {
                 {/* 크롬 확장 설치 안내 — 웹스토어 상세 페이지를 새 탭으로 연다 */}
                 <div className="flex items-center justify-between gap-6 p-6 mt-6 rounded-2xl bg-surface-base">
                   <div className="flex flex-col min-w-0 gap-1">
-                    <span className="typo-title-xs text-[#FF4242]">
+                    <span className="typo-title-xs text-trend-rising-default">
                       출시 기념 무료 혜택
                     </span>
-                    <p className="typo-title-lg text-[#0B0E0F] break-keep">
+                    <p className="typo-title-lg text-text-normal-strong break-keep">
                       쇼핑몰에서 본 상품, 바로 분석해보세요
                     </p>
-                    <p className="typo-body-sm text-[#3D3F41] break-keep">
+                    <p className="typo-body-sm text-text-normal-neutral break-keep">
                       FEDIT 크롬 확장을 설치하면 보고 있는 상품 페이지에서 바로
                       AI 분석 결과를 확인하고 내 보드에 저장할 수 있어요.
                     </p>
@@ -1789,7 +1789,7 @@ export default function SettingsPage() {
                     href={CHROME_EXTENSION_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-[44px] shrink-0 items-center justify-center rounded-full bg-[#0B0E0F] px-5 typo-title-sm text-white transition-colors hover:bg-black"
+                    className="flex h-[44px] shrink-0 items-center justify-center rounded-full bg-fill-primary-interaction-hover px-5 typo-title-sm text-white transition-colors hover:bg-black"
                   >
                     무료로 설치하기
                   </a>
@@ -1814,7 +1814,7 @@ export default function SettingsPage() {
           />
 
           {withdrawStep === "stats" && (
-            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <span className="typo-body-sm text-tx-alt">지난 3개월</span>
                 <button
@@ -1875,7 +1875,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "reason" && (
-            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <h2 className="typo-title-lg text-tx-strong">
                   떠나시려는 이유를 알려주세요
@@ -1940,7 +1940,7 @@ export default function SettingsPage() {
                     "flex h-[34px] items-center justify-center gap-1.5 rounded-md px-2 py-1 typo-body-sm transition-colors",
                     withdrawReason
                       ? "bg-fill-primary text-tx-inverse"
-                      : "cursor-not-allowed bg-[#F4F4F5] text-[#A1A3A5]",
+                      : "cursor-not-allowed bg-[#F4F4F5] text-text-normal-assistive",
                   ].join(" ")}
                 >
                   탈퇴 계속하기
@@ -1950,7 +1950,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "interview" && (
-            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative relative flex w-[420px] flex-col items-end gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-between w-full">
                 <span className="typo-body-sm text-tx-alt">
                   화상 인터뷰 제안
@@ -2019,7 +2019,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "interview-confirmed" && (
-            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative relative flex w-[420px] flex-col items-center gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex items-center justify-center rounded-full h-11 w-11 bg-fill-primary">
                 <Icon icon="ph:check-bold" className="w-5 h-5 text-white" />
               </div>
@@ -2060,7 +2060,7 @@ export default function SettingsPage() {
           )}
 
           {withdrawStep === "complete" && (
-            <div className="border border-[#E4E4E4] relative flex w-[420px] flex-col items-start gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+            <div className="border border-line-normal-alternative relative flex w-[420px] flex-col items-start gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
               <div className="flex flex-col gap-1">
                 <span className="typo-body-sm text-tx-assistive">
                   탈퇴 완료
@@ -2099,7 +2099,7 @@ export default function SettingsPage() {
             className="absolute inset-0 bg-scrim"
             onClick={() => !isCanceling && setShowCancelModal(false)}
           />
-          <div className="relative w-full max-w-[380px] p-8 text-center bg-white border border-[#E4E4E4] shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl">
+          <div className="relative w-full max-w-[380px] p-8 text-center bg-white border border-line-normal-alternative shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl">
             <div className="flex items-center justify-center mx-auto mb-4 rounded-full w-14 h-14 bg-rising-bg">
               <Icon icon="ph:warning" className="w-7 h-7 text-status-error" />
             </div>
@@ -2137,7 +2137,7 @@ export default function SettingsPage() {
             className="absolute inset-0 bg-scrim"
             onClick={closePendingPlanModal}
           />
-          <div className="relative w-full max-w-[440px] p-8 bg-white border border-[#E4E4E4] shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl">
+          <div className="relative w-full max-w-[440px] p-8 bg-white border border-line-normal-alternative shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl">
             <h2 className="mb-2 typo-title-xl text-tx-strong">
               {planDefs.find((p) => p.key === pendingPlan)?.label} 요금제로
               시작할게요
@@ -2267,8 +2267,8 @@ function ChatRow({
   return (
     // 설정_채팅 목록(피그마 9743-55467) — 여백 12, 간격 24, 둥글기 8. 호버(또는 메뉴 열림) 시 바탕 rgba(11,14,15,0.05) + ⋮ 버튼
     <div
-      className={`group relative flex h-[46px] items-center gap-6 rounded-md p-3 cursor-pointer transition-colors hover:bg-[rgba(11,14,15,0.05)] ${
-        menuOpen ? "bg-[rgba(11,14,15,0.05)]" : isActive ? "bg-brand-subtle" : ""
+      className={`group relative flex h-[46px] items-center gap-6 rounded-md p-3 cursor-pointer transition-colors hover:bg-fill-normal-interaction-hover ${
+        menuOpen ? "bg-fill-normal-interaction-hover" : isActive ? "bg-brand-subtle" : ""
       }`}
       onClick={() => {
         if (!isEditing) onOpen();
@@ -2291,11 +2291,11 @@ function ChatRow({
             className="flex-1 min-w-0 typo-title-sm text-tx-strong outline-none border-b border-[#3E7EFF] bg-transparent pb-0.5"
           />
         ) : (
-          <p className="flex-1 min-w-0 truncate typo-title-sm text-[#3D3F41]">{conv.title}</p>
+          <p className="flex-1 min-w-0 truncate typo-title-sm text-text-normal-neutral">{conv.title}</p>
         )}
       </div>
       {/* 날짜 — Body(md)/xsmall #A1A3A5 */}
-      <span className="shrink-0 typo-body-xs text-[#A1A3A5]">{dateStr}</span>
+      <span className="shrink-0 typo-body-xs text-text-normal-assistive">{dateStr}</span>
       {/* ⋮ — Icon Button tertiary·circle·sm 28(아이콘 20). 호버·메뉴 열림일 때만 보인다(메뉴 열림 = 누름 0.08) */}
       <div
         ref={menuRef}
@@ -2311,14 +2311,14 @@ function ChatRow({
         />
         {menuOpen && (
           // dropdown modal — 흰 바탕·1px #E4E4E4·둥글기 12·여백 8, 그림자 0 8 32 16%. 항목 높이 36·여백 8·간격 12, Body(md)/small
-          <div className="absolute right-0 top-full z-20 mt-1 flex w-[250px] flex-col rounded-lg border border-[#E4E4E4] bg-white p-2 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+          <div className="absolute right-0 top-full z-20 mt-1 flex w-[250px] flex-col rounded-lg border border-line-normal-alternative bg-white p-2 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <button
               type="button"
               onClick={() => {
                 setMenuOpen(false);
                 onStartEdit();
               }}
-              className="flex h-9 w-full items-center gap-3 rounded-md p-2 text-left typo-body-sm text-[#242628] hover:bg-[rgba(11,14,15,0.05)]"
+              className="flex h-9 w-full items-center gap-3 rounded-md p-2 text-left typo-body-sm text-text-normal-normal hover:bg-fill-normal-interaction-hover"
             >
               <img src={edit20Icon} alt="" className="size-5 shrink-0" />
               채팅 제목 수정하기
@@ -2329,7 +2329,7 @@ function ChatRow({
                 setMenuOpen(false);
                 onDelete();
               }}
-              className="flex h-9 w-full items-center gap-3 rounded-md p-2 text-left typo-body-sm text-[#FF4242] hover:bg-[rgba(11,14,15,0.05)]"
+              className="flex h-9 w-full items-center gap-3 rounded-md p-2 text-left typo-body-sm text-trend-rising-default hover:bg-fill-normal-interaction-hover"
             >
               <img src={delete20RedIcon} alt="" className="size-5 shrink-0" />
               채팅 삭제하기

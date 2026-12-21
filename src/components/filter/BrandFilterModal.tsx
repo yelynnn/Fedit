@@ -436,10 +436,10 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       // 기본 #F9FAFB + 1px #E4E4E4 #3D3F41 / 호버 rgba(11,14,15,0.05) / 누름 0.08 / 선택 #0B0E0F·흰 글자(투명 테두리로 크기 유지)
       className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border px-4 py-2 typo-body-md transition-colors ${
         checked
-          ? "border-transparent bg-[#0B0E0F] text-white"
+          ? "border-transparent bg-fill-primary-interaction-hover text-white"
           : disabled
-            ? "cursor-not-allowed border-[#E4E4E4] bg-[#F9FAFB] text-[#3D3F41] opacity-40"
-            : "border-[#E4E4E4] bg-[#F9FAFB] text-[#3D3F41] hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]"
+            ? "cursor-not-allowed border-line-normal-alternative bg-fill-normal-strong text-text-normal-neutral opacity-40"
+            : "border-line-normal-alternative bg-fill-normal-strong text-text-normal-neutral hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed"
       }`}
     >
       {brand}
@@ -453,11 +453,11 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       ariaHideApp={false}
       parentSelector={parentSelector}
       overlayClassName="fixed inset-0 bg-scrim flex items-center justify-center z-[9999]"
-      className="box-border flex h-[740px] w-[720px] flex-col items-stretch gap-4 rounded-xl border border-[#E4E4E4] bg-white p-6 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
+      className="box-border flex h-[740px] w-[720px] flex-col items-stretch gap-4 rounded-xl border border-line-normal-alternative bg-white p-6 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
       shouldCloseOnOverlayClick
     >
       <div className="flex items-center justify-between">
-        <h2 className="typo-title-xl text-[#0B0E0F]">{selection?.title ?? "브랜드 필터"}</h2>
+        <h2 className="typo-title-xl text-text-normal-strong">{selection?.title ?? "브랜드 필터"}</h2>
         {/* Icon Button lg 40(아이콘 28) — 호버 rgba(11,14,15,0.05) */}
         <IconButton icon={cancel28Icon} label="닫기" shape="box" size="lg" onClick={onClose} className="shrink-0" />
       </div>
@@ -539,8 +539,8 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                   className={[
                     "shrink-0 border-b-2 pb-2 typo-title-md transition-colors",
                     active
-                      ? "border-[#3D3F41] text-[#0B0E0F]"
-                      : "border-transparent text-[#6F7173] hover:text-[#3D3F41]",
+                      ? "border-line-normal-strong text-text-normal-strong"
+                      : "border-transparent text-text-normal-alternative hover:text-text-normal-neutral",
                   ].join(" ")}
                 >
                   {label}
@@ -558,7 +558,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 type="button"
                 onClick={scrollLeftFn}
                 aria-label="이전 탭"
-                className="absolute left-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-[#E4E4E4] bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
+                className="absolute left-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-line-normal-alternative bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-fill-normal-strong"
               >
                 <img src={arrowDown24Icon} alt="" className="size-7 rotate-90" />
               </button>
@@ -572,7 +572,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 type="button"
                 onClick={scrollRightFn}
                 aria-label="다음 탭"
-                className="absolute right-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-[#E4E4E4] bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-[#F9FAFB]"
+                className="absolute right-0 top-0 z-10 flex size-10 items-center justify-center rounded-md border border-line-normal-alternative bg-white p-1 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] hover:bg-fill-normal-strong"
               >
                 <img src={arrowDown24Icon} alt="" className="size-7 -rotate-90" />
               </button>
@@ -599,7 +599,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       {/* 고객 분석(selection)은 위 안내 줄이 범위를 설명해서 요금제 안내는 뺀다 */}
       {isRestrictedTab && !selection && (
         trialNotStarted ? (
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-[#EAF2FE] px-3 py-2.5">
+          <div className="flex items-center justify-between gap-3 rounded-lg bg-data-blue-lighten px-3 py-2.5">
             <p className="flex items-center gap-1.5 typo-label-sm text-tx-neutral">
               <Icon icon="ph:info" className="w-4 h-4 flex-shrink-0" />
               5일 무료체험을 시작하고 관심 브랜드를 고르면 해당 브랜드를 볼 수 있어요.
@@ -626,7 +626,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
       )}
 
       {/* 개수 줄 — 14px 500 #6F7173, 간격 12 / 전체 선택: 체크박스 24 + 14px 500 #6F7173(간격 8) */}
-      <div className="flex items-center justify-between gap-3 typo-body-sm text-[#6F7173]">
+      <div className="flex items-center justify-between gap-3 typo-body-sm text-text-normal-alternative">
         <div className="min-w-0 flex-1">
           {maxPick ? `${totalSelectedCount} / ${maxPick}개` : `${totalSelectedCount}개`}
           {maxPick && (
@@ -660,7 +660,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
               ref={brandListScrollRef}
               onScroll={handleBrandListScroll}
               // 목록 오른쪽에 자모 인덱스(24) + 간격 2 + 스크롤바(12) 자리 — 목록과 인덱스 사이 12
-              className="h-full overflow-y-auto pr-[50px] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-3 [&::-webkit-scrollbar-thumb]:rounded-xl [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-white [&::-webkit-scrollbar-thumb]:bg-[rgba(11,14,15,0.08)]"
+              className="h-full overflow-y-auto pr-[50px] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-3 [&::-webkit-scrollbar-thumb]:rounded-xl [&::-webkit-scrollbar-thumb]:border-2 [&::-webkit-scrollbar-thumb]:border-solid [&::-webkit-scrollbar-thumb]:border-white [&::-webkit-scrollbar-thumb]:bg-fill-normal-interaction-pressed"
             >
               <div className="flex flex-wrap content-start gap-3">
                 {activeTab === "selected" &&
@@ -671,7 +671,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                       onClick={() =>
                         setPlatformList(platformList.filter((p) => p !== code))
                       }
-                      className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent bg-[#0B0E0F] px-4 py-2 typo-body-md text-white"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent bg-fill-primary-interaction-hover px-4 py-2 typo-body-md text-white"
                     >
                       {PLATFORM_CODE_TO_LABEL[code] ?? code} 전체
                     </button>
@@ -701,7 +701,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 })}
                 {/* 빈 상태 — 피그마 9534-76157: 위 150 띄우고 가운데, 20px 600 #6F7173 */}
                 {visibleBrands.length === 0 && platformList.length === 0 && (
-                  <div className="flex w-full justify-center pt-[150px] text-center typo-title-xl text-[#6F7173]">
+                  <div className="flex w-full justify-center pt-[150px] text-center typo-title-xl text-text-normal-alternative">
                     {activeTab === "selected"
                       ? "선택된 브랜드가 없어요"
                       : "검색 결과가 없어요"}
@@ -725,9 +725,9 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                     className={[
                       "pointer-events-auto flex size-6 items-center justify-center rounded-full p-1 typo-title-xs transition-colors",
                       active
-                        ? "bg-[rgba(11,14,15,0.08)] text-[#6F7173]"
+                        ? "bg-fill-normal-interaction-pressed text-text-normal-alternative"
                         : available
-                          ? "text-[#6F7173] hover:bg-[rgba(11,14,15,0.05)]"
+                          ? "text-text-normal-alternative hover:bg-fill-normal-interaction-hover"
                           : "text-[#BABCBE]",
                     ].join(" ")}
                   >
@@ -750,8 +750,8 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
           disabled={totalSelectedCount === 0}
           className={`flex h-[46px] w-full items-center justify-center gap-1 rounded-md px-3 py-2 typo-title-md whitespace-nowrap transition-colors ${
             totalSelectedCount === 0
-              ? "cursor-not-allowed bg-[#F6F8FA] text-[#A1A3A5]"
-              : "bg-[#242628] text-white hover:bg-[#0B0E0F]"
+              ? "cursor-not-allowed bg-surface-basement text-text-normal-assistive"
+              : "bg-fill-primary-normal text-white hover:bg-fill-primary-interaction-hover"
           }`}
         >
           {totalSelectedCount}개의 브랜드 확인
@@ -771,7 +771,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
 
       {showApplyConfirm && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-scrim">
-          <div className="border border-[#E4E4E4] flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+          <div className="border border-line-normal-alternative flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFFBF3]">
               <Icon
                 icon="solar:shop-2-linear"
@@ -790,7 +790,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
                 type="button"
                 onClick={() => setShowApplyConfirm(false)}
                 disabled={isApplyingBrand}
-                className="h-[46px] flex-1 rounded-md border border-[#E4E4E4] typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
+                className="h-[46px] flex-1 rounded-md border border-line-normal-alternative typo-title-md text-tx-neutral hover:bg-fill-bg-strong disabled:cursor-not-allowed"
               >
                 취소
               </button>
@@ -809,7 +809,7 @@ export default function BrandFilterModal({ isOpen, onClose, onSubmit, selection 
 
       {applyErrorMessage && (
         <div className="fixed inset-0 z-[10001] flex items-center justify-center bg-scrim">
-          <div className="border border-[#E4E4E4] flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+          <div className="border border-line-normal-alternative flex w-[480px] flex-col items-center gap-5 rounded-2xl bg-white p-8 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FDECEC]">
               <Icon
                 icon="ph:warning-circle-fill"

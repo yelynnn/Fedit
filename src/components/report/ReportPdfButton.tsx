@@ -12,11 +12,11 @@ const EXAMPLE_NOTICE = "예시 리포트는 PDF로 받을 수 없어요";
 const STYLES = {
   primary: {
     on: "h-[36px] px-3.5 font-semibold bg-fill-primary text-tx-inverse hover:opacity-90",
-    off: "h-[36px] px-3.5 font-semibold bg-[#E9EAEA] text-[#A1A3A5] cursor-not-allowed",
+    off: "h-[36px] px-3.5 font-semibold bg-[#E9EAEA] text-text-normal-assistive cursor-not-allowed",
   },
   outline: {
     on: "h-[34px] px-3 font-medium border border-line-alt bg-white text-tx-neutral hover:bg-surface-base",
-    off: "h-[34px] px-3 font-medium border border-line-alt bg-white text-[#A1A3A5] cursor-not-allowed",
+    off: "h-[34px] px-3 font-medium border border-line-alt bg-white text-text-normal-assistive cursor-not-allowed",
   },
 };
 
@@ -51,7 +51,7 @@ export default function ReportPdfButton({
         // 한 줄 말풍선 — 버튼 오른쪽 끝에 맞춰 창 밖으로 나가지 않게
         <div className="absolute right-0 top-full z-50 flex flex-col items-end pt-2">
           <div className="mr-6 h-0 w-0 border-x-[6px] border-b-[6px] border-x-transparent border-b-[rgba(0,0,0,0.75)]" />
-          <div className="whitespace-nowrap rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 typo-body-sm text-white shadow-lg">
+          <div className="whitespace-nowrap rounded-lg bg-overlay-dim-strong px-3 py-2 typo-body-sm text-white shadow-lg">
             {EXAMPLE_NOTICE}
           </div>
         </div>

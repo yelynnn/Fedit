@@ -91,7 +91,7 @@ function ColorCompareSkeleton({ viewMode }: { viewMode: "grid" | "list" }) {
     <div className="flex w-full items-start gap-5" aria-busy="true" aria-label="색상 비중 불러오는 중">
       {[0, 1].map((i) =>
         viewMode === "grid" ? (
-          <div key={i} className="flex h-[366px] min-w-0 flex-1 flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
+          <div key={i} className="flex h-[366px] min-w-0 flex-1 flex-col gap-4 rounded-lg border border-line-normal-alternative bg-white p-4">
             <div className={`${bar} h-6 w-32`} />
             <div className="grid min-h-0 flex-1 grid-cols-[3fr_2fr_2fr] gap-1">
               <div className={`${bar} rounded-none rounded-l-lg`} />
@@ -106,11 +106,11 @@ function ColorCompareSkeleton({ viewMode }: { viewMode: "grid" | "list" }) {
             </div>
           </div>
         ) : (
-          <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 rounded-lg border border-[#F6F8FA] bg-[#F9FAFB] p-4">
+          <div key={i} className="flex min-w-0 flex-1 flex-col gap-4 rounded-lg border border-line-normal-assistive bg-fill-normal-strong p-4">
             <div className={`${bar} h-6 w-32`} />
             <div className="flex flex-col gap-2">
               {[0, 1, 2, 3, 4].map((r) => (
-                <div key={r} className="flex h-12 items-center justify-between rounded-lg border border-[#E4E4E4] bg-white px-3">
+                <div key={r} className="flex h-12 items-center justify-between rounded-lg border border-line-normal-alternative bg-white px-3">
                   <div className="flex items-center gap-3">
                     <div className="size-5 animate-pulse rounded-full bg-[rgba(11,14,15,0.06)]" />
                     <div className={`${bar} h-4 w-16`} />
@@ -317,7 +317,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             {/* Headline — 24px·600·133%·-0.48px, #0B0E0F */}
-            <header className="typo-headline text-[#0B0E0F]">
+            <header className="typo-headline text-text-normal-strong">
               색상 비중 비교
             </header>
             <QuestionTooltip
@@ -335,7 +335,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
           <AnalysisSeasonSelect value={period} onChange={setPeriod} />
         )}
         {/* 뷰 전환 버튼 그룹 */}
-        <div className="flex items-start gap-1 border rounded-md bg-fill-bg-strong border-[#F6F8FA] shrink-0">
+        <div className="flex items-start gap-1 border rounded-md bg-fill-bg-strong border-line-normal-assistive shrink-0">
           <button
             onClick={() => setViewMode("grid")}
             aria-label="블록형으로 보기"
@@ -445,7 +445,7 @@ function NewColorAnalysis({ demo = false }: { demo?: boolean }) {
       )}
       <div className="flex flex-col gap-2 mt-14 mb-4">
         <div className="flex items-center gap-2">
-          <header className="typo-headline text-[#0B0E0F]">
+          <header className="typo-headline text-text-normal-strong">
             신규 주목 색상
           </header>
           <QuestionTooltip

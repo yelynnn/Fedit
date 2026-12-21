@@ -116,10 +116,10 @@ export default function AIAnalysisBox({
                 className="absolute z-50 w-3 h-2 overflow-hidden"
                 style={{ left: 100, top: 19 }}
               >
-                <div className="absolute left-1/2 top-1 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-[rgba(0,0,0,0.75)]" />
+                <div className="absolute left-1/2 top-1 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-overlay-dim-strong" />
               </div>
               <div
-                className="absolute z-50 flex flex-col items-center justify-center gap-2.5 w-[320px] rounded-lg bg-[rgba(0,0,0,0.75)] px-3 py-2 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
+                className="absolute z-50 flex flex-col items-center justify-center gap-2.5 w-[320px] rounded-lg bg-overlay-dim-strong px-3 py-2 shadow-[0_4px_16px_0_rgba(0,0,0,0.10)]"
                 style={{ left: 40, top: 27 }}
               >
                 <span className="text-center break-keep typo-body-xs text-tx-inverse">
@@ -171,8 +171,8 @@ export default function AIAnalysisBox({
 
       {/* 피드백 줄 — 피그마 8565-39933: rgba(11,14,15,0.05)·둥글기 8·좌우 8 위아래 4·간격 16
           '위의 요약이 도움이 되셨나요?' 14px 500 #3D3F41 / 엄지 Icon Button 28(원, 아이콘 20) 간격 12 */}
-      <div className="inline-flex items-center gap-4 rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1">
-        <span className="overflow-hidden text-ellipsis whitespace-nowrap typo-body-sm text-[#3D3F41]">
+      <div className="inline-flex items-center gap-4 rounded-md bg-fill-normal-interaction-hover px-2 py-1">
+        <span className="overflow-hidden text-ellipsis whitespace-nowrap typo-body-sm text-text-normal-neutral">
           위의 요약이 도움이 되셨나요?
         </span>
         <div className="flex items-start gap-3">

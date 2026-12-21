@@ -32,7 +32,7 @@ const magazineIconOf = (name: string) => {
 
 // 피그마 5908-75207: 매거진 로고 28×28·1px #BABCBE·둥글기 8, 8px씩 겹쳐 쌓기
 const MAG_BOX =
-  "relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#BABCBE] bg-white";
+  "relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line-normal-neutral bg-white";
 const MAG_VISIBLE = 4;
 
 function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazine_url: string }> }) {
@@ -69,10 +69,10 @@ function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazin
               {icon ? (
                 <img src={icon} alt="" className="size-full object-cover" />
               ) : (
-                <span className="typo-title-xs uppercase text-[#3D3F41]">{m.name.substring(0, 1)}</span>
+                <span className="typo-title-xs uppercase text-text-normal-neutral">{m.name.substring(0, 1)}</span>
               )}
             </a>
-            <span className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-[rgba(0,0,0,0.75)] px-2 py-1 typo-body-xs text-white group-hover/mag:block">
+            <span className="pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-30 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-overlay-dim-strong px-2 py-1 typo-body-xs text-white group-hover/mag:block">
               {m.name}
             </span>
           </span>
@@ -87,12 +87,12 @@ function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazin
           className={`${MAG_BOX} -mr-2 bg-white`}
           style={{ zIndex: shown.length }}
         >
-          <span className="absolute inset-0 bg-[rgba(11,14,15,0.05)]" />
+          <span className="absolute inset-0 bg-fill-normal-interaction-hover" />
           <img src={kebab28Icon} alt="" className="relative size-6 rotate-90" />
         </button>
       )}
       {open && rest.length > 0 && (
-        <div className="absolute right-0 top-[calc(100%+8px)] z-30 flex w-[220px] flex-col rounded-lg border border-[#E4E4E4] bg-white p-1 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
+        <div className="absolute right-0 top-[calc(100%+8px)] z-30 flex w-[220px] flex-col rounded-lg border border-line-normal-alternative bg-white p-1 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]">
           {rest.map((m, i) => {
             const icon = magazineIconOf(m.name);
             return (
@@ -101,9 +101,9 @@ function MagazineStack({ magazines }: { magazines: Array<{ name: string; magazin
                 href={m.magazine_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 items-center gap-2 rounded-md p-2 typo-body-sm text-[#242628] hover:bg-[rgba(11,14,15,0.05)]"
+                className="flex h-9 items-center gap-2 rounded-md p-2 typo-body-sm text-text-normal-normal hover:bg-fill-normal-interaction-hover"
               >
-                <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#BABCBE] bg-white">
+                <span className="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-line-normal-neutral bg-white">
                   {icon ? (
                     <img src={icon} alt="" className="size-full object-cover" />
                   ) : (
@@ -156,11 +156,11 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
         <div>
           <div className="flex items-center gap-3">
             {/* 20px·600 #0B0E0F, 줄높이 140%, 자간 -1.2% */}
-            <h1 className="typo-title-xl text-[#0B0E0F]">
+            <h1 className="typo-title-xl text-text-normal-strong">
               {data.brand === "all" ? "" : data.brand} 전반적 분석
             </h1>
             {/* Tag · blue · guide(피그마 7262-73830) — #EAF2FE·1px #9EC5FF·알약 모양, 여백 4px 8px, Title(sb)/xsmall #6F7173 */}
-            <span className="flex items-center justify-center px-2 py-1 rounded-full border border-[#9EC5FF] bg-[#EAF2FE] typo-title-xs text-[#6F7173]">
+            <span className="flex items-center justify-center px-2 py-1 rounded-full border border-data-blue-medium bg-data-blue-lighten typo-title-xs text-text-normal-alternative">
               시즌 분석
             </span>
           </div>
@@ -172,13 +172,13 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
 
       {/* 시즌 인사이트 섹션 */}
       {/* 시즌 인사이트 — #FBFAFF·1px #F0ECFE·둥글기 12·여백 20·간격 12, 전구 24 + 제목(간격 4) */}
-      <section className="bg-[#FBFAFF] border border-[#F0ECFE] rounded-lg p-5 mb-5">
+      <section className="bg-data-violet-assistive border border-data-violet-lighten rounded-lg p-5 mb-5">
         <div className="flex items-center gap-1 mb-3">
           <Icon icon="ph:lightbulb-fill" className="text-data-violet size-6" />
-          <span className="typo-title-md text-[#0B0E0F]">시즌 인사이트</span>
+          <span className="typo-title-md text-text-normal-strong">시즌 인사이트</span>
         </div>
         {/* 인사이트 본문 — Body(md)/medium #242628 */}
-        <p className="typo-body-md text-[#242628]">
+        <p className="typo-body-md text-text-normal-normal">
           {data.insight}
         </p>
       </section>
@@ -187,8 +187,8 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
       {/* 피그마 5908-75222 — 두 카드 간격 24, 카드: 흰 바탕·1px #E4E4E4·둥글기 12·여백 16 */}
       <div className="grid grid-cols-2 gap-6 mb-10">
         {/* 대표 포인트 컬러(피그마 5908-75223) — 제목 → 16 → 색 → 16 → 구분선 → 16 → 설명 줄 */}
-        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
-          <h3 className="typo-title-md text-[#0B0E0F]">대표 포인트 컬러</h3>
+        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-line-normal-alternative bg-white p-4">
+          <h3 className="typo-title-md text-text-normal-strong">대표 포인트 컬러</h3>
           <div className="relative">
           {/* 색 동그라미 50 + 이름 Body(md)/small #242628(간격 8), 항목 간격 24, 그림자 Shadow/Card */}
           <div
@@ -204,7 +204,7 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
                   className="size-[50px] shrink-0 rounded-full"
                   style={{ backgroundColor: color.hex }}
                 />
-                <span className="typo-body-sm text-[#242628] whitespace-nowrap">
+                <span className="typo-body-sm text-text-normal-normal whitespace-nowrap">
                   {color.name}
                 </span>
               </div>
@@ -213,30 +213,30 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
           {/* 가로 스크롤 FAB — 원형 스와치(50px) 가운데 높이 */}
           <HScrollFabs canLeft={colorScroll.canLeft} canRight={colorScroll.canRight} onScroll={colorScroll.scroll} top="25px" label="색상" />
           </div>
-          <div className="w-full h-px bg-[#E4E4E4]" />
+          <div className="w-full h-px bg-fill-normal-interaction-inactive" />
 
           {/* 설명 줄 — 아이콘 없이 Body(md)/medium 16px·500 #0B0E0F */}
-          <p className="typo-body-md text-[#0B0E0F] [word-break:keep-all]">{data.color_insight}</p>
+          <p className="typo-body-md text-text-normal-strong [word-break:keep-all]">{data.color_insight}</p>
         </div>
 
         {/* 주요 소재 & 텍스쳐 */}
-        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-[#E4E4E4] bg-white p-4">
-          <h3 className="typo-title-md text-[#0B0E0F]">주요 소재 & 텍스쳐</h3>
+        <div className="group/hscroll flex flex-col gap-4 rounded-lg border border-line-normal-alternative bg-white p-4">
+          <h3 className="typo-title-md text-text-normal-strong">주요 소재 & 텍스쳐</h3>
           {/* 피그마 5908-74850 — 항목 사이 24·위 정렬, 항목 안 간격 8·왼쪽 정렬
               Tag · blue · lg(#EAF2FE·2px 6px·둥글기 4·14px 600 #1A75FF) / 이미지 88·1px #E4E4E4·둥글기 12 / 이름 Title(sb)/small #242628 한 줄 말줄임(피그마 5908-75222) */}
           <div className="relative">
           <div ref={textureScroll.ref} className="flex items-start gap-6 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {data.texture.map((t, i) => (
               <div key={i} className="flex min-w-[88px] max-w-[160px] shrink-0 flex-col items-start gap-2">
-                <span className="flex max-w-full items-center justify-center gap-1 rounded-sm bg-[#EAF2FE] px-[6px] py-[2px] typo-title-sm text-[#1A75FF] whitespace-nowrap">
+                <span className="flex max-w-full items-center justify-center gap-1 rounded-sm bg-data-blue-lighten px-[6px] py-[2px] typo-title-sm text-data-blue-default whitespace-nowrap">
                   <span className="truncate">{t.name}</span>
                 </span>
                 <img
                   src={t.image_url}
-                  className="size-[88px] shrink-0 rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] object-cover"
+                  className="size-[88px] shrink-0 rounded-lg border border-line-normal-alternative bg-fill-normal-strong object-cover"
                   alt={t.name}
                 />
-                <span className="w-full truncate typo-title-sm text-[#242628]" title={t.detail}>
+                <span className="w-full truncate typo-title-sm text-text-normal-normal" title={t.detail}>
                   {t.detail}
                 </span>
               </div>
@@ -252,18 +252,18 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
       {/* 실무 적용 포인트 — 피그마 5908-75271: 제목 Title(sb)/medium #0B0E0F, 간격 12
           표: 흰 바탕·1px #E4E4E4·둥글기 12 / 행: 안쪽 12·간격 12·아래 구분선 1px #E4E4E4, 연두 상자 체크 + Body(md)/medium #0B0E0F */}
       <section className="mb-5 flex flex-col gap-3">
-        <h3 className="typo-title-md text-[#0B0E0F]">실무 적용 포인트</h3>
-        <div className="flex w-full flex-col overflow-hidden rounded-lg border border-[#E4E4E4] bg-white">
+        <h3 className="typo-title-md text-text-normal-strong">실무 적용 포인트</h3>
+        <div className="flex w-full flex-col overflow-hidden rounded-lg border border-line-normal-alternative bg-white">
           {data.apply_point.map((point, i) => (
             <div
               key={i}
-              className="flex w-full items-center gap-3 border-b border-[#E4E4E4] p-3 last:border-b-0"
+              className="flex w-full items-center gap-3 border-b border-line-normal-alternative p-3 last:border-b-0"
             >
               {/* 피그마 5908-75271: 체크 20(#3D3F41)을 #E8FFD8 상자(여백 2·둥글기 4)에 */}
-              <span className="flex shrink-0 rounded-[4px] bg-[#E8FFD8] p-0.5">
+              <span className="flex shrink-0 rounded-[4px] bg-accent-brand-subtle-hover p-0.5">
                 <img src={check20DarkIcon} alt="" className="size-5 shrink-0" />
               </span>
-              <span className="min-w-0 typo-body-md text-[#0B0E0F] [word-break:keep-all]">
+              <span className="min-w-0 typo-body-md text-text-normal-strong [word-break:keep-all]">
                 {point}
               </span>
             </div>
@@ -273,7 +273,7 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
 
       {/* 주요 아이템 & 디테일 (호버 기능 포함) */}
       <section>
-        <h3 className="mb-3 typo-title-md text-[#0B0E0F]">주요 아이템 & 디테일</h3>
+        <h3 className="mb-3 typo-title-md text-text-normal-strong">주요 아이템 & 디테일</h3>
         <div className="grid grid-cols-6 gap-5">
           {data.items
             .flatMap((item) =>
@@ -309,7 +309,7 @@ export default function RunwayContainer({ data }: RunwayContainerProps) {
                     </div>
                   )}
                 </div>
-                <p className="text-center line-clamp-2 typo-title-sm text-[#242628]">
+                <p className="text-center line-clamp-2 typo-title-sm text-text-normal-normal">
                   {item.name}
                 </p>
               </div>

@@ -50,7 +50,7 @@ const BestBadge = () => (
 // 왼쪽 항목 칸 — 배경 #F9FAFB, Body(md)/small(14px·500·#3D3F41), 가운데 정렬
 const LabelCell = ({ children, tall }: { children: ReactNode; tall?: boolean }) => (
   <div
-    className={`flex flex-col items-center justify-center bg-[#F9FAFB] text-center typo-body-sm text-[#3D3F41] ${
+    className={`flex flex-col items-center justify-center bg-fill-normal-strong text-center typo-body-sm text-text-normal-neutral ${
       tall ? "min-h-[196px] py-5 pl-5 pr-3" : "min-h-14 px-3 py-2"
     }`}
   >
@@ -179,7 +179,7 @@ export default function ComparePage() {
               <button
                 type="button"
                 onClick={() => setReloadKey((k) => k + 1)}
-                className="h-[34px] rounded-md border border-[#E4E4E4] px-3 typo-body-sm text-[#3D3F41] hover:bg-surface-base"
+                className="h-[34px] rounded-md border border-line-normal-alternative px-3 typo-body-sm text-text-normal-neutral hover:bg-surface-base"
               >
                 다시 시도
               </button>
@@ -188,7 +188,7 @@ export default function ComparePage() {
 
           {data && (
             <div
-              className={`w-fit max-w-full overflow-hidden rounded-xl border border-[#E4E4E4] ${
+              className={`w-fit max-w-full overflow-hidden rounded-xl border border-line-normal-alternative ${
                 loading ? "opacity-60" : ""
               }`}
             >
@@ -200,14 +200,14 @@ export default function ComparePage() {
                   return (
                     <div
                       key={item.itemcode}
-                      className="relative flex min-h-[196px] min-w-0 flex-col items-start gap-2 border-l border-[#E4E4E4] p-5"
+                      className="relative flex min-h-[196px] min-w-0 flex-col items-start gap-2 border-l border-line-normal-alternative p-5"
                     >
                       <button
                         type="button"
                         onClick={() => remove(item.itemcode)}
                         aria-label="비교에서 빼기"
                         // 삭제 — 높이 34px, 패딩 8px 12px, 완전 둥근 테두리 #E4E4E4, Body(md)/small #3D3F41
-                        className="absolute right-4 top-4 flex h-[34px] items-center justify-center gap-2 rounded-full border border-[#E4E4E4] bg-white px-3 py-2 typo-body-sm text-[#3D3F41] hover:bg-surface-base"
+                        className="absolute right-4 top-4 flex h-[34px] items-center justify-center gap-2 rounded-full border border-line-normal-alternative bg-white px-3 py-2 typo-body-sm text-text-normal-neutral hover:bg-surface-base"
                       >
                         삭제
                       </button>
@@ -215,16 +215,16 @@ export default function ComparePage() {
                         {item.thumbnail && <img src={item.thumbnail} alt="" className="object-cover w-full h-full" />}
                       </div>
                       <div className="flex flex-col self-stretch min-w-0 gap-2">
-                        <p className="truncate typo-label-xs text-[#6F7173]">{item.brand || "-"}</p>
+                        <p className="truncate typo-label-xs text-text-normal-alternative">{item.brand || "-"}</p>
                         <button
                           type="button"
                           onClick={() => openDetail(item.itemcode)}
                           title={item.product_name}
-                          className="-mt-1 truncate text-left typo-title-md text-[#0B0E0F] hover:underline"
+                          className="-mt-1 truncate text-left typo-title-md text-text-normal-strong hover:underline"
                         >
                           {item.product_name}
                         </button>
-                        <p className="typo-body-sm text-[#3D3F41]">
+                        <p className="typo-body-sm text-text-normal-neutral">
                           {price ?? "-"}
                         </p>
                       </div>
@@ -235,7 +235,7 @@ export default function ComparePage() {
 
               {/* 데이터 행 — 받은 순서 그대로, 칸 높이 56px */}
               {rows.map((row) => (
-                <div key={row.key} className="grid border-t border-[#E4E4E4]" style={gridStyle}>
+                <div key={row.key} className="grid border-t border-line-normal-alternative" style={gridStyle}>
                   <LabelCell>
                     <span className="inline-flex items-center gap-1.5">
                       {row.label}
@@ -255,7 +255,7 @@ export default function ComparePage() {
                       <div
                         key={item.itemcode}
                         // 값은 모두 Title(sb)/medium(16px·600·#0B0E0F) — 같은 값 행도 흐리게 하지 않는다
-                        className="flex min-h-14 min-w-0 items-center gap-2 border-l border-[#E4E4E4] px-5 py-2 typo-title-md text-[#0B0E0F]"
+                        className="flex min-h-14 min-w-0 items-center gap-2 border-l border-line-normal-alternative px-5 py-2 typo-title-md text-text-normal-strong"
                       >
                         <span className="min-w-0 break-keep">
                           {isEmpty(value) ? <span className="font-medium text-[#C4C6C8]">-</span> : value}

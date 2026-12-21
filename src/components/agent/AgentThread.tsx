@@ -31,12 +31,12 @@ export default function AgentThread({
         msg.role === 'assistant' && msg.id.endsWith('-error') ? (
           <div
             key={msg.id}
-            className="flex w-full max-w-[800px] flex-col items-start gap-2 rounded-lg border border-[#E4E4E4] bg-[#F9FAFB] p-4"
+            className="flex w-full max-w-[800px] flex-col items-start gap-2 rounded-lg border border-line-normal-alternative bg-fill-normal-strong p-4"
           >
-            <p className="typo-title-sm text-[#0B0E0F]">
+            <p className="typo-title-sm text-text-normal-strong">
               답변을 가져오지 못했어요
             </p>
-            <p className="typo-body-sm text-[#6F7173]">
+            <p className="typo-body-sm text-text-normal-alternative">
               일시적인 오류입니다. 질문은 그대로 두었으니 다시 시도해 주세요.
             </p>
             {i === messages.length - 1 && onRetry && (
@@ -45,7 +45,7 @@ export default function AgentThread({
                 type="button"
                 onClick={onRetry}
                 disabled={sendDisabled}
-                className="flex items-center h-7 gap-1 px-2 py-1 rounded-md bg-[rgba(11,14,15,0.05)] typo-title-xs text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)] disabled:opacity-40"
+                className="flex items-center h-7 gap-1 px-2 py-1 rounded-md bg-fill-normal-interaction-hover typo-title-xs text-text-normal-neutral hover:bg-fill-normal-interaction-pressed disabled:opacity-40"
               >
                 <img src={resetIcon} alt="" className="size-[18px]" />
                 다시 시도
@@ -75,19 +75,19 @@ export default function AgentThread({
           aria-live="polite"
           className="flex w-full max-w-[800px] flex-col gap-[10px] rounded-lg bg-white p-4 animate-in fade-in slide-in-from-bottom-1 duration-300"
         >
-          <p className="typo-body-md text-[#3D3F41]">답변을 만들고 있어요</p>
+          <p className="typo-body-md text-text-normal-neutral">답변을 만들고 있어요</p>
           {LOADING_STEPS.map((step, i) => (
             <p
               key={step}
-              className={`typo-body-sm transition-colors duration-300 ${i === loadingStep ? 'text-[#242628]' : 'text-[#6F7173]'}`}
+              className={`typo-body-sm transition-colors duration-300 ${i === loadingStep ? 'text-text-normal-normal' : 'text-text-normal-alternative'}`}
             >
               {i + 1}. {step}
               {i === loadingStep ? ' 중…' : ''}
             </p>
           ))}
           <div className="flex flex-col gap-2 animate-pulse" aria-hidden>
-            <span className="h-3 w-full rounded-sm bg-[#ECEEF0]" />
-            <span className="h-3 w-[72%] rounded-sm bg-[#ECEEF0]" />
+            <span className="h-3 w-full rounded-sm bg-trend-steady-subtle" />
+            <span className="h-3 w-[72%] rounded-sm bg-trend-steady-subtle" />
           </div>
         </div>
       )}

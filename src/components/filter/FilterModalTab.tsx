@@ -24,7 +24,7 @@ export default function FilterTabs({ tabs, active, onChange }: Props) {
               className={[
                 "flex shrink-0 items-center justify-center gap-1 pb-2 typo-title-md whitespace-nowrap transition-colors",
                 isActive
-                  ? "border-b-2 border-tx-neutral text-[#0B0E0F]"
+                  ? "border-b-2 border-tx-neutral text-text-normal-strong"
                   : "border-b-2 border-transparent text-tx-alt",
               ].join(" ")}
             >

@@ -258,8 +258,8 @@ export default function AgentMessage({ message, onSend, sendDisabled, question }
       // 피그마 chat/bubble — 오른쪽 정렬, 폭 최대 86%(패널 460 중 396), #F9FAFB 바탕·1px #E4E4E4·둥글기 20px,
       // 바깥 여백 4px + 안쪽 12px 16px, 16px·500 #3D3F41
       <div className="group/bubble self-end flex max-w-[86%] flex-col items-end gap-1">
-        <div className="p-1 bg-[#F9FAFB] border border-[#E4E4E4] rounded-[20px]">
-          <div className="px-4 py-3 typo-body-md text-[#3D3F41] whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
+        <div className="p-1 bg-fill-normal-strong border border-line-normal-alternative rounded-[20px]">
+          <div className="px-4 py-3 typo-body-md text-text-normal-neutral whitespace-pre-line [word-break:keep-all] [overflow-wrap:break-word]">
             {message.content}
           </div>
         </div>

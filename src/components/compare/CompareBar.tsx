@@ -120,8 +120,8 @@ export default function CompareBar() {
         size === "full" ? "w-[116px]" : ""
       } ${
         active
-          ? "bg-[#242628] text-white hover:bg-black"
-          : "cursor-not-allowed bg-[#F6F8FA] text-[#A1A3A5]"
+          ? "bg-fill-primary-normal text-white hover:bg-black"
+          : "cursor-not-allowed bg-surface-basement text-text-normal-assistive"
       }`}
     >
       비교하기
@@ -147,14 +147,14 @@ export default function CompareBar() {
 
   // 담은 개수 배지 — #242628, 둥글기 999px, 여백 8/3px, 14px·600 흰색 "2/4"
   const countBadge = (
-    <span className="flex min-w-5 shrink-0 items-center overflow-hidden rounded-full bg-[#242628] px-2 py-[3px] text-center typo-title-sm text-white whitespace-nowrap">
+    <span className="flex min-w-5 shrink-0 items-center overflow-hidden rounded-full bg-fill-primary-normal px-2 py-[3px] text-center typo-title-sm text-white whitespace-nowrap">
       {items.length}/{COMPARE_MAX}
     </span>
   );
 
   // Title(sb)/small — 14px·600·143%·-0.07px, #242628
   const title = (
-    <span className="typo-title-sm text-[#242628]">비교 담기</span>
+    <span className="typo-title-sm text-text-normal-normal">비교 담기</span>
   );
 
   return (
@@ -190,7 +190,7 @@ export default function CompareBar() {
             className="absolute bottom-4 left-4 z-20 flex w-[300px] cursor-pointer items-center justify-between overflow-hidden rounded-lg border border-line-alt bg-white p-4 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)]"
           >
             <div className="flex items-center gap-1.5">
-              <span className="typo-title-md text-[#242628] whitespace-nowrap">
+              <span className="typo-title-md text-text-normal-normal whitespace-nowrap">
                 비교 담기
               </span>
               {countBadge}
@@ -201,7 +201,7 @@ export default function CompareBar() {
                   expand();
                 }}
                 aria-label="비교 바 펼치기"
-                className="flex items-center justify-center p-2 overflow-hidden rounded-md size-10 hover:bg-[rgba(11,14,15,0.05)]"
+                className="flex items-center justify-center p-2 overflow-hidden rounded-md size-10 hover:bg-fill-normal-interaction-hover"
               >
                 <img src={arrowDown28Icon} alt="" className="size-7 shrink-0" />
               </button>
@@ -223,7 +223,7 @@ export default function CompareBar() {
               <div
                 key={itemcode}
                 // 담은 아이템 — 220×48, #F9FAFB, 테두리 #F6F8FA, 둥글기 8px, 여백 8px, 간격 8px
-                className="flex h-12 w-[220px] flex-shrink-0 items-center gap-2 overflow-hidden rounded-md border border-[#F6F8FA] bg-[#F9FAFB] px-2"
+                className="flex h-12 w-[220px] flex-shrink-0 items-center gap-2 overflow-hidden rounded-md border border-line-normal-assistive bg-fill-normal-strong px-2"
               >
                 <div
                   className="size-8 shrink-0 rounded-md bg-[lightgray] bg-center bg-cover bg-no-repeat"
@@ -255,7 +255,7 @@ export default function CompareBar() {
                   showNotice("상품을 열고 '비교 추가'를 누르면 담겨요.");
                 }}
                 // 120×48, 패딩 4px 8px, 둥글기 8px, Title(sb)/xsmall, 배경 rgba(11,14,15,0.05), + 아이콘 18px
-                className="flex h-12 w-[120px] flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md bg-[rgba(11,14,15,0.05)] px-2 py-1 typo-title-xs text-[#3D3F41] hover:bg-[rgba(11,14,15,0.08)]"
+                className="flex h-12 w-[120px] flex-shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md bg-fill-normal-interaction-hover px-2 py-1 typo-title-xs text-text-normal-neutral hover:bg-fill-normal-interaction-pressed"
               >
                 <img src={add300Icon} alt="" className="size-[18px] shrink-0" />
                 담기
@@ -271,7 +271,7 @@ export default function CompareBar() {
               type="button"
               onClick={fold}
               aria-label="비교 바 접기"
-              className="flex items-center justify-center p-2 overflow-hidden rounded-md size-10 hover:bg-[rgba(11,14,15,0.05)]"
+              className="flex items-center justify-center p-2 overflow-hidden rounded-md size-10 hover:bg-fill-normal-interaction-hover"
             >
               <img src={arrowUp28Icon} alt="" className="size-7 shrink-0" />
             </button>

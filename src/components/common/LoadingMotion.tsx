@@ -18,7 +18,7 @@ export default function LoadingMotion({ label = "불러오는 중…", size = "m
         </div>
       </div>
       {label && (
-        <p className="text-center typo-body-sm text-[#6F7173]">{label}</p>
+        <p className="text-center typo-body-sm text-text-normal-alternative">{label}</p>
       )}
     </div>
   );

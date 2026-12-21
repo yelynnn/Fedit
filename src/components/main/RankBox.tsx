@@ -310,7 +310,7 @@ export default function RankBox() {
           {PLATFORMS.map((platform) => (
             <Fragment key={platform}>
               {platform === "플랫폼 통합" && (
-                <div className="w-[2px] h-5 bg-[#E4E4E4]" />
+                <div className="w-[2px] h-5 bg-fill-normal-interaction-inactive" />
               )}
               <button
                 onClick={() => setSelectedPlatform(platform)}
@@ -344,9 +344,9 @@ export default function RankBox() {
       </div>
 
       {/* 표 — 피그마 9855-23006: 1px #E4E4E4·둥글기 16·넘침 자르기 / 왼쪽 목록 폭 340·오른쪽 선 / 머리 '트렌드 항목' 좌우 16 위아래 8·아래 선 */}
-      <div className="flex bg-white border border-[#E4E4E4] rounded-xl overflow-hidden h-[620px]">
-        <div className="flex flex-col flex-shrink-0 border-r border-[#E4E4E4] w-[340px]">
-          <div className="flex items-center justify-center px-4 py-2 typo-title-sm text-center text-[#6F7173] border-b border-[#E4E4E4] h-9">
+      <div className="flex bg-white border border-line-normal-alternative rounded-xl overflow-hidden h-[620px]">
+        <div className="flex flex-col flex-shrink-0 border-r border-line-normal-alternative w-[340px]">
+          <div className="flex items-center justify-center px-4 py-2 typo-title-sm text-center text-text-normal-alternative border-b border-line-normal-alternative h-9">
             트렌드 항목
           </div>
           <div className="relative flex-1 overflow-hidden">
@@ -370,8 +370,8 @@ export default function RankBox() {
                       !isHidden && setActiveTempItemId(item.temp_item_id)
                     }
                     // Trend ranking/Item — 피그마 9855-23016: 안쪽 12·간격 12·아래 1px #E4E4E4
-                    className={`flex items-center gap-3 p-3 border-b border-[#E4E4E4] cursor-pointer transition-colors ${
-                      isActive ? "bg-[#F4FFEE]" : "hover:bg-[rgba(11,14,15,0.05)]"
+                    className={`flex items-center gap-3 p-3 border-b border-line-normal-alternative cursor-pointer transition-colors ${
+                      isActive ? "bg-accent-brand-subtle" : "hover:bg-fill-normal-interaction-hover"
                     } ${isHidden ? "pointer-events-none select-none" : ""}`}
                     style={
                       isHidden
@@ -380,7 +380,7 @@ export default function RankBox() {
                     }
                   >
                     {/* Image Box 62 — 1px #F6F8FA·둥글기 2, 왼쪽 위 순위 칸 19×19 #242628(모서리 없음)·12px 500 흰색 */}
-                    <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[2px] border border-[#F6F8FA]">
+                    <div className="relative size-[62px] shrink-0 overflow-hidden rounded-[2px] border border-line-normal-assistive">
                       <img
                         src={item.thumbnail || defaultImg}
                         alt={item.product_name}
@@ -394,17 +394,17 @@ export default function RankBox() {
                           img.src = defaultImg;
                         }}
                       />
-                      <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-[#242628] typo-body-xs text-white">
+                      <div className="absolute left-0 top-0 flex size-[19px] items-center justify-center bg-fill-primary-normal typo-body-xs text-white">
                         {item.position}
                       </div>
                     </div>
 
                     {/* 브랜드 12px 500 #6F7173 / 상품명 14px 600 #3D3F41 — 둘 다 한 줄 말줄임, 간격 4 */}
                     <div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
-                      <span className="w-full truncate typo-body-xs text-[#6F7173]">
+                      <span className="w-full truncate typo-body-xs text-text-normal-alternative">
                         {item.brand}
                       </span>
-                      <span className="w-full truncate typo-title-sm text-[#3D3F41]">
+                      <span className="w-full truncate typo-title-sm text-text-normal-neutral">
                         {item.product_name}
                       </span>
                     </div>

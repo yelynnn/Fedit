@@ -286,11 +286,11 @@ function ItemFeedView() {
                 <div className="relative grid aspect-[4/5] place-items-center" style={{ background: hex }}>
                   <Icon
                     icon={CATEGORY_ICON[it.category]}
-                    className={`size-[46%] ${LIGHT.has(it.color) ? "text-[#242628]/70" : "text-white/80"}`}
+                    className={`size-[46%] ${LIGHT.has(it.color) ? "text-text-normal-normal/70" : "text-white/80"}`}
                   />
                   <span
                     className={`absolute left-2 top-2 rounded px-1.5 py-0.5 typo-body-xs font-semibold tracking-wide ${
-                      it.source === "런웨이" ? "bg-[#242628] text-white" : "bg-white text-[#242628]"
+                      it.source === "런웨이" ? "bg-fill-primary-normal text-white" : "bg-white text-text-normal-normal"
                     }`}
                   >
                     {it.source === "런웨이" ? "RUNWAY" : "SPA"}

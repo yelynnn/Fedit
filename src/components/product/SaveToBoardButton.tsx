@@ -204,7 +204,7 @@ export default function SaveToBoardButton({
   const isSaved = savedIn.size > 0;
 
   // 드롭다운 줄 공통 — 여백 8px, 둥글기 8px, 호버 rgba(11,14,15,0.05)·누름 0.08
-  const ROW = "flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left transition-colors hover:bg-[rgba(11,14,15,0.05)] active:bg-[rgba(11,14,15,0.08)]";
+  const ROW = "flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left transition-colors hover:bg-fill-normal-interaction-hover active:bg-fill-normal-interaction-pressed";
 
   return (
     <div ref={rootRef} className="relative">
@@ -270,7 +270,7 @@ export default function SaveToBoardButton({
                         className="size-6 shrink-0"
                       />
                       <span
-                        className={`truncate typo-body-md ${saved ? "text-[#0B0E0F]" : "text-tx-neutral"}`}
+                        className={`truncate typo-body-md ${saved ? "text-text-normal-strong" : "text-tx-neutral"}`}
                       >
                         {b.name}
                       </span>
@@ -325,7 +325,7 @@ export default function SaveToBoardButton({
               setCreateError(null);
             }}
           />
-          <div className="border border-[#E4E4E4] relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
+          <div className="border border-line-normal-alternative relative bg-white rounded-2xl p-8 w-full max-w-[400px] shadow-xl">
             <div className="flex items-center justify-between mb-6">
               <h2 className="typo-title-xl text-tx-default">보드 만들기</h2>
               <button

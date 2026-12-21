@@ -18,7 +18,7 @@ export default function ScrollDownFab({
       onClick={onClick}
       aria-label={generating ? '답변을 만들고 있어요 · 맨 아래로' : '맨 아래로'}
       className={`absolute left-1/2 z-10 flex size-10 -translate-x-1/2 items-center justify-center rounded-full p-2 shadow-[0_2px_8px_0_rgba(0,0,0,0.08)] transition-colors animate-in fade-in zoom-in-90 duration-200 ${
-        generating ? 'bg-[#EAF2FE] hover:bg-[#DCEAFE]' : 'border border-[#E4E4E4] bg-white hover:bg-[#F9FAFB]'
+        generating ? 'bg-data-blue-lighten hover:bg-[#DCEAFE]' : 'border border-line-normal-alternative bg-white hover:bg-fill-normal-strong'
       } ${className}`}
     >
       {generating ? (

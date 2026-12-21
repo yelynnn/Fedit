@@ -176,7 +176,7 @@ function PicksModal({
       ariaHideApp={false}
       parentSelector={parentSelector}
       overlayClassName={MODAL_OVERLAY}
-      className="box-border flex max-h-[80vh] w-[560px] max-w-full flex-col gap-4 rounded-xl border border-[#E4E4E4] bg-white p-6 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
+      className="box-border flex max-h-[80vh] w-[560px] max-w-full flex-col gap-4 rounded-xl border border-line-normal-alternative bg-white p-6 shadow-[0_0_30px_0_rgba(0,0,0,0.04)] outline-none"
       shouldCloseOnOverlayClick
     >
       <div className="flex items-center justify-between">
@@ -264,7 +264,7 @@ function PicksModal({
         disabled={selected.length === 0}
         className={
           selected.length === 0
-            ? "h-[46px] w-full rounded-md border border-line-alt bg-white typo-title-md text-[#A1A3A5] cursor-not-allowed"
+            ? "h-[46px] w-full rounded-md border border-line-alt bg-white typo-title-md text-text-normal-assistive cursor-not-allowed"
             : "h-[46px] w-full rounded-md bg-fill-primary typo-title-md text-tx-inverse hover:opacity-90"
         }
       >
@@ -287,7 +287,7 @@ function FreeModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }
       ariaHideApp={false}
       parentSelector={parentSelector}
       overlayClassName={MODAL_OVERLAY}
-      className="border border-[#E4E4E4] box-border flex w-[420px] max-w-full flex-col items-center gap-5 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)] outline-none"
+      className="border border-line-normal-alternative box-border flex w-[420px] max-w-full flex-col items-center gap-5 rounded-xl bg-white p-6 shadow-[0_8px_32px_0_rgba(0,0,0,0.16)] outline-none"
       shouldCloseOnOverlayClick
     >
       <span className="flex items-center justify-center p-2 rounded-md bg-brand-subtle">

@@ -60,11 +60,11 @@ export default function TrialStartModal() {
         role="dialog"
         aria-modal="true"
         aria-label="무료체험 시작"
-        className="border border-[#E4E4E4] relative z-10 flex w-full max-w-[420px] flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
+        className="border border-line-normal-alternative relative z-10 flex w-full max-w-[420px] flex-col gap-5 rounded-xl bg-white p-6 shadow-[0_12px_32px_0_rgba(0,0,0,0.18)]"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <span className="w-fit rounded-full bg-[#EAF2FE] px-2 py-0.5 typo-title-xs text-[#1A75FF]">5일 무료</span>
+            <span className="w-fit rounded-full bg-data-blue-lighten px-2 py-0.5 typo-title-xs text-data-blue-default">5일 무료</span>
             <h2 className="typo-title-xl text-tx-strong">무료체험을 시작해 보세요</h2>
             <p className="typo-label-sm break-keep text-tx-alt">시작하면 바로 아래 기능을 쓸 수 있어요.</p>
           </div>
@@ -81,7 +81,7 @@ export default function TrialStartModal() {
         <ul className="flex flex-col gap-2 rounded-lg bg-surface-base px-4 py-3">
           {FEATURES.map((f) => (
             <li key={f} className="flex items-start gap-2 typo-label-sm text-tx-neutral">
-              <Icon icon="ph:check-bold" className="mt-1 h-4 w-4 shrink-0 text-[#1A75FF]" aria-hidden />
+              <Icon icon="ph:check-bold" className="mt-1 h-4 w-4 shrink-0 text-data-blue-default" aria-hidden />
               {f}
             </li>
           ))}

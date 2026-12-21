@@ -39,7 +39,7 @@ function FilterDropdown({
         <Icon icon={open ? "ph:caret-up" : "ph:caret-down"} className="size-3.5 text-icon-alt" />
       </button>
       {open && (
-        <div className="absolute left-0 top-[calc(100%+6px)] z-30 flex max-h-80 min-w-[220px] flex-col overflow-y-auto rounded-lg border border-[#E4E4E4] bg-white p-2 [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.16))]">
+        <div className="absolute left-0 top-[calc(100%+6px)] z-30 flex max-h-80 min-w-[220px] flex-col overflow-y-auto rounded-lg border border-line-normal-alternative bg-white p-2 [filter:drop-shadow(0_8px_16px_rgba(0,0,0,0.16))]">
           {onClear && selected.size > 0 && (
             <button
               type="button"
@@ -55,7 +55,7 @@ function FilterDropdown({
               {g.items.map((o) => (
                 <label
                   key={o.value}
-                  className="flex h-9 cursor-pointer items-center gap-2 rounded-md px-2 typo-body-sm text-[#242628] hover:bg-[rgba(11,14,15,0.05)]"
+                  className="flex h-9 cursor-pointer items-center gap-2 rounded-md px-2 typo-body-sm text-text-normal-normal hover:bg-fill-normal-interaction-hover"
                 >
                   <input
                     type="checkbox"
