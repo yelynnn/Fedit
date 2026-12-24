@@ -53,6 +53,38 @@ const xlsxCols = [
 ];
 
 
+// 이너웨어·수영복은 상세 화면(ProductDetailContent)처럼 같은 칸에 다른 속성을 담는다.
+// 넥라인 칸 = 상의 형태, 기장 칸 = 하의 형태, 이너웨어의 핏 칸 = 서포트(노와이어·볼륨패드 등).
+// 일반 옷과 한 시트에 섞으면 열 이름이 안 맞아서, 이너웨어·수영복은 각자 시트로 나눠
+// 상세 화면과 같은 열 이름으로 담는다. 이너웨어 > 잠옷·홈웨어는 일반 옷 속성이라 일반 시트에 둔다.
+type XlsxCol = (typeof xlsxCols)[number];
+type SheetKind = "general" | "innerwear" | "swimwear";
+const SHEET_NAMES: Record<SheetKind, string> = {
+  general: "Products",
+  innerwear: "이너웨어",
+  swimwear: "수영복",
+};
+const sheetKindOf = (p: ApiDetail): SheetKind => {
+  const cats = p.categories ?? [];
+  if (cats.some((c) => c?.main_category === "이너웨어" && c?.category !== "잠옷·홈웨어"))
+    return "innerwear";
+  if (cats.some((c) => c?.main_category === "수영복")) return "swimwear";
+  return "general";
+};
+const colsForKind = (kind: SheetKind): XlsxCol[] => {
+  if (kind === "general") return xlsxCols;
+  const rename: Record<string, string> = {
+    length: "하의 형태",
+    neckline: "상의 형태",
+    ...(kind === "innerwear" ? { fit: "서포트" } : {}),
+  };
+  return xlsxCols
+    // 이너웨어는 소매 길이를 쓰지 않는다(상세 화면에도 안 나온다)
+    .filter((c) => !(kind === "innerwear" && c.key === "sleeve"))
+    .map((c) => (rename[c.key] ? { ...c, header: rename[c.key] } : c));
+};
+
+
 const colCharsToPx = (w?: number) => Math.floor((w ?? 8.43) * 7 + 5);
 const pxToPt = (px: number) => (px * 72) / 96;
 
@@ -188,135 +220,151 @@ function ExcelDownloadButton() {
     const ExcelJS = (await import("exceljs")).default;
     const { saveAs } = await import("file-saver");
     const wb = new ExcelJS.Workbook();
-    const ws = wb.addWorksheet("Products");
-    ws.columns = xlsxCols as any;
+    const kinds: SheetKind[] = ["general", "innerwear", "swimwear"];
+    const groups = kinds
+      .map((kind) => ({ kind, rows: rows.filter((p) => sheetKindOf(p) === kind) }))
+      .filter((g) => g.rows.length > 0);
+    // 상품이 하나도 없으면 빈 Products 시트라도 만든다(기존 동작)
+    if (groups.length === 0) groups.push({ kind: "general", rows: [] });
 
-    xlsxCols.forEach((c, i) => {
-      const idx = i + 1;
-      if (
-        ["details", "ai_description", "product_detail_url"].includes(
-          String(c.key),
-        )
-      ) {
-        ws.getColumn(idx).alignment = {
-          wrapText: true,
-          vertical: "middle",
-          horizontal: "left",
-        };
-      } else {
-        ws.getColumn(idx).alignment = {
-          vertical: "middle",
-          horizontal: "center",
-        };
-      }
-    });
+    for (const { kind, rows: sheetRows } of groups) {
+      const cols = colsForKind(kind);
+      const ws = wb.addWorksheet(SHEET_NAMES[kind]);
+      ws.columns = cols as any;
 
-    const dataKeys = xlsxCols.map((c) => c.key).filter((k) => k !== "__img");
-    rows.forEach((p) => {
-      const r: Record<string, any> = {};
-      dataKeys.forEach((k) => {
-        if (k === "category")
-          r[k] =
-            p.categories?.[0]?.main_category ??
-            p.categories?.[0]?.category ??
-            "";
-        else if (k === "colors")
-          r[k] = Array.isArray(p.vlm?.color) ? p.vlm.color.join("/") : "";
-        else if (k === "material")
-          r[k] = p.vlm?.material ?? "";
-        else if (k === "fit")
-          r[k] = p.vlm?.fit ?? "";
-        else if (k === "length")
-          r[k] = p.vlm?.length ?? "";
-        else if (k === "sleeve")
-          r[k] = p.vlm?.sleeve ?? "";
-        else if (k === "neckline")
-          r[k] = p.vlm?.neckline ?? "";
-        else if (k === "pattern")
-          r[k] = Array.isArray(p.vlm?.pattern)
-            ? p.vlm.pattern.join("/")
-            : (p.vlm?.pattern ?? "");
-        // 계절감(봄·여름·가을·겨울·사계절) — 상세 화면과 같은 값. 없으면 빈칸
-        else if (k === "season_feel")
-          r[k] = Array.isArray(p.vlm?.season_feel) ? p.vlm.season_feel.join("/") : "";
-        else if (k === "details")
-          r[k] = Array.isArray(p.vlm?.detail) ? p.vlm.detail.join(", ") : "";
-        // 할인 중이 아닌 상품(할인가 없음)은 현업 엑셀 관행대로 현재가(판매가)를
-        // 정가와 같은 금액으로 채우고 할인율은 0%로 둔다 — 비워 두면 정렬·평균·
-        // 피벗에서 빠지거나 0원으로 계산된다. 백엔드가 준 할인율은 그대로 쓴다.
-        else if (k === "current_price")
-          r[k] = formatPrice(p.current_price) || formatPrice(p.regular_price);
-        else if (k === "regular_price") r[k] = formatPrice(p.regular_price);
-        else if (k === "discount_rate") {
-          const hasRate = p.discount_rate !== null && p.discount_rate !== undefined && p.discount_rate !== "";
-          const noDiscount = !formatPrice(p.current_price) && !!formatPrice(p.regular_price);
-          r[k] = hasRate ? p.discount_rate : noDiscount ? "0%" : "";
+      cols.forEach((c, i) => {
+        const idx = i + 1;
+        if (
+          ["details", "ai_description", "product_detail_url"].includes(
+            String(c.key),
+          )
+        ) {
+          ws.getColumn(idx).alignment = {
+            wrapText: true,
+            vertical: "middle",
+            horizontal: "left",
+          };
+        } else {
+          ws.getColumn(idx).alignment = {
+            vertical: "middle",
+            horizontal: "center",
+          };
         }
-        // 판매량은 화면과 동일하게 표시한다 — 값이 없거나 1 이하(백엔드가
-        // 데이터 없을 때 내려주는 값)는 빈칸, 500건 이하는 "500건 이하".
-        else if (k === "sales") r[k] = formatSalesCount(p.sales) ?? "";
-        // 평점 0은 실제 평점이 아니라 값이 없는 것이라 빈칸으로 둔다.
-        else if (k === "rating") {
-          const rating = Number(p.rating);
-          r[k] = Number.isFinite(rating) && rating > 0 ? rating : "";
-        }
-        else r[k] = (p as any)[k] ?? "";
       });
-      ws.addRow(r);
-    });
 
-    const imgCol = xlsxCols.findIndex((c) => c.key === "__img");
-    const imgColWidthChars = ws.getColumn(imgCol + 1).width as number;
-    const baseCellHeightPx = colCharsToPx(imgColWidthChars);
-
-    for (let i = 0; i < rows.length; i++) {
-      // 이미지 받기(가장 오래 걸리는 구간)에서도 상품마다 중단 여부를 확인한다
-      throwIfAborted();
-      const url = rows[i].thumbnail || rows[i].front_image_url;
-      const rowIndex = i + 2;
-      // 이미지를 못 심으면(대부분 썸네일 서버가 CORS로 fetch 자체를 막는
-      // 경우) 칸을 비워두지 않고 최소한 원본 링크라도 클릭할 수 있게 남긴다.
-      if (!url) continue;
-      try {
-        // 썸네일 서버가 CORS를 안 열어줘서 직접 fetch가 막히므로, CORS를
-        // 허용하는 공개 이미지 프록시(weserv)를 한 번 거쳐서 가져온다.
-        const res = await fetch(
-          `https://images.weserv.nl/?url=${encodeURIComponent(url)}`,
-          { signal },
-        );
-        if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
-        const blob = await res.blob();
-        const dataUrl = await new Promise<string>((resolve) => {
-          const fr = new FileReader();
-          fr.onload = () => resolve(String(fr.result));
-          fr.readAsDataURL(blob);
+      const dataKeys = cols.map((c) => c.key).filter((k) => k !== "__img");
+      sheetRows.forEach((p) => {
+        const r: Record<string, any> = {};
+        dataKeys.forEach((k) => {
+          // 이너웨어·수영복 시트는 대분류가 시트 이름과 같으니 세부 분류(브라·팬티·비키니 등)를 담는다
+          if (k === "category")
+            r[k] =
+              kind === "general"
+                ? (p.categories?.[0]?.main_category ??
+                  p.categories?.[0]?.category ??
+                  "")
+                : (p.categories?.find((c) => c?.main_category === SHEET_NAMES[kind])
+                    ?.category ??
+                  p.categories?.[0]?.category ??
+                  "");
+          else if (k === "colors")
+            r[k] = Array.isArray(p.vlm?.color) ? p.vlm.color.join("/") : "";
+          else if (k === "material")
+            r[k] = p.vlm?.material ?? "";
+          else if (k === "fit")
+            r[k] = p.vlm?.fit ?? "";
+          else if (k === "length")
+            r[k] = p.vlm?.length ?? "";
+          else if (k === "sleeve")
+            r[k] = p.vlm?.sleeve ?? "";
+          else if (k === "neckline")
+            r[k] = p.vlm?.neckline ?? "";
+          else if (k === "pattern")
+            r[k] = Array.isArray(p.vlm?.pattern)
+              ? p.vlm.pattern.join("/")
+              : (p.vlm?.pattern ?? "");
+          // 계절감(봄·여름·가을·겨울·사계절) — 상세 화면과 같은 값. 없으면 빈칸
+          else if (k === "season_feel")
+            r[k] = Array.isArray(p.vlm?.season_feel) ? p.vlm.season_feel.join("/") : "";
+          else if (k === "details")
+            r[k] = Array.isArray(p.vlm?.detail) ? p.vlm.detail.join(", ") : "";
+          // 할인 중이 아닌 상품(할인가 없음)은 현업 엑셀 관행대로 현재가(판매가)를
+          // 정가와 같은 금액으로 채우고 할인율은 0%로 둔다 — 비워 두면 정렬·평균·
+          // 피벗에서 빠지거나 0원으로 계산된다. 백엔드가 준 할인율은 그대로 쓴다.
+          else if (k === "current_price")
+            r[k] = formatPrice(p.current_price) || formatPrice(p.regular_price);
+          else if (k === "regular_price") r[k] = formatPrice(p.regular_price);
+          else if (k === "discount_rate") {
+            const hasRate = p.discount_rate !== null && p.discount_rate !== undefined && p.discount_rate !== "";
+            const noDiscount = !formatPrice(p.current_price) && !!formatPrice(p.regular_price);
+            r[k] = hasRate ? p.discount_rate : noDiscount ? "0%" : "";
+          }
+          // 판매량은 화면과 동일하게 표시한다 — 값이 없거나 1 이하(백엔드가
+          // 데이터 없을 때 내려주는 값)는 빈칸, 500건 이하는 "500건 이하".
+          else if (k === "sales") r[k] = formatSalesCount(p.sales) ?? "";
+          // 평점 0은 실제 평점이 아니라 값이 없는 것이라 빈칸으로 둔다.
+          else if (k === "rating") {
+            const rating = Number(p.rating);
+            r[k] = Number.isFinite(rating) && rating > 0 ? rating : "";
+          }
+          else r[k] = (p as any)[k] ?? "";
         });
-        const { pngDataUrl, w: iw, h: ih } = await toPngDataUrl(dataUrl);
-        const base64 = (pngDataUrl.split(",")[1] || "").trim();
-        if (!base64) throw new Error("이미지 데이터가 비어 있음");
-        const imgId = wb.addImage({ base64, extension: "png" });
+        ws.addRow(r);
+      });
 
-        ws.getRow(rowIndex).height = pxToPt(baseCellHeightPx);
+      const imgCol = cols.findIndex((c) => c.key === "__img");
+      const imgColWidthChars = ws.getColumn(imgCol + 1).width as number;
+      const baseCellHeightPx = colCharsToPx(imgColWidthChars);
 
-        const cellWpx = colCharsToPx(ws.getColumn(imgCol + 1).width);
-        const cellHpx = baseCellHeightPx;
-        const scale = Math.min(cellWpx / iw, cellHpx / ih);
-        const w = Math.round(iw * scale);
-        const h = Math.round(ih * scale);
-        const offXFrac = (cellWpx - w) / cellWpx / 2;
-        const offYFrac = (cellHpx - h) / cellHpx / 2;
+      for (let i = 0; i < sheetRows.length; i++) {
+        // 이미지 받기(가장 오래 걸리는 구간)에서도 상품마다 중단 여부를 확인한다
+        throwIfAborted();
+        const url = sheetRows[i].thumbnail || sheetRows[i].front_image_url;
+        const rowIndex = i + 2;
+        // 이미지를 못 심으면(대부분 썸네일 서버가 CORS로 fetch 자체를 막는
+        // 경우) 칸을 비워두지 않고 최소한 원본 링크라도 클릭할 수 있게 남긴다.
+        if (!url) continue;
+        try {
+          // 썸네일 서버가 CORS를 안 열어줘서 직접 fetch가 막히므로, CORS를
+          // 허용하는 공개 이미지 프록시(weserv)를 한 번 거쳐서 가져온다.
+          const res = await fetch(
+            `https://images.weserv.nl/?url=${encodeURIComponent(url)}`,
+            { signal },
+          );
+          if (!res.ok) throw new Error(`fetch failed: ${res.status}`);
+          const blob = await res.blob();
+          const dataUrl = await new Promise<string>((resolve) => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(String(fr.result));
+            fr.readAsDataURL(blob);
+          });
+          const { pngDataUrl, w: iw, h: ih } = await toPngDataUrl(dataUrl);
+          const base64 = (pngDataUrl.split(",")[1] || "").trim();
+          if (!base64) throw new Error("이미지 데이터가 비어 있음");
+          const imgId = wb.addImage({ base64, extension: "png" });
 
-        ws.addImage(imgId, {
-          tl: { col: imgCol + offXFrac, row: rowIndex - 1 + offYFrac },
-          ext: { width: w, height: h },
-          editAs: "oneCell",
-        });
-      } catch {
-        ws.getCell(rowIndex, imgCol + 1).value = {
-          text: "이미지 링크",
-          hyperlink: url,
-        };
-        continue;
+          ws.getRow(rowIndex).height = pxToPt(baseCellHeightPx);
+
+          const cellWpx = colCharsToPx(ws.getColumn(imgCol + 1).width);
+          const cellHpx = baseCellHeightPx;
+          const scale = Math.min(cellWpx / iw, cellHpx / ih);
+          const w = Math.round(iw * scale);
+          const h = Math.round(ih * scale);
+          const offXFrac = (cellWpx - w) / cellWpx / 2;
+          const offYFrac = (cellHpx - h) / cellHpx / 2;
+
+          ws.addImage(imgId, {
+            tl: { col: imgCol + offXFrac, row: rowIndex - 1 + offYFrac },
+            ext: { width: w, height: h },
+            editAs: "oneCell",
+          });
+        } catch {
+          ws.getCell(rowIndex, imgCol + 1).value = {
+            text: "이미지 링크",
+            hyperlink: url,
+          };
+          continue;
+        }
       }
     }
 
