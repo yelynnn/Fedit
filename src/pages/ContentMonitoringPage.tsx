@@ -53,7 +53,7 @@ import {
   type OriginFilter,
 } from "@/components/contentMonitoring/liveSections";
 
-// 콘텐츠 모니터링 — 고객사 맞춤 메뉴(crbl.mify.im, lib/tenant.ts).
+// 콘텐츠 모니터링 — 고객사 맞춤 메뉴(crlb.mify.im, lib/tenant.ts).
 // FEDIT이 지정한 매거진 게시물에서 언급된 브랜드를 모으고, 그 브랜드몰의 신상품·실측을 붙여 본다.
 // 로컬 개발 모드에서 실데이터(public/cm-dev, scripts/sync-cm-dev.sh)가 있으면 그걸로, 없으면 예시 데이터로 그린다.
 export default function ContentMonitoringPage() {

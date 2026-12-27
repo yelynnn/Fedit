@@ -33,7 +33,7 @@ const TENANTS: Record<TenantId, TenantConfig> = {
     labels: {},
     defaultTab: "실시간 랭킹",
   },
-  // 케어라벨링 고객사 — crbl.mify.im. 상품 분석 + 콘텐츠 모니터링 2개 화면 + 내 보드
+  // 케어라벨링 고객사 — crlb.mify.im. 상품 분석 + 콘텐츠 모니터링 2개 화면 + 내 보드
   // (상품 상세의 "내 보드에 저장"은 보이는데 저장한 걸 볼 우측 상단 내 보드 버튼이 없어서 추가 — 사이드바 메뉴는 아님)
   crbl: {
     id: "crbl",
@@ -47,7 +47,7 @@ const TENANTS: Record<TenantId, TenantConfig> = {
 
 // 도메인 → 고객사
 const HOST_TENANTS: Record<string, TenantId> = {
-  "crbl.mify.im": "crbl",
+  "crlb.mify.im": "crbl",
 };
 
 const OVERRIDE_KEY = "fedit-tenant-override";
