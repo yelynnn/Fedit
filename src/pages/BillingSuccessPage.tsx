@@ -5,7 +5,7 @@ import { Icon } from "@iconify/react";
 import {
   PostConfirmBilling,
   PostReplaceBillingKey,
-  type PlanType,
+  type CheckoutPlan,
 } from "@/apis/BillingAPI";
 import { useUIStore } from "@/stores/UIStore";
 import {
@@ -13,10 +13,12 @@ import {
   isBasicPlan,
 } from "@/stores/SubscriptionStore";
 
-const PLAN_LABELS: Record<PlanType, string> = {
+const PLAN_LABELS: Record<CheckoutPlan, string> = {
   basic: "Basic",
   pro: "Pro",
   basic_secret: "Basic",
+  // 서버가 허용한 계정만 결제 가능(1개월 이용권, 정기결제 없음) — 나머지는 서버가 400으로 막는다
+  enterprise: "Enterprise",
 };
 
 function BillingSuccessPage() {
@@ -35,7 +37,7 @@ function BillingSuccessPage() {
 
     const authKey = searchParams.get("authKey");
     const customerKey = searchParams.get("customerKey");
-    const plan = searchParams.get("plan") as PlanType | null;
+    const plan = searchParams.get("plan") as CheckoutPlan | null;
 
     // 설정 > 구독의 "카드 변경"에서 온 경우: 요금제 결제가 아니라 카드만 교체.
     // 결제 실패(past_due) 상태였다면 서버가 새 카드로 밀린 결제를 바로 시도한다.

@@ -30,6 +30,7 @@ import {
   PostCancelSubscription,
   PostStartTrial,
   type PlanType,
+  type CheckoutPlan,
 } from "@/apis/BillingAPI";
 import { getTossPayments } from "@/lib/toss";
 import ChangePasswordModal from "@/components/common/ChangePasswordModal";
@@ -345,7 +346,10 @@ export default function SettingsPage() {
   const [isSecretEntry] = useState(checkSecretEntry);
   // basic_secret은 설정 화면의 일반 결제 플로우로는 선택할 수 없는 플랜(비밀
   // 링크 전용)이라 여기서 다루는 대상에서 제외한다.
-  const [pendingPlan, setPendingPlan] = useState<"basic" | "pro" | null>(null);
+  // "enterprise"는 서버가 이용권 결제를 열어 준 계정(enterpriseCheckout)만 고를 수 있다.
+  const [pendingPlan, setPendingPlan] = useState<
+    "basic" | "pro" | "enterprise" | null
+  >(null);
 
   // Pro는 결제 플로우 없이 항상 외부 문의 페이지로 연결한다.
   const goToInquiry = () => {
@@ -367,7 +371,7 @@ export default function SettingsPage() {
     fetchSubscription,
     setSubscription,
   } = useSubscriptionStore((s) => s);
-  const [billingLoading, setBillingLoading] = useState<PlanType | null>(null);
+  const [billingLoading, setBillingLoading] = useState<CheckoutPlan | null>(null);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isWithdrawing, setIsWithdrawing] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -420,7 +424,12 @@ export default function SettingsPage() {
   const promoRemainingMonths = subscription?.promoRemainingMonths ?? 0;
   const isPromoDiscountActive =
     !!promoPlan && !!promoAmount && promoRemainingMonths > 0;
-  const planDefs = isPromoDiscountActive
+  // Enterprise 1개월 이용권 결제가 열린 계정(서버 허용 목록) — 관리자 화면은 결제 버튼이 없어 제외.
+  // 금액(VAT 포함)을 한 번만 결제하고 정기결제는 없다.
+  const canBuyEnterprise = !!subscription?.enterpriseCheckout && !isAdmin;
+  const enterprisePassAmount = subscription?.enterpriseCheckoutAmount ?? 990000;
+  const enterprisePassPrice = `${enterprisePassAmount.toLocaleString("ko-KR")}원`;
+  const promoPlanDefs = isPromoDiscountActive
     ? basePlanDefs.map((plan) =>
         plan.key === promoPlan
           ? {
@@ -432,6 +441,17 @@ export default function SettingsPage() {
           : plan,
       )
     : basePlanDefs;
+  const planDefs = canBuyEnterprise
+    ? promoPlanDefs.map((plan) =>
+        plan.key === "enterprise"
+          ? {
+              ...plan,
+              price: enterprisePassPrice,
+              sub: "VAT 포함 · 1개월 이용권 · 자동결제 없음",
+            }
+          : plan,
+      )
+    : promoPlanDefs;
 
   // Trial 열 — 아직 체험을 시작하지 않은 사람(처음 가입)에게만 비교표 맨 앞에 붙인다.
   // 체험 중·결제·만료 고객은 지금처럼 3열. 열이 4개면 모달 폭을 넘어 가로로 넘겨 본다(PlanScroller).
@@ -448,7 +468,7 @@ export default function SettingsPage() {
   // 결제 요청에 실제로 실어 보낼 plan_code — 비밀 링크 유입 + Basic이면
   // basic_secret(첫 달 특가)으로 바꿔 보낸다. Pro는 비밀 링크로 들어와도
   // 정가(pro/99,000원) 그대로 요청한다.
-  const checkoutPlan: PlanType | null =
+  const checkoutPlan: CheckoutPlan | null =
     pendingPlan === "basic" && isSecretEntry ? "basic_secret" : pendingPlan;
 
   // ── 관심 브랜드 설정 ──
@@ -540,8 +560,9 @@ export default function SettingsPage() {
     !!currentPeriodStart &&
     new Date(lastBrandPicksSavedAt) >= currentPeriodStart;
 
-  const handleSelectPlan = async (plan: PlanType) => {
-    if (plan === currentPlan || billingLoading) return;
+  const handleSelectPlan = async (plan: CheckoutPlan) => {
+    // Enterprise 이용권은 이용 중에도 다시 결제할 수 있다(남은 기간 뒤로 1개월이 붙는다)
+    if ((plan === currentPlan && plan !== "enterprise") || billingLoading) return;
     setBillingLoading(plan);
     try {
       if (subscription?.hasBillingKey) {
@@ -559,6 +580,14 @@ export default function SettingsPage() {
             ? formatMonthDay(updated.nextBillingDate)
             : "다음 결제일";
           alert(`${nextDate}부터 ${label} 요금제로 적용됩니다.`);
+        } else if (plan === "enterprise") {
+          alert(
+            `Enterprise 1개월 이용권 결제가 완료됐어요.${
+              updated.nextBillingDate
+                ? ` ${formatMonthDay(updated.nextBillingDate)}까지 이용할 수 있어요.`
+                : ""
+            } 자동결제는 되지 않아요.`,
+          );
         } else {
           alert(`${label} 요금제로 변경되었습니다.`);
           if (plan === "basic" || plan === "pro") {
@@ -1454,6 +1483,16 @@ export default function SettingsPage() {
                           <p className="typo-label-sm text-tx-alt mt-0.5">
                             14일 동안 Basic 기능 일부 사용 가능한 요금제
                           </p>
+                        ) : currentPlan === "enterprise" &&
+                          subscription?.cancelAtPeriodEnd ? (
+                          // Enterprise 1개월 이용권(정기결제 없음) — 해지한 게 아니라 원래 기간제라 "해지 예약" 대신
+                          <p className="flex items-center gap-1 mt-0.5 typo-label-sm text-tx-alt">
+                            <Icon icon="ph:info" className="w-4 h-4" />
+                            {subscription?.nextBillingDate
+                              ? formatMonthDay(subscription.nextBillingDate)
+                              : "-"}
+                            까지 이용 가능 · 자동결제 없음
+                          </p>
                         ) : subscription?.cancelAtPeriodEnd ? (
                           <p className="flex items-center gap-1 mt-0.5 typo-label-sm text-tx-alt">
                             <Icon icon="ph:info" className="w-4 h-4" />
@@ -1544,7 +1583,9 @@ export default function SettingsPage() {
                     const isTrialBasic = plan.key === currentPlan && trialing;
                     const isCurrent = isTrialBasic
                       ? false
-                      : plan.key === "free"
+                      : plan.key === "enterprise" && canBuyEnterprise
+                        ? false // 이용권은 이용 중에도 다시 결제(기간 연장)할 수 있다
+                        : plan.key === "free"
                         ? effectivePlan === "free"
                         : plan.key === currentPlan;
                     const isDowngrade =
@@ -1556,14 +1597,18 @@ export default function SettingsPage() {
                     const isTrialAvailable = effectivePlan === "none";
                     // Enterprise만 결제 대상이 아니라 항상 "문의하기" — Basic·
                     // Pro는 둘 다 실제 결제 버튼으로 동작한다.
-                    const isContactOnly = plan.key === "enterprise";
+                    // 서버가 이용권 결제를 열어 준 계정(canBuyEnterprise)만 Enterprise도 "결제하기".
+                    const isContactOnly =
+                      plan.key === "enterprise" && !canBuyEnterprise;
                     // Basic 열은 체험 미시작이면 "5일 무료 체험", 그 외엔 결제.
                     // (혜택 코드 가입자는 체험 플랜 열 — 예: Pro 열이 체험 시작을 겸한다.)
                     // 체험 시작은 Trial 열이 맡는다 — 나머지 열 버튼은 결제(업그레이드)만.
                     const isBasicTrialStart = false;
                     const btnLabel = isCurrent
                       ? "현재 플랜"
-                      : isContactOnly
+                      : plan.key === "enterprise" && canBuyEnterprise
+                        ? "결제하기"
+                        : isContactOnly
                         ? "문의하기"
                         : isBasicTrialStart
                           ? "5일 무료 체험 시작하기"
@@ -1682,7 +1727,11 @@ export default function SettingsPage() {
                                 if (isTrialAvailable) handleStartTrial();
                                 return;
                               }
-                              if (plan.key === "basic" || plan.key === "pro") {
+                              if (
+                                plan.key === "basic" ||
+                                plan.key === "pro" ||
+                                (plan.key === "enterprise" && canBuyEnterprise)
+                              ) {
                                 setPendingPlan(plan.key);
                               }
                             }}
@@ -2139,11 +2188,18 @@ export default function SettingsPage() {
           />
           <div className="relative w-full max-w-[440px] p-8 bg-white border border-line-normal-alternative shadow-[0_0_30px_0_rgba(0,0,0,0.04)] rounded-2xl">
             <h2 className="mb-2 typo-title-xl text-tx-strong">
-              {planDefs.find((p) => p.key === pendingPlan)?.label} 요금제로
-              시작할게요
+              {pendingPlan === "enterprise"
+                ? "Enterprise 1개월 이용권을 결제할게요"
+                : `${planDefs.find((p) => p.key === pendingPlan)?.label} 요금제로 시작할게요`}
             </h2>
             <div className="mb-6">
-              {isPromoDiscountActive && pendingPlan === promoPlan ? (
+              {pendingPlan === "enterprise" ? (
+                <p className="typo-label-sm text-tx-alt">
+                  {enterprisePassPrice}(VAT 포함)을 한 번 결제하고, 결제일부터
+                  1개월 동안 이용할 수 있어요. 자동결제(정기결제)는 되지 않아요.
+                  진행 전 아래 내용을 확인해주세요.
+                </p>
+              ) : isPromoDiscountActive && pendingPlan === promoPlan ? (
                 <p className="typo-label-sm text-tx-alt">
                   첫 {promoRemainingMonths}개월 동안 월{" "}
                   {promoAmount?.toLocaleString("ko-KR")}원으로 정기결제가
@@ -2174,8 +2230,9 @@ export default function SettingsPage() {
                 className="w-4 h-4 mt-0.5 accent-tx-neutral flex-shrink-0"
               />
               <span className="typo-label-sm text-tx-alt">
-                정기결제(자동 결제) 및 해지 방법, 환불 정책을 확인했으며 이에
-                동의합니다.{" "}
+                {pendingPlan === "enterprise"
+                  ? "1회 결제(자동결제 없음) 및 환불 정책을 확인했으며 이에 동의합니다."
+                  : "정기결제(자동 결제) 및 해지 방법, 환불 정책을 확인했으며 이에 동의합니다."}{" "}
                 <Link
                   to="/terms/cancellation"
                   onClick={(e) => e.stopPropagation()}
