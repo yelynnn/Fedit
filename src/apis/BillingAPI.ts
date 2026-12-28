@@ -7,6 +7,9 @@ import { axiosInstance } from "./AxiosInstance";
 // plan_code만 담는다 — "enterprise"는 영업을 통해서만 얻는 플랜이라 여기
 // 포함하지 않는다(전환 시도 시 서버가 400 ENTERPRISE_MANAGED를 낸다).
 export type PlanType = "basic" | "pro" | "basic_secret";
+// 결제 요청에 보낼 수 있는 plan_code — PlanType + "enterprise"(서버가 허용한
+// 계정만: Subscription.enterpriseCheckout=true일 때 1개월 이용권을 1회 결제).
+export type CheckoutPlan = PlanType | "enterprise";
 // 구독 조회 응답에서 실제로 내려올 수 있는 plan 값. PlanType + "free"(무료
 // 체험 등) + "enterprise"(영업을 통해 수동으로 배정되는, 자체 결제 불가한
 // 최상위 플랜 — 브랜드 선택·엑셀 다운로드 한도가 없다).
@@ -42,6 +45,12 @@ export interface Subscription {
   promoPlan?: "basic" | "pro" | null;
   promoAmount?: number | null;
   promoRemainingMonths?: number | null;
+  // ── Enterprise 1개월 이용권 결제가 열린 계정만 true ──
+  // true면 요금제 비교표의 Enterprise 열이 "문의하기" 대신 "결제하기"가 된다.
+  // 금액(VAT 포함)을 한 번만 결제하고 정기결제는 없다 — 서버가 해지 예약
+  // (cancelAtPeriodEnd)을 걸어 1개월 뒤 끝낸다.
+  enterpriseCheckout?: boolean;
+  enterpriseCheckoutAmount?: number | null;
 }
 
 const handleError = (error: any, fallbackMessage: string): never => {
@@ -74,7 +83,7 @@ const GetSubscription = async (): Promise<Subscription | null> => {
 const PostConfirmBilling = async (payload: {
   authKey: string;
   customerKey: string;
-  plan: PlanType;
+  plan: CheckoutPlan;
 }): Promise<Subscription> => {
   try {
     const res = await axiosInstance.post("/billing/confirm", payload);
@@ -84,7 +93,7 @@ const PostConfirmBilling = async (payload: {
   }
 };
 
-const PostChangePlan = async (plan: PlanType): Promise<Subscription> => {
+const PostChangePlan = async (plan: CheckoutPlan): Promise<Subscription> => {
   try {
     const res = await axiosInstance.post("/billing/change-plan", { plan });
     return res.data;
