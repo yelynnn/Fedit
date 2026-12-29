@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { PostLogin } from "@/apis/AuthAPI";
 import { useFilterStore } from "@/stores/FilterStore";
 import { captureLandingRef } from "@/lib/secretEntry";
+import { capturePromoEntry, getPromoEntry } from "@/lib/promoEntry";
 import {
   captureCafe24Params,
   hasPendingCafe24Link,
@@ -26,6 +27,10 @@ const LoginPage = () => {
   // - ref=landing: 가입 직후 요금제 화면 노출만 (특가 없음)
   useEffect(() => {
     captureLandingRef();
+    // QR·링크(?code=)로 들어온 혜택 코드 — 이미 로그인돼 있으면 메인에서 바로 적용한다(RootNewLayout).
+    capturePromoEntry();
+    if (getPromoEntry() && localStorage.getItem("accessToken")) navigate("/", { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // 카페24에서 앱을 실행해 들어온 경우(?cafe24_link= / ?cafe24_error=).

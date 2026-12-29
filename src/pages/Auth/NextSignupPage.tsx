@@ -4,6 +4,7 @@ import { CheckCircle, ChevronDown, ChevronRight } from "lucide-react";
 import LoginHeader from "@/components/common/LoginHeader";
 import Footer from "@/components/common/Footer";
 import { GetCheckPromoCode, PostPersonalSignup } from "@/apis/AuthAPI";
+import { clearPromoEntry, getPromoEntry } from "@/lib/promoEntry";
 import {
   isLandingEntry,
   clearLandingEntry,
@@ -72,7 +73,9 @@ const NextSignupPage = () => {
   const [job, setJob] = useState(prevData?.job ?? "");
   const [companySize, setCompanySize] = useState(prevData?.companySize ?? "");
   const [isTermsAgreed] = useState(prevData?.agreed ?? false);
-  const [promoCode, setPromoCode] = useState(prevData?.promoCode ?? "");
+  // QR·링크(?code=)로 들어왔으면 그 코드를 미리 채워 둔다.
+  const [initialPromoCode] = useState(() => prevData?.promoCode || getPromoEntry() || "");
+  const [promoCode, setPromoCode] = useState(initialPromoCode);
   const [promoStatus, setPromoStatus] = useState<PromoStatus>({ state: "idle" });
 
   const [customJob, setCustomJob] = useState("");
@@ -107,8 +110,9 @@ const NextSignupPage = () => {
   };
 
   // 약관 화면에 다녀오면 입력해둔 코드가 되살아나므로, 그때는 한 번 다시 적용해둔다.
+  // QR·링크로 미리 채워진 코드도 같은 방식으로 바로 확인해 혜택을 보여 준다.
   useEffect(() => {
-    if (prevData?.promoCode) applyPromoCode(prevData.promoCode);
+    if (initialPromoCode) applyPromoCode(initialPromoCode);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -150,6 +154,8 @@ const NextSignupPage = () => {
         job_title: effectiveJob,
         ...(normalizedPromoCode ? { promo_code: normalizedPromoCode } : {}),
       });
+      // 코드는 가입과 함께 쓰였으니(체험 시작) 로그인 뒤 다시 적용하지 않게 지운다.
+      clearPromoEntry();
       if (isLandingEntry()) {
         clearLandingEntry();
         localStorage.setItem(SHOW_PRICING_AFTER_SIGNUP_KEY, "true");
@@ -185,9 +191,9 @@ const NextSignupPage = () => {
             </p>
             {normalizedPromoCode && (
               <p className="text-center typo-body-sm text-tx-alt">
-                혜택 코드가 적용됐어요.
+                혜택 코드가 적용돼 무료체험이 시작됐어요.
                 <br />
-                로그인 후 설정 &gt; 요금제에서 무료 체험을 시작해보세요.
+                로그인하면 바로 이용할 수 있어요.
               </p>
             )}
             <p className="typo-body-sm text-icon-neutral">

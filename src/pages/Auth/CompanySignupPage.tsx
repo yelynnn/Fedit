@@ -5,6 +5,7 @@ import LoginHeader from "@/components/common/LoginHeader";
 import Footer from "@/components/common/Footer";
 import { PostCorporateAuthRequest } from "@/apis/AuthAPI";
 import { captureLandingRef } from "@/lib/secretEntry";
+import { capturePromoEntry, getPromoEntry } from "@/lib/promoEntry";
 
 interface CompanySignupNavState {
   email?: string;
@@ -20,6 +21,10 @@ const CompanySignupPage = () => {
   // 자세한 내용은 LoginPage.tsx 쪽 주석 참고.
   useEffect(() => {
     captureLandingRef();
+    // QR·링크(?code=)로 들어온 혜택 코드 — 이미 로그인돼 있으면 메인에서 바로 적용한다(RootNewLayout).
+    capturePromoEntry();
+    if (getPromoEntry() && localStorage.getItem("accessToken")) navigate("/", { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [email, setEmail] = useState(navState?.email ?? "");
