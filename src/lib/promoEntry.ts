@@ -1,4 +1,4 @@
-// QR·링크로 들어온 혜택 코드(?code=FEDIT-PRO5).
+// QR·링크로 들어온 혜택 코드(?code=FEDIT-PRO).
 //
 // 오프라인 QR은 fedit.mify.im/signup/personal?code=<혜택 코드> 처럼 코드를 주소에 담아 둔다.
 // 회원가입·로그인 화면을 거치는 동안 코드를 잃지 않도록 localStorage 에 잠깐(7일) 두고,
