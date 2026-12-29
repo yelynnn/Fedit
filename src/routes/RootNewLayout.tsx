@@ -24,6 +24,7 @@ import { useFilterStore } from "@/stores/FilterStore";
 import { CaptureGuard } from "@/capture-guard";
 import { SHOW_PRICING_AFTER_SIGNUP_KEY, setSecretEntry } from "@/lib/secretEntry";
 import { completeCafe24Link } from "@/lib/cafe24Link";
+import { completePromoEntry } from "@/lib/promoEntry";
 import { useToastStore } from "@/stores/ToastStore";
 import {
   isPendingBasicDowngrade,
@@ -198,6 +199,18 @@ function RootNewLayout() {
       useToastStore.getState().show(result.message);
       // 연결로 체험이 시작됐으면 구독 상태를 다시 받아 화면(잠금·체험 안내)을 바로 바꾼다
       if (result.trialStarted) useSubscriptionStore.getState().fetchSubscription();
+    });
+  }, []);
+
+  // QR·링크(?code=)로 들어온 기존 회원 — 체험 전 계정이면 코드의 체험(예: Pro 5일)을 바로 열고,
+  // 관심 브랜드 창을 띄운다(무료체험 시작 창과 같은 흐름). 적용할 수 없으면 사유만 알린다.
+  useEffect(() => {
+    completePromoEntry().then(async (result) => {
+      if (!result) return;
+      useToastStore.getState().show(result.message);
+      if (!result.started) return;
+      await useSubscriptionStore.getState().fetchSubscription();
+      useUIStore.getState().openInterestBrandModal();
     });
   }, []);
 

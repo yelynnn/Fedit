@@ -3,6 +3,7 @@ import LoginHeader from "@/components/common/LoginHeader";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { captureLandingRef } from "@/lib/secretEntry";
+import { capturePromoEntry, getPromoEntry } from "@/lib/promoEntry";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^01[0-9]-\d{3,4}-\d{4}$/;
@@ -22,6 +23,10 @@ const PersonalSignupPage = () => {
   // 자세한 내용은 LoginPage.tsx 쪽 주석 참고.
   useEffect(() => {
     captureLandingRef();
+    // QR·링크(?code=)로 들어온 혜택 코드 — 이미 로그인돼 있으면 메인에서 바로 적용한다(RootNewLayout).
+    capturePromoEntry();
+    if (getPromoEntry() && localStorage.getItem("accessToken")) navigate("/", { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const [form, setForm] = useState({
